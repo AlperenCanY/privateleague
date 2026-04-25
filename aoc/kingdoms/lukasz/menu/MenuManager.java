@@ -161,6 +161,7 @@
 /*      */ import aoc.kingdoms.lukasz.menusInGame.Diplomacy.InGame_Rivals;
 /*      */ import aoc.kingdoms.lukasz.menusInGame.Diplomacy.InGame_RivalsList;
 /*      */ import aoc.kingdoms.lukasz.menusInGame.Diplomacy.InGame_Rivals_End;
+/*      */ import aoc.kingdoms.lukasz.menusInGame.Diplomacy.InGame_SellProvince;
 /*      */ import aoc.kingdoms.lukasz.menusInGame.Diplomacy.InGame_SendGift;
 /*      */ import aoc.kingdoms.lukasz.menusInGame.Diplomacy.InGame_SendInsult;
 /*      */ import aoc.kingdoms.lukasz.menusInGame.Diplomacy.InGame_SendSpy;
@@ -5180,7 +5181,13 @@
 /*      */ 
 /*      */ 
 /*      */   
-/*      */   public final void rebuildInGame_SellProvince(int sellToCivID) {}
+/*      */   public final void rebuildInGame_SellProvince(int sellToCivID) {
+/* 5184 */     ((List<InGame_SellProvince>)this.menus.get(this.IN_GAME)).set(this.IN_GAME_POP_UP, new InGame_SellProvince(sellToCivID));
+/* 5185 */     ((Menu)((List<Menu>)this.menus.get(this.IN_GAME)).get(this.IN_GAME_POP_UP)).setVisible(true);
+/* 5186 */     setOrderOfMenu(this.IN_GAME_POP_UP);
+/*      */     
+/* 5188 */     IN_GAME_POP_UP_MENU_ID = 41;
+/*      */   }
 /*      */ 
 /*      */ 
 /*      */ 
