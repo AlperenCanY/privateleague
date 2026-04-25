@@ -15,6 +15,10 @@
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.M_AdvantageUnlock;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.M_Research;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.Alliance.M_Alliance;
+/*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_DefensivePact;
+/*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_Guarantee;
+/*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_NonAggressionPact;
+/*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_OfferMilitaryAccess;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_Rivals;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_SendInsult;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.Relations.M_DamageRelations;
@@ -354,15 +358,19 @@
 /*      */                     
 /*  355 */                     M_Rivals.serializeCommand_All();
 /*  356 */                     M_Alliance.serializeCommand_All();
+/*  357 */                     M_DefensivePact.serializeCommand_All();
+/*  358 */                     M_NonAggressionPact.serializeCommand_All();
+/*  359 */                     M_Guarantee.serializeCommand_All();
+/*  360 */                     M_OfferMilitaryAccess.serializeCommand_All();
 /*      */                     
-/*  358 */                     M_ImproveRelations.serializeCommand_All();
-/*  359 */                     M_DamageRelations.serializeCommand_All();
+/*  362 */                     M_ImproveRelations.serializeCommand_All();
+/*  363 */                     M_DamageRelations.serializeCommand_All();
 /*      */                     
-/*  361 */                     M_SendInsult.serializeCommand_All();
+/*  365 */                     M_SendInsult.serializeCommand_All();
 /*      */                     
-/*  363 */                     M_Research.serializeCommand_All();
+/*  367 */                     M_Research.serializeCommand_All();
 /*      */                     
-/*  365 */                     M_AdvantageUnlock.serializeCommand_All();
+/*  369 */                     M_AdvantageUnlock.serializeCommand_All();
 /*      */ 
 /*      */ 
 /*      */ 
