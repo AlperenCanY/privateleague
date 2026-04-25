@@ -12,6 +12,10 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.M_AdvantageUnlock;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.M_Research;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.Alliance.M_Alliance;
+/*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_DefensivePact;
+/*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_Guarantee;
+/*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_NonAggressionPact;
+/*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_OfferMilitaryAccess;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_Rivals;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_SendInsult;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.Relations.M_DamageRelations;
@@ -123,16 +127,20 @@
 /*     */     
 /* 124 */     M_Rivals.data.clear();
 /* 125 */     M_Alliance.data.clear();
+/* 126 */     M_DefensivePact.data.clear();
+/* 127 */     M_NonAggressionPact.data.clear();
+/* 128 */     M_Guarantee.data.clear();
+/* 129 */     M_OfferMilitaryAccess.data.clear();
 /*     */     
-/* 127 */     M_ImproveRelations.diplomacyData.clear();
-/* 128 */     M_DamageRelations.diplomacyData.clear();
+/* 131 */     M_ImproveRelations.diplomacyData.clear();
+/* 132 */     M_DamageRelations.diplomacyData.clear();
 /*     */     
-/* 130 */     M_SendInsult.data.clear();
+/* 134 */     M_SendInsult.data.clear();
 /*     */     
-/* 132 */     M_Research.unlockData.clear();
-/* 133 */     M_AdvantageUnlock.unlockData.clear();
+/* 136 */     M_Research.unlockData.clear();
+/* 137 */     M_AdvantageUnlock.unlockData.clear();
 /*     */     
-/* 135 */     M_General_Recruit_AI.generalRecruitList.clear();
+/* 139 */     M_General_Recruit_AI.generalRecruitList.clear();
 /*     */   }
 /*     */ 
 /*     */ 
