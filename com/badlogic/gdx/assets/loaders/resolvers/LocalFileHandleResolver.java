@@ -1,0 +1,19 @@
+/*    */ package com.badlogic.gdx.assets.loaders.resolvers;
+/*    */ 
+/*    */ import com.badlogic.gdx.Gdx;
+/*    */ import com.badlogic.gdx.assets.loaders.FileHandleResolver;
+/*    */ import com.badlogic.gdx.files.FileHandle;
+/*    */ 
+/*    */ public class LocalFileHandleResolver
+/*    */   implements FileHandleResolver
+/*    */ {
+/*    */   public FileHandle resolve(String fileName) {
+/* 11 */     return Gdx.files.local(fileName);
+/*    */   }
+/*    */ }
+
+
+/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi.jar!\com\badlogic\gdx\assets\loaders\resolvers\LocalFileHandleResolver.class
+ * Java compiler version: 7 (51.0)
+ * JD-Core Version:       1.1.3
+ */

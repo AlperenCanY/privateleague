@@ -1,0 +1,48 @@
+/*    */ package aoc.kingdoms.lukasz.events.triggers;
+/*    */ 
+/*    */ import aoc.kingdoms.lukasz.jakowski.Game;
+/*    */ 
+/*    */ public class EventTrigger_IsVassalOfCiv
+/*    */   extends EventTrigger_Value
+/*    */ {
+/*    */   public String civA;
+/*    */   public String civB;
+/*    */   
+/*    */   public EventTrigger_IsVassalOfCiv(String civA, String civB) {
+/* 12 */     this.civA = civA;
+/* 13 */     this.civB = civB;
+/*    */   }
+/*    */ 
+/*    */   
+/*    */   public boolean outCondition(int iCivID, int iProvinceID) {
+/* 18 */     int idA = Game.getCivID(this.civA);
+/* 19 */     int idB = Game.getCivID(this.civB);
+/*    */     
+/* 21 */     if (idA > 0 && idB > 0) {
+/* 22 */       return (Game.getCiv(idA).getPuppetOfCivID() == idB);
+/*    */     }
+/*    */     
+/* 25 */     return false;
+/*    */   }
+/*    */ 
+/*    */   
+/*    */   public String getText() {
+/* 30 */     return Game.lang.getCiv(this.civA) + ", " + Game.lang.get("IsAVassal") + ": ";
+/*    */   }
+/*    */ 
+/*    */   
+/*    */   public String getText2() {
+/* 35 */     return "" + Game.lang.getCiv(this.civB);
+/*    */   }
+/*    */ 
+/*    */   
+/*    */   public String getText3() {
+/* 40 */     return "";
+/*    */   }
+/*    */ }
+
+
+/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi.jar!\aoc\kingdoms\lukasz\events\triggers\EventTrigger_IsVassalOfCiv.class
+ * Java compiler version: 8 (52.0)
+ * JD-Core Version:       1.1.3
+ */

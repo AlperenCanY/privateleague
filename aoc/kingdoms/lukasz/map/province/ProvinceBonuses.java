@@ -1,0 +1,65 @@
+package aoc.kingdoms.lukasz.map.province;
+
+public class ProvinceBonuses {
+  public float MaintenanceCost;
+  
+  public float MonthlyLegacy;
+  
+  public int DefenseBonus;
+  
+  public int FortLevel;
+  
+  public int FortDefense;
+  
+  public int MaximumManpower;
+  
+  public int LocalManpower;
+  
+  public float RecruitArmyCostInProvince;
+  
+  public float LocalGrowthRate;
+  
+  public float ConstructionTimeBonus;
+  
+  public float ConstructionCost;
+  
+  public float InvestInEconomyCost;
+  
+  public float IncreaseManpowerCost;
+  
+  public float IncreaseTaxEfficiencyCost;
+  
+  public float DevelopInfrastructureCost;
+  
+  public float IncreaseGrowthRateCost;
+  
+  public float ProvinceMaintenance;
+  
+  public float MonthlyIncome;
+  
+  public int MaxInfrastructure;
+  
+  public int BuildingSlots;
+  
+  public float LocalTaxEfficiency;
+  
+  public float Economy;
+  
+  public float ResearchPoints;
+  
+  public float ProductionEfficiency;
+  
+  public float IncomeProduction;
+  
+  public float DiseaseDeathRate;
+  
+  public float CasualtiesNuclearAttacks;
+  
+  public float ArmyMovementSpeed;
+}
+
+
+/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi.jar!\aoc\kingdoms\lukasz\map\province\ProvinceBonuses.class
+ * Java compiler version: 8 (52.0)
+ * JD-Core Version:       1.1.3
+ */

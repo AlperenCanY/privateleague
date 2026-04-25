@@ -1,0 +1,102 @@
+/*    */ package aoc.kingdoms.lukasz.menusScenarioEditor;
+/*    */ 
+/*    */ import aoc.kingdoms.lukasz.jakowski.CFG;
+/*    */ import aoc.kingdoms.lukasz.jakowski.Game;
+/*    */ import aoc.kingdoms.lukasz.jakowski.Renderer.Renderer;
+/*    */ import aoc.kingdoms.lukasz.menu.Colors;
+/*    */ import aoc.kingdoms.lukasz.menu.Menu;
+/*    */ import aoc.kingdoms.lukasz.menu.View;
+/*    */ import aoc.kingdoms.lukasz.menu_element.MenuElement;
+/*    */ import aoc.kingdoms.lukasz.menu_element.Minimap;
+/*    */ import aoc.kingdoms.lukasz.menu_element.Status;
+/*    */ import aoc.kingdoms.lukasz.menu_element.button.ButtonMain;
+/*    */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_Hover;
+/*    */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement;
+/*    */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type;
+/*    */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type_TextTitle;
+/*    */ import aoc.kingdoms.lukasz.menu_element.textStatic.Text_Static;
+/*    */ import aoc.kingdoms.lukasz.menusEditor.GameCivs;
+/*    */ import aoc.kingdoms.lukasz.textures.ImageManager;
+/*    */ import aoc.kingdoms.lukasz.textures.Images;
+/*    */ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+/*    */ import java.util.ArrayList;
+/*    */ import java.util.List;
+/*    */ 
+/*    */ 
+/*    */ public class ScenarioCreateAlliance_Alliances
+/*    */   extends Menu
+/*    */ {
+/*    */   public ScenarioCreateAlliance_Alliances() {
+/* 30 */     List<MenuElement> menuElements = new ArrayList<>();
+/*    */     
+/* 32 */     menuElements.add(new Minimap(0, 0)
+/*    */         {
+/*    */           public int getPosX() {
+/* 35 */             return CFG.GAME_WIDTH - getWidth();
+/*    */           }
+/*    */ 
+/*    */           
+/*    */           public int getPosY() {
+/* 40 */             return CFG.GAME_HEIGHT - getHeight();
+/*    */           }
+/*    */         });
+/*    */     
+/* 44 */     menuElements.add(new Text_Static(Game.lang.get("Civilizations") + ": " + Game.lang.get("CreateAlliance"), CFG.PADDING, CFG.BUTTON_HEIGHT + CFG.PADDING * 3)
+/*    */         {
+/*    */           public int getPosX() {
+/* 47 */             return CFG.GAME_WIDTH - CFG.PADDING * 4 - getTextWidth();
+/*    */           }
+/*    */ 
+/*    */           
+/*    */           public int getPosY() {
+/* 52 */             return ScenarioCreateAlliance_Alliances.this.getMenuElement(0).getPosY() - CFG.PADDING - getHeight();
+/*    */           }
+/*    */ 
+/*    */           
+/*    */           public void draw(SpriteBatch oSB, int iTranslateX, int iTranslateY, boolean isActive, boolean scrollableY) {
+/* 57 */             Images.statsBG.draw2(oSB, getPosX() - CFG.PADDING * 3 + iTranslateX, getPosY() - CFG.PADDING * 2 + iTranslateY, Images.statsBG.getWidth(), getHeight() + CFG.PADDING * 4);
+/* 58 */             Images.statsBG2.draw2(oSB, getPosX() - CFG.PADDING * 3 + Images.statsBG.getWidth() + iTranslateX, getPosY() - CFG.PADDING * 2 + iTranslateY, getWidth() + CFG.PADDING * 6 - Images.statsBG.getWidth(), getHeight() + CFG.PADDING * 4, true, false);
+/* 59 */             super.draw(oSB, iTranslateX, iTranslateY, isActive, scrollableY);
+/*    */           }
+/*    */         });
+/*    */     
+/* 63 */     menuElements.add(new ButtonMain(Game.lang.get("Save"), 1, -1, CFG.PADDING, CFG.PADDING, CFG.BUTTON_WIDTH * 2, true)
+/*    */         {
+/*    */           public void actionElement() {
+/* 66 */             GameCivs.sSearch = "";
+/* 67 */             CFG.brushTool = false;
+/*    */             
+/* 69 */             Renderer.drawArmyInProvince = true;
+/*    */             
+/* 71 */             Game.menuManager.setViewID(View.SCENARIO_SETTINGS);
+/*    */           }
+/*    */ 
+/*    */           
+/*    */           public void buildElementHover() {
+/* 76 */             List<MenuElement_HoverElement> nElements = new ArrayList<>();
+/* 77 */             List<MenuElement_HoverElement_Type> nData = new ArrayList<>();
+/*    */             
+/* 79 */             nData.add(new MenuElement_HoverElement_Type_TextTitle(Game.lang.get("ScenarioSettings"), Colors.HOVER_GOLD));
+/* 80 */             nElements.add(new MenuElement_HoverElement(nData));
+/* 81 */             nData.clear();
+/*    */             
+/* 83 */             this.menuElementHover = new MenuElement_Hover(nElements);
+/*    */           }
+/*    */         });
+/*    */     
+/* 87 */     initMenu(null, 0, 0, CFG.GAME_WIDTH, CFG.GAME_HEIGHT, menuElements, true);
+/*    */   }
+/*    */ 
+/*    */   
+/*    */   public void draw(SpriteBatch oSB, int iTranslateX, int iTranslateY, boolean menuIsActive, Status titleStatus) {
+/* 92 */     ImageManager.getImage(Images.boxBIG).draw2(oSB, iTranslateX, iTranslateY, CFG.BUTTON_WIDTH * 2 + CFG.PADDING * 2 + Images.boxTitleBORDERWIDTH, CFG.BUTTON_HEIGHT + CFG.PADDING * 2 + Images.boxTitleBORDERWIDTH, true, true);
+/*    */     
+/* 94 */     super.draw(oSB, iTranslateX, iTranslateY, menuIsActive, titleStatus);
+/*    */   }
+/*    */ }
+
+
+/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi.jar!\aoc\kingdoms\lukasz\menusScenarioEditor\ScenarioCreateAlliance_Alliances.class
+ * Java compiler version: 8 (52.0)
+ * JD-Core Version:       1.1.3
+ */

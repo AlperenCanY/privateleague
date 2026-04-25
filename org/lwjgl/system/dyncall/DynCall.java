@@ -1,0 +1,864 @@
+/*     */ package org.lwjgl.system.dyncall;
+/*     */ 
+/*     */ import java.nio.ByteBuffer;
+/*     */ import org.lwjgl.system.Checks;
+/*     */ import org.lwjgl.system.Library;
+/*     */ import org.lwjgl.system.MemoryStack;
+/*     */ import org.lwjgl.system.MemoryUtil;
+/*     */ import org.lwjgl.system.NativeType;
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ public class DynCall
+/*     */ {
+/*     */   public static final int DC_CALL_C_DEFAULT = 0;
+/*     */   public static final int DC_CALL_C_ELLIPSIS = 100;
+/*     */   public static final int DC_CALL_C_ELLIPSIS_VARARGS = 101;
+/*     */   public static final int DC_CALL_C_X86_CDECL = 1;
+/*     */   public static final int DC_CALL_C_X86_WIN32_STD = 2;
+/*     */   public static final int DC_CALL_C_X86_WIN32_FAST_MS = 3;
+/*     */   public static final int DC_CALL_C_X86_WIN32_FAST_GNU = 4;
+/*     */   public static final int DC_CALL_C_X86_WIN32_THIS_MS = 5;
+/*     */   public static final int DC_CALL_C_X86_WIN32_THIS_GNU = 6;
+/*     */   public static final int DC_CALL_C_X64_WIN64 = 7;
+/*     */   public static final int DC_CALL_C_X64_SYSV = 8;
+/*     */   public static final int DC_CALL_C_PPC32_DARWIN = 9;
+/*     */   public static final int DC_CALL_C_PPC32_OSX = 9;
+/*     */   public static final int DC_CALL_C_ARM_ARM_EABI = 10;
+/*     */   public static final int DC_CALL_C_ARM_THUMB_EABI = 11;
+/*     */   public static final int DC_CALL_C_ARM_ARMHF = 30;
+/*     */   public static final int DC_CALL_C_MIPS32_EABI = 12;
+/*     */   public static final int DC_CALL_C_PPC32_SYSV = 13;
+/*     */   public static final int DC_CALL_C_PPC32_LINUX = 13;
+/*     */   public static final int DC_CALL_C_ARM_ARM = 14;
+/*     */   public static final int DC_CALL_C_ARM_THUMB = 15;
+/*     */   public static final int DC_CALL_C_MIPS32_O32 = 16;
+/*     */   public static final int DC_CALL_C_MIPS64_N32 = 17;
+/*     */   public static final int DC_CALL_C_MIPS64_N64 = 18;
+/*     */   public static final int DC_CALL_C_X86_PLAN9 = 19;
+/*     */   public static final int DC_CALL_C_SPARC32 = 20;
+/*     */   public static final int DC_CALL_C_SPARC64 = 21;
+/*     */   public static final int DC_CALL_C_ARM64 = 22;
+/*     */   public static final int DC_CALL_C_PPC64 = 23;
+/*     */   public static final int DC_CALL_C_PPC64_LINUX = 23;
+/*     */   public static final int DC_CALL_SYS_DEFAULT = 200;
+/*     */   public static final int DC_CALL_SYS_X86_INT80H_LINUX = 201;
+/*     */   public static final int DC_CALL_SYS_X86_INT80H_BSD = 202;
+/*     */   public static final int DC_CALL_SYS_PPC32 = 210;
+/*     */   public static final int DC_CALL_SYS_PPC64 = 211;
+/*     */   public static final int DC_ERROR_NONE = 0;
+/*     */   public static final int DC_ERROR_UNSUPPORTED_MODE = -1;
+/*     */   public static final int DC_TRUE = 1;
+/*     */   public static final int DC_FALSE = 0;
+/*     */   public static final char DC_SIGCHAR_VOID = 'v';
+/*     */   public static final char DC_SIGCHAR_BOOL = 'B';
+/*     */   public static final char DC_SIGCHAR_CHAR = 'c';
+/*     */   public static final char DC_SIGCHAR_UCHAR = 'C';
+/*     */   public static final char DC_SIGCHAR_SHORT = 's';
+/*     */   public static final char DC_SIGCHAR_USHORT = 'S';
+/*     */   public static final char DC_SIGCHAR_INT = 'i';
+/*     */   public static final char DC_SIGCHAR_UINT = 'I';
+/*     */   public static final char DC_SIGCHAR_LONG = 'j';
+/*     */   public static final char DC_SIGCHAR_ULONG = 'J';
+/*     */   public static final char DC_SIGCHAR_LONGLONG = 'l';
+/*     */   public static final char DC_SIGCHAR_ULONGLONG = 'L';
+/*     */   public static final char DC_SIGCHAR_FLOAT = 'f';
+/*     */   public static final char DC_SIGCHAR_DOUBLE = 'd';
+/*     */   public static final char DC_SIGCHAR_POINTER = 'p';
+/*     */   public static final char DC_SIGCHAR_STRING = 'Z';
+/*     */   public static final char DC_SIGCHAR_STRUCT = 'T';
+/*     */   public static final char DC_SIGCHAR_ENDARG = ')';
+/*     */   
+/*     */   static {
+/* 101 */     Library.initialize();
+/*     */   }
+/*     */   protected DynCall() {
+/* 104 */     throw new UnsupportedOperationException();
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   public static void dcFree(@NativeType("DCCallVM *") long vm) {
+/* 130 */     if (Checks.CHECKS) {
+/* 131 */       Checks.check(vm);
+/*     */     }
+/* 133 */     ndcFree(vm);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   public static void dcReset(@NativeType("DCCallVM *") long vm) {
+/* 151 */     if (Checks.CHECKS) {
+/* 152 */       Checks.check(vm);
+/*     */     }
+/* 154 */     ndcReset(vm);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   public static void dcMode(@NativeType("DCCallVM *") long vm, @NativeType("DCint") int mode) {
+/* 173 */     if (Checks.CHECKS) {
+/* 174 */       Checks.check(vm);
+/*     */     }
+/* 176 */     ndcMode(vm, mode);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   public static void dcArgBool(@NativeType("DCCallVM *") long vm, @NativeType("DCbool") boolean value) {
+/* 191 */     if (Checks.CHECKS) {
+/* 192 */       Checks.check(vm);
+/*     */     }
+/* 194 */     ndcArgBool(vm, value ? 1 : 0);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   public static void dcArgChar(@NativeType("DCCallVM *") long vm, @NativeType("DCchar") byte value) {
+/* 209 */     if (Checks.CHECKS) {
+/* 210 */       Checks.check(vm);
+/*     */     }
+/* 212 */     ndcArgChar(vm, value);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   public static void dcArgShort(@NativeType("DCCallVM *") long vm, @NativeType("DCshort") short value) {
+/* 227 */     if (Checks.CHECKS) {
+/* 228 */       Checks.check(vm);
+/*     */     }
+/* 230 */     ndcArgShort(vm, value);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   public static void dcArgInt(@NativeType("DCCallVM *") long vm, @NativeType("DCint") int value) {
+/* 245 */     if (Checks.CHECKS) {
+/* 246 */       Checks.check(vm);
+/*     */     }
+/* 248 */     ndcArgInt(vm, value);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   public static void dcArgLong(@NativeType("DCCallVM *") long vm, @NativeType("DClong") long value) {
+/* 263 */     if (Checks.CHECKS) {
+/* 264 */       Checks.check(vm);
+/*     */     }
+/* 266 */     ndcArgLong(vm, value);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   public static void dcArgLongLong(@NativeType("DCCallVM *") long vm, @NativeType("DClonglong") long value) {
+/* 281 */     if (Checks.CHECKS) {
+/* 282 */       Checks.check(vm);
+/*     */     }
+/* 284 */     ndcArgLongLong(vm, value);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   public static void dcArgFloat(@NativeType("DCCallVM *") long vm, @NativeType("DCfloat") float value) {
+/* 299 */     if (Checks.CHECKS) {
+/* 300 */       Checks.check(vm);
+/*     */     }
+/* 302 */     ndcArgFloat(vm, value);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   public static void dcArgDouble(@NativeType("DCCallVM *") long vm, @NativeType("DCdouble") double value) {
+/* 317 */     if (Checks.CHECKS) {
+/* 318 */       Checks.check(vm);
+/*     */     }
+/* 320 */     ndcArgDouble(vm, value);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   public static void dcArgPointer(@NativeType("DCCallVM *") long vm, @NativeType("DCpointer") long value) {
+/* 335 */     if (Checks.CHECKS) {
+/* 336 */       Checks.check(vm);
+/*     */     }
+/* 338 */     ndcArgPointer(vm, value);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   public static void dcArgStruct(@NativeType("DCCallVM *") long vm, @NativeType("DCstruct *") long s, @NativeType("DCpointer") long value) {
+/* 353 */     if (Checks.CHECKS) {
+/* 354 */       Checks.check(vm);
+/* 355 */       Checks.check(s);
+/* 356 */       Checks.check(value);
+/*     */     } 
+/* 358 */     ndcArgStruct(vm, s, value);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   @NativeType("DCvoid")
+/*     */   public static void dcCallVoid(@NativeType("DCCallVM *") long vm, @NativeType("DCpointer") long funcptr) {
+/* 377 */     if (Checks.CHECKS) {
+/* 378 */       Checks.check(vm);
+/* 379 */       Checks.check(funcptr);
+/*     */     } 
+/* 381 */     ndcCallVoid(vm, funcptr);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   @NativeType("DCbool")
+/*     */   public static boolean dcCallBool(@NativeType("DCCallVM *") long vm, @NativeType("DCpointer") long funcptr) {
+/* 400 */     if (Checks.CHECKS) {
+/* 401 */       Checks.check(vm);
+/* 402 */       Checks.check(funcptr);
+/*     */     } 
+/* 404 */     return (ndcCallBool(vm, funcptr) != 0);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   @NativeType("DCchar")
+/*     */   public static byte dcCallChar(@NativeType("DCCallVM *") long vm, @NativeType("DCpointer") long funcptr) {
+/* 423 */     if (Checks.CHECKS) {
+/* 424 */       Checks.check(vm);
+/* 425 */       Checks.check(funcptr);
+/*     */     } 
+/* 427 */     return ndcCallChar(vm, funcptr);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   @NativeType("DCshort")
+/*     */   public static short dcCallShort(@NativeType("DCCallVM *") long vm, @NativeType("DCpointer") long funcptr) {
+/* 446 */     if (Checks.CHECKS) {
+/* 447 */       Checks.check(vm);
+/* 448 */       Checks.check(funcptr);
+/*     */     } 
+/* 450 */     return ndcCallShort(vm, funcptr);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   @NativeType("DCint")
+/*     */   public static int dcCallInt(@NativeType("DCCallVM *") long vm, @NativeType("DCpointer") long funcptr) {
+/* 469 */     if (Checks.CHECKS) {
+/* 470 */       Checks.check(vm);
+/* 471 */       Checks.check(funcptr);
+/*     */     } 
+/* 473 */     return ndcCallInt(vm, funcptr);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   @NativeType("DClong")
+/*     */   public static long dcCallLong(@NativeType("DCCallVM *") long vm, @NativeType("DCpointer") long funcptr) {
+/* 492 */     if (Checks.CHECKS) {
+/* 493 */       Checks.check(vm);
+/* 494 */       Checks.check(funcptr);
+/*     */     } 
+/* 496 */     return ndcCallLong(vm, funcptr);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   @NativeType("DClonglong")
+/*     */   public static long dcCallLongLong(@NativeType("DCCallVM *") long vm, @NativeType("DCpointer") long funcptr) {
+/* 515 */     if (Checks.CHECKS) {
+/* 516 */       Checks.check(vm);
+/* 517 */       Checks.check(funcptr);
+/*     */     } 
+/* 519 */     return ndcCallLongLong(vm, funcptr);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   @NativeType("DCfloat")
+/*     */   public static float dcCallFloat(@NativeType("DCCallVM *") long vm, @NativeType("DCpointer") long funcptr) {
+/* 538 */     if (Checks.CHECKS) {
+/* 539 */       Checks.check(vm);
+/* 540 */       Checks.check(funcptr);
+/*     */     } 
+/* 542 */     return ndcCallFloat(vm, funcptr);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   @NativeType("DCdouble")
+/*     */   public static double dcCallDouble(@NativeType("DCCallVM *") long vm, @NativeType("DCpointer") long funcptr) {
+/* 561 */     if (Checks.CHECKS) {
+/* 562 */       Checks.check(vm);
+/* 563 */       Checks.check(funcptr);
+/*     */     } 
+/* 565 */     return ndcCallDouble(vm, funcptr);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   @NativeType("DCpointer")
+/*     */   public static long dcCallPointer(@NativeType("DCCallVM *") long vm, @NativeType("DCpointer") long funcptr) {
+/* 584 */     if (Checks.CHECKS) {
+/* 585 */       Checks.check(vm);
+/* 586 */       Checks.check(funcptr);
+/*     */     } 
+/* 588 */     return ndcCallPointer(vm, funcptr);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   public static void dcCallStruct(@NativeType("DCCallVM *") long vm, @NativeType("DCpointer") long funcptr, @NativeType("DCstruct *") long s, @NativeType("DCpointer") long returnValue) {
+/* 606 */     if (Checks.CHECKS) {
+/* 607 */       Checks.check(vm);
+/* 608 */       Checks.check(funcptr);
+/* 609 */       Checks.check(s);
+/* 610 */       Checks.check(returnValue);
+/*     */     } 
+/* 612 */     ndcCallStruct(vm, funcptr, s, returnValue);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   @NativeType("DCint")
+/*     */   public static int dcGetError(@NativeType("DCCallVM *") long vm) {
+/* 627 */     if (Checks.CHECKS) {
+/* 628 */       Checks.check(vm);
+/*     */     }
+/* 630 */     return ndcGetError(vm);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   public static void dcStructField(@NativeType("DCstruct *") long s, @NativeType("DCint") int type, @NativeType("DCint") int alignment, @NativeType("DCsize") long arrayLength) {
+/* 658 */     if (Checks.CHECKS) {
+/* 659 */       Checks.check(s);
+/*     */     }
+/* 661 */     ndcStructField(s, type, alignment, arrayLength);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   public static void dcSubStruct(@NativeType("DCstruct *") long s, @NativeType("DCsize") long fieldCount, @NativeType("DCint") int alignment, @NativeType("DCsize") long arrayLength) {
+/* 678 */     if (Checks.CHECKS) {
+/* 679 */       Checks.check(s);
+/*     */     }
+/* 681 */     ndcSubStruct(s, fieldCount, alignment, arrayLength);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   public static void dcCloseStruct(@NativeType("DCstruct *") long s) {
+/* 695 */     if (Checks.CHECKS) {
+/* 696 */       Checks.check(s);
+/*     */     }
+/* 698 */     ndcCloseStruct(s);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   @NativeType("DCsize")
+/*     */   public static long dcStructSize(@NativeType("DCstruct *") long s) {
+/* 713 */     if (Checks.CHECKS) {
+/* 714 */       Checks.check(s);
+/*     */     }
+/* 716 */     return ndcStructSize(s);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   @NativeType("DCsize")
+/*     */   public static long dcStructAlignment(@NativeType("DCstruct *") long s) {
+/* 731 */     if (Checks.CHECKS) {
+/* 732 */       Checks.check(s);
+/*     */     }
+/* 734 */     return ndcStructAlignment(s);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   public static void dcFreeStruct(@NativeType("DCstruct *") long s) {
+/* 748 */     if (Checks.CHECKS) {
+/* 749 */       Checks.check(s);
+/*     */     }
+/* 751 */     ndcFreeStruct(s);
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   @NativeType("DCstruct *")
+/*     */   public static long dcDefineStruct(@NativeType("char const *") ByteBuffer signature) {
+/* 766 */     if (Checks.CHECKS) {
+/* 767 */       Checks.checkNT1(signature);
+/*     */     }
+/* 769 */     return ndcDefineStruct(MemoryUtil.memAddress(signature));
+/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*     */   @NativeType("DCstruct *")
+/*     */   public static long dcDefineStruct(@NativeType("char const *") CharSequence signature) {
+/* 779 */     MemoryStack stack = MemoryStack.stackGet(); int stackPointer = stack.getPointer();
+/*     */     try {
+/* 781 */       stack.nASCII(signature, true);
+/* 782 */       long signatureEncoded = stack.getPointerAddress();
+/* 783 */       return ndcDefineStruct(signatureEncoded);
+/*     */     } finally {
+/* 785 */       stack.setPointer(stackPointer);
+/*     */     } 
+/*     */   }
+/*     */   
+/*     */   @NativeType("DCCallVM *")
+/*     */   public static native long dcNewCallVM(@NativeType("DCsize") long paramLong);
+/*     */   
+/*     */   public static native void ndcFree(long paramLong);
+/*     */   
+/*     */   public static native void ndcReset(long paramLong);
+/*     */   
+/*     */   public static native void ndcMode(long paramLong, int paramInt);
+/*     */   
+/*     */   public static native void ndcArgBool(long paramLong, int paramInt);
+/*     */   
+/*     */   public static native void ndcArgChar(long paramLong, byte paramByte);
+/*     */   
+/*     */   public static native void ndcArgShort(long paramLong, short paramShort);
+/*     */   
+/*     */   public static native void ndcArgInt(long paramLong, int paramInt);
+/*     */   
+/*     */   public static native void ndcArgLong(long paramLong1, long paramLong2);
+/*     */   
+/*     */   public static native void ndcArgLongLong(long paramLong1, long paramLong2);
+/*     */   
+/*     */   public static native void ndcArgFloat(long paramLong, float paramFloat);
+/*     */   
+/*     */   public static native void ndcArgDouble(long paramLong, double paramDouble);
+/*     */   
+/*     */   public static native void ndcArgPointer(long paramLong1, long paramLong2);
+/*     */   
+/*     */   public static native void ndcArgStruct(long paramLong1, long paramLong2, long paramLong3);
+/*     */   
+/*     */   public static native void ndcCallVoid(long paramLong1, long paramLong2);
+/*     */   
+/*     */   public static native int ndcCallBool(long paramLong1, long paramLong2);
+/*     */   
+/*     */   public static native byte ndcCallChar(long paramLong1, long paramLong2);
+/*     */   
+/*     */   public static native short ndcCallShort(long paramLong1, long paramLong2);
+/*     */   
+/*     */   public static native int ndcCallInt(long paramLong1, long paramLong2);
+/*     */   
+/*     */   public static native long ndcCallLong(long paramLong1, long paramLong2);
+/*     */   
+/*     */   public static native long ndcCallLongLong(long paramLong1, long paramLong2);
+/*     */   
+/*     */   public static native float ndcCallFloat(long paramLong1, long paramLong2);
+/*     */   
+/*     */   public static native double ndcCallDouble(long paramLong1, long paramLong2);
+/*     */   
+/*     */   public static native long ndcCallPointer(long paramLong1, long paramLong2);
+/*     */   
+/*     */   public static native void ndcCallStruct(long paramLong1, long paramLong2, long paramLong3, long paramLong4);
+/*     */   
+/*     */   public static native int ndcGetError(long paramLong);
+/*     */   
+/*     */   @NativeType("DCstruct *")
+/*     */   public static native long dcNewStruct(@NativeType("DCsize") long paramLong, @NativeType("DCint") int paramInt);
+/*     */   
+/*     */   public static native void ndcStructField(long paramLong1, int paramInt1, int paramInt2, long paramLong2);
+/*     */   
+/*     */   public static native void ndcSubStruct(long paramLong1, long paramLong2, int paramInt, long paramLong3);
+/*     */   
+/*     */   public static native void ndcCloseStruct(long paramLong);
+/*     */   
+/*     */   public static native long ndcStructSize(long paramLong);
+/*     */   
+/*     */   public static native long ndcStructAlignment(long paramLong);
+/*     */   
+/*     */   public static native void ndcFreeStruct(long paramLong);
+/*     */   
+/*     */   public static native long ndcDefineStruct(long paramLong);
+/*     */ }
+
+
+/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi.jar!\org\lwjgl\system\dyncall\DynCall.class
+ * Java compiler version: 8 (52.0)
+ * JD-Core Version:       1.1.3
+ */

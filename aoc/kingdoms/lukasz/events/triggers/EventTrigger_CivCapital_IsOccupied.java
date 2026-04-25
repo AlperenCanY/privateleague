@@ -1,0 +1,52 @@
+/*    */ package aoc.kingdoms.lukasz.events.triggers;
+/*    */ 
+/*    */ import aoc.kingdoms.lukasz.jakowski.CFG;
+/*    */ import aoc.kingdoms.lukasz.jakowski.Game;
+/*    */ import aoc.kingdoms.lukasz.textures.Images;
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ public class EventTrigger_CivCapital_IsOccupied
+/*    */   extends EventTrigger_Value
+/*    */ {
+/*    */   public boolean outCondition(int iCivID, int iProvinceID) {
+/*    */     try {
+/* 17 */       if (Game.getCiv(iCivID).getCapitalProvinceID() >= 0 && Game.getProvince(Game.getCiv(iCivID).getCapitalProvinceID()).getCivID() == iCivID) {
+/* 18 */         return Game.getProvince(Game.getCiv(iCivID).getCapitalProvinceID()).isOccupied();
+/*    */       }
+/* 20 */     } catch (Exception ex) {
+/* 21 */       CFG.exceptionStack(ex);
+/*    */     } 
+/*    */     
+/* 24 */     return false;
+/*    */   }
+/*    */ 
+/*    */   
+/*    */   public String getText() {
+/* 29 */     return Game.lang.get("Capital") + ", " + Game.lang.get("Occupied");
+/*    */   }
+/*    */ 
+/*    */   
+/*    */   public String getText2() {
+/* 34 */     return "";
+/*    */   }
+/*    */ 
+/*    */   
+/*    */   public String getText3() {
+/* 39 */     return "";
+/*    */   }
+/*    */ 
+/*    */   
+/*    */   public int getImage() {
+/* 44 */     return Images.provinces;
+/*    */   }
+/*    */ }
+
+
+/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi.jar!\aoc\kingdoms\lukasz\events\triggers\EventTrigger_CivCapital_IsOccupied.class
+ * Java compiler version: 8 (52.0)
+ * JD-Core Version:       1.1.3
+ */
