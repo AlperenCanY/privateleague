@@ -280,9 +280,9 @@
 /*  280 */               if (Game.iActiveProvince >= 0) {
 /*  281 */                 if (button == 0) {
 /*  282 */                   if (Game.getProvince(Game.iActiveProvince).getCivID() == Game.player.iCivID) {
-/*  283 */                     InGame_SellProvince.getSellProvince(Game.iActiveProvince);
-/*      */                     
-/*  285 */                     Game.menuManager.addToastGold(Game.getProvince(Game.iActiveProvince).getProvinceName() + " -> " + Game.getCiv(Game.getProvince(Game.iActiveProvince).getCivID()).getCivName(), Images.provinces);
+/*  283 */                     if (InGame_SellProvince.getSellProvince(Game.iActiveProvince)) {
+/*  284 */                       Game.menuManager.addToastGold(Game.getProvince(Game.iActiveProvince).getProvinceName() + " -> " + Game.getCiv(Game.getProvince(Game.iActiveProvince).getCivID()).getCivName(), Images.provinces);
+/*      */                     }
 /*      */                   }
 /*  287 */                   else if (Game.getProvince(Game.iActiveProvince).getCivID() > 0) {
 /*  288 */                     Game.menuManager.addToast_Error(Game.getCiv(Game.getProvince(Game.iActiveProvince).getCivID()).getCivName(), Images.council);

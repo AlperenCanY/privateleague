@@ -89,7 +89,7 @@
 /*    */         } 
 /*    */         
 /*    */         try {
-/* 92 */           Thread.sleep(Math.max(1L, 15L - System.currentTimeMillis() - this.timeSleep));
+/* 92 */           Thread.sleep(Math.max(1L, 15L - (System.currentTimeMillis() - this.timeSleep)));
 /* 93 */         } catch (InterruptedException interruptedException) {}
 /*    */       
 /*    */       }

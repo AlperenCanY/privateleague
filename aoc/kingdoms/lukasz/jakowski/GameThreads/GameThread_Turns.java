@@ -132,7 +132,7 @@
 /*     */         } 
 /*     */         
 /*     */         try {
-/* 135 */           Thread.sleep(Math.max(1L, 15L - System.currentTimeMillis() - this.timeSleep));
+/* 135 */           Thread.sleep(Math.max(1L, 15L - (System.currentTimeMillis() - this.timeSleep)));
 /* 136 */         } catch (InterruptedException interruptedException) {}
 /*     */       
 /*     */       }

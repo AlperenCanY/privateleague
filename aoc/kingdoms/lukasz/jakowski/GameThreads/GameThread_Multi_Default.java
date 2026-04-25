@@ -36,7 +36,7 @@
 /*    */         } 
 /*    */         
 /*    */         try {
-/* 39 */           Thread.sleep(Math.max(2L, MULTI_SLEEP - System.currentTimeMillis() - calculationsTime));
+/* 39 */           Thread.sleep(Math.max(2L, MULTI_SLEEP - (System.currentTimeMillis() - calculationsTime)));
 /* 40 */         } catch (InterruptedException interruptedException) {}
 /*    */       
 /*    */       }

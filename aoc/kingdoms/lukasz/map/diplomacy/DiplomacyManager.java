@@ -2297,7 +2297,7 @@
 /*      */   public static final boolean surrenderWar(String warKey, int civID) {
 /*      */     try {
 /* 2077 */       if (WarManager.lWars.containsKey(warKey) && (((WarCivilization)((War)WarManager.lWars.get(warKey)).lAggressors.get(0)).iCivID == civID || ((WarCivilization)((War)WarManager.lWars.get(warKey)).lDefenders.get(0)).iCivID == civID)) {
-/* 2078 */         ((War)WarManager.lWars.get(warKey)).warScore = (((War)WarManager.lWars.get(warKey)).isAggressor(civID) ? -1 : true) * GameValues.peace.WAR_MAKE_DEMANDS_MIN_WAR_SCORE * 2.0F;
+/* 2078 */         ((War)WarManager.lWars.get(warKey)).warScore = (((War)WarManager.lWars.get(warKey)).isAggressor(civID) ? -1 : 1) * GameValues.peace.WAR_MAKE_DEMANDS_MIN_WAR_SCORE * 2.0F;
 /*      */
 /* 2080 */         AI_PeaceTreaty.peaceTreaty(warKey, ((War)WarManager.lWars.get(warKey)).isDefender(civID) ? ((WarCivilization)((War)WarManager.lWars.get(warKey)).lAggressors.get(0)).iCivID : ((WarCivilization)((War)WarManager.lWars.get(warKey)).lDefenders.get(0)).iCivID, civID);
 /*      */       }

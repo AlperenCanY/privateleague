@@ -404,7 +404,7 @@
 /*      */         }
 /*      */         
 /*      */         try {
-/*  399 */           Thread.sleep(Math.max(GameValues.gameSpeed.MIN_THREAD_SLEEP, getPlaySpeed() - System.currentTimeMillis() - calculationsTime));
+/*  399 */           Thread.sleep(Math.max(GameValues.gameSpeed.MIN_THREAD_SLEEP, getPlaySpeed() - (System.currentTimeMillis() - calculationsTime)));
 /*  400 */         } catch (InterruptedException interruptedException) {}
 /*      */       
 /*      */       }

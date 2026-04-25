@@ -64,7 +64,7 @@
 /*  64 */     int buttonY = CFG.PADDING;
 /*  65 */     int buttonX = paddingLeft;
 /*     */     
-/*  67 */     this; sellToCivID = nSellToCivID;
+/*  67 */     sellToCivID = nSellToCivID;
 /*     */     
 /*  69 */     int maxIconW = ImageManager.getImage(Images.gold).getWidth();
 /*     */ 
@@ -206,9 +206,8 @@
 /*     */                     
 /* 207 */                     Game.menuManager.rebuildInGame_Info(Game.lang.get("ProvinceSold"), Game.getProvince(getCurrent()).getProvinceName());
 /* 208 */                     InGame_Info.imgID = Images.infoCrown;
-/*     */ 
 /*     */                     
-/* 211 */                     setText(Game.lang.get("ProvinceSold") + ": " + Game.getProvince(getCurrent()).getProvinceName());
+/* 210 */                     Game.menuManager.rebuildInGame_SellProvince(InGame_SellProvince.sellToCivID);
 /*     */                   } 
 /*     */                 } else {
 /*     */                   
@@ -336,7 +335,7 @@
 /*     */           public long getTime() {
 /* 337 */             return InGame_SellProvince.lTime;
 /*     */           }
-/*     */         }menuX, menuY, menuWidth, menuHeight, menuElements, false, true);
+/*     */         }, menuX, menuY, menuWidth, menuHeight, menuElements, false, true);
 /*     */   }
 /*     */ 
 /*     */   
@@ -380,27 +379,43 @@
 /*     */   }
 /*     */   
 /*     */   public static boolean getSellProvince(int provinceID) {
-/* 383 */     if (Game.player.iCivID == Game.getProvince(provinceID).getCivID()) {
-/* 384 */       boolean zeroProvinces = (Game.getCiv(sellToCivID).getNumOfProvinces() == 0);
+/* 383 */     if (sellToCivID <= 0 || sellToCivID == Game.player.iCivID) {
+/* 384 */       return false;
+/*     */     }
+/*     */     
+/* 387 */     if (Game.player.iCivID == Game.getProvince(provinceID).getCivID()) {
+/* 388 */       if (provinceID == Game.getCiv(Game.player.iCivID).getCapitalProvinceID()) {
+/* 389 */         Game.menuManager.addToast_Error(Game.lang.get("CapitalCity"), Images.capital);
+/* 390 */         return false;
+/*     */       }
 /*     */       
-/* 386 */       Game.getProvince(provinceID).setCivID(sellToCivID);
+/* 393 */       float sellGold = getSellProvince_Gold(provinceID);
+/* 394 */       if (Game.getCiv(sellToCivID).fGold < sellGold) {
+/* 395 */         Game.menuManager.addToast_Error(Game.lang.get("InsufficientGold") + ": " + CFG.getPrecision2(sellGold, 100), Images.gold);
+/* 396 */         return false;
+/*     */       }
+/*     */       
+/* 399 */       boolean zeroProvinces = (Game.getCiv(sellToCivID).getNumOfProvinces() == 0);
+/* 400 */       Game.getCiv(sellToCivID).fGold -= sellGold;
+/*     */       
+/* 402 */       Game.getProvince(provinceID).setCivID(sellToCivID);
 /*     */       
 /*     */       try {
-/* 389 */         if (zeroProvinces || Game.getCiv(sellToCivID).getCapitalProvinceID() == provinceID || Game.getCiv(sellToCivID).getCapitalProvinceID() < 0 || Game.getProvince(Game.getCiv(sellToCivID).getCapitalProvinceID()).getCivID() != sellToCivID) {
-/* 390 */           Game.getCiv(sellToCivID).moveCapital_ToLargestProvince();
+/* 405 */         if (zeroProvinces || Game.getCiv(sellToCivID).getCapitalProvinceID() == provinceID || Game.getCiv(sellToCivID).getCapitalProvinceID() < 0 || Game.getProvince(Game.getCiv(sellToCivID).getCapitalProvinceID()).getCivID() != sellToCivID) {
+/* 406 */           Game.getCiv(sellToCivID).moveCapital_ToLargestProvince();
 /*     */         }
-/* 392 */       } catch (Exception exception) {}
+/* 408 */       } catch (Exception exception) {}
 /*     */ 
 /*     */ 
 /*     */       
-/* 396 */       (Game.getCiv(Game.player.iCivID)).fGold += getSellProvince_Gold(provinceID);
+/* 412 */       (Game.getCiv(Game.player.iCivID)).fGold += sellGold;
 /*     */       
-/* 398 */       Game.player.fog.updateFogOfWar(provinceID);
+/* 414 */       Game.player.fog.updateFogOfWar(provinceID);
 /*     */       
-/* 400 */       return true;
-/*     */     } 
+/* 416 */       return true;
+/*     */     }
 /*     */     
-/* 403 */     return false;
+/* 420 */     return false;
 /*     */   }
 /*     */   
 /*     */   public static float getSellProvince_Gold(int provinceID) {
