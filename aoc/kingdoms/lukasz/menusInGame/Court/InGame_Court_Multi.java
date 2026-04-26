@@ -5,6 +5,7 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Renderer.Renderer;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_Players;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
+/*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Synchronize.M_GameState;
 /*     */ import aoc.kingdoms.lukasz.map.civilization.CivilizationRanking;
 /*     */ import aoc.kingdoms.lukasz.menu.Menu;
 /*     */ import aoc.kingdoms.lukasz.menu_element.Empty;
@@ -113,19 +114,21 @@
 /*     */         
 /* 114 */         int btnW = (menuWidth - paddingLeft * 2 - CFG.PADDING) / 2;
 /*     */         
-/* 116 */         menuElements.add(new ButtonGame2(Game.lang.get("Synchronize"), CFG.FONT_REGULAR_SMALL, -1, paddingLeft, buttonY, btnW, !SteamMultiManager.isHost(), CFG.BUTTON_HEIGHT3)
+/* 116 */         menuElements.add(new ButtonGame2(Game.lang.get("Synchronize"), CFG.FONT_REGULAR_SMALL, -1, paddingLeft, buttonY, btnW, true, CFG.BUTTON_HEIGHT3)
 /*     */             {
-/*     */               public void actionElement() {}
+/*     */               public void actionElement() {
+/* 119 */                 M_GameState.requestSynchronize();
+/*     */               }
 /*     */             });
 /*     */ 
 /*     */         
-/* 122 */         menuElements.add(new ButtonGame2(Game.lang.get("Kick"), CFG.FONT_REGULAR_SMALL, -1, paddingLeft + CFG.PADDING + btnW, buttonY, btnW, SteamMultiManager.isHost(), CFG.BUTTON_HEIGHT3) {
+/* 122 */         menuElements.add(new ButtonGame2(Game.lang.get("Kick"), CFG.FONT_REGULAR_SMALL, -1, paddingLeft + CFG.PADDING + btnW, buttonY, btnW, SteamMultiManager.isHost() && !SteamMultiManager.steamMatchmaking.getLobbyOwner(SteamMultiManager.lobbyData.lobbyID).equals(playerID), CFG.BUTTON_HEIGHT3) {
 /* 123 */               int id = 0;
 /*     */ 
 /*     */               
 /*     */               public void actionElement() {
-/* 127 */                 if (((M_Players.PlayerCiv)M_Players.players.get(this.id)).civID != Game.player.iCivID) {
-/* 128 */                   SteamMultiManager.kickPlayerID(this.id);
+/* 127 */                 if (!SteamMultiManager.steamMatchmaking.getLobbyOwner(SteamMultiManager.lobbyData.lobbyID).equals(playerID) && !playerID.equals(SteamMultiManager.playerID)) {
+/* 128 */                   SteamMultiManager.kickPlayer(playerID);
 /*     */                 }
 /*     */               }
 /*     */ 

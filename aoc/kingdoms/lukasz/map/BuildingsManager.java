@@ -110,6 +110,61 @@
 /*     */     public int[] AI;
 /*     */   }
 /*     */   
+  private static String[] ensureStringArray(String[] data, int size, String fallback) {
+    String[] out = new String[size];
+    for (int i = 0; i < size; i++) out[i] = (data != null && data.length > 0) ? data[Math.min(i, data.length - 1)] : fallback;
+    return out;
+  }
+  private static int[] ensureIntArray(int[] data, int size, int fallback) {
+    int[] out = new int[size];
+    for (int i = 0; i < size; i++) out[i] = (data != null && data.length > 0) ? data[Math.min(i, data.length - 1)] : fallback;
+    return out;
+  }
+  private static float[] ensureFloatArray(float[] data, int size, float fallback) {
+    float[] out = new float[size];
+    for (int i = 0; i < size; i++) out[i] = (data != null && data.length > 0) ? data[Math.min(i, data.length - 1)] : fallback;
+    return out;
+  }
+  private static void normalizeBuildingData(Buildings b) {
+    if (b == null) return;
+    int size = (b.Name != null && b.Name.length > 0) ? b.Name.length : 1;
+    b.Name = ensureStringArray(b.Name, size, "");
+    b.NameDesc = ensureStringArray(b.NameDesc, size, b.Name[0] + "Desc");
+    b.ImageID = ensureIntArray(b.ImageID, size, 0);
+    b.CostGold = ensureFloatArray(b.CostGold, size, 0.0F);
+    b.MaintenanceCost = ensureFloatArray(b.MaintenanceCost, size, 0.0F);
+    b.ConstructionTime = ensureIntArray(b.ConstructionTime, size, 1);
+    b.RequiredTechID = ensureIntArray(b.RequiredTechID, size, -1);
+    b.TaxEfficiency = ensureFloatArray(b.TaxEfficiency, size, 0.0F);
+    b.MonthlyLegacy = ensureFloatArray(b.MonthlyLegacy, size, 0.0F);
+    b.DefenseBonus = ensureIntArray(b.DefenseBonus, size, 0);
+    b.FortLevel = ensureIntArray(b.FortLevel, size, 0);
+    b.FortDefense = ensureIntArray(b.FortDefense, size, 0);
+    b.MaximumManpower = ensureIntArray(b.MaximumManpower, size, 0);
+    b.LocalManpower = ensureFloatArray(b.LocalManpower, size, 0.0F);
+    b.ConstructionCost = ensureIntArray(b.ConstructionCost, size, 0);
+    b.ConstructionTimeBonus = ensureIntArray(b.ConstructionTimeBonus, size, 0);
+    b.RecruitArmyCostInProvince = ensureFloatArray(b.RecruitArmyCostInProvince, size, 0.0F);
+    b.LocalGrowthRate = ensureFloatArray(b.LocalGrowthRate, size, 0.0F);
+    b.InvestInEconomyCost = ensureFloatArray(b.InvestInEconomyCost, size, 0.0F);
+    b.IncreaseManpowerCost = ensureFloatArray(b.IncreaseManpowerCost, size, 0.0F);
+    b.IncreaseTaxEfficiencyCost = ensureFloatArray(b.IncreaseTaxEfficiencyCost, size, 0.0F);
+    b.DevelopInfrastructureCost = ensureFloatArray(b.DevelopInfrastructureCost, size, 0.0F);
+    b.IncreaseGrowthRateCost = ensureFloatArray(b.IncreaseGrowthRateCost, size, 0.0F);
+    b.ProvinceMaintenance = ensureFloatArray(b.ProvinceMaintenance, size, 0.0F);
+    b.MonthlyIncome = ensureFloatArray(b.MonthlyIncome, size, 0.0F);
+    b.LocalTaxEfficiency = ensureFloatArray(b.LocalTaxEfficiency, size, 0.0F);
+    b.DiseaseDeathRate = ensureFloatArray(b.DiseaseDeathRate, size, 0.0F);
+    b.CasualtiesNuclearAttacks = ensureFloatArray(b.CasualtiesNuclearAttacks, size, 0.0F);
+    b.Economy = ensureFloatArray(b.Economy, size, 0.0F);
+    b.ResearchPoints = ensureFloatArray(b.ResearchPoints, size, 0.0F);
+    b.ProductionEfficiency = ensureFloatArray(b.ProductionEfficiency, size, 0.0F);
+    b.IncomeProduction = ensureFloatArray(b.IncomeProduction, size, 0.0F);
+    b.MaxInfrastructure = ensureIntArray(b.MaxInfrastructure, size, 0);
+    b.BuildingSlots = ensureIntArray(b.BuildingSlots, size, 0);
+    b.ArmyMovementSpeed = ensureFloatArray(b.ArmyMovementSpeed, size, 0.0F);
+    b.AI = ensureIntArray(b.AI, size, 1);
+  }
 /*     */   public static final void loadBuildings() {
 /* 114 */     int id = 0;
 /*     */     
@@ -124,6 +179,8 @@
 /*     */       
 /* 125 */       for (Object e : data.Buildings) {
 /* 126 */         Buildings dataBuilding = (Buildings)e;
+/* 128 */         normalizeBuildingData(dataBuilding);
+/*     */         
 /*     */         
 /* 128 */         if (dataBuilding.CostGold != null) {
 /* 129 */           for (int a = dataBuilding.CostGold.length - 1; a >= 0; a--) {
@@ -166,7 +223,9 @@
 /* 166 */       ConfigBuildingsData data = (ConfigBuildingsData)json.fromJson(ConfigBuildingsData.class, fileContent);
 /*     */       
 /* 168 */       for (Object e : data.Buildings) {
-/* 169 */         buildings.add((Buildings)e);
+/* 169 */         Buildings dataBuilding = (Buildings)e;
+/* 169 */         normalizeBuildingData(dataBuilding);
+/* 169 */         buildings.add(dataBuilding);
 /* 170 */         buildingSize.add(Integer.valueOf(((Buildings)buildings.get(id)).Name.length));
 /* 171 */         id++;
 /*     */       } 
@@ -207,12 +266,10 @@
 /* 207 */       int numOfImages = Integer.parseInt(tempFileT.readString());
 /*     */       
 /* 209 */       for (int i = 0; i < numOfImages; i++) {
-/* 210 */         if (FileManager.loadFile("game/buildings/buildingsImages/" + CFG.getRescouresPath_Short() + i + ".png").exists()) {
-/* 211 */           buildingImages.add(new Image(ImageManager.loadTexture_RGB888("game/buildings/buildingsImages/" + CFG.getRescouresPath_Short() + i + ".png"), Texture.TextureFilter.Linear, Texture.TextureWrap.ClampToEdge));
-/*     */         } else {
-/*     */           
-/* 214 */           buildingImages.add(new Image(ImageManager.loadTexture_RGB888("game/buildings/buildingsImages/" + CFG.getRescouresPath_Short_H() + i + ".png"), Texture.TextureFilter.Linear, Texture.TextureWrap.ClampToEdge));
-/*     */         } 
+/* 210 */         String path = "game/buildings/buildingsImages/" + CFG.getRescouresPath_Short() + i + ".png";
+/* 211 */         String pathH = "game/buildings/buildingsImages/" + CFG.getRescouresPath_Short_H() + i + ".png";
+/* 212 */         String loadPath = FileManager.loadFile(path).exists() ? path : (FileManager.loadFile(pathH).exists() ? pathH : "gfx/imageNotFound.png");
+/* 213 */         buildingImages.add(new Image(ImageManager.loadTexture_RGB888(loadPath), Texture.TextureFilter.Linear, Texture.TextureWrap.ClampToEdge));
 /*     */       } 
 /* 217 */     } catch (Exception ex) {
 /* 218 */       CFG.exceptionStack(ex);

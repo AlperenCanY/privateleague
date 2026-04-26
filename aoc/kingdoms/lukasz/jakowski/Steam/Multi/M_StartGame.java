@@ -37,7 +37,36 @@
 /* 37 */     SteamMultiManager.sendLobbyMessage3(steamIDLobby, START_GAME);
 /*    */   }
 /*    */   
-/*    */   public static void startGameAll() {
+/*    */   public static void synchronizeAll() {
+/*    */     if (!SteamMultiManager.isHost()) return;
+/*    */     Game.gameThreadUpdate.addSimpleTask(new Game.SimpleTask("Multi_Manual_Sync")
+/*    */         {
+/*    */           public void update() {
+/*    */             M_SyncTechnologiesInitGame.serializeData();
+/*    */             M_SyncProvincesCivs.serializeData();
+/*    */             M_SyncProvinces.serializeProvinces();
+/*    */             M_SyncProvincesCores.serializeData();
+/*    */             M_SyncProvincesPopulation.serializeData();
+/*    */             M_SyncArmies.serializeArmies();
+/*    */             M_GameState.serializeGameState();
+/*    */             M_SyncCivilizationsData.serializeCivilizations_All();
+/*    */             M_GV_Advisors.serializeData();
+/*    */             M_GV_Generals.serializeData();
+/*    */             M_SyncGeneralsNotAssigned.serializeData();
+/*    */             M_Ruler.serializeRulers();
+/*    */             M_Advisor.serializeAdvisors_Synchronize();
+/*    */             M_SyncRelations.serializeData_All();
+/*    */             M_SyncTruces.serializeData_All();
+/*    */             M_SyncRivals.serializeData_All();
+/*    */             M_SyncAlliance.serializeData_All();
+/*    */             M_SyncNonAggression.serializeData_All();
+/*    */             M_SyncDefensivePacts.serializeData_All();
+/*    */             M_SyncGuarantee.serializeData_All();
+/*    */             M_SyncMilitaryAccess.serializeData_All();
+/*    */           }
+/*    */         });
+/*    */   }
+/*    */   /*    */   public static void startGameAll() {
 /* 41 */     if (!SteamMultiManager.isHost()) {
 /* 42 */       int i; for (i = 0; i < Game.getProvincesSize(); i++) {
 /* 43 */         Game.getProvince(i).clearArmies();

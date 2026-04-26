@@ -299,6 +299,7 @@
 /* 291 */               String message = playerName + ": " + Game.lang.get("PlayerHasLeftTheLobby");
 /*     */               
 /* 293 */               SteamMultiManager.addLobbyChatMessage(message);
+/* 294 */               SteamMultiManager.cleanupDisconnectedPlayer(steamIDUserChanged);
 /* 294 */               if (Game.menuManager.getInMultiLobby()) {
 /* 295 */                 Game.menuManager.rebuildMultiLobby();
 /*     */               }
@@ -312,6 +313,7 @@
 /* 304 */               String message = playerName + ": " + Game.lang.get("PlayerHasDisconnected");
 /*     */               
 /* 306 */               SteamMultiManager.addLobbyChatMessage(message);
+/* 307 */               SteamMultiManager.cleanupDisconnectedPlayer(steamIDUserChanged);
 /* 307 */               if (Game.menuManager.getInMultiLobby()) {
 /* 308 */                 Game.menuManager.rebuildMultiLobby();
 /*     */               }
@@ -325,6 +327,7 @@
 /* 317 */               String message = playerName + ": " + Game.lang.get("PlayerHasBeenKickedFromTheLobby");
 /*     */               
 /* 319 */               SteamMultiManager.addLobbyChatMessage(message);
+/* 320 */               SteamMultiManager.cleanupDisconnectedPlayer(steamIDUserChanged);
 /* 320 */               if (Game.menuManager.getInMultiLobby()) {
 /* 321 */                 Game.menuManager.rebuildMultiLobby();
 /*     */               }
@@ -338,6 +341,7 @@
 /* 330 */               String message = playerName + ": " + Game.lang.get("PlayerHasBeenBannedFromTheLobby");
 /*     */               
 /* 332 */               SteamMultiManager.addLobbyChatMessage(message);
+/* 333 */               SteamMultiManager.cleanupDisconnectedPlayer(steamIDUserChanged);
 /* 333 */               if (Game.menuManager.getInMultiLobby()) {
 /* 334 */                 Game.menuManager.rebuildMultiLobby();
 /*     */               }
@@ -566,6 +570,7 @@
 /* 558 */             String message = Game.lang.get("P2PSessionConnectFail") + ": " + sessionError.name();
 /*     */             
 /* 560 */             SteamMultiManager.addLobbyChatMessage(message);
+/* 561 */             SteamMultiManager.cleanupDisconnectedPlayer(steamIDRemote);
 /* 561 */             if (Game.menuManager.getInMultiLobby()) {
 /* 562 */               Game.menuManager.rebuildMultiLobby();
 /*     */             }
@@ -852,6 +857,23 @@
 /*     */ 
 /*     */ 
 /*     */   
+/*     */   public static void cleanupDisconnectedPlayer(SteamID targetSteamID) {
+/*     */     try {
+/*     */       if (targetSteamID == null || targetSteamID.equals(playerID)) return;
+/*     */       M_Players.removePlayer(targetSteamID);
+/*     */       M_Players.rebuildLobbyPlayersOnly();
+/*     */       if (isHost()) {
+/*     */         try { steamNetworking.closeP2PSessionWithUser(targetSteamID); } catch (Exception exception) {}
+/*     */         M_Players.updateCivToAll();
+/*     */       }
+/*     */       if (Game.menuManager.getInMultiLobby()) {
+/*     */         Game.menuManager.rebuildMultiLobby();
+/*     */       }
+/*     */     } catch (Exception ex) {
+/*     */       CFG.exceptionStack(ex);
+/*     */     }
+/*     */   }
+/*     */ 
 /*     */   public static void updateLobbyData() {}
 /*     */ 
 /*     */ 
@@ -862,24 +884,20 @@
 /*     */ 
 /*     */   
 /*     */   public static void kickPlayer(SteamID targetSteamID) {
-/* 857 */     int civID = 0;
-/*     */     
-/* 859 */     for (int i = 0; i < M_Players.players.size(); i++) {
-/* 860 */       if (((M_Players.PlayerCiv)M_Players.players.get(i)).playerID.toString().equals(targetSteamID.toString())) {
-/* 861 */         civID = ((M_Players.PlayerCiv)M_Players.players.get(i)).civID;
-/* 862 */         M_Players.players.remove(i);
-/*     */         
-/*     */         break;
-/*     */       } 
-/*     */     } 
-/* 867 */     M_PlayersKick.serializeCommand(targetSteamID);
-/*     */     
-/* 869 */     steamMatchmaking.setLobbyMemberData(lobbyData.lobbyID, "kick_member", targetSteamID.toString());
-/* 870 */     sendLobbyMessage(lobbyData.lobbyID, Game.lang.get("KickedFromTheLobby") + ((civID > 0) ? (": " + Game.getCiv(civID).getCivName()) : ""));
-/* 871 */     steamNetworking.closeP2PSessionWithUser(targetSteamID);
-/*     */     
-/* 873 */     if (Game.menuManager.getInMultiLobby()) {
-/* 874 */       Game.menuManager.rebuildMultiLobby();
+/*     */     try {
+/*     */       if (targetSteamID == null || targetSteamID.equals(playerID) || steamMatchmaking.getLobbyOwner(lobbyData.lobbyID).equals(targetSteamID)) return;
+/*     */       int civID = M_Players.removePlayer(targetSteamID);
+/*     */       M_Players.rebuildLobbyPlayersOnly();
+/*     */       M_Players.updateCivToAll();
+/*     */       M_PlayersKick.serializeCommand(targetSteamID);
+/*     */       steamMatchmaking.setLobbyMemberData(lobbyData.lobbyID, "kick_member", targetSteamID.toString());
+/*     */       sendLobbyMessage(lobbyData.lobbyID, Game.lang.get("KickedFromTheLobby") + ((civID > 0) ? (": " + Game.getCiv(civID).getCivName()) : ""));
+/*     */       steamNetworking.closeP2PSessionWithUser(targetSteamID);
+/*     */       if (Game.menuManager.getInMultiLobby()) {
+/*     */         Game.menuManager.rebuildMultiLobby();
+/*     */       }
+/*     */     } catch (Exception ex) {
+/*     */       CFG.exceptionStack(ex);
 /*     */     }
 /*     */   }
 /*     */   
@@ -893,7 +911,9 @@
 /*     */   }
 /*     */   
 /*     */   public static void kickPlayerID(int id) {
-/* 888 */     kickPlayer(((M_Players.PlayerCiv)M_Players.players.get(id)).playerID);
+/* 888 */     if (id >= 0 && id < M_Players.players.size()) {
+/* 889 */       kickPlayer(((M_Players.PlayerCiv)M_Players.players.get(id)).playerID);
+/*     */     }
 /*     */   }
 /*     */ }
 

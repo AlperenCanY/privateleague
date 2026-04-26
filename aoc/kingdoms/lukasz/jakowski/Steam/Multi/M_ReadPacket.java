@@ -960,6 +960,10 @@
 /*     */           case KICK_PLAYER:
 /* 870 */             M_PlayersKick.readCommand(buffer);
 /*     */             break;
+/*     */
+/*     */           case SYNC_REQUEST:
+/*     */             M_GameState.readSyncRequest(buffer);
+/*     */             break;
 /*     */         }
 /*     */
 /*     */

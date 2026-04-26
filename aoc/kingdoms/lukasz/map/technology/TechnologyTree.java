@@ -115,7 +115,7 @@
 /*     */ 
 /*     */   
 /*     */   public static float getResearchCost(int iTechID, int iCivID) {
-/* 118 */     return Math.max(1.0F, ((Technology)lTechnology.get(iTechID)).getResearchCost() * (1.0F + (Game.getCiv(iCivID)).civBonuses.TechnologyCost / 100.0F));
+/* 118 */     try { if (lTechnology == null || lTechnology.isEmpty()) return 1.0F;  if (iTechID < 0) return 1.0F;  if (iTechID >= lTechnology.size()) iTechID = lTechnology.size() - 1;  return Math.max(1.0F, ((Technology)lTechnology.get(iTechID)).getResearchCost() * (1.0F + (Game.getCiv(iCivID)).civBonuses.TechnologyCost / 100.0F)); } catch (Exception ex) { CFG.exceptionStack(ex); return 1.0F; }
 /*     */   }
 /*     */   
 /*     */   public static int getTechBG(int iTechID, int iCivID) {

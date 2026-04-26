@@ -647,17 +647,43 @@
 /*      */ 
 /*      */   
 /*      */   public static int getBuildingConstructionCost(int iCivID, int iProvinceID, int building, int buildingID) {
-/*  650 */     Province province = (iProvinceID >= 0) ? getProvince(iProvinceID) : null;
-/*      */     
-/*  652 */     return Math.max(1, (int)Math.ceil(((((BuildingsManager.Buildings)BuildingsManager.buildings.get(building)).CostGold[buildingID] + ((((BuildingsManager.Buildings)BuildingsManager.buildings.get(building)).ResearchPoints != null) ? (GameValues.research.RESEARCH_BUILDING_COST_PER_RESEARCH_POINT * (getCiv(iCivID)).fResearchPerMonth) : 0.0F)) * (
-/*  653 */           (iProvinceID >= 0) ? (((Terrain)terrainManager.terrains.get(province.getTerrainID())).BuildCost + getCiv(iCivID).getInflation() + GameValues.infrastructure.INFRASTRUCTURE_CONSTRUCTION_COST_PER_LVL * province.getInfrastructure() + province.provBonuses.ConstructionCost + (getCiv(iCivID)).civBonuses.ConstructionCost + getBuildingGroupCost(iCivID, building)) : 1.0F))));
+/*      */     try {
+/*      */       if (!isValidBuilding(building)) return 1;
+/*      */       Province province = (iProvinceID >= 0) ? getProvince(iProvinceID) : null;
+/*      */       BuildingsManager.Buildings buildingData = (BuildingsManager.Buildings)BuildingsManager.buildings.get(building);
+/*      */       float costGold = getBuildingFloat(buildingData.CostGold, buildingID, 1.0F);
+/*      */       float researchCost = (buildingData.ResearchPoints != null && getBuildingFloat(buildingData.ResearchPoints, buildingID, 0.0F) > 0.0F) ? (GameValues.research.RESEARCH_BUILDING_COST_PER_RESEARCH_POINT * (getCiv(iCivID)).fResearchPerMonth) : 0.0F;
+/*      */       return Math.max(1, (int)Math.ceil((costGold + researchCost) * ((iProvinceID >= 0) ? (((Terrain)terrainManager.terrains.get(province.getTerrainID())).BuildCost + getCiv(iCivID).getInflation() + GameValues.infrastructure.INFRASTRUCTURE_CONSTRUCTION_COST_PER_LVL * province.getInfrastructure() + province.provBonuses.ConstructionCost + (getCiv(iCivID)).civBonuses.ConstructionCost + getBuildingGroupCost(iCivID, building)) : 1.0F)));
+/*      */     } catch (Exception ex) {
+/*      */       CFG.exceptionStack(ex);
+/*      */       return 1;
+/*      */     }
 /*      */   }
 /*      */   
 /*      */   public static int getBuildingConstructionTime(int iCivID, int iProvinceID, int building, int buildingID) {
-/*  657 */     Province province = (iProvinceID >= 0) ? getProvince(iProvinceID) : null;
-/*      */     
-/*  659 */     return Math.max(1, (int)Math.ceil((((BuildingsManager.Buildings)BuildingsManager.buildings.get(building)).ConstructionTime[buildingID] * (1.0F + (
-/*  660 */           (iProvinceID >= 0) ? (province.getInfrastructure() * GameValues.infrastructure.INFRASTRUCTURE_CONSTRUCTION_TIME_PER_LVL + province.provBonuses.ConstructionTimeBonus) : 0.0F) + (getCiv(iCivID)).civBonuses.ConstructionTime))));
+/*      */     try {
+/*      */       if (!isValidBuilding(building)) return 1;
+/*      */       Province province = (iProvinceID >= 0) ? getProvince(iProvinceID) : null;
+/*      */       BuildingsManager.Buildings buildingData = (BuildingsManager.Buildings)BuildingsManager.buildings.get(building);
+/*      */       return Math.max(1, (int)Math.ceil(getBuildingInt(buildingData.ConstructionTime, buildingID, 1) * (1.0F + ((iProvinceID >= 0) ? (province.getInfrastructure() * GameValues.infrastructure.INFRASTRUCTURE_CONSTRUCTION_TIME_PER_LVL + province.provBonuses.ConstructionTimeBonus) : 0.0F) + (getCiv(iCivID)).civBonuses.ConstructionTime)));
+/*      */     } catch (Exception ex) {
+/*      */       CFG.exceptionStack(ex);
+/*      */       return 1;
+/*      */     }
+/*      */   }
+/*      */   
+/*      */   private static boolean isValidBuilding(int building) {
+/*      */     return (building >= 0 && building < BuildingsManager.buildings.size());
+/*      */   }
+/*      */   
+/*      */   private static float getBuildingFloat(float[] values, int buildingID, float fallback) {
+/*      */     if (values == null || values.length == 0) return fallback;
+/*      */     return values[Math.max(0, Math.min(buildingID, values.length - 1))];
+/*      */   }
+/*      */   
+/*      */   private static int getBuildingInt(int[] values, int buildingID, int fallback) {
+/*      */     if (values == null || values.length == 0) return fallback;
+/*      */     return values[Math.max(0, Math.min(buildingID, values.length - 1))];
 /*      */   }
 /*      */   
 /*      */   public static float getBuildingGroupCost(int iCivID, int building) {
@@ -2758,7 +2784,7 @@
 /*      */   
 /*      */   public static final boolean pathContains(int nProvinceID, int nPosX, int nPosY) {
 /* 2760 */     boolean output = false;
-/*      */     int j;
+/*      */     int j = getProvince(nProvinceID).getPointsSize() - 1;
 /* 2762 */     for (int i = 0, iSize = getProvince(nProvinceID).getPointsSize(); i < iSize; j = i++) {
 /* 2763 */       if (((getProvince(nProvinceID).getPointsY(i) > nPosY) ? true : false) != ((getProvince(nProvinceID).getPointsY(j) > nPosY) ? true : false) && nPosX < (getProvince(nProvinceID).getPointsX(j) - getProvince(nProvinceID).getPointsX(i)) * (nPosY - getProvince(nProvinceID).getPointsY(i)) / (getProvince(nProvinceID).getPointsY(j) - getProvince(nProvinceID).getPointsY(i)) + getProvince(nProvinceID).getPointsX(i)) {
 /* 2764 */         output = !output;
@@ -2773,7 +2799,7 @@
 /*      */     
 /* 2774 */     if (nPosX >= ((ProvinceCut)cutProvinces.get(nProvinceID)).iMinX * mapBG.iMapScale && nPosX <= ((ProvinceCut)cutProvinces.get(nProvinceID)).iMaxX * mapBG.iMapScale && 
 /* 2775 */       nPosY >= ((ProvinceCut)cutProvinces.get(nProvinceID)).iMinY * mapBG.iMapScale && nPosY <= ((ProvinceCut)cutProvinces.get(nProvinceID)).iMaxY * mapBG.iMapScale) {
-/*      */       int j;
+/*      */       int j = ((ProvinceCut)cutProvinces.get(nProvinceID)).getPointsSize() - 1;
 /* 2777 */       for (int i = 0, iSize = ((ProvinceCut)cutProvinces.get(nProvinceID)).getPointsSize(); i < iSize; j = i++) {
 /* 2778 */         if (((((ProvinceCut)cutProvinces.get(nProvinceID)).getPointsY(i) > nPosY) ? true : false) != ((((ProvinceCut)cutProvinces.get(nProvinceID)).getPointsY(j) > nPosY) ? true : false) && nPosX < (((ProvinceCut)cutProvinces.get(nProvinceID)).getPointsX(j) - ((ProvinceCut)cutProvinces.get(nProvinceID)).getPointsX(i)) * (nPosY - ((ProvinceCut)cutProvinces.get(nProvinceID)).getPointsY(i)) / (((ProvinceCut)cutProvinces.get(nProvinceID)).getPointsY(j) - ((ProvinceCut)cutProvinces.get(nProvinceID)).getPointsY(i)) + ((ProvinceCut)cutProvinces.get(nProvinceID)).getPointsX(i)) {
 /* 2779 */           output = !output;

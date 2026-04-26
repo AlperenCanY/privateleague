@@ -262,6 +262,9 @@
 /* 262 */       CFG.exceptionStack(ex);
 /*     */     } 
 /*     */     
+/* 264 */     menuElements.add(new ButtonGame2Sparks_Hovered(Game.lang.get("LoadGame"), 1, -1, this.iXPos + paddingLeft, buttonY, this.iWidth - paddingLeft * 2, true) { public String CodexLoadGameMainMenu = ""; public void actionElement() { Game.menuManager.setViewID(View.LOAD_GAMES_LIST); } });
+/* 264 */     buttonY += ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight() + CFG.PADDING * 2;
+/*     */     
 /* 265 */     menuElements.add(new ButtonGame2Sparks_Hovered(Game.lang.get("NewGame"), 1, -1, this.iXPos + paddingLeft, buttonY, (this.iWidth - paddingLeft * 2 - CFG.PADDING) / 2, true)
 /*     */         {
 /*     */ 

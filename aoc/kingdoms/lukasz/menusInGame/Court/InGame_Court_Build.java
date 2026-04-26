@@ -527,7 +527,8 @@
 /* 527 */           menuElements.add(new ButtonStatsRectIMG_ActiveBuilding("" + CFG.getPrecision2(Game.getBuildingConstructionCost(Game.player.iCivID, ((Integer)tProvinces.get(toAddID)).intValue(), InGame_Court_Buildings2.oBuildingID.getPosX(), InGame_Court_Buildings2.oBuildingID.getPosY()), 10), Images.gold, buttonX, buttonY, r1W4, buttonH, ImageManager.getImage(Images.gold).getWidth(), ((Integer)tProvinces.get(toAddID)).intValue(), InGame_Court_Buildings2.oBuildingID.getPosX(), InGame_Court_Buildings2.oBuildingID.getPosY())
 /*     */               {
 /*     */                 public void actionElement() {
-/* 530 */                   if (Game.getProvince(getCurrent()).getCivID() == Game.player.iCivID) {
+/* 530 */                   if (InGame_Court_Buildings2.oBuildingID == null) return;
+/* 531 */                   if (Game.getProvince(getCurrent()).getCivID() == Game.player.iCivID) {
 /* 531 */                     if (Game.getProvince(getCurrent()).getUsedBuildingsSlots() >= (Game.getProvince(getCurrent())).iBuildingsLimit) {
 /* 532 */                       List<MenuElement_HoverElement> nElements = new ArrayList<>();
 /* 533 */                       List<MenuElement_HoverElement_Type> nData = new ArrayList<>();
@@ -578,14 +579,19 @@
 /*     */ 
 /*     */                 
 /*     */                 public void actionElementPPM() {
-/* 581 */                   if (Game.getProvince(getCurrent()).getCivID() == Game.player.iCivID) {
+/* 581 */                   if (InGame_Court_Buildings2.oBuildingID == null) return;
+/* 582 */                   if (Game.getProvince(getCurrent()).getCivID() == Game.player.iCivID) {
 /* 582 */                     Game.getProvince(getCurrent()).cancelBuildingConstruction(Game.player.iCivID, InGame_Court_Buildings2.oBuildingID.getPosX(), InGame_Court_Buildings2.oBuildingID.getPosY());
 /*     */                   }
 /*     */                 }
 /*     */ 
 /*     */                 
 /*     */                 public void buildElementHover() {
-/* 588 */                   List<MenuElement_HoverElement> nElements = new ArrayList<>();
+/* 588 */                   if (InGame_Court_Buildings2.oBuildingID == null) {
+/* 589 */                     this.menuElementHover = null;
+/* 590 */                     return;
+/*     */                   }
+/* 591 */                   List<MenuElement_HoverElement> nElements = new ArrayList<>();
 /* 589 */                   List<MenuElement_HoverElement_Type> nData = new ArrayList<>();
 /*     */                   
 /* 591 */                   nData.add(new MenuElement_HoverElement_Type_TextTitle_BG(Game.lang.get("Build") + ": ", CFG.FONT_BOLD, Colors.HOVER_LEFT));

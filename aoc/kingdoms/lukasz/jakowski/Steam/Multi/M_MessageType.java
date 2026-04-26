@@ -261,7 +261,8 @@
 /*     */
 /* 235 */   REBELS_START,
 /*     */
-/* 237 */   KICK_PLAYER;
+/* 237 */   KICK_PLAYER,
+/*     */   SYNC_REQUEST;
 /*     */ }
 
 

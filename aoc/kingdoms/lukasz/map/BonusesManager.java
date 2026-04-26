@@ -27,7 +27,10 @@
 /*     */   }
 /*     */   
 /*     */   public static void updateBuildingBonuses(int iProvinceID, int building, int buildingID, int mod) {
-/*  30 */     Province province = Game.getProvince(iProvinceID);
+/*  30 */     if (building < 0 || building >= BuildingsManager.buildings.size() || buildingID < 0) return;
+/*  31 */     BuildingsManager.Buildings buildingData = (BuildingsManager.Buildings)BuildingsManager.buildings.get(building);
+/*  32 */     if (!hasBonusIndex(buildingData, buildingID)) return;
+/*  33 */     Province province = Game.getProvince(iProvinceID);
 /*     */     
 /*  32 */     if (((BuildingsManager.Buildings)BuildingsManager.buildings.get(building)).UniqueCapitalBuilding && Game.getCiv(province.getCivID()).getCapitalProvinceID() != iProvinceID) {
 /*     */       return;
@@ -218,7 +221,17 @@
 /*     */       } 
 /*     */     } 
 /*     */   }
-/*     */ }
+/*     */   private static boolean hasBonusIndex(BuildingsManager.Buildings buildingData, int buildingID) {
+/*     */     return hasIndex(buildingData.MonthlyLegacy, buildingID) && hasIndex(buildingData.DefenseBonus, buildingID) && hasIndex(buildingData.FortLevel, buildingID) && hasIndex(buildingData.FortDefense, buildingID) && hasIndex(buildingData.MaximumManpower, buildingID) && hasIndex(buildingData.LocalManpower, buildingID) && hasIndex(buildingData.RecruitArmyCostInProvince, buildingID) && hasIndex(buildingData.LocalGrowthRate, buildingID) && hasIndex(buildingData.InvestInEconomyCost, buildingID) && hasIndex(buildingData.ConstructionTimeBonus, buildingID) && hasIndex(buildingData.ConstructionCost, buildingID) && hasIndex(buildingData.IncreaseGrowthRateCost, buildingID) && hasIndex(buildingData.IncreaseManpowerCost, buildingID) && hasIndex(buildingData.IncreaseTaxEfficiencyCost, buildingID) && hasIndex(buildingData.DevelopInfrastructureCost, buildingID) && hasIndex(buildingData.ProvinceMaintenance, buildingID) && hasIndex(buildingData.MaintenanceCost, buildingID) && hasIndex(buildingData.MonthlyIncome, buildingID) && hasIndex(buildingData.MaxInfrastructure, buildingID) && hasIndex(buildingData.BuildingSlots, buildingID) && hasIndex(buildingData.LocalTaxEfficiency, buildingID) && hasIndex(buildingData.ArmyMovementSpeed, buildingID) && hasIndex(buildingData.DiseaseDeathRate, buildingID) && hasIndex(buildingData.CasualtiesNuclearAttacks, buildingID) && hasIndex(buildingData.Economy, buildingID) && hasIndex(buildingData.ResearchPoints, buildingID) && hasIndex(buildingData.ProductionEfficiency, buildingID) && hasIndex(buildingData.IncomeProduction, buildingID) && hasIndex(buildingData.TaxEfficiency, buildingID);
+/*     */   }
+/*     */   
+/*     */   private static boolean hasIndex(float[] values, int buildingID) {
+/*     */     return (values == null || (buildingID >= 0 && buildingID < values.length));
+/*     */   }
+/*     */   
+/*     */   private static boolean hasIndex(int[] values, int buildingID) {
+/*     */     return (values == null || (buildingID >= 0 && buildingID < values.length));
+/*     */   }/*     */ }
 
 
 /* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi.jar!\aoc\kingdoms\lukasz\map\BonusesManager.class

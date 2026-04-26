@@ -305,7 +305,39 @@
 /*     */           }
 /*     */         });
 /*     */   }
-/*     */ }
+/*     */   public static int removePlayer(SteamID playerID) {
+/*     */     try {
+/*     */       for (int i = players.size() - 1; i >= 0; i--) {
+/*     */         if (((PlayerCiv)players.get(i)).playerID.toString().equals(playerID.toString())) {
+/*     */           int civID = ((PlayerCiv)players.get(i)).civID;
+/*     */           players.remove(i);
+/*     */           return civID;
+/*     */         }
+/*     */       }
+/*     */     } catch (Exception ex) {
+/*     */       CFG.exceptionStack(ex);
+/*     */     }
+/*     */     return 0;
+/*     */   }
+/*     */   
+/*     */   public static void rebuildLobbyPlayersOnly() {
+/*     */     try {
+/*     */       for (int i = players.size() - 1; i >= 0; i--) {
+/*     */         boolean found = false;
+/*     */         int numPlayers = SteamMultiManager.steamMatchmaking.getNumLobbyMembers(SteamMultiManager.lobbyData.lobbyID);
+/*     */         for (int j = 0; j < numPlayers; j++) {
+/*     */           SteamID playerID = SteamMultiManager.steamMatchmaking.getLobbyMemberByIndex(SteamMultiManager.lobbyData.lobbyID, j);
+/*     */           if (((PlayerCiv)players.get(i)).playerID.toString().equals(playerID.toString())) {
+/*     */             found = true;
+/*     */             break;
+/*     */           }
+/*     */         }
+/*     */         if (!found) players.remove(i);
+/*     */       }
+/*     */     } catch (Exception ex) {
+/*     */       CFG.exceptionStack(ex);
+/*     */     }
+/*     */   }/*     */ }
 
 
 /* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\M_Players.class

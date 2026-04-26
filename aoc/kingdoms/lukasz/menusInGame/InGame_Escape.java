@@ -105,7 +105,21 @@
 /*     */ 
 /*     */ 
 /*     */     
-/* 108 */     buttonY += ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight() + buttonYPadding + buttonYPadding;
+/* 108 */     buttonY += ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight() + buttonYPadding;
+/*     */     
+/* 109 */     menuElements.add(new ButtonGame2(null, 1, -1, paddingLeft, buttonY, menuWidth - paddingLeft * 2, true)
+/*     */         {
+/*     */           public String CodexLoadGameEscape = "";
+/*     */           public void updateLanguage() {
+/* 109 */             setText(Game.lang.get("LoadGame"));
+/*     */           }
+/*     */           public void actionElement() {
+/* 109 */             Game.menuManager.setVisibleInGame_SaveGame(false);
+/* 109 */             Game.menuManager.setVisibleInGame_Escape(false);
+/* 109 */             Game.menuManager.setViewID(View.LOAD_GAMES_LIST);
+/*     */           }
+/*     */         });
+/* 109 */     buttonY += ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight() + buttonYPadding + buttonYPadding;
 /*     */     
 /* 110 */     menuElements.add(new ButtonGame2(null, 1, -1, paddingLeft, buttonY, menuWidth - paddingLeft * 2, true)
 /*     */         {

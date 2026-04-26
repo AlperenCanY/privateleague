@@ -33,7 +33,10 @@
 /* 33 */       int building = buffer.getInt();
 /* 34 */       int buildingID = buffer.getInt();
 /*    */       
-/* 36 */       Game.getProvince(provinceID).cancelBuildingConstruction(Game.getProvince(provinceID).getCivID(), building, buildingID, true);
+/* 36 */       int[] normalized = M_BuildBuilding.normalizeBuildingData(provinceID, building, buildingID);
+/* 37 */       if (normalized != null) {
+/* 38 */         Game.getProvince(provinceID).cancelBuildingConstruction(Game.getProvince(provinceID).getCivID(), normalized[0], normalized[1], true);
+/*    */       }
 /* 37 */     } catch (Exception ex) {
 /* 38 */       CFG.exceptionStack(ex);
 /*    */     } 

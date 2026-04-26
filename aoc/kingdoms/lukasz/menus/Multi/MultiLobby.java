@@ -212,8 +212,8 @@
 /*     */ 
 /*     */                 
 /*     */                 public void actionElement() {
-/* 215 */                   if (this.id != Game.player.iCivID) {
-/* 216 */                     SteamMultiManager.kickPlayerID(this.id);
+/* 215 */                   if (!SteamMultiManager.steamMatchmaking.getLobbyOwner(SteamMultiManager.lobbyData.lobbyID).equals(playerID)) {
+/* 216 */                     SteamMultiManager.kickPlayer(playerID);
 /*     */                   }
 /*     */                 }
 /*     */ 

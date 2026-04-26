@@ -6,6 +6,7 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_Helper;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_MessageType;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_ReadPacket;
+/*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_StartGame;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
 /*     */ import java.nio.ByteBuffer;
 /*     */ import java.util.ArrayList;
@@ -105,7 +106,13 @@
 /*     */       
 /* 106 */       int currentDay = buffer.getInt();
 /* 107 */       int currentMonth = buffer.getInt();
-/* 108 */       int i = buffer.getInt();
+/* 108 */       int currentYear = buffer.getInt();
+/*     */       
+/* 110 */       Game_Calendar.TURN_ID = turnID;
+/* 111 */       Game_Calendar.TURN_ID_HOST = turnID;
+/* 112 */       Game_Calendar.currentDay = currentDay;
+/* 113 */       Game_Calendar.currentMonth = currentMonth;
+/* 114 */       Game_Calendar.currentYear = currentYear;
 /* 109 */     } catch (Exception ex) {
 /* 110 */       CFG.exceptionStack(ex);
 /*     */     } 
@@ -119,7 +126,32 @@
 /* 119 */       SteamMultiManager.sendLobbyMessage_InGame(SteamMultiManager.lobbyData.lobbyID, "Request to play the game.");
 /*     */     } 
 /*     */   }
-/*     */ }
+/*     */   public static void requestSynchronize() {
+/*     */     try {
+/*     */       if (SteamMultiManager.isHost()) {
+/*     */         M_StartGame.synchronizeAll();
+/*     */       } else {
+/*     */         ByteBuffer buffer = ByteBuffer.allocateDirect(16);
+/*     */         buffer.putInt(M_MessageType.SYNC_REQUEST.ordinal());
+/*     */         buffer.putInt(Game.player.iCivID);
+/*     */         buffer.flip();
+/*     */         SteamMultiManager.sendDataToHost(buffer);
+/*     */       }
+/*     */     } catch (Exception ex) {
+/*     */       CFG.exceptionStack(ex);
+/*     */     }
+/*     */   }
+/*     */   
+/*     */   public static void readSyncRequest(ByteBuffer buffer) {
+/*     */     try {
+/*     */       if (SteamMultiManager.isHost()) {
+/*     */         M_StartGame.synchronizeAll();
+/*     */       }
+/*     */     } catch (Exception ex) {
+/*     */       CFG.exceptionStack(ex);
+/*     */     }
+/*     */   }
+/*     */   /*     */ }
 
 
 /* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\Synchronize\M_GameState.class
