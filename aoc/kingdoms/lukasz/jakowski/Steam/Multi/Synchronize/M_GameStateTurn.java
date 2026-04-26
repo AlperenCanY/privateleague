@@ -20,7 +20,11 @@
 /*    */ {
 /*    */   public static boolean allPlayersInSameTurn() {
 /* 22 */     for (int i = 0; i < M_Players.players.size(); i++) {
-/* 23 */       if (((M_Players.PlayerCiv)M_Players.players.get(i)).civID != Game.player.iCivID && Game_Calendar.TURN_ID != ((M_Players.PlayerCiv)M_Players.players.get(i)).inTurnID) {
+/* 23 */       M_Players.PlayerCiv playerCiv = (M_Players.PlayerCiv)M_Players.players.get(i);
+/* 24 */       if (!SteamMultiManager.isLobbyMember(playerCiv.playerID)) {
+/*    */         continue;
+/*    */       }
+/* 23 */       if (playerCiv.civID != Game.player.iCivID && Game_Calendar.TURN_ID != playerCiv.inTurnID) {
 /* 24 */         return false;
 /*    */       }
 /*    */     } 

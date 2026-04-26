@@ -3,6 +3,7 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.CFG;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Renderer.Renderer;
+/*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
 /*     */ import aoc.kingdoms.lukasz.map.diplomacy.DiplomacyManager;
 /*     */ import aoc.kingdoms.lukasz.menu.ClickAnimation;
 /*     */ import aoc.kingdoms.lukasz.menu.Menu;
@@ -133,6 +134,11 @@
 /*     */ 
 /*     */           
 /*     */           public void actionElement() {
+/*     */             if (SteamMultiManager.lobbyData.gameStarted) {
+/*     */               Game.menuManager.setVisibleInGame_Escape(false);
+/*     */               Game.mapBG.updateActiveMapBGShader();
+/*     */               return;
+/*     */             }
 /* 136 */             Settings_Menu.goBackToMenu = View.IN_GAME;
 /* 137 */             Game.menuManager.setViewID(View.SETTINGS);
 /*     */           }

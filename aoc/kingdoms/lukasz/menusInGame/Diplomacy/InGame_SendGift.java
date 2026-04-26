@@ -5,6 +5,7 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.GameValues;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game_Calendar;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Renderer.Renderer;
+/*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
 /*     */ import aoc.kingdoms.lukasz.map.RulersManager;
 /*     */ import aoc.kingdoms.lukasz.map.diplomacy.DiplomacyManager;
 /*     */ import aoc.kingdoms.lukasz.map.province.ProvinceDraw;
@@ -352,7 +353,7 @@
 /*     */           public long getTime() {
 /* 353 */             return InGame_SendGift.lTime;
 /*     */           }
-/* 355 */         }CFG.GAME_WIDTH / 2 - menuWidth / 2, Math.min((int)(CFG.GAME_HEIGHT * 0.2F), CFG.GAME_HEIGHT / 2 - (menuHeight + titleHeight) / 2), menuWidth, menuHeight, menuElements, false, true);
+/* 355 */         }, CFG.GAME_WIDTH / 2 - menuWidth / 2, Math.min((int)(CFG.GAME_HEIGHT * 0.2F), CFG.GAME_HEIGHT / 2 - (menuHeight + titleHeight) / 2), menuWidth, menuHeight, menuElements, false, true);
 /*     */   }
 /*     */ 
 /*     */   
@@ -390,7 +391,12 @@
 /*     */       
 /*     */       return;
 /*     */     } 
-/* 393 */     DiplomacyManager.giftGold(Game.player.iCivID, iCivID, giftGoldClicks);
+/* 393 */     if (!DiplomacyManager.giftGold(Game.player.iCivID, iCivID, giftGoldClicks)) {
+/*     */       return;
+/*     */     }
+/*     */     if (SteamMultiManager.lobbyData.lobbyID != null) {
+/*     */       SteamMultiManager.sendLobbyMessage3(SteamMultiManager.lobbyData.lobbyID, SteamMultiManager.MULTI_GIFT_PREFIX + Game.player.iCivID + ";" + iCivID + ";" + giftGoldClicks);
+/*     */     }
 /*     */     
 /* 395 */     Game.menuManager.setVisibleInGame_PopUp(false);
 /*     */     
