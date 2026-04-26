@@ -67,6 +67,11 @@
 /*      */ {
 /*   68 */   public static String key = "";
 /*   69 */   public static String playerKey = "";
+/*   70 */   public static int loadMode = 0;
+/*   71 */   public static String loadModeLobbyName = "";
+/*      */   public static final int LOAD_MODE_NORMAL = 0;
+/*      */   public static final int LOAD_MODE_MULTI_HOST = 1;
+/*      */   public static final int LOAD_MODE_MULTI_JOIN = 2;
 /*      */   
 /*      */   public static final SaveGameManager.SaveDetails loadSave_Details(String nKey) {
 /*      */     try {
@@ -81,6 +86,45 @@
 /*      */ 
 /*      */       
 /*   83 */       return null;
+/*      */     } 
+/*      */   }
+/*      */ 
+/*      */   public static final void prepareLoad(String nKey) {
+/*   87 */     key = nKey;
+/*   88 */     loadMode = 0;
+/*   89 */     loadModeLobbyName = "";
+/*      */   }
+/*      */ 
+/*      */   public static final void prepareLoad_MultiHost(String nKey) {
+/*   93 */     key = nKey;
+/*   94 */     loadMode = 1;
+/*   95 */     loadModeLobbyName = buildSaveLobbyName(loadSave_Details(nKey));
+/*      */   }
+/*      */ 
+/*      */   public static final void prepareLoad_MultiJoin(String nKey) {
+/*   99 */     key = nKey;
+/*  100 */     loadMode = 2;
+/*  101 */     loadModeLobbyName = buildSaveLobbyName(loadSave_Details(nKey));
+/*      */   }
+/*      */ 
+/*      */   public static final void clearLoadMode() {
+/*  105 */     loadMode = 0;
+/*  106 */     loadModeLobbyName = "";
+/*      */   }
+/*      */ 
+/*      */   public static final String buildSaveLobbyName(SaveGameManager.SaveDetails details) {
+/*      */     try {
+/*  111 */       if (details == null) {
+/*  112 */         return "Save Lobby";
+/*      */       }
+/*  114 */       String civName = Game.lang.getCiv(details.sCivTag);
+/*  115 */       if (civName == null || civName.length() == 0) {
+/*  116 */         civName = details.sCivTag;
+/*      */       }
+/*  118 */       return civName + " - " + details.iDay + " " + Game_Calendar.getMonthName(details.iMonth) + " " + Game.gameAges.getYear(details.iYear);
+/*  119 */     } catch (Exception ex) {
+/*  120 */       CFG.exceptionStack(ex);
+/*  121 */       return "Save Lobby";
 /*      */     } 
 /*      */   }
 /*      */ 

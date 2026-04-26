@@ -35,6 +35,7 @@
 /*     */ import aoc.kingdoms.lukasz.map.diplomacy.DiplomacyManager;
 /*     */ import aoc.kingdoms.lukasz.map.map.Map_Data;
 /*     */ import aoc.kingdoms.lukasz.menu.View;
+/*     */ import aoc.kingdoms.lukasz.menus.Multi.MultiGames;
 /*     */ import aoc.kingdoms.lukasz.menus.Multi.MultiLobbyCreate;
 /*     */ import aoc.kingdoms.lukasz.textures.Images;
 /*     */ import com.codedisaster.steamworks.SteamAPICall;
@@ -82,6 +83,7 @@
 /*     */     
 /*     */     public String lobbyMapID;
 /*     */     public String lobbyScenarioID;
+/*     */     public String saveKey = "";
 /*     */     public String password;
 /*     */     public boolean gameStarted = false;
 /*     */     public boolean FOG_OF_WAR;
@@ -93,6 +95,9 @@
 /*     */   
 /*  93 */   public static List<String> lobbyChat = new ArrayList<>();
 /*     */   public static final String MULTI_GIFT_PREFIX = "[AOH3_MULTI_GIFT];";
+/*     */   public static String loadedSaveHostKey = "";
+/*     */   public static String pendingJoinSaveKey = "";
+/*     */   public static String pendingJoinLobbyName = "";
 /*     */   
 /*     */   public static void clearData() {
 /*  96 */     lobbyChat.clear();
@@ -238,8 +243,9 @@
 /* 236 */               SteamMultiManager.lobbyData.lobbyName = SteamMultiManager.steamMatchmaking.getLobbyData(SteamMultiManager.lobbyData.lobbyID, "name");
 /* 237 */               SteamMultiManager.lobbyData.lobbyMapID = SteamMultiManager.steamMatchmaking.getLobbyData(SteamMultiManager.lobbyData.lobbyID, "map_id");
 /* 238 */               SteamMultiManager.lobbyData.lobbyScenarioID = SteamMultiManager.steamMatchmaking.getLobbyData(SteamMultiManager.lobbyData.lobbyID, "scenario_id");
-/* 239 */               SteamMultiManager.lobbyData.password = SteamMultiManager.steamMatchmaking.getLobbyData(SteamMultiManager.lobbyData.lobbyID, "password");
-/* 240 */               SteamMultiManager.lobbyData.gameStarted = SteamMultiManager.steamMatchmaking.getLobbyData(SteamMultiManager.lobbyData.lobbyID, "game_started").equals("1");
+/* 239 */               SteamMultiManager.lobbyData.saveKey = SteamMultiManager.steamMatchmaking.getLobbyData(SteamMultiManager.lobbyData.lobbyID, "save_key");
+/* 240 */               SteamMultiManager.lobbyData.password = SteamMultiManager.steamMatchmaking.getLobbyData(SteamMultiManager.lobbyData.lobbyID, "password");
+/* 241 */               SteamMultiManager.lobbyData.gameStarted = SteamMultiManager.steamMatchmaking.getLobbyData(SteamMultiManager.lobbyData.lobbyID, "game_started").equals("1");
 /*     */               
 /* 242 */               SteamMultiManager.lobbyData.FOG_OF_WAR = SteamMultiManager.steamMatchmaking.getLobbyData(SteamMultiManager.lobbyData.lobbyID, "fog").equals("1");
 /*     */               
@@ -500,20 +506,28 @@
 /* 491 */                 lobby_MultiData.lobbyName = SteamMultiManager.steamMatchmaking.getLobbyData(lobby_MultiData.lobbyID, "name");
 /* 492 */                 lobby_MultiData.lobbyMapID = SteamMultiManager.steamMatchmaking.getLobbyData(lobby_MultiData.lobbyID, "map_id");
 /* 493 */                 lobby_MultiData.lobbyScenarioID = SteamMultiManager.steamMatchmaking.getLobbyData(lobby_MultiData.lobbyID, "scenario_id");
-/* 494 */                 lobby_MultiData.password = SteamMultiManager.steamMatchmaking.getLobbyData(lobby_MultiData.lobbyID, "password");
-/* 495 */                 lobby_MultiData.gameStarted = SteamMultiManager.steamMatchmaking.getLobbyData(lobby_MultiData.lobbyID, "game_started").equals("1");
+/* 494 */                 lobby_MultiData.saveKey = SteamMultiManager.steamMatchmaking.getLobbyData(lobby_MultiData.lobbyID, "save_key");
+/* 495 */                 lobby_MultiData.password = SteamMultiManager.steamMatchmaking.getLobbyData(lobby_MultiData.lobbyID, "password");
+/* 496 */                 lobby_MultiData.gameStarted = SteamMultiManager.steamMatchmaking.getLobbyData(lobby_MultiData.lobbyID, "game_started").equals("1");
 /*     */                 
 /* 497 */                 lobby_MultiData.lobbyPlayers = SteamMultiManager.steamMatchmaking.getNumLobbyMembers(lobby_MultiData.lobbyID);
 /* 498 */                 lobby_MultiData.lobbyPlayersMax = SteamMultiManager.steamMatchmaking.getLobbyMemberLimit(lobby_MultiData.lobbyID);
 /*     */                 
-/* 500 */                 SteamMultiManager.lobbiesList.add(lobby_MultiData);
+/* 501 */                 SteamMultiManager.lobbiesList.add(lobby_MultiData);
 /*     */               } 
 /*     */               
-/* 503 */               if (Game.menuManager.getInMultiGames()) {
-/* 504 */                 Game.menuManager.setViewIDWithoutAnimation(View.MULTIPLAYER);
+/* 504 */               if (SteamMultiManager.pendingJoinSaveKey.length() > 0) {
+/* 505 */                 if (!SteamMultiManager.tryJoinPendingSaveLobby()) {
+/* 506 */                   MultiGames.sSearch = SteamMultiManager.pendingJoinLobbyName;
+/* 507 */                   if (Game.menuManager.getInMultiGames()) {
+/* 508 */                     Game.menuManager.setViewIDWithoutAnimation(View.MULTIPLAYER);
+/*     */                   }
+/*     */                 }
+/* 511 */               } else if (Game.menuManager.getInMultiGames()) {
+/* 512 */                 Game.menuManager.setViewIDWithoutAnimation(View.MULTIPLAYER);
 /*     */               }
-/* 506 */             } catch (Exception exception) {
-/* 507 */               CFG.exceptionStack(exception);
+/* 514 */             } catch (Exception exception) {
+/* 515 */               CFG.exceptionStack(exception);
 /*     */             } 
 /*     */           }
 /*     */ 
@@ -536,17 +550,20 @@
 /* 527 */               SteamMultiManager.steamMatchmaking.setLobbyData(param1SteamID, "name", MultiLobbyCreate.sName);
 /* 528 */               SteamMultiManager.steamMatchmaking.setLobbyData(param1SteamID, "map_id", ((Map_Data)Game.map.lMaps.get(Game.map.iActiveMapID)).Folder);
 /* 529 */               SteamMultiManager.steamMatchmaking.setLobbyData(param1SteamID, "scenario_id", Game.mapScenarios.lScenarios_TagsList.get(Game.scenarioID));
-/* 530 */               SteamMultiManager.steamMatchmaking.setLobbyData(param1SteamID, "password", MultiLobbyCreate.password);
-/* 531 */               SteamMultiManager.steamMatchmaking.setLobbyData(param1SteamID, "game_started", "0");
+/* 530 */               SteamMultiManager.steamMatchmaking.setLobbyData(param1SteamID, "save_key", SteamMultiManager.loadedSaveHostKey);
+/* 531 */               SteamMultiManager.steamMatchmaking.setLobbyData(param1SteamID, "password", MultiLobbyCreate.password);
+/* 532 */               SteamMultiManager.steamMatchmaking.setLobbyData(param1SteamID, "game_started", "0");
 /*     */ 
 /*     */               
 /* 534 */               SteamMultiManager.lobbyData.lobbyName = MultiLobbyCreate.sName;
 /* 535 */               SteamMultiManager.lobbyData.lobbyMapID = ((Map_Data)Game.map.lMaps.get(Game.map.iActiveMapID)).Folder;
 /* 536 */               SteamMultiManager.lobbyData.lobbyScenarioID = Game.mapScenarios.lScenarios_TagsList.get(Game.scenarioID);
-/* 537 */               SteamMultiManager.lobbyData.password = MultiLobbyCreate.password;
+/* 537 */               SteamMultiManager.lobbyData.saveKey = SteamMultiManager.loadedSaveHostKey;
+/* 538 */               SteamMultiManager.lobbyData.password = MultiLobbyCreate.password;
 /*     */               
-/* 539 */               SteamMultiManager.steamMatchmaking.setLobbyData(param1SteamID, "fog", Game.FOG_OF_WAR ? "1" : "0");
-/* 540 */               SteamMultiManager.steamMatchmaking.setLobbyData(param1SteamID, "difficulty", "" + Game.difficultyID);
+/* 540 */               SteamMultiManager.steamMatchmaking.setLobbyData(param1SteamID, "fog", Game.FOG_OF_WAR ? "1" : "0");
+/* 541 */               SteamMultiManager.steamMatchmaking.setLobbyData(param1SteamID, "difficulty", "" + Game.difficultyID);
+/* 542 */               SteamMultiManager.loadedSaveHostKey = "";
 /*     */ 
 /*     */               
 /* 543 */               M_Players.players.clear();
@@ -602,6 +619,40 @@
 /*     */     
 /* 594 */     lobbyData.FOG_OF_WAR = Game.FOG_OF_WAR;
 /* 595 */     lobbyData.difficulty = Game.difficultyID;
+/*     */   }
+/*     */ 
+/*     */   public static void prepareLoadedSaveHost(String saveKey) {
+/* 599 */     loadedSaveHostKey = ((saveKey == null) ? "" : saveKey);
+/*     */   }
+/*     */ 
+/*     */   public static void prepareLoadedSaveJoin(String saveKey, String lobbyName) {
+/* 603 */     pendingJoinSaveKey = ((saveKey == null) ? "" : saveKey);
+/* 604 */     pendingJoinLobbyName = ((lobbyName == null) ? "" : lobbyName);
+/*     */   }
+/*     */ 
+/*     */   public static boolean tryJoinPendingSaveLobby() {
+/*     */     try {
+/* 609 */       if (pendingJoinSaveKey == null || pendingJoinSaveKey.length() == 0) {
+/* 610 */         return false;
+/*     */       }
+/* 612 */       for (int i = 0; i < lobbiesList.size(); i++) {
+/* 613 */         Lobby_MultiData lobby = lobbiesList.get(i);
+/* 614 */         if (!lobby.gameStarted && pendingJoinSaveKey.equals(lobby.saveKey)) {
+/* 615 */           if (lobby.password != null && lobby.password.length() > 0) {
+/* 616 */             return false;
+/*     */           }
+/* 618 */           pendingJoinSaveKey = "";
+/* 619 */           pendingJoinLobbyName = "";
+/* 620 */           steamMatchmaking.joinLobby(lobby.lobbyID);
+/* 621 */           Game.menuManager.setViewID(View.MULTIPLAYER_LOBBY);
+/* 622 */           updateIsHost();
+/* 623 */           return true;
+/*     */         } 
+/*     */       } 
+/* 626 */     } catch (Exception exception) {
+/* 627 */       CFG.exceptionStack(exception);
+/*     */     } 
+/* 629 */     return false;
 /*     */   }
 /*     */   
 /*     */   public static void sendLobbyMessage(SteamID paramSteamID, String paramString) {
@@ -953,7 +1004,18 @@
 /*     */   }
 /*     */   
 /*     */   public static void kickPlayerID(int paramInt) {
-/* 896 */     kickPlayer(((M_Players.PlayerCiv)M_Players.players.get(paramInt)).playerID);
+/* 896 */     try {
+/* 897 */       int numPlayers = steamMatchmaking.getNumLobbyMembers(lobbyData.lobbyID);
+/* 898 */       if (paramInt >= 0 && paramInt < numPlayers) {
+/* 899 */         kickPlayer(steamMatchmaking.getLobbyMemberByIndex(lobbyData.lobbyID, paramInt));
+/*     */         return;
+/*     */       } 
+/* 902 */     } catch (Exception exception) {
+/* 903 */       CFG.exceptionStack(exception);
+/*     */     } 
+/* 905 */     if (paramInt >= 0 && paramInt < M_Players.players.size()) {
+/* 906 */       kickPlayer(((M_Players.PlayerCiv)M_Players.players.get(paramInt)).playerID);
+/*     */     }
 /*     */   }
 /*     */ }
 
