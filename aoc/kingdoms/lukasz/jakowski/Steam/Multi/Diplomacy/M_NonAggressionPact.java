@@ -11,82 +11,88 @@
 /*    */ import java.util.List;
 /*    */ 
 /*    */ public class M_NonAggressionPact {
-/*    */   public static void requestCommand(int fromCivID, int toCivID) {
+/*    */   public static void requestCommand(int paramInt1, int paramInt2) {
 /*    */     try {
-/* 18 */       ByteBuffer buffer = ByteBuffer.allocateDirect(12);
+/* 16 */       ByteBuffer byteBuffer = ByteBuffer.allocateDirect(12);
 /*    */       
-/* 20 */       buffer.putInt(M_MessageType.DIPLOMACY_NON_AGGRESSION_PACT_REQUEST.ordinal());
+/* 18 */       byteBuffer.putInt(M_MessageType.DIPLOMACY_NON_AGGRESSION_PACT_REQUEST.ordinal());
 /*    */       
-/* 22 */       buffer.putInt(fromCivID);
-/* 23 */       buffer.putInt(toCivID);
+/* 20 */       byteBuffer.putInt(paramInt1);
+/* 21 */       byteBuffer.putInt(paramInt2);
 /*    */       
-/* 25 */       buffer.flip();
+/* 23 */       byteBuffer.flip();
 /*    */       
-/* 27 */       SteamMultiManager.sendDataToHost_Command(buffer);
-/* 28 */     } catch (Exception ex) {
-/* 29 */       CFG.exceptionStack(ex);
+/* 25 */       SteamMultiManager.sendDataToHost_Command(byteBuffer);
+/* 26 */     } catch (Exception exception) {
+/* 27 */       CFG.exceptionStack(exception);
 /*    */     } 
 /*    */   }
 /*    */   
-/*    */   public static void readRequestHost(ByteBuffer buffer) {
+/*    */   public static void readRequestHost(ByteBuffer paramByteBuffer) {
 /*    */     try {
-/* 35 */       int fromCivID = buffer.getInt();
-/* 36 */       int toCivID = buffer.getInt();
+/* 33 */       int i = paramByteBuffer.getInt();
+/* 34 */       int j = paramByteBuffer.getInt();
 /*    */       
-/* 38 */       DiplomacyManager.offerNonAggressionPact(fromCivID, toCivID, false);
-/* 39 */     } catch (Exception ex) {
-/* 40 */       CFG.exceptionStack(ex);
+/* 36 */       DiplomacyManager.offerNonAggressionPact(i, j, false);
+/* 37 */     } catch (Exception exception) {
+/* 38 */       CFG.exceptionStack(exception);
 /*    */     } 
 /*    */   }
 /*    */ 
 /*    */   
-/* 45 */   public static List<M_DiplomacyData> data = Collections.synchronizedList(new ArrayList<>());
+/* 43 */   public static List<M_DiplomacyData> data = Collections.synchronizedList(new ArrayList<>());
 /*    */   
 /*    */   public static void serializeCommand_All() {
 /*    */     try {
-/* 49 */       if (!data.isEmpty()) {
-/* 50 */         ByteBuffer buffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE_COMMANDS_LARGE);
+/* 47 */       if (!data.isEmpty()) {
+/* 48 */         ByteBuffer byteBuffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE_COMMANDS_LARGE);
 /*    */         
-/* 52 */         buffer.putInt(M_MessageType.DIPLOMACY_NON_AGGRESSION_PACT_COMMANDS.ordinal());
+/* 50 */         byteBuffer.putInt(M_MessageType.DIPLOMACY_NON_AGGRESSION_PACT_COMMANDS.ordinal());
 /*    */         
-/* 54 */         int entrySize = 12;
-/* 55 */         for (int i = data.size() - 1; i >= 0; i--) {
-/* 56 */           if (buffer.remaining() < entrySize) {
-/* 57 */             buffer.flip();
+/* 52 */         byte b = 12;
+/* 53 */         for (int i = data.size() - 1; i >= 0; i--) {
+/* 54 */           if (byteBuffer.remaining() < b) {
+/* 55 */             byteBuffer.flip();
 /*    */             
-/* 59 */             SteamMultiManager.sendDataToPlayers_CommandsLarge(buffer);
+/* 57 */             SteamMultiManager.sendDataToPlayers_CommandsLarge(byteBuffer);
 /*    */             
-/* 61 */             buffer.clear();
-/* 62 */             buffer.putInt(M_MessageType.DIPLOMACY_NON_AGGRESSION_PACT_COMMANDS.ordinal());
+/* 59 */             byteBuffer.clear();
+/* 60 */             byteBuffer.putInt(M_MessageType.DIPLOMACY_NON_AGGRESSION_PACT_COMMANDS.ordinal());
 /*    */           } 
-/* 64 */           buffer.putInt(((M_DiplomacyData)data.get(i)).fromCivID);
-/* 65 */           buffer.putInt(((M_DiplomacyData)data.get(i)).toCivID);
-/* 66 */           buffer.putInt(((M_DiplomacyData)data.get(i)).turnID);
+/* 62 */           byteBuffer.putInt(((M_DiplomacyData)data.get(i)).fromCivID);
+/* 63 */           byteBuffer.putInt(((M_DiplomacyData)data.get(i)).toCivID);
+/* 64 */           byteBuffer.putInt(((M_DiplomacyData)data.get(i)).turnID);
 /*    */           
-/* 68 */           data.remove(i);
+/* 66 */           data.remove(i);
 /*    */         } 
 /*    */         
-/* 71 */         if (buffer.position() > 4) {
-/* 72 */           buffer.flip();
-/* 73 */           SteamMultiManager.sendDataToPlayers_CommandsLarge(buffer);
+/* 69 */         if (byteBuffer.position() > 4) {
+/* 70 */           byteBuffer.flip();
+/* 71 */           SteamMultiManager.sendDataToPlayers_CommandsLarge(byteBuffer);
 /*    */         } 
 /*    */       } 
-/* 76 */     } catch (Exception ex) {
-/* 77 */       CFG.exceptionStack(ex);
+/* 74 */     } catch (Exception exception) {
+/* 75 */       CFG.exceptionStack(exception);
 /*    */     } 
 /*    */   }
 /*    */   
-/*    */   public static void readCommand(ByteBuffer buffer) {
+/*    */   public static void readCommand(ByteBuffer paramByteBuffer) {
 /*    */     try {
-/* 83 */       while (buffer.remaining() >= 12) {
-/* 84 */         int fromCivID = buffer.getInt();
-/* 85 */         int toCivID = buffer.getInt();
-/* 86 */         int turnID = buffer.getInt();
+/* 81 */       while (paramByteBuffer.remaining() >= 12) {
+/* 82 */         int i = paramByteBuffer.getInt();
+/* 83 */         int j = paramByteBuffer.getInt();
+/* 84 */         int k = paramByteBuffer.getInt();
 /*    */         
-/* 88 */         DiplomacyManager.addNonAggressionPact(fromCivID, toCivID, turnID, true);
+/* 86 */         DiplomacyManager.addNonAggressionPact(i, j, k, true);
 /*    */       } 
-/* 90 */     } catch (Exception ex) {
-/* 91 */       CFG.exceptionStack(ex);
+/* 88 */     } catch (Exception exception) {
+/* 89 */       CFG.exceptionStack(exception);
 /*    */     } 
 /*    */   }
 /*    */ }
+
+
+/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\Diplomacy\M_NonAggressionPact.class
+ * Java compiler version: 23 (67.0)
+ * JD-Core Version:       1.1.3
+ */

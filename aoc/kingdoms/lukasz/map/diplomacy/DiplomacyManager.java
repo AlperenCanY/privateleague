@@ -1,5 +1,5 @@
 /*      */ package aoc.kingdoms.lukasz.map.diplomacy;
-/*      */
+/*      */ 
 /*      */ import aoc.kingdoms.lukasz.jakowski.AI.AI_Manager;
 /*      */ import aoc.kingdoms.lukasz.jakowski.AI.AI_PeaceTreaty;
 /*      */ import aoc.kingdoms.lukasz.jakowski.CFG;
@@ -23,11 +23,11 @@
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_DefensivePact;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_DefensivePactAccept_Player;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_DefensivePactOffer_Player;
-/*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_DiplomacyData;
-/*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_DiplomacyData2;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_DemandMilitaryAccess;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_DemandMilitaryAccessAccept_Player;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_DemandMilitaryAccess_Player;
+/*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_DiplomacyData;
+/*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_DiplomacyData2;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_Guarantee;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_GuaranteeAccept_Player;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_GuaranteeOffer_Player;
@@ -57,2262 +57,2262 @@
 /*      */ import java.util.Iterator;
 /*      */ import java.util.List;
 /*      */ import java.util.Map;
-/*      */
+/*      */ 
 /*      */ public class DiplomacyManager
 /*      */ {
-/*   49 */   public static final Color COLOR_WAR = new Color(0.78431374F, 0.1254902F, 0.14117648F, 1.0F);
-/*   50 */   public static final Color COLOR_INSULT = new Color(0.8627451F, 0.39215687F, 0.0F, 1.0F);
-/*      */
-/*   52 */   public static final Color COLOR_ALLIANCE = new Color(0.0F, 0.627451F, 1.0F, 1.0F);
-/*   53 */   public static final Color COLOR_DEFENSIVE_PACT = new Color(0.41960785F, 0.23529412F, 0.7490196F, 1.0F);
-/*   54 */   public static final Color COLOR_NON_AGGRESSION_PACT = new Color(0.78431374F, 0.78431374F, 0.19607843F, 1.0F);
-/*   55 */   public static final Color COLOR_MILITARY_ACCESS = new Color(0.08627451F, 0.08627451F, 0.5411765F, 1.0F);
-/*   56 */   public static final Color COLOR_GUARANTEE = new Color(0.74509805F, 0.23529412F, 0.6156863F, 1.0F);
-/*   57 */   public static final Color COLOR_PEACE = new Color(0.78431374F, 0.92156863F, 0.7254902F, 1.0F);
-/*   58 */   public static final Color COLOR_SPY = new Color(0.8235294F, 0.4117647F, 0.13725491F, 1.0F);
-/*      */
-/*   60 */   public static final Color COLOR_RED = new Color(0.70980394F, 0.17254902F, 0.1254902F, 1.0F);
-/*   61 */   public static final Color COLOR_NEUTRAL = new Color(0.92156863F, 0.9411765F, 0.8627451F, 1.0F);
-/*   62 */   public static final Color COLOR_GREEN = new Color(0.27450982F, 0.50980395F, 0.23529412F, 1.0F);
-/*      */
-/*   64 */   public static final Color COLOR_BATTLE = new Color(0.64705884F, 0.078431375F, 0.039215688F, 0.75F);
-/*      */
+/*   63 */   public static final Color COLOR_WAR = new Color(0.78431374F, 0.1254902F, 0.14117648F, 1.0F);
+/*   64 */   public static final Color COLOR_INSULT = new Color(0.8627451F, 0.39215687F, 0.0F, 1.0F);
+/*      */   
+/*   66 */   public static final Color COLOR_ALLIANCE = new Color(0.0F, 0.627451F, 1.0F, 1.0F);
+/*   67 */   public static final Color COLOR_DEFENSIVE_PACT = new Color(0.41960785F, 0.23529412F, 0.7490196F, 1.0F);
+/*   68 */   public static final Color COLOR_NON_AGGRESSION_PACT = new Color(0.78431374F, 0.78431374F, 0.19607843F, 1.0F);
+/*   69 */   public static final Color COLOR_MILITARY_ACCESS = new Color(0.08627451F, 0.08627451F, 0.5411765F, 1.0F);
+/*   70 */   public static final Color COLOR_GUARANTEE = new Color(0.74509805F, 0.23529412F, 0.6156863F, 1.0F);
+/*   71 */   public static final Color COLOR_PEACE = new Color(0.78431374F, 0.92156863F, 0.7254902F, 1.0F);
+/*   72 */   public static final Color COLOR_SPY = new Color(0.8235294F, 0.4117647F, 0.13725491F, 1.0F);
+/*      */   
+/*   74 */   public static final Color COLOR_RED = new Color(0.70980394F, 0.17254902F, 0.1254902F, 1.0F);
+/*   75 */   public static final Color COLOR_NEUTRAL = new Color(0.92156863F, 0.9411765F, 0.8627451F, 1.0F);
+/*   76 */   public static final Color COLOR_GREEN = new Color(0.27450982F, 0.50980395F, 0.23529412F, 1.0F);
+/*      */   
+/*   78 */   public static final Color COLOR_BATTLE = new Color(0.64705884F, 0.078431375F, 0.039215688F, 0.75F);
+/*      */   
 /*      */   public static long lTime;
 /*      */   public static final int ANIMATION_TIME = 500;
 /*      */   public static boolean inAnimation = false;
-/*   69 */   public static float fAnimationPerc = 0.0F;
-/*      */
+/*   83 */   public static float fAnimationPerc = 0.0F;
+/*      */   
 /*      */   public static final void updateInAnimation() {
-/*   72 */     if (lTime + 500L >= CFG.currentTimeMillis) {
-/*   73 */       inAnimation = true;
-/*   74 */       fAnimationPerc = Math.min(1.0F, (float)(CFG.currentTimeMillis - lTime) / 500.0F);
+/*   86 */     if (lTime + 500L >= CFG.currentTimeMillis) {
+/*   87 */       inAnimation = true;
+/*   88 */       fAnimationPerc = Math.min(1.0F, (float)(CFG.currentTimeMillis - lTime) / 500.0F);
 /*      */     } else {
-/*   76 */       inAnimation = false;
-/*      */     }
+/*   90 */       inAnimation = false;
+/*      */     } 
 /*      */   }
-/*      */
+/*      */   
 /*      */   public static final void updateAnimationTime() {
-/*   81 */     lTime = CFG.currentTimeMillis;
-/*   82 */     inAnimation = true;
+/*   95 */     lTime = CFG.currentTimeMillis;
+/*   96 */     inAnimation = true;
 /*      */   }
-/*      */
-/*      */
-/*      */
-/*      */   public static String getOpinion_String(int iOpinion) {
-/*   88 */     if (iOpinion <= getRelationAtWar()) {
-/*   89 */       return Game.lang.get("AtWar");
+/*      */ 
+/*      */ 
+/*      */   
+/*      */   public static String getOpinion_String(int paramInt) {
+/*  102 */     if (paramInt <= getRelationAtWar()) {
+/*  103 */       return Game.lang.get("AtWar");
 /*      */     }
-/*   91 */     if (iOpinion < GameValues.diplomacy.DIPLOMACY_RELATION_UNFAVORABLE) {
-/*   92 */       return Game.lang.get("Unfavorable");
+/*  105 */     if (paramInt < GameValues.diplomacy.DIPLOMACY_RELATION_UNFAVORABLE) {
+/*  106 */       return Game.lang.get("Unfavorable");
 /*      */     }
-/*   94 */     if (iOpinion < GameValues.diplomacy.DIPLOMACY_RELATION_STRAINED) {
-/*   95 */       return Game.lang.get("Strained");
+/*  108 */     if (paramInt < GameValues.diplomacy.DIPLOMACY_RELATION_STRAINED) {
+/*  109 */       return Game.lang.get("Strained");
 /*      */     }
-/*   97 */     if (iOpinion < GameValues.diplomacy.DIPLOMACY_RELATION_DETACHED) {
-/*   98 */       return Game.lang.get("Detached");
+/*  111 */     if (paramInt < GameValues.diplomacy.DIPLOMACY_RELATION_DETACHED) {
+/*  112 */       return Game.lang.get("Detached");
 /*      */     }
-/*  100 */     if (iOpinion < GameValues.diplomacy.DIPLOMACY_RELATION_NEUTRAL) {
-/*  101 */       return Game.lang.get("Neutral");
+/*  114 */     if (paramInt < GameValues.diplomacy.DIPLOMACY_RELATION_NEUTRAL) {
+/*  115 */       return Game.lang.get("Neutral");
 /*      */     }
-/*  103 */     if (iOpinion < GameValues.diplomacy.DIPLOMACY_RELATION_WARM) {
-/*  104 */       return Game.lang.get("Warm");
+/*  117 */     if (paramInt < GameValues.diplomacy.DIPLOMACY_RELATION_WARM) {
+/*  118 */       return Game.lang.get("Warm");
 /*      */     }
-/*  106 */     if (iOpinion < GameValues.diplomacy.DIPLOMACY_RELATION_COOPERATIVE) {
-/*  107 */       return Game.lang.get("Cooperative");
+/*  120 */     if (paramInt < GameValues.diplomacy.DIPLOMACY_RELATION_COOPERATIVE) {
+/*  121 */       return Game.lang.get("Cooperative");
 /*      */     }
-/*      */
-/*  110 */     return Game.lang.get("Supportive");
+/*      */     
+/*  124 */     return Game.lang.get("Supportive");
 /*      */   }
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */   public static Color getOpinion_Color(int iOpinion) {
-/*  117 */     if (iOpinion < -15) {
-/*  118 */       return COLOR_RED;
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */   
+/*      */   public static Color getOpinion_Color(int paramInt) {
+/*  131 */     if (paramInt < -15) {
+/*  132 */       return COLOR_RED;
 /*      */     }
-/*  120 */     if (iOpinion < 15) {
-/*  121 */       return COLOR_NEUTRAL;
+/*  134 */     if (paramInt < 15) {
+/*  135 */       return COLOR_NEUTRAL;
 /*      */     }
-/*      */
-/*  124 */     return COLOR_GREEN;
+/*      */     
+/*  138 */     return COLOR_GREEN;
 /*      */   }
-/*      */
-/*      */
-/*      */
-/*      */   public static final float getRelationImprove(int iFromCivID, int iCivB) {
-/*  130 */     return (GameValues.diplomacy.DIPLOMACY_IMPROVE_RELATIONS_VALUE + GameValues.diplomacy.DIPLOMACY_IMPROVE_RELATIONS_VALUE_PRESTIGE * Math.min(1.0F, (Game.getCiv(iFromCivID)).iCivRankScore / (Game.getCiv(iCivB)).iCivRankScore)) * (1.0F + (Game.getCiv(iFromCivID)).civBonuses.ImproveRelationsModifier / 100.0F);
+/*      */ 
+/*      */ 
+/*      */   
+/*      */   public static final float getRelationImprove(int paramInt1, int paramInt2) {
+/*  144 */     return (GameValues.diplomacy.DIPLOMACY_IMPROVE_RELATIONS_VALUE + GameValues.diplomacy.DIPLOMACY_IMPROVE_RELATIONS_VALUE_PRESTIGE * Math.min(1.0F, (Game.getCiv(paramInt1)).iCivRankScore / (Game.getCiv(paramInt2)).iCivRankScore)) * (1.0F + (Game.getCiv(paramInt1)).civBonuses.ImproveRelationsModifier / 100.0F);
 /*      */   }
-/*      */
-/*      */   public static final float getRelationDamage(int iFromCivID, int iCivB) {
-/*  134 */     return GameValues.diplomacy.DIPLOMACY_DAMAGE_RELATIONS_VALUE;
+/*      */   
+/*      */   public static final float getRelationDamage(int paramInt1, int paramInt2) {
+/*  148 */     return GameValues.diplomacy.DIPLOMACY_DAMAGE_RELATIONS_VALUE;
 /*      */   }
-/*      */
-/*      */
-/*      */
+/*      */ 
+/*      */ 
+/*      */   
 /*      */   public static final String getInsult() {
-/*  140 */     switch (Game.oR.nextInt(5)) {
+/*  154 */     switch (Game.oR.nextInt(5)) {
 /*      */       case 0:
-/*  142 */         return Game.lang.get("WeWillClaimBothYourLivesAndYourFreedom");
+/*  156 */         return Game.lang.get("WeWillClaimBothYourLivesAndYourFreedom");
 /*      */       case 1:
-/*  144 */         return Game.lang.get("YourCivilizationWillCrumbleAndWeShallDanceUponTheRuinsOfYourFormerGreatness");
+/*  158 */         return Game.lang.get("YourCivilizationWillCrumbleAndWeShallDanceUponTheRuinsOfYourFormerGreatness");
 /*      */       case 2:
-/*  146 */         return Game.lang.get("WellSnatchAwayYourMightLeavingYourCivilizationInTheShadowsOfItsFormerSelf");
+/*  160 */         return Game.lang.get("WellSnatchAwayYourMightLeavingYourCivilizationInTheShadowsOfItsFormerSelf");
 /*      */       case 3:
-/*  148 */         return Game.lang.get("PrepareForTheDemiseOfYourSovereigntyForWeWillSeizeIt");
-/*      */     }
-/*  150 */     return Game.lang.get("YourStandingWillBeReducedToRuinsAndWeShallRevelInYourDownfall");
+/*  162 */         return Game.lang.get("PrepareForTheDemiseOfYourSovereigntyForWeWillSeizeIt");
+/*      */     } 
+/*  164 */     return Game.lang.get("YourStandingWillBeReducedToRuinsAndWeShallRevelInYourDownfall");
 /*      */   }
-/*      */
-/*      */
-/*      */
-/*      */   public static final String getInsult(int id) {
-/*  156 */     switch (id % 5) {
+/*      */ 
+/*      */ 
+/*      */   
+/*      */   public static final String getInsult(int paramInt) {
+/*  170 */     switch (paramInt % 5) {
 /*      */       case 0:
-/*  158 */         return Game.lang.get("WeWillClaimBothYourLivesAndYourFreedom");
+/*  172 */         return Game.lang.get("WeWillClaimBothYourLivesAndYourFreedom");
 /*      */       case 1:
-/*  160 */         return Game.lang.get("YourCivilizationWillCrumbleAndWeShallDanceUponTheRuinsOfYourFormerGreatness");
+/*  174 */         return Game.lang.get("YourCivilizationWillCrumbleAndWeShallDanceUponTheRuinsOfYourFormerGreatness");
 /*      */       case 2:
-/*  162 */         return Game.lang.get("WellSnatchAwayYourMightLeavingYourCivilizationInTheShadowsOfItsFormerSelf");
+/*  176 */         return Game.lang.get("WellSnatchAwayYourMightLeavingYourCivilizationInTheShadowsOfItsFormerSelf");
 /*      */       case 3:
-/*  164 */         return Game.lang.get("PrepareForTheDemiseOfYourSovereigntyForWeWillSeizeIt");
-/*      */     }
-/*  166 */     return Game.lang.get("YourStandingWillBeReducedToRuinsAndWeShallRevelInYourDownfall");
+/*  178 */         return Game.lang.get("PrepareForTheDemiseOfYourSovereigntyForWeWillSeizeIt");
+/*      */     } 
+/*  180 */     return Game.lang.get("YourStandingWillBeReducedToRuinsAndWeShallRevelInYourDownfall");
 /*      */   }
-/*      */
-/*      */
-/*      */
+/*      */ 
+/*      */ 
+/*      */   
 /*      */   public static final String getWarMessage() {
-/*  172 */     switch (Game.oR.nextInt(7)) {
+/*  186 */     switch (Game.oR.nextInt(7)) {
 /*      */       case 0:
-/*  174 */         return Game.lang.get("WitnessTheMightOfMyForcesAsWeDeclareWarUponYouForYourWeaknessCannotWithstandOurStrength");
+/*  188 */         return Game.lang.get("WitnessTheMightOfMyForcesAsWeDeclareWarUponYouForYourWeaknessCannotWithstandOurStrength");
 /*      */       case 1:
-/*  176 */         return Game.lang.get("BraceYourselfForIDeclareWarUponYouToAssertMyRightfulAuthorityOverYourTerritories");
+/*  190 */         return Game.lang.get("BraceYourselfForIDeclareWarUponYouToAssertMyRightfulAuthorityOverYourTerritories");
 /*      */       case 2:
-/*  178 */         return Game.lang.get("ThisWarIsTheDestinyYouCannotEscapeAsWeRiseToCrushYourFeebleResistance");
+/*  192 */         return Game.lang.get("ThisWarIsTheDestinyYouCannotEscapeAsWeRiseToCrushYourFeebleResistance");
 /*      */       case 3:
-/*  180 */         return Game.lang.get("YourLandsWillBeReshapedUnderOurBannerAsWarIsDeclaredToSecureOurRightfulDominion");
+/*  194 */         return Game.lang.get("YourLandsWillBeReshapedUnderOurBannerAsWarIsDeclaredToSecureOurRightfulDominion");
 /*      */       case 4:
-/*  182 */         return Game.lang.get("PrepareForTheMarchOfOurArmiesAsWeDeclareWarToAssertOurDominanceOverYourLands");
+/*  196 */         return Game.lang.get("PrepareForTheMarchOfOurArmiesAsWeDeclareWarToAssertOurDominanceOverYourLands");
 /*      */       case 5:
-/*  184 */         return Game.lang.get("TheDrumsOfWarBeatLoudlyAnnouncingTheBeginningOfYourDemiseUnderOurRule");
-/*      */     }
-/*  186 */     return Game.lang.get("TheBannersOfWarUnfurlMarkingTheBeginningOfTheEndForYourInsignificantCivilization");
+/*  198 */         return Game.lang.get("TheDrumsOfWarBeatLoudlyAnnouncingTheBeginningOfYourDemiseUnderOurRule");
+/*      */     } 
+/*  200 */     return Game.lang.get("TheBannersOfWarUnfurlMarkingTheBeginningOfTheEndForYourInsignificantCivilization");
 /*      */   }
-/*      */
-/*      */
-/*      */
-/*      */   public static final String getWarMessage(int id) {
-/*  192 */     switch (id % 7) {
+/*      */ 
+/*      */ 
+/*      */   
+/*      */   public static final String getWarMessage(int paramInt) {
+/*  206 */     switch (paramInt % 7) {
 /*      */       case 0:
-/*  194 */         return Game.lang.get("WitnessTheMightOfMyForcesAsWeDeclareWarUponYouForYourWeaknessCannotWithstandOurStrength");
+/*  208 */         return Game.lang.get("WitnessTheMightOfMyForcesAsWeDeclareWarUponYouForYourWeaknessCannotWithstandOurStrength");
 /*      */       case 1:
-/*  196 */         return Game.lang.get("BraceYourselfForIDeclareWarUponYouToAssertMyRightfulAuthorityOverYourTerritories");
+/*  210 */         return Game.lang.get("BraceYourselfForIDeclareWarUponYouToAssertMyRightfulAuthorityOverYourTerritories");
 /*      */       case 2:
-/*  198 */         return Game.lang.get("ThisWarIsTheDestinyYouCannotEscapeAsWeRiseToCrushYourFeebleResistance");
+/*  212 */         return Game.lang.get("ThisWarIsTheDestinyYouCannotEscapeAsWeRiseToCrushYourFeebleResistance");
 /*      */       case 3:
-/*  200 */         return Game.lang.get("YourLandsWillBeReshapedUnderOurBannerAsWarIsDeclaredToSecureOurRightfulDominion");
+/*  214 */         return Game.lang.get("YourLandsWillBeReshapedUnderOurBannerAsWarIsDeclaredToSecureOurRightfulDominion");
 /*      */       case 4:
-/*  202 */         return Game.lang.get("PrepareForTheMarchOfOurArmiesAsWeDeclareWarToAssertOurDominanceOverYourLands");
+/*  216 */         return Game.lang.get("PrepareForTheMarchOfOurArmiesAsWeDeclareWarToAssertOurDominanceOverYourLands");
 /*      */       case 5:
-/*  204 */         return Game.lang.get("TheDrumsOfWarBeatLoudlyAnnouncingTheBeginningOfYourDemiseUnderOurRule");
-/*      */     }
-/*  206 */     return Game.lang.get("TheBannersOfWarUnfurlMarkingTheBeginningOfTheEndForYourInsignificantCivilization");
+/*  218 */         return Game.lang.get("TheDrumsOfWarBeatLoudlyAnnouncingTheBeginningOfYourDemiseUnderOurRule");
+/*      */     } 
+/*  220 */     return Game.lang.get("TheBannersOfWarUnfurlMarkingTheBeginningOfTheEndForYourInsignificantCivilization");
 /*      */   }
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */   public static final void updateAfterRemoveCiv(int iCivID) {
-/*  214 */     for (int i = 1; i < Game.getCivsSize(); i++) {
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */   
+/*      */   public static final void updateAfterRemoveCiv(int paramInt) {
+/*  228 */     for (byte b = 1; b < Game.getCivsSize(); b++) {
 /*      */       try {
-/*  216 */         (Game.getCiv(i)).diplomacy.updateRelationsAfterRemoveCiv(iCivID);
-/*  217 */         (Game.getCiv(i)).diplomacy.updateTruceAfterRemoveCiv(iCivID);
-/*  218 */         (Game.getCiv(i)).diplomacy.updateDefensivePactAfterRemoveCiv(iCivID);
-/*  219 */         (Game.getCiv(i)).diplomacy.updateNonAggressionPactAfterRemoveCiv(iCivID);
-/*  220 */         (Game.getCiv(i)).diplomacy.updateGuaranteeAfterRemoveCiv(iCivID);
-/*  221 */         (Game.getCiv(i)).diplomacy.updateGuaranteeByCivIDAfterRemoveCiv(iCivID);
-/*  222 */         (Game.getCiv(i)).diplomacy.updateAllianceAfterRemoveCiv(iCivID);
-/*  223 */         (Game.getCiv(i)).diplomacy.updateMilitaryAccessAfterRemoveCiv(iCivID);
-/*  224 */       } catch (Exception ex) {
-/*  225 */         CFG.exceptionStack(ex);
-/*      */       }
-/*      */     }
+/*  230 */         (Game.getCiv(b)).diplomacy.updateRelationsAfterRemoveCiv(paramInt);
+/*  231 */         (Game.getCiv(b)).diplomacy.updateTruceAfterRemoveCiv(paramInt);
+/*  232 */         (Game.getCiv(b)).diplomacy.updateDefensivePactAfterRemoveCiv(paramInt);
+/*  233 */         (Game.getCiv(b)).diplomacy.updateNonAggressionPactAfterRemoveCiv(paramInt);
+/*  234 */         (Game.getCiv(b)).diplomacy.updateGuaranteeAfterRemoveCiv(paramInt);
+/*  235 */         (Game.getCiv(b)).diplomacy.updateGuaranteeByCivIDAfterRemoveCiv(paramInt);
+/*  236 */         (Game.getCiv(b)).diplomacy.updateAllianceAfterRemoveCiv(paramInt);
+/*  237 */         (Game.getCiv(b)).diplomacy.updateMilitaryAccessAfterRemoveCiv(paramInt);
+/*  238 */       } catch (Exception exception) {
+/*  239 */         CFG.exceptionStack(exception);
+/*      */       } 
+/*      */     } 
 /*      */   }
-/*      */
-/*      */
-/*      */
-/*      */   public static boolean willJoinWar(int iCivID, int iToWarOfCivID) {
-/*  233 */     if (Game.getCiv(iCivID).getPuppetOfCivID() == iToWarOfCivID) {
-/*  234 */       return true;
+/*      */ 
+/*      */ 
+/*      */   
+/*      */   public static boolean willJoinWar(int paramInt1, int paramInt2) {
+/*  247 */     if (Game.getCiv(paramInt1).getPuppetOfCivID() == paramInt2) {
+/*  248 */       return true;
 /*      */     }
-/*      */
-/*  237 */     return false;
+/*      */     
+/*  251 */     return false;
 /*      */   }
-/*      */
-/*      */   public static final void declareWar(int iCivA, int iCivB) {
+/*      */   
+/*      */   public static final void declareWar(int paramInt1, int paramInt2) {
 /*      */     try {
-/*  242 */       declareWar(iCivA, iCivB, false, new ArrayList<>());
-/*  243 */     } catch (Exception ex) {
-/*  244 */       CFG.exceptionStack(ex);
-/*      */     }
+/*  256 */       declareWar(paramInt1, paramInt2, false, new ArrayList<>());
+/*  257 */     } catch (Exception exception) {
+/*  258 */       CFG.exceptionStack(exception);
+/*      */     } 
 /*      */   }
-/*      */
-/*      */   public static final boolean declareWar(int civA, int civWarDeclaredOn, boolean free, List<Integer> callToWar) {
-/*  249 */     return declareWar(civA, civWarDeclaredOn, free, callToWar, false);
+/*      */   
+/*      */   public static final boolean declareWar(int paramInt1, int paramInt2, boolean paramBoolean, List<Integer> paramList) {
+/*  263 */     return declareWar(paramInt1, paramInt2, paramBoolean, paramList, false);
 /*      */   }
-/*      */
-/*      */   public static final boolean declareWar(int civA, int civWarDeclaredOn, boolean free, List<Integer> callToWar, boolean isCoalition) {
-/*  253 */     if (civA == civWarDeclaredOn) {
-/*  254 */       return false;
+/*      */   
+/*      */   public static final boolean declareWar(int paramInt1, int paramInt2, boolean paramBoolean1, List<Integer> paramList, boolean paramBoolean2) {
+/*  267 */     if (paramInt1 == paramInt2) {
+/*  268 */       return false;
 /*      */     }
-/*      */
-/*  257 */     if (Game.getCiv(civA).getNumOfProvinces() <= 0 || Game.getCiv(civWarDeclaredOn).getNumOfProvinces() <= 0) {
-/*  258 */       return false;
+/*      */     
+/*  271 */     if (Game.getCiv(paramInt1).getNumOfProvinces() <= 0 || Game.getCiv(paramInt2).getNumOfProvinces() <= 0) {
+/*  272 */       return false;
 /*      */     }
-/*      */
-/*  261 */     if (civA == Game.player.iCivID && !SteamMultiManager.isHost()) {
-/*  262 */       M_DeclareWarRequest.serializeDeclareWarRequest(new M_DeclareWarRequest.M_DeclareWarRequestData(civA, civWarDeclaredOn, callToWar));
-/*  263 */       return false;
-/*      */     }
-/*      */
-/*  266 */     if (!free) {
-/*  267 */       if ((Game.getCiv(civA)).diplomacy.getRelation(civWarDeclaredOn) > GameValues.war.RELATIONS_TO_DECLARE_WAR) {
-/*  268 */         return false;
+/*      */     
+/*  275 */     if (paramInt1 == Game.player.iCivID && !SteamMultiManager.isHost()) {
+/*  276 */       M_DeclareWarRequest.serializeDeclareWarRequest(new M_DeclareWarRequest.M_DeclareWarRequestData(paramInt1, paramInt2, paramList));
+/*  277 */       return false;
+/*      */     } 
+/*      */     
+/*  280 */     if (!paramBoolean1) {
+/*  281 */       if ((Game.getCiv(paramInt1)).diplomacy.getRelation(paramInt2) > GameValues.war.RELATIONS_TO_DECLARE_WAR) {
+/*  282 */         return false;
 /*      */       }
-/*  270 */       if ((Game.getCiv(civA)).diplomacy.haveNonAggressionPact(civWarDeclaredOn)) {
-/*  271 */         return false;
+/*  284 */       if ((Game.getCiv(paramInt1)).diplomacy.haveNonAggressionPact(paramInt2)) {
+/*  285 */         return false;
 /*      */       }
-/*  273 */       if ((Game.getCiv(civA)).fDiplomacy < GameValues.diplomacy.DIPLOMACY_DECLARE_WAR_COST) {
-/*  274 */         return false;
+/*  287 */       if ((Game.getCiv(paramInt1)).fDiplomacy < GameValues.diplomacy.DIPLOMACY_DECLARE_WAR_COST) {
+/*  288 */         return false;
 /*      */       }
-/*  276 */       if ((Game.getCiv(civA)).diplomacy.haveAlliance(civWarDeclaredOn) || (Game.getCiv(civWarDeclaredOn)).diplomacy.haveAlliance(civA)) {
-/*  277 */         return false;
+/*  290 */       if ((Game.getCiv(paramInt1)).diplomacy.haveAlliance(paramInt2) || (Game.getCiv(paramInt2)).diplomacy.haveAlliance(paramInt1)) {
+/*  291 */         return false;
 /*      */       }
-/*      */
-/*  280 */       (Game.getCiv(civA)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_DECLARE_WAR_COST;
-/*      */     }
-/*      */
-/*  283 */     if ((Game.getCiv(civA)).diplomacy.truce.containsKey(Integer.valueOf(civWarDeclaredOn))) {
-/*  284 */       if (((Diplomacy.DiplomacyData)(Game.getCiv(civA)).diplomacy.truce.get(Integer.valueOf(civWarDeclaredOn))).iTurnID < Game_Calendar.TURN_ID || free) {
-/*  285 */         (Game.getCiv(civA)).diplomacy.truce.remove(Integer.valueOf(civWarDeclaredOn));
-/*  286 */         (Game.getCiv(civWarDeclaredOn)).diplomacy.truce.remove(Integer.valueOf(civA));
+/*      */       
+/*  294 */       (Game.getCiv(paramInt1)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_DECLARE_WAR_COST;
+/*      */     } 
+/*      */     
+/*  297 */     if ((Game.getCiv(paramInt1)).diplomacy.truce.containsKey(Integer.valueOf(paramInt2))) {
+/*  298 */       if (((Diplomacy.DiplomacyData)(Game.getCiv(paramInt1)).diplomacy.truce.get(Integer.valueOf(paramInt2))).iTurnID < Game_Calendar.TURN_ID || paramBoolean1) {
+/*  299 */         (Game.getCiv(paramInt1)).diplomacy.truce.remove(Integer.valueOf(paramInt2));
+/*  300 */         (Game.getCiv(paramInt2)).diplomacy.truce.remove(Integer.valueOf(paramInt1));
 /*      */       } else {
-/*      */
-/*  289 */         return false;
-/*      */       }
+/*      */         
+/*  303 */         return false;
+/*      */       } 
 /*      */     }
-/*      */
-/*  293 */     boolean conquerVassal = (Game.getCiv(civWarDeclaredOn).getPuppetOfCivID() == civA);
-/*      */
-/*      */
+/*      */     
+/*  307 */     boolean bool = (Game.getCiv(paramInt2).getPuppetOfCivID() == paramInt1) ? true : false;
+/*      */ 
+/*      */     
 /*      */     try {
-/*  297 */       if ((Game.getCiv(civA)).diplomacy.alliance.containsKey(Integer.valueOf(civWarDeclaredOn))) {
-/*  298 */         (Game.getCiv(civA)).diplomacy.alliance.remove(Integer.valueOf(civWarDeclaredOn));
+/*  311 */       if ((Game.getCiv(paramInt1)).diplomacy.alliance.containsKey(Integer.valueOf(paramInt2))) {
+/*  312 */         (Game.getCiv(paramInt1)).diplomacy.alliance.remove(Integer.valueOf(paramInt2));
 /*      */       }
-/*  300 */       if ((Game.getCiv(civWarDeclaredOn)).diplomacy.alliance.containsKey(Integer.valueOf(civA))) {
-/*  301 */         (Game.getCiv(civWarDeclaredOn)).diplomacy.alliance.remove(Integer.valueOf(civA));
+/*  314 */       if ((Game.getCiv(paramInt2)).diplomacy.alliance.containsKey(Integer.valueOf(paramInt1))) {
+/*  315 */         (Game.getCiv(paramInt2)).diplomacy.alliance.remove(Integer.valueOf(paramInt1));
 /*      */       }
-/*      */
-/*  304 */       if ((Game.getCiv(civA)).diplomacy.defensivePact.containsKey(Integer.valueOf(civWarDeclaredOn))) {
-/*  305 */         (Game.getCiv(civA)).diplomacy.defensivePact.remove(Integer.valueOf(civWarDeclaredOn));
+/*      */       
+/*  318 */       if ((Game.getCiv(paramInt1)).diplomacy.defensivePact.containsKey(Integer.valueOf(paramInt2))) {
+/*  319 */         (Game.getCiv(paramInt1)).diplomacy.defensivePact.remove(Integer.valueOf(paramInt2));
 /*      */       }
-/*  307 */       if ((Game.getCiv(civWarDeclaredOn)).diplomacy.defensivePact.containsKey(Integer.valueOf(civA))) {
-/*  308 */         (Game.getCiv(civWarDeclaredOn)).diplomacy.defensivePact.remove(Integer.valueOf(civA));
+/*  321 */       if ((Game.getCiv(paramInt2)).diplomacy.defensivePact.containsKey(Integer.valueOf(paramInt1))) {
+/*  322 */         (Game.getCiv(paramInt2)).diplomacy.defensivePact.remove(Integer.valueOf(paramInt1));
 /*      */       }
-/*      */
-/*  311 */       if ((Game.getCiv(civA)).diplomacy.nonAggressionPact.containsKey(Integer.valueOf(civWarDeclaredOn))) {
-/*  312 */         (Game.getCiv(civA)).diplomacy.nonAggressionPact.remove(Integer.valueOf(civWarDeclaredOn));
+/*      */       
+/*  325 */       if ((Game.getCiv(paramInt1)).diplomacy.nonAggressionPact.containsKey(Integer.valueOf(paramInt2))) {
+/*  326 */         (Game.getCiv(paramInt1)).diplomacy.nonAggressionPact.remove(Integer.valueOf(paramInt2));
 /*      */       }
-/*  314 */       if ((Game.getCiv(civWarDeclaredOn)).diplomacy.nonAggressionPact.containsKey(Integer.valueOf(civA))) {
-/*  315 */         (Game.getCiv(civWarDeclaredOn)).diplomacy.nonAggressionPact.remove(Integer.valueOf(civA));
+/*  328 */       if ((Game.getCiv(paramInt2)).diplomacy.nonAggressionPact.containsKey(Integer.valueOf(paramInt1))) {
+/*  329 */         (Game.getCiv(paramInt2)).diplomacy.nonAggressionPact.remove(Integer.valueOf(paramInt1));
 /*      */       }
-/*      */
-/*  318 */       if ((Game.getCiv(civA)).diplomacy.guarantee.containsKey(Integer.valueOf(civWarDeclaredOn))) {
-/*  319 */         (Game.getCiv(civA)).diplomacy.guarantee.remove(Integer.valueOf(civWarDeclaredOn));
+/*      */       
+/*  332 */       if ((Game.getCiv(paramInt1)).diplomacy.guarantee.containsKey(Integer.valueOf(paramInt2))) {
+/*  333 */         (Game.getCiv(paramInt1)).diplomacy.guarantee.remove(Integer.valueOf(paramInt2));
 /*      */       }
-/*  321 */       if ((Game.getCiv(civWarDeclaredOn)).diplomacy.guarantee.containsKey(Integer.valueOf(civA))) {
-/*  322 */         (Game.getCiv(civWarDeclaredOn)).diplomacy.guarantee.remove(Integer.valueOf(civA));
+/*  335 */       if ((Game.getCiv(paramInt2)).diplomacy.guarantee.containsKey(Integer.valueOf(paramInt1))) {
+/*  336 */         (Game.getCiv(paramInt2)).diplomacy.guarantee.remove(Integer.valueOf(paramInt1));
 /*      */       }
-/*      */
-/*  325 */       if ((Game.getCiv(civA)).diplomacy.militaryAccess.containsKey(Integer.valueOf(civWarDeclaredOn))) {
-/*  326 */         (Game.getCiv(civA)).diplomacy.militaryAccess.remove(Integer.valueOf(civWarDeclaredOn));
+/*      */       
+/*  339 */       if ((Game.getCiv(paramInt1)).diplomacy.militaryAccess.containsKey(Integer.valueOf(paramInt2))) {
+/*  340 */         (Game.getCiv(paramInt1)).diplomacy.militaryAccess.remove(Integer.valueOf(paramInt2));
 /*      */       }
-/*  328 */       if ((Game.getCiv(civWarDeclaredOn)).diplomacy.militaryAccess.containsKey(Integer.valueOf(civA))) {
-/*  329 */         (Game.getCiv(civWarDeclaredOn)).diplomacy.militaryAccess.remove(Integer.valueOf(civA));
+/*  342 */       if ((Game.getCiv(paramInt2)).diplomacy.militaryAccess.containsKey(Integer.valueOf(paramInt1))) {
+/*  343 */         (Game.getCiv(paramInt2)).diplomacy.militaryAccess.remove(Integer.valueOf(paramInt1));
 /*      */       }
-/*  331 */     } catch (Exception ex) {
-/*  332 */       CFG.exceptionStack(ex);
-/*      */     }
-/*      */
+/*  345 */     } catch (Exception exception) {
+/*  346 */       CFG.exceptionStack(exception);
+/*      */     } 
+/*      */     
 /*      */     try {
-/*  336 */       Game.getCiv(civA).addAggressiveExpansion(GameValues.aggressiveExpansion.AE_DECLARE_WAR);
-/*  337 */     } catch (Exception ex) {
-/*  338 */       CFG.exceptionStack(ex);
-/*      */     }
-/*      */
+/*  350 */       Game.getCiv(paramInt1).addAggressiveExpansion(GameValues.aggressiveExpansion.AE_DECLARE_WAR);
+/*  351 */     } catch (Exception exception) {
+/*  352 */       CFG.exceptionStack(exception);
+/*      */     } 
+/*      */     
 /*      */     try {
-/*  342 */       declareWar_UpdateRelation(civA, civWarDeclaredOn);
-/*  343 */     } catch (Exception ex) {
-/*  344 */       CFG.exceptionStack(ex);
+/*  356 */       declareWar_UpdateRelation(paramInt1, paramInt2);
+/*  357 */     } catch (Exception exception) {
+/*  358 */       CFG.exceptionStack(exception);
+/*      */     } 
+/*      */     
+/*  361 */     String str = WarManager.addWar(paramInt1, paramInt2, bool, paramBoolean2, null);
+/*      */     
+/*  363 */     if (str == null) {
+/*  364 */       return false;
 /*      */     }
-/*      */
-/*  347 */     String warKey = WarManager.addWar(civA, civWarDeclaredOn, conquerVassal, isCoalition, null);
-/*      */
-/*  349 */     if (warKey == null) {
-/*  350 */       return false;
-/*      */     }
-/*  352 */     List<Integer> alliesA = new ArrayList<>();
-/*      */
+/*  366 */     List<Integer> list = new ArrayList();
+/*      */     
 /*      */     try {
-/*  355 */       alliesA = declareWar_AlliesDefender(civWarDeclaredOn, civA);
-/*      */
-/*  357 */       if (alliesA.size() > 0 &&
-/*  358 */         warKey != null) {
-/*  359 */         int j; for (j = 0; j < alliesA.size(); j++) {
-/*  360 */           ((War)WarManager.lWars.get(warKey)).addDefender(((Integer)alliesA.get(j)).intValue());
-/*      */
-/*  362 */           if (civA == Game.player.iCivID) {
-/*  363 */             Game.getCiv(civWarDeclaredOn).updateArmyImgID();
-/*  364 */             Game.getCiv(((Integer)alliesA.get(j)).intValue()).updateArmyImgID();
+/*  369 */       list = declareWar_AlliesDefender(paramInt2, paramInt1);
+/*      */       
+/*  371 */       if (list.size() > 0 && str != null) {
+/*      */         byte b1;
+/*  373 */         for (b1 = 0; b1 < list.size(); b1++) {
+/*  374 */           ((War)WarManager.lWars.get(str)).addDefender(((Integer)list.get(b1)).intValue());
+/*      */           
+/*  376 */           if (paramInt1 == Game.player.iCivID) {
+/*  377 */             Game.getCiv(paramInt2).updateArmyImgID();
+/*  378 */             Game.getCiv(((Integer)list.get(b1)).intValue()).updateArmyImgID();
 /*      */           }
-/*  366 */           else if (civWarDeclaredOn == Game.player.iCivID) {
-/*  367 */             Game.getCiv(civA).updateArmyImgID();
-/*  368 */             Game.getCiv(((Integer)alliesA.get(j)).intValue()).updateArmyImgID();
+/*  380 */           else if (paramInt2 == Game.player.iCivID) {
+/*  381 */             Game.getCiv(paramInt1).updateArmyImgID();
+/*  382 */             Game.getCiv(((Integer)list.get(b1)).intValue()).updateArmyImgID();
 /*      */           }
-/*  370 */           else if (((Integer)alliesA.get(j)).intValue() == Game.player.iCivID) {
-/*  371 */             for (int a = callToWar.size() - 1; a >= 0; a--) {
-/*  372 */               Game.getCiv(((Integer)callToWar.get(a)).intValue()).updateArmyImgID();
+/*  384 */           else if (((Integer)list.get(b1)).intValue() == Game.player.iCivID) {
+/*  385 */             for (int k = paramList.size() - 1; k >= 0; k--) {
+/*  386 */               Game.getCiv(((Integer)paramList.get(k)).intValue()).updateArmyImgID();
 /*      */             }
-/*      */
-/*  375 */             Game.getCiv(civA).updateArmyImgID();
-/*  376 */             Game.getCiv(civWarDeclaredOn).updateArmyImgID();
-/*      */
-/*  378 */             Game.player.addMessage((PMessage)new PMessageWar(civA, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
-/*      */
-/*  380 */             Game.menuManager.rebuildInGame_Info(Game.lang.get("War"), Game.getCiv(civA).getCivName() + " - " + Game.getCiv(Game.player.iCivID).getCivName());
-/*  381 */             InGame_Info.imgID = Images.infoWar;
-/*      */
-/*  383 */             Game.soundsManager.loadNextMusicWar();
-/*      */
-/*  385 */             if (GameValues.provinceBorderWar.ENABLE_WAR_BORDER) {
-/*  386 */               Game.addSimpleTask(new Game.SimpleTask("updateProvinceBorder")
+/*      */             
+/*  389 */             Game.getCiv(paramInt1).updateArmyImgID();
+/*  390 */             Game.getCiv(paramInt2).updateArmyImgID();
+/*      */             
+/*  392 */             Game.player.addMessage((PMessage)new PMessageWar(paramInt1, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
+/*      */             
+/*  394 */             Game.menuManager.rebuildInGame_Info(Game.lang.get("War"), Game.getCiv(paramInt1).getCivName() + " - " + Game.getCiv(paramInt1).getCivName());
+/*  395 */             InGame_Info.imgID = Images.infoWar;
+/*      */             
+/*  397 */             Game.soundsManager.loadNextMusicWar();
+/*      */             
+/*  399 */             if (GameValues.provinceBorderWar.ENABLE_WAR_BORDER) {
+/*  400 */               Game.addSimpleTask(new Game.SimpleTask("updateProvinceBorder")
 /*      */                   {
 /*      */                     public void update() {
-/*  389 */                       ProvinceBorderManager.updateProvinceBorder();
+/*  403 */                       ProvinceBorderManager.updateProvinceBorder();
 /*      */                     }
 /*      */                   });
 /*      */             }
-/*      */
-/*  394 */             Game.addSimpleTask(new Game.SimpleTask("rebuildInGame_Wars")
+/*      */             
+/*  408 */             Game.addSimpleTask(new Game.SimpleTask("rebuildInGame_Wars")
 /*      */                 {
 /*      */                   public void update() {
-/*  397 */                     Game.menuManager.rebuildInGame_Wars();
+/*  411 */                     Game.menuManager.rebuildInGame_Wars();
 /*      */                   }
 /*      */                 });
-/*      */           }
-/*      */         }
-/*      */
-/*  403 */         for (j = 0; j < callToWar.size(); j++) {
-/*  404 */           if (((Integer)callToWar.get(j)).intValue() == Game.player.iCivID) {
-/*  405 */             for (int a = 0; a < alliesA.size(); a++) {
-/*  406 */               Game.getCiv(((Integer)alliesA.get(a)).intValue()).updateArmyImgID();
+/*      */           } 
+/*      */         } 
+/*      */         
+/*  417 */         for (b1 = 0; b1 < paramList.size(); b1++) {
+/*  418 */           if (((Integer)paramList.get(b1)).intValue() == Game.player.iCivID) {
+/*  419 */             for (byte b2 = 0; b2 < list.size(); b2++) {
+/*  420 */               Game.getCiv(((Integer)list.get(b2)).intValue()).updateArmyImgID();
 /*      */             }
-/*      */
+/*      */             
 /*      */             break;
-/*      */           }
-/*      */         }
-/*      */       }
-/*  413 */     } catch (Exception ex) {
-/*  414 */       CFG.exceptionStack(ex);
-/*      */     }
-/*      */
+/*      */           } 
+/*      */         } 
+/*      */       } 
+/*  427 */     } catch (Exception exception) {
+/*  428 */       CFG.exceptionStack(exception);
+/*      */     } 
+/*      */     
 /*      */     try {
-/*  418 */       if (callToWar.size() > 0 &&
-/*  419 */         warKey != null) {
-/*  420 */         for (int j = 0; j < callToWar.size(); j++) {
-/*  421 */           if (((Integer)callToWar.get(j)).intValue() == Game.player.iCivID) {
-/*  422 */             Game.player.addMessage((PMessage)new PMessageCallToWar(civA, warKey, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
-/*      */
-/*  424 */             callToWar.remove(j);
-/*  425 */             j--;
+/*  432 */       if (paramList.size() > 0 && str != null)
+/*      */       {
+/*  434 */         for (byte b1 = 0; b1 < paramList.size(); b1++) {
+/*  435 */           if (((Integer)paramList.get(b1)).intValue() == Game.player.iCivID) {
+/*  436 */             Game.player.addMessage((PMessage)new PMessageCallToWar(paramInt1, str, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
+/*      */             
+/*  438 */             paramList.remove(b1);
+/*  439 */             b1--;
 /*      */           } else {
-/*      */
-/*  428 */             ((War)WarManager.lWars.get(warKey)).addAggressor(((Integer)callToWar.get(j)).intValue());
-/*      */
-/*  430 */             if (civA == Game.player.iCivID) {
-/*  431 */               Game.getCiv(civWarDeclaredOn).updateArmyImgID();
-/*  432 */               Game.getCiv(((Integer)callToWar.get(j)).intValue()).updateArmyImgID();
+/*      */             
+/*  442 */             ((War)WarManager.lWars.get(str)).addAggressor(((Integer)paramList.get(b1)).intValue());
+/*      */             
+/*  444 */             if (paramInt1 == Game.player.iCivID) {
+/*  445 */               Game.getCiv(paramInt2).updateArmyImgID();
+/*  446 */               Game.getCiv(((Integer)paramList.get(b1)).intValue()).updateArmyImgID();
 /*      */             }
-/*  434 */             else if (civWarDeclaredOn == Game.player.iCivID) {
-/*  435 */               Game.getCiv(civA).updateArmyImgID();
-/*  436 */               Game.getCiv(((Integer)callToWar.get(j)).intValue()).updateArmyImgID();
+/*  448 */             else if (paramInt2 == Game.player.iCivID) {
+/*  449 */               Game.getCiv(paramInt1).updateArmyImgID();
+/*  450 */               Game.getCiv(((Integer)paramList.get(b1)).intValue()).updateArmyImgID();
 /*      */             }
-/*  438 */             else if (((Integer)callToWar.get(j)).intValue() == Game.player.iCivID) {
-/*  439 */               Game.getCiv(civA).updateArmyImgID();
-/*  440 */               Game.getCiv(civWarDeclaredOn).updateArmyImgID();
-/*      */
-/*      */
-/*      */
-/*  444 */               if (GameValues.provinceBorderWar.ENABLE_WAR_BORDER) {
-/*  445 */                 Game.addSimpleTask(new Game.SimpleTask("updateProvinceBorder")
+/*  452 */             else if (((Integer)paramList.get(b1)).intValue() == Game.player.iCivID) {
+/*  453 */               Game.getCiv(paramInt1).updateArmyImgID();
+/*  454 */               Game.getCiv(paramInt2).updateArmyImgID();
+/*      */ 
+/*      */ 
+/*      */               
+/*  458 */               if (GameValues.provinceBorderWar.ENABLE_WAR_BORDER) {
+/*  459 */                 Game.addSimpleTask(new Game.SimpleTask("updateProvinceBorder")
 /*      */                     {
 /*      */                       public void update() {
-/*  448 */                         ProvinceBorderManager.updateProvinceBorder();
+/*  462 */                         ProvinceBorderManager.updateProvinceBorder();
 /*      */                       }
 /*      */                     });
 /*      */               }
-/*      */
-/*  453 */               Game.addSimpleTask(new Game.SimpleTask("rebuildInGame_Wars")
+/*      */               
+/*  467 */               Game.addSimpleTask(new Game.SimpleTask("rebuildInGame_Wars")
 /*      */                   {
 /*      */                     public void update() {
-/*  456 */                       Game.menuManager.rebuildInGame_Wars();
+/*  470 */                       Game.menuManager.rebuildInGame_Wars();
 /*      */                     }
 /*      */                   });
 /*      */             }
-/*      */
-/*      */           }
-/*      */         }
+/*      */           
+/*      */           } 
+/*      */         } 
 /*      */       }
-/*  464 */     } catch (Exception ex) {
-/*  465 */       CFG.exceptionStack(ex);
-/*      */     }
-/*      */
-/*  468 */     if (SteamMultiManager.isHost()) {
-/*  469 */       M_DeclareWar.M_DeclareWarData declareWarData = new M_DeclareWar.M_DeclareWarData(warKey, civA, civWarDeclaredOn, conquerVassal, isCoalition, alliesA, callToWar);
-/*      */
-/*  471 */       M_DeclareWar.serializeDeclareWar(declareWarData);
-/*      */     }
-/*      */
-/*  474 */     int regimentsA = Game.getCiv(civA).getArmyRegimentSize();
-/*  475 */     int regimentsB = Game.getCiv(civWarDeclaredOn).getArmyRegimentSize();
-/*      */
+/*  478 */     } catch (Exception exception) {
+/*  479 */       CFG.exceptionStack(exception);
+/*      */     } 
+/*      */     
+/*  482 */     if (SteamMultiManager.isHost()) {
+/*  483 */       M_DeclareWar.M_DeclareWarData m_DeclareWarData = new M_DeclareWar.M_DeclareWarData(str, paramInt1, paramInt2, bool, paramBoolean2, list, paramList);
+/*      */       
+/*  485 */       M_DeclareWar.serializeDeclareWar(m_DeclareWarData);
+/*      */     } 
+/*      */     
+/*  488 */     int i = Game.getCiv(paramInt1).getArmyRegimentSize();
+/*  489 */     int j = Game.getCiv(paramInt2).getArmyRegimentSize();
+/*      */     
 /*      */     try {
-/*  478 */       for (int j = ((War)WarManager.lWars.get(warKey)).lAggressors.size() - 1; j > 0; j--) {
-/*  479 */         regimentsA += Game.getCiv(((WarCivilization)((War)WarManager.lWars.get(warKey)).lAggressors.get(j)).iCivID).getArmyRegimentSize();
+/*  492 */       for (int k = ((War)WarManager.lWars.get(str)).lAggressors.size() - 1; k > 0; k--) {
+/*  493 */         i += Game.getCiv(((WarCivilization)((War)WarManager.lWars.get(str)).lAggressors.get(k)).iCivID).getArmyRegimentSize();
 /*      */       }
-/*  481 */     } catch (Exception ex) {
-/*  482 */       CFG.exceptionStack(ex);
-/*      */     }
-/*      */
+/*  495 */     } catch (Exception exception) {
+/*  496 */       CFG.exceptionStack(exception);
+/*      */     } 
+/*      */     
 /*      */     try {
-/*  486 */       for (int j = ((War)WarManager.lWars.get(warKey)).lDefenders.size() - 1; j > 0; j--) {
-/*  487 */         regimentsB += Game.getCiv(((WarCivilization)((War)WarManager.lWars.get(warKey)).lDefenders.get(j)).iCivID).getArmyRegimentSize();
+/*  500 */       for (int k = ((War)WarManager.lWars.get(str)).lDefenders.size() - 1; k > 0; k--) {
+/*  501 */         j += Game.getCiv(((WarCivilization)((War)WarManager.lWars.get(str)).lDefenders.get(k)).iCivID).getArmyRegimentSize();
 /*      */       }
-/*  489 */     } catch (Exception ex) {
-/*  490 */       CFG.exceptionStack(ex);
-/*      */     }
-/*      */
+/*  503 */     } catch (Exception exception) {
+/*  504 */       CFG.exceptionStack(exception);
+/*      */     } 
+/*      */     
 /*      */     try {
-/*  494 */       if (!(Game.ideologiesManager.getIdeology(Game.getCiv(((WarCivilization)((War)WarManager.lWars.get(warKey)).lAggressors.get(0)).iCivID).getIdeologyID())).TRIBAL && (Game.ideologiesManager.getIdeology(Game.getCiv(((WarCivilization)((War)WarManager.lWars.get(warKey)).lDefenders.get(0)).iCivID).getIdeologyID())).TRIBAL) {
-/*  495 */         for (int j = ((War)WarManager.lWars.get(warKey)).lDefenders.size() - 1; j >= 0; j--) {
-/*  496 */           Game.getCiv(((WarCivilization)((War)WarManager.lWars.get(warKey)).lDefenders.get(j)).iCivID).setWarPlayDefensiveUntilTurnID(Game_Calendar.TURN_ID + Game.aiValuesDiplomacy.AI_WAR_DEFENDERS_PLAY_DEFENSIVE_TRIBAL_TURNS_MIN + Game.oR.nextInt(Game.aiValuesDiplomacy.AI_WAR_DEFENDERS_PLAY_DEFENSIVE_TRIBAL_TURNS_RANDOM));
+/*  508 */       if (!(Game.ideologiesManager.getIdeology(Game.getCiv(((WarCivilization)((War)WarManager.lWars.get(str)).lAggressors.get(0)).iCivID).getIdeologyID())).TRIBAL && (Game.ideologiesManager.getIdeology(Game.getCiv(((WarCivilization)((War)WarManager.lWars.get(str)).lDefenders.get(0)).iCivID).getIdeologyID())).TRIBAL) {
+/*  509 */         for (int k = ((War)WarManager.lWars.get(str)).lDefenders.size() - 1; k >= 0; k--) {
+/*  510 */           Game.getCiv(((WarCivilization)((War)WarManager.lWars.get(str)).lDefenders.get(k)).iCivID).setWarPlayDefensiveUntilTurnID(Game_Calendar.TURN_ID + Game.aiValuesDiplomacy.AI_WAR_DEFENDERS_PLAY_DEFENSIVE_TRIBAL_TURNS_MIN + Game.oR.nextInt(Game.aiValuesDiplomacy.AI_WAR_DEFENDERS_PLAY_DEFENSIVE_TRIBAL_TURNS_RANDOM));
 /*      */         }
 /*      */       } else {
-/*      */
-/*  500 */         for (int j = ((War)WarManager.lWars.get(warKey)).lDefenders.size() - 1; j >= 0; j--) {
-/*  501 */           Game.getCiv(((WarCivilization)((War)WarManager.lWars.get(warKey)).lDefenders.get(j)).iCivID).setWarPlayDefensiveUntilTurnID(Game_Calendar.TURN_ID + Game.aiValuesDiplomacy.AI_WAR_DEFENDERS_PLAY_DEFENSIVE_TURNS_MIN + Game.oR.nextInt(Game.aiValuesDiplomacy.AI_WAR_DEFENDERS_PLAY_DEFENSIVE_TURNS_RANDOM));
+/*      */         
+/*  514 */         for (int k = ((War)WarManager.lWars.get(str)).lDefenders.size() - 1; k >= 0; k--) {
+/*  515 */           Game.getCiv(((WarCivilization)((War)WarManager.lWars.get(str)).lDefenders.get(k)).iCivID).setWarPlayDefensiveUntilTurnID(Game_Calendar.TURN_ID + Game.aiValuesDiplomacy.AI_WAR_DEFENDERS_PLAY_DEFENSIVE_TURNS_MIN + Game.oR.nextInt(Game.aiValuesDiplomacy.AI_WAR_DEFENDERS_PLAY_DEFENSIVE_TURNS_RANDOM));
 /*      */         }
-/*      */       }
-/*  504 */     } catch (Exception ex) {
-/*  505 */       CFG.exceptionStack(ex);
-/*      */     }
-/*      */
+/*      */       } 
+/*  518 */     } catch (Exception exception) {
+/*  519 */       CFG.exceptionStack(exception);
+/*      */     } 
+/*      */     
 /*      */     try {
-/*  509 */       AI_Manager.aiBudget.updateMilitaryLevel_War(civA, civWarDeclaredOn, regimentsA, regimentsB);
-/*  510 */       AI_Manager.aiBudget.updateMilitaryLevel_War(civWarDeclaredOn, civA, regimentsB, regimentsA);
-/*  511 */     } catch (Exception ex) {
-/*  512 */       CFG.exceptionStack(ex);
-/*      */     }
-/*      */
-/*  515 */     declareWar_NeighborsRelationChange(civA, civWarDeclaredOn);
-/*      */
-/*  517 */     if (civA == Game.player.iCivID) {
-/*  518 */       Game.getCiv(civWarDeclaredOn).updateArmyImgID();
-/*      */
-/*  520 */       if (GameValues.provinceBorderWar.ENABLE_WAR_BORDER) {
-/*  521 */         Game.addSimpleTask(new Game.SimpleTask("updateProvinceBorder")
+/*  523 */       AI_Manager.aiBudget.updateMilitaryLevel_War(paramInt1, paramInt2, i, j);
+/*  524 */       AI_Manager.aiBudget.updateMilitaryLevel_War(paramInt2, paramInt1, j, i);
+/*  525 */     } catch (Exception exception) {
+/*  526 */       CFG.exceptionStack(exception);
+/*      */     } 
+/*      */     
+/*  529 */     declareWar_NeighborsRelationChange(paramInt1, paramInt2);
+/*      */     
+/*  531 */     if (paramInt1 == Game.player.iCivID) {
+/*  532 */       Game.getCiv(paramInt2).updateArmyImgID();
+/*      */       
+/*  534 */       if (GameValues.provinceBorderWar.ENABLE_WAR_BORDER) {
+/*  535 */         Game.addSimpleTask(new Game.SimpleTask("updateProvinceBorder")
 /*      */             {
 /*      */               public void update() {
-/*  524 */                 ProvinceBorderManager.updateProvinceBorder();
+/*  538 */                 ProvinceBorderManager.updateProvinceBorder();
 /*      */               }
 /*      */             });
 /*      */       }
-/*      */
-/*  529 */       Game.addSimpleTask(new Game.SimpleTask("rebuildInGame_Wars")
+/*      */       
+/*  543 */       Game.addSimpleTask(new Game.SimpleTask("rebuildInGame_Wars")
 /*      */           {
 /*      */             public void update() {
-/*  532 */               Game.menuManager.rebuildInGame_Wars();
+/*  546 */               Game.menuManager.rebuildInGame_Wars();
 /*      */             }
 /*      */           });
 /*      */     }
-/*  536 */     else if (civWarDeclaredOn == Game.player.iCivID) {
-/*  537 */       Game.getCiv(civA).updateArmyImgID();
-/*      */
-/*  539 */       Game.menuManager.rebuildInGame_Info(Game.lang.get("War"), Game.getCiv(civA).getCivName() + " - " + Game.getCiv(Game.player.iCivID).getCivName());
-/*  540 */       InGame_Info.imgID = Images.infoWar;
-/*      */
-/*  542 */       Game.soundsManager.loadNextMusicWar();
-/*      */
-/*  544 */       Game.player.addMessage((PMessage)new PMessageWar(civA, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
-/*      */
-/*  546 */       if (GameValues.provinceBorderWar.ENABLE_WAR_BORDER) {
-/*  547 */         Game.addSimpleTask(new Game.SimpleTask("updateProvinceBorder")
+/*  550 */     else if (paramInt2 == Game.player.iCivID) {
+/*  551 */       Game.getCiv(paramInt1).updateArmyImgID();
+/*      */       
+/*  553 */       Game.menuManager.rebuildInGame_Info(Game.lang.get("War"), Game.getCiv(paramInt1).getCivName() + " - " + Game.getCiv(paramInt1).getCivName());
+/*  554 */       InGame_Info.imgID = Images.infoWar;
+/*      */       
+/*  556 */       Game.soundsManager.loadNextMusicWar();
+/*      */       
+/*  558 */       Game.player.addMessage((PMessage)new PMessageWar(paramInt1, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
+/*      */       
+/*  560 */       if (GameValues.provinceBorderWar.ENABLE_WAR_BORDER) {
+/*  561 */         Game.addSimpleTask(new Game.SimpleTask("updateProvinceBorder")
 /*      */             {
 /*      */               public void update() {
-/*  550 */                 ProvinceBorderManager.updateProvinceBorder();
+/*  564 */                 ProvinceBorderManager.updateProvinceBorder();
 /*      */               }
 /*      */             });
 /*      */       }
-/*      */
-/*  555 */       Game.addSimpleTask(new Game.SimpleTask("rebuildInGame_Wars")
+/*      */       
+/*  569 */       Game.addSimpleTask(new Game.SimpleTask("rebuildInGame_Wars")
 /*      */           {
 /*      */             public void update() {
-/*  558 */               Game.menuManager.rebuildInGame_Wars();
+/*  572 */               Game.menuManager.rebuildInGame_Wars();
 /*      */             }
 /*      */           });
+/*      */     } 
+/*      */     
+/*  577 */     if (Game.getCiv(paramInt1).getCapitalProvinceID() >= 0 && Game.getCiv(paramInt2).getCapitalProvinceID() >= 0 && (GameValues.value.DRAW_DIPLOMACY_LINES_WAR_DECLARED || Game.player.iCivID == paramInt1 || Game.player.iCivID == paramInt2)) {
+/*  578 */       ProvinceDraw.addDiplomacyLines(Game.getCiv(paramInt1).getCapitalProvinceID(), Game.getCiv(paramInt2).getCapitalProvinceID(), COLOR_WAR);
 /*      */     }
-/*      */
-/*  563 */     if (Game.getCiv(civA).getCapitalProvinceID() >= 0 && Game.getCiv(civWarDeclaredOn).getCapitalProvinceID() >= 0 && (GameValues.value.DRAW_DIPLOMACY_LINES_WAR_DECLARED || Game.player.iCivID == civA || Game.player.iCivID == civWarDeclaredOn)) {
-/*  564 */       ProvinceDraw.addDiplomacyLines(Game.getCiv(civA).getCapitalProvinceID(), Game.getCiv(civWarDeclaredOn).getCapitalProvinceID(), COLOR_WAR);
-/*      */     }
-/*      */     int i;
-/*  567 */     for (i = 0; i < alliesA.size(); i++) {
-/*  568 */       if (((Integer)alliesA.get(i)).intValue() == Game.player.iCivID) {
-/*  569 */         for (int a = callToWar.size() - 1; a >= 0; a--) {
-/*  570 */           Game.getCiv(((Integer)callToWar.get(a)).intValue()).updateArmyImgID();
+/*      */     byte b;
+/*  581 */     for (b = 0; b < list.size(); b++) {
+/*  582 */       if (((Integer)list.get(b)).intValue() == Game.player.iCivID) {
+/*  583 */         for (int k = paramList.size() - 1; k >= 0; k--) {
+/*  584 */           Game.getCiv(((Integer)paramList.get(k)).intValue()).updateArmyImgID();
 /*      */         }
-/*      */
+/*      */         
 /*      */         break;
-/*      */       }
-/*      */     }
-/*  576 */     for (i = 0; i < callToWar.size(); i++) {
-/*  577 */       if (((Integer)callToWar.get(i)).intValue() == Game.player.iCivID) {
-/*  578 */         for (int a = alliesA.size() - 1; a >= 0; a--) {
-/*  579 */           Game.getCiv(((Integer)alliesA.get(a)).intValue()).updateArmyImgID();
+/*      */       } 
+/*      */     } 
+/*  590 */     for (b = 0; b < paramList.size(); b++) {
+/*  591 */       if (((Integer)paramList.get(b)).intValue() == Game.player.iCivID) {
+/*  592 */         for (int k = list.size() - 1; k >= 0; k--) {
+/*  593 */           Game.getCiv(((Integer)list.get(k)).intValue()).updateArmyImgID();
 /*      */         }
-/*      */
+/*      */         
 /*      */         break;
-/*      */       }
-/*      */     }
-/*  585 */     return true;
+/*      */       } 
+/*      */     } 
+/*  599 */     return true;
 /*      */   }
-/*      */
-/*      */   public static final void declareWar_Multi(M_DeclareWar.M_DeclareWarData warData) {
-/*  589 */     (Game.getCiv(warData.nAggressor)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_DECLARE_WAR_COST;
-/*      */
-/*  591 */     if ((Game.getCiv(warData.nAggressor)).diplomacy.truce.containsKey(Integer.valueOf(warData.nDefender)) &&
-/*  592 */       ((Diplomacy.DiplomacyData)(Game.getCiv(warData.nAggressor)).diplomacy.truce.get(Integer.valueOf(warData.nDefender))).iTurnID < Game_Calendar.TURN_ID) {
-/*  593 */       (Game.getCiv(warData.nAggressor)).diplomacy.truce.remove(Integer.valueOf(warData.nDefender));
-/*  594 */       (Game.getCiv(warData.nDefender)).diplomacy.truce.remove(Integer.valueOf(warData.nAggressor));
-/*      */     }
-/*      */
-/*      */
-/*      */
+/*      */   
+/*      */   public static final void declareWar_Multi(M_DeclareWar.M_DeclareWarData paramM_DeclareWarData) {
+/*  603 */     (Game.getCiv(paramM_DeclareWarData.nAggressor)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_DECLARE_WAR_COST;
+/*      */     
+/*  605 */     if ((Game.getCiv(paramM_DeclareWarData.nAggressor)).diplomacy.truce.containsKey(Integer.valueOf(paramM_DeclareWarData.nDefender)) && 
+/*  606 */       ((Diplomacy.DiplomacyData)(Game.getCiv(paramM_DeclareWarData.nAggressor)).diplomacy.truce.get(Integer.valueOf(paramM_DeclareWarData.nDefender))).iTurnID < Game_Calendar.TURN_ID) {
+/*  607 */       (Game.getCiv(paramM_DeclareWarData.nAggressor)).diplomacy.truce.remove(Integer.valueOf(paramM_DeclareWarData.nDefender));
+/*  608 */       (Game.getCiv(paramM_DeclareWarData.nDefender)).diplomacy.truce.remove(Integer.valueOf(paramM_DeclareWarData.nAggressor));
+/*      */     } 
+/*      */ 
+/*      */ 
+/*      */     
 /*      */     try {
-/*  600 */       if ((Game.getCiv(warData.nAggressor)).diplomacy.alliance.containsKey(Integer.valueOf(warData.nDefender))) {
-/*  601 */         (Game.getCiv(warData.nAggressor)).diplomacy.alliance.remove(Integer.valueOf(warData.nDefender));
+/*  614 */       if ((Game.getCiv(paramM_DeclareWarData.nAggressor)).diplomacy.alliance.containsKey(Integer.valueOf(paramM_DeclareWarData.nDefender))) {
+/*  615 */         (Game.getCiv(paramM_DeclareWarData.nAggressor)).diplomacy.alliance.remove(Integer.valueOf(paramM_DeclareWarData.nDefender));
 /*      */       }
-/*  603 */       if ((Game.getCiv(warData.nDefender)).diplomacy.alliance.containsKey(Integer.valueOf(warData.nAggressor))) {
-/*  604 */         (Game.getCiv(warData.nDefender)).diplomacy.alliance.remove(Integer.valueOf(warData.nAggressor));
+/*  617 */       if ((Game.getCiv(paramM_DeclareWarData.nDefender)).diplomacy.alliance.containsKey(Integer.valueOf(paramM_DeclareWarData.nAggressor))) {
+/*  618 */         (Game.getCiv(paramM_DeclareWarData.nDefender)).diplomacy.alliance.remove(Integer.valueOf(paramM_DeclareWarData.nAggressor));
 /*      */       }
-/*      */
-/*  607 */       if ((Game.getCiv(warData.nAggressor)).diplomacy.defensivePact.containsKey(Integer.valueOf(warData.nDefender))) {
-/*  608 */         (Game.getCiv(warData.nAggressor)).diplomacy.defensivePact.remove(Integer.valueOf(warData.nDefender));
+/*      */       
+/*  621 */       if ((Game.getCiv(paramM_DeclareWarData.nAggressor)).diplomacy.defensivePact.containsKey(Integer.valueOf(paramM_DeclareWarData.nDefender))) {
+/*  622 */         (Game.getCiv(paramM_DeclareWarData.nAggressor)).diplomacy.defensivePact.remove(Integer.valueOf(paramM_DeclareWarData.nDefender));
 /*      */       }
-/*  610 */       if ((Game.getCiv(warData.nDefender)).diplomacy.defensivePact.containsKey(Integer.valueOf(warData.nAggressor))) {
-/*  611 */         (Game.getCiv(warData.nDefender)).diplomacy.defensivePact.remove(Integer.valueOf(warData.nAggressor));
+/*  624 */       if ((Game.getCiv(paramM_DeclareWarData.nDefender)).diplomacy.defensivePact.containsKey(Integer.valueOf(paramM_DeclareWarData.nAggressor))) {
+/*  625 */         (Game.getCiv(paramM_DeclareWarData.nDefender)).diplomacy.defensivePact.remove(Integer.valueOf(paramM_DeclareWarData.nAggressor));
 /*      */       }
-/*      */
-/*  614 */       if ((Game.getCiv(warData.nAggressor)).diplomacy.nonAggressionPact.containsKey(Integer.valueOf(warData.nDefender))) {
-/*  615 */         (Game.getCiv(warData.nAggressor)).diplomacy.nonAggressionPact.remove(Integer.valueOf(warData.nDefender));
+/*      */       
+/*  628 */       if ((Game.getCiv(paramM_DeclareWarData.nAggressor)).diplomacy.nonAggressionPact.containsKey(Integer.valueOf(paramM_DeclareWarData.nDefender))) {
+/*  629 */         (Game.getCiv(paramM_DeclareWarData.nAggressor)).diplomacy.nonAggressionPact.remove(Integer.valueOf(paramM_DeclareWarData.nDefender));
 /*      */       }
-/*  617 */       if ((Game.getCiv(warData.nDefender)).diplomacy.nonAggressionPact.containsKey(Integer.valueOf(warData.nAggressor))) {
-/*  618 */         (Game.getCiv(warData.nDefender)).diplomacy.nonAggressionPact.remove(Integer.valueOf(warData.nAggressor));
+/*  631 */       if ((Game.getCiv(paramM_DeclareWarData.nDefender)).diplomacy.nonAggressionPact.containsKey(Integer.valueOf(paramM_DeclareWarData.nAggressor))) {
+/*  632 */         (Game.getCiv(paramM_DeclareWarData.nDefender)).diplomacy.nonAggressionPact.remove(Integer.valueOf(paramM_DeclareWarData.nAggressor));
 /*      */       }
-/*      */
-/*  621 */       if ((Game.getCiv(warData.nAggressor)).diplomacy.guarantee.containsKey(Integer.valueOf(warData.nDefender))) {
-/*  622 */         (Game.getCiv(warData.nAggressor)).diplomacy.guarantee.remove(Integer.valueOf(warData.nDefender));
+/*      */       
+/*  635 */       if ((Game.getCiv(paramM_DeclareWarData.nAggressor)).diplomacy.guarantee.containsKey(Integer.valueOf(paramM_DeclareWarData.nDefender))) {
+/*  636 */         (Game.getCiv(paramM_DeclareWarData.nAggressor)).diplomacy.guarantee.remove(Integer.valueOf(paramM_DeclareWarData.nDefender));
 /*      */       }
-/*  624 */       if ((Game.getCiv(warData.nDefender)).diplomacy.guarantee.containsKey(Integer.valueOf(warData.nAggressor))) {
-/*  625 */         (Game.getCiv(warData.nDefender)).diplomacy.guarantee.remove(Integer.valueOf(warData.nAggressor));
+/*  638 */       if ((Game.getCiv(paramM_DeclareWarData.nDefender)).diplomacy.guarantee.containsKey(Integer.valueOf(paramM_DeclareWarData.nAggressor))) {
+/*  639 */         (Game.getCiv(paramM_DeclareWarData.nDefender)).diplomacy.guarantee.remove(Integer.valueOf(paramM_DeclareWarData.nAggressor));
 /*      */       }
-/*      */
-/*  628 */       if ((Game.getCiv(warData.nAggressor)).diplomacy.militaryAccess.containsKey(Integer.valueOf(warData.nDefender))) {
-/*  629 */         (Game.getCiv(warData.nAggressor)).diplomacy.militaryAccess.remove(Integer.valueOf(warData.nDefender));
+/*      */       
+/*  642 */       if ((Game.getCiv(paramM_DeclareWarData.nAggressor)).diplomacy.militaryAccess.containsKey(Integer.valueOf(paramM_DeclareWarData.nDefender))) {
+/*  643 */         (Game.getCiv(paramM_DeclareWarData.nAggressor)).diplomacy.militaryAccess.remove(Integer.valueOf(paramM_DeclareWarData.nDefender));
 /*      */       }
-/*  631 */       if ((Game.getCiv(warData.nDefender)).diplomacy.militaryAccess.containsKey(Integer.valueOf(warData.nAggressor))) {
-/*  632 */         (Game.getCiv(warData.nDefender)).diplomacy.militaryAccess.remove(Integer.valueOf(warData.nAggressor));
+/*  645 */       if ((Game.getCiv(paramM_DeclareWarData.nDefender)).diplomacy.militaryAccess.containsKey(Integer.valueOf(paramM_DeclareWarData.nAggressor))) {
+/*  646 */         (Game.getCiv(paramM_DeclareWarData.nDefender)).diplomacy.militaryAccess.remove(Integer.valueOf(paramM_DeclareWarData.nAggressor));
 /*      */       }
-/*  634 */     } catch (Exception ex) {
-/*  635 */       CFG.exceptionStack(ex);
-/*      */     }
-/*      */
-/*      */
+/*  648 */     } catch (Exception exception) {
+/*  649 */       CFG.exceptionStack(exception);
+/*      */     } 
+/*      */ 
+/*      */     
 /*      */     try {
-/*  640 */       Game.getCiv(warData.nAggressor).addAggressiveExpansion(GameValues.aggressiveExpansion.AE_DECLARE_WAR);
-/*  641 */     } catch (Exception ex) {
-/*  642 */       CFG.exceptionStack(ex);
-/*      */     }
-/*      */
+/*  654 */       Game.getCiv(paramM_DeclareWarData.nAggressor).addAggressiveExpansion(GameValues.aggressiveExpansion.AE_DECLARE_WAR);
+/*  655 */     } catch (Exception exception) {
+/*  656 */       CFG.exceptionStack(exception);
+/*      */     } 
+/*      */     
 /*      */     try {
-/*  646 */       declareWar_UpdateRelation(warData.nAggressor, warData.nDefender);
-/*  647 */     } catch (Exception ex) {
-/*  648 */       CFG.exceptionStack(ex);
-/*      */     }
-/*      */
-/*  651 */     String warKey = WarManager.addWar(warData.nAggressor, warData.nDefender, warData.conquerVassal, warData.isCoalition, warData.key);
-/*      */
-/*  653 */     if (warKey == null) {
+/*  660 */       declareWar_UpdateRelation(paramM_DeclareWarData.nAggressor, paramM_DeclareWarData.nDefender);
+/*  661 */     } catch (Exception exception) {
+/*  662 */       CFG.exceptionStack(exception);
+/*      */     } 
+/*      */     
+/*  665 */     String str = WarManager.addWar(paramM_DeclareWarData.nAggressor, paramM_DeclareWarData.nDefender, paramM_DeclareWarData.conquerVassal, paramM_DeclareWarData.isCoalition, paramM_DeclareWarData.key);
+/*      */     
+/*  667 */     if (str == null) {
 /*      */       return;
 /*      */     }
-/*      */
+/*      */     
 /*      */     try {
-/*  658 */       if (warData.defenders.size() > 0) {
-/*  659 */         int j; for (j = 0; j < warData.defenders.size(); j++) {
-/*  660 */           ((War)WarManager.lWars.get(warKey)).addDefender(((Integer)warData.defenders.get(j)).intValue());
-/*      */
-/*  662 */           if (warData.nAggressor == Game.player.iCivID) {
-/*  663 */             Game.getCiv(warData.nDefender).updateArmyImgID();
-/*  664 */             Game.getCiv(((Integer)warData.defenders.get(j)).intValue()).updateArmyImgID();
+/*  672 */       if (paramM_DeclareWarData.defenders.size() > 0) {
+/*  673 */         byte b1; for (b1 = 0; b1 < paramM_DeclareWarData.defenders.size(); b1++) {
+/*  674 */           ((War)WarManager.lWars.get(str)).addDefender(((Integer)paramM_DeclareWarData.defenders.get(b1)).intValue());
+/*      */           
+/*  676 */           if (paramM_DeclareWarData.nAggressor == Game.player.iCivID) {
+/*  677 */             Game.getCiv(paramM_DeclareWarData.nDefender).updateArmyImgID();
+/*  678 */             Game.getCiv(((Integer)paramM_DeclareWarData.defenders.get(b1)).intValue()).updateArmyImgID();
 /*      */           }
-/*  666 */           else if (warData.nDefender == Game.player.iCivID) {
-/*  667 */             Game.getCiv(warData.nAggressor).updateArmyImgID();
-/*  668 */             Game.getCiv(((Integer)warData.defenders.get(j)).intValue()).updateArmyImgID();
+/*  680 */           else if (paramM_DeclareWarData.nDefender == Game.player.iCivID) {
+/*  681 */             Game.getCiv(paramM_DeclareWarData.nAggressor).updateArmyImgID();
+/*  682 */             Game.getCiv(((Integer)paramM_DeclareWarData.defenders.get(b1)).intValue()).updateArmyImgID();
 /*      */           }
-/*  670 */           else if (((Integer)warData.defenders.get(j)).intValue() == Game.player.iCivID) {
-/*  671 */             for (int a = warData.aggressors.size() - 1; a >= 0; a--) {
-/*  672 */               Game.getCiv(((Integer)warData.aggressors.get(a)).intValue()).updateArmyImgID();
+/*  684 */           else if (((Integer)paramM_DeclareWarData.defenders.get(b1)).intValue() == Game.player.iCivID) {
+/*  685 */             for (int i = paramM_DeclareWarData.aggressors.size() - 1; i >= 0; i--) {
+/*  686 */               Game.getCiv(((Integer)paramM_DeclareWarData.aggressors.get(i)).intValue()).updateArmyImgID();
 /*      */             }
-/*      */
-/*  675 */             Game.getCiv(warData.nAggressor).updateArmyImgID();
-/*  676 */             Game.getCiv(warData.nDefender).updateArmyImgID();
-/*      */
-/*  678 */             Game.player.addMessage((PMessage)new PMessageWar(warData.nAggressor, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
-/*      */
-/*  680 */             InGame_Info.iCivID = warData.nAggressor;
-/*  681 */             InGame_Info.iCivID2 = warData.nDefender;
-/*      */
-/*  683 */             Game.menuManager.rebuildInGame_Info(Game.lang.get("War"), Game.getCiv(warData.nAggressor).getCivName() + " - " + Game.getCiv(Game.player.iCivID).getCivName());
-/*  684 */             InGame_Info.imgID = Images.infoWar;
-/*      */
-/*  686 */             Game.soundsManager.loadNextMusicWar();
-/*      */
-/*  688 */             if (GameValues.provinceBorderWar.ENABLE_WAR_BORDER) {
-/*  689 */               Game.addSimpleTask(new Game.SimpleTask("updateProvinceBorder")
+/*      */             
+/*  689 */             Game.getCiv(paramM_DeclareWarData.nAggressor).updateArmyImgID();
+/*  690 */             Game.getCiv(paramM_DeclareWarData.nDefender).updateArmyImgID();
+/*      */             
+/*  692 */             Game.player.addMessage((PMessage)new PMessageWar(paramM_DeclareWarData.nAggressor, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
+/*      */             
+/*  694 */             InGame_Info.iCivID = paramM_DeclareWarData.nAggressor;
+/*  695 */             InGame_Info.iCivID2 = paramM_DeclareWarData.nDefender;
+/*      */             
+/*  697 */             Game.menuManager.rebuildInGame_Info(Game.lang.get("War"), Game.getCiv(paramM_DeclareWarData.nAggressor).getCivName() + " - " + Game.getCiv(paramM_DeclareWarData.nAggressor).getCivName());
+/*  698 */             InGame_Info.imgID = Images.infoWar;
+/*      */             
+/*  700 */             Game.soundsManager.loadNextMusicWar();
+/*      */             
+/*  702 */             if (GameValues.provinceBorderWar.ENABLE_WAR_BORDER) {
+/*  703 */               Game.addSimpleTask(new Game.SimpleTask("updateProvinceBorder")
 /*      */                   {
 /*      */                     public void update() {
-/*  692 */                       ProvinceBorderManager.updateProvinceBorder();
+/*  706 */                       ProvinceBorderManager.updateProvinceBorder();
 /*      */                     }
 /*      */                   });
 /*      */             }
-/*      */
-/*  697 */             Game.addSimpleTask(new Game.SimpleTask("rebuildInGame_Wars")
+/*      */             
+/*  711 */             Game.addSimpleTask(new Game.SimpleTask("rebuildInGame_Wars")
 /*      */                 {
 /*      */                   public void update() {
-/*  700 */                     Game.menuManager.rebuildInGame_Wars();
+/*  714 */                     Game.menuManager.rebuildInGame_Wars();
 /*      */                   }
 /*      */                 });
-/*      */           }
-/*      */         }
-/*      */
-/*  706 */         for (j = 0; j < warData.aggressors.size(); j++) {
-/*  707 */           if (((Integer)warData.aggressors.get(j)).intValue() == Game.player.iCivID) {
-/*  708 */             for (int a = 0; a < warData.defenders.size(); a++) {
-/*  709 */               Game.getCiv(((Integer)warData.defenders.get(a)).intValue()).updateArmyImgID();
+/*      */           } 
+/*      */         } 
+/*      */         
+/*  720 */         for (b1 = 0; b1 < paramM_DeclareWarData.aggressors.size(); b1++) {
+/*  721 */           if (((Integer)paramM_DeclareWarData.aggressors.get(b1)).intValue() == Game.player.iCivID) {
+/*  722 */             for (byte b2 = 0; b2 < paramM_DeclareWarData.defenders.size(); b2++) {
+/*  723 */               Game.getCiv(((Integer)paramM_DeclareWarData.defenders.get(b2)).intValue()).updateArmyImgID();
 /*      */             }
 /*      */             break;
-/*      */           }
-/*      */         }
-/*      */       }
-/*  715 */     } catch (Exception ex) {
-/*  716 */       CFG.exceptionStack(ex);
-/*      */     }
-/*      */
+/*      */           } 
+/*      */         } 
+/*      */       } 
+/*  729 */     } catch (Exception exception) {
+/*  730 */       CFG.exceptionStack(exception);
+/*      */     } 
+/*      */     
 /*      */     try {
-/*  720 */       if (warData.aggressors.size() > 0) {
-/*  721 */         for (int j = 0; j < warData.aggressors.size(); j++) {
-/*  722 */           if (((Integer)warData.aggressors.get(j)).intValue() == Game.player.iCivID) {
-/*  723 */             Game.player.addMessage((PMessage)new PMessageCallToWar(warData.nAggressor, warKey, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
+/*  734 */       if (paramM_DeclareWarData.aggressors.size() > 0) {
+/*  735 */         for (byte b1 = 0; b1 < paramM_DeclareWarData.aggressors.size(); b1++) {
+/*  736 */           if (((Integer)paramM_DeclareWarData.aggressors.get(b1)).intValue() == Game.player.iCivID) {
+/*  737 */             Game.player.addMessage((PMessage)new PMessageCallToWar(paramM_DeclareWarData.nAggressor, str, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
 /*      */           } else {
-/*      */
-/*  726 */             ((War)WarManager.lWars.get(warKey)).addAggressor(((Integer)warData.aggressors.get(j)).intValue());
-/*      */
-/*  728 */             if (warData.nAggressor == Game.player.iCivID) {
-/*  729 */               Game.getCiv(warData.nDefender).updateArmyImgID();
-/*  730 */               Game.getCiv(((Integer)warData.aggressors.get(j)).intValue()).updateArmyImgID();
+/*      */             
+/*  740 */             ((War)WarManager.lWars.get(str)).addAggressor(((Integer)paramM_DeclareWarData.aggressors.get(b1)).intValue());
+/*      */             
+/*  742 */             if (paramM_DeclareWarData.nAggressor == Game.player.iCivID) {
+/*  743 */               Game.getCiv(paramM_DeclareWarData.nDefender).updateArmyImgID();
+/*  744 */               Game.getCiv(((Integer)paramM_DeclareWarData.aggressors.get(b1)).intValue()).updateArmyImgID();
 /*      */             }
-/*  732 */             else if (warData.nDefender == Game.player.iCivID) {
-/*  733 */               Game.getCiv(warData.nAggressor).updateArmyImgID();
-/*  734 */               Game.getCiv(((Integer)warData.aggressors.get(j)).intValue()).updateArmyImgID();
+/*  746 */             else if (paramM_DeclareWarData.nDefender == Game.player.iCivID) {
+/*  747 */               Game.getCiv(paramM_DeclareWarData.nAggressor).updateArmyImgID();
+/*  748 */               Game.getCiv(((Integer)paramM_DeclareWarData.aggressors.get(b1)).intValue()).updateArmyImgID();
 /*      */             }
-/*  736 */             else if (((Integer)warData.aggressors.get(j)).intValue() == Game.player.iCivID) {
-/*  737 */               Game.getCiv(warData.nAggressor).updateArmyImgID();
-/*  738 */               Game.getCiv(warData.nDefender).updateArmyImgID();
-/*      */
-/*  740 */               if (GameValues.provinceBorderWar.ENABLE_WAR_BORDER) {
-/*  741 */                 Game.addSimpleTask(new Game.SimpleTask("updateProvinceBorder")
+/*  750 */             else if (((Integer)paramM_DeclareWarData.aggressors.get(b1)).intValue() == Game.player.iCivID) {
+/*  751 */               Game.getCiv(paramM_DeclareWarData.nAggressor).updateArmyImgID();
+/*  752 */               Game.getCiv(paramM_DeclareWarData.nDefender).updateArmyImgID();
+/*      */               
+/*  754 */               if (GameValues.provinceBorderWar.ENABLE_WAR_BORDER) {
+/*  755 */                 Game.addSimpleTask(new Game.SimpleTask("updateProvinceBorder")
 /*      */                     {
 /*      */                       public void update() {
-/*  744 */                         ProvinceBorderManager.updateProvinceBorder();
+/*  758 */                         ProvinceBorderManager.updateProvinceBorder();
 /*      */                       }
 /*      */                     });
 /*      */               }
-/*      */
-/*  749 */               Game.addSimpleTask(new Game.SimpleTask("rebuildInGame_Wars")
+/*      */               
+/*  763 */               Game.addSimpleTask(new Game.SimpleTask("rebuildInGame_Wars")
 /*      */                   {
 /*      */                     public void update() {
-/*  752 */                       Game.menuManager.rebuildInGame_Wars();
+/*  766 */                       Game.menuManager.rebuildInGame_Wars();
 /*      */                     }
 /*      */                   });
-/*      */             }
-/*      */           }
-/*      */         }
+/*      */             } 
+/*      */           } 
+/*      */         } 
 /*      */       }
-/*  759 */     } catch (Exception ex) {
-/*  760 */       CFG.exceptionStack(ex);
-/*      */     }
-/*      */
-/*  763 */     declareWar_NeighborsRelationChange(warData.nAggressor, warData.nDefender);
-/*      */
-/*  765 */     if (warData.nAggressor == Game.player.iCivID) {
-/*  766 */       Game.getCiv(warData.nDefender).updateArmyImgID();
-/*      */
-/*  768 */       if (GameValues.provinceBorderWar.ENABLE_WAR_BORDER) {
-/*  769 */         Game.addSimpleTask(new Game.SimpleTask("updateProvinceBorder")
+/*  773 */     } catch (Exception exception) {
+/*  774 */       CFG.exceptionStack(exception);
+/*      */     } 
+/*      */     
+/*  777 */     declareWar_NeighborsRelationChange(paramM_DeclareWarData.nAggressor, paramM_DeclareWarData.nDefender);
+/*      */     
+/*  779 */     if (paramM_DeclareWarData.nAggressor == Game.player.iCivID) {
+/*  780 */       Game.getCiv(paramM_DeclareWarData.nDefender).updateArmyImgID();
+/*      */       
+/*  782 */       if (GameValues.provinceBorderWar.ENABLE_WAR_BORDER) {
+/*  783 */         Game.addSimpleTask(new Game.SimpleTask("updateProvinceBorder")
 /*      */             {
 /*      */               public void update() {
-/*  772 */                 ProvinceBorderManager.updateProvinceBorder();
+/*  786 */                 ProvinceBorderManager.updateProvinceBorder();
 /*      */               }
 /*      */             });
 /*      */       }
-/*      */
-/*  777 */       Game.addSimpleTask(new Game.SimpleTask("rebuildInGame_Wars")
+/*      */       
+/*  791 */       Game.addSimpleTask(new Game.SimpleTask("rebuildInGame_Wars")
 /*      */           {
 /*      */             public void update() {
-/*  780 */               Game.menuManager.rebuildInGame_Wars();
+/*  794 */               Game.menuManager.rebuildInGame_Wars();
 /*      */             }
 /*      */           });
 /*      */     }
-/*  784 */     else if (warData.nDefender == Game.player.iCivID) {
-/*  785 */       Game.getCiv(warData.nAggressor).updateArmyImgID();
-/*      */
-/*  787 */       Game.menuManager.rebuildInGame_Info(Game.lang.get("War"), Game.getCiv(warData.nAggressor).getCivName() + " - " + Game.getCiv(Game.player.iCivID).getCivName());
-/*  788 */       InGame_Info.imgID = Images.infoWar;
-/*      */
-/*  790 */       Game.addSimpleTask(new Game.SimpleTask("loadNextMusicWar")
+/*  798 */     else if (paramM_DeclareWarData.nDefender == Game.player.iCivID) {
+/*  799 */       Game.getCiv(paramM_DeclareWarData.nAggressor).updateArmyImgID();
+/*      */       
+/*  801 */       Game.menuManager.rebuildInGame_Info(Game.lang.get("War"), Game.getCiv(paramM_DeclareWarData.nAggressor).getCivName() + " - " + Game.getCiv(paramM_DeclareWarData.nAggressor).getCivName());
+/*  802 */       InGame_Info.imgID = Images.infoWar;
+/*      */       
+/*  804 */       Game.addSimpleTask(new Game.SimpleTask("loadNextMusicWar")
 /*      */           {
 /*      */             public void update() {
-/*  793 */               Game.soundsManager.loadNextMusicWar();
+/*  807 */               Game.soundsManager.loadNextMusicWar();
 /*      */             }
 /*      */           });
-/*      */
-/*  797 */       Game.player.addMessage((PMessage)new PMessageWar(warData.nAggressor, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
-/*      */
-/*  799 */       if (GameValues.provinceBorderWar.ENABLE_WAR_BORDER) {
-/*  800 */         Game.addSimpleTask(new Game.SimpleTask("updateProvinceBorder")
+/*      */       
+/*  811 */       Game.player.addMessage((PMessage)new PMessageWar(paramM_DeclareWarData.nAggressor, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
+/*      */       
+/*  813 */       if (GameValues.provinceBorderWar.ENABLE_WAR_BORDER) {
+/*  814 */         Game.addSimpleTask(new Game.SimpleTask("updateProvinceBorder")
 /*      */             {
 /*      */               public void update() {
-/*  803 */                 ProvinceBorderManager.updateProvinceBorder();
+/*  817 */                 ProvinceBorderManager.updateProvinceBorder();
 /*      */               }
 /*      */             });
 /*      */       }
-/*      */
-/*  808 */       Game.addSimpleTask(new Game.SimpleTask("rebuildInGame_Wars")
+/*      */       
+/*  822 */       Game.addSimpleTask(new Game.SimpleTask("rebuildInGame_Wars")
 /*      */           {
 /*      */             public void update() {
-/*  811 */               Game.menuManager.rebuildInGame_Wars();
+/*  825 */               Game.menuManager.rebuildInGame_Wars();
 /*      */             }
 /*      */           });
+/*      */     } 
+/*      */     
+/*  830 */     if (Game.getCiv(paramM_DeclareWarData.nAggressor).getCapitalProvinceID() >= 0 && Game.getCiv(paramM_DeclareWarData.nDefender).getCapitalProvinceID() >= 0 && (GameValues.value.DRAW_DIPLOMACY_LINES_WAR_DECLARED || Game.player.iCivID == paramM_DeclareWarData.nAggressor || Game.player.iCivID == paramM_DeclareWarData.nDefender)) {
+/*  831 */       ProvinceDraw.addDiplomacyLines(Game.getCiv(paramM_DeclareWarData.nAggressor).getCapitalProvinceID(), Game.getCiv(paramM_DeclareWarData.nDefender).getCapitalProvinceID(), COLOR_WAR);
 /*      */     }
-/*      */
-/*  816 */     if (Game.getCiv(warData.nAggressor).getCapitalProvinceID() >= 0 && Game.getCiv(warData.nDefender).getCapitalProvinceID() >= 0 && (GameValues.value.DRAW_DIPLOMACY_LINES_WAR_DECLARED || Game.player.iCivID == warData.nAggressor || Game.player.iCivID == warData.nDefender)) {
-/*  817 */       ProvinceDraw.addDiplomacyLines(Game.getCiv(warData.nAggressor).getCapitalProvinceID(), Game.getCiv(warData.nDefender).getCapitalProvinceID(), COLOR_WAR);
-/*      */     }
-/*      */     int i;
-/*  820 */     for (i = 0; i < warData.defenders.size(); i++) {
-/*  821 */       if (((Integer)warData.defenders.get(i)).intValue() == Game.player.iCivID) {
-/*  822 */         for (int a = warData.aggressors.size() - 1; a >= 0; a--) {
-/*  823 */           Game.getCiv(((Integer)warData.aggressors.get(a)).intValue()).updateArmyImgID();
+/*      */     byte b;
+/*  834 */     for (b = 0; b < paramM_DeclareWarData.defenders.size(); b++) {
+/*  835 */       if (((Integer)paramM_DeclareWarData.defenders.get(b)).intValue() == Game.player.iCivID) {
+/*  836 */         for (int i = paramM_DeclareWarData.aggressors.size() - 1; i >= 0; i--) {
+/*  837 */           Game.getCiv(((Integer)paramM_DeclareWarData.aggressors.get(i)).intValue()).updateArmyImgID();
 /*      */         }
 /*      */       }
-/*      */     }
-/*      */
-/*  828 */     for (i = 0; i < warData.aggressors.size(); i++) {
-/*  829 */       if (((Integer)warData.aggressors.get(i)).intValue() == Game.player.iCivID) {
-/*  830 */         for (int a = warData.defenders.size() - 1; a >= 0; a--) {
-/*  831 */           Game.getCiv(((Integer)warData.defenders.get(a)).intValue()).updateArmyImgID();
+/*      */     } 
+/*      */     
+/*  842 */     for (b = 0; b < paramM_DeclareWarData.aggressors.size(); b++) {
+/*  843 */       if (((Integer)paramM_DeclareWarData.aggressors.get(b)).intValue() == Game.player.iCivID) {
+/*  844 */         for (int i = paramM_DeclareWarData.defenders.size() - 1; i >= 0; i--) {
+/*  845 */           Game.getCiv(((Integer)paramM_DeclareWarData.defenders.get(i)).intValue()).updateArmyImgID();
 /*      */         }
 /*      */       }
-/*      */     }
-/*      */
-/*      */
+/*      */     } 
+/*      */ 
+/*      */     
 /*      */     try {
-/*  838 */       if (warData.nAggressor == Game.player.iCivID || warData.nDefender == Game.player.iCivID) {
-/*  839 */         if (GameValues.provinceBorderWar.ENABLE_WAR_BORDER) {
-/*  840 */           Game.addSimpleTask(new Game.SimpleTask("updateProvinceBorder")
+/*  852 */       if (paramM_DeclareWarData.nAggressor == Game.player.iCivID || paramM_DeclareWarData.nDefender == Game.player.iCivID) {
+/*  853 */         if (GameValues.provinceBorderWar.ENABLE_WAR_BORDER) {
+/*  854 */           Game.addSimpleTask(new Game.SimpleTask("updateProvinceBorder")
 /*      */               {
 /*      */                 public void update() {
-/*  843 */                   ProvinceBorderManager.updateProvinceBorder();
+/*  857 */                   ProvinceBorderManager.updateProvinceBorder();
 /*      */                 }
 /*      */               });
 /*      */         }
-/*      */
-/*  848 */         Game.menuManager.rebuildInGame_Wars();
-/*      */
-/*  850 */         InGame_Info.iCivID = warData.nAggressor;
-/*  851 */         InGame_Info.iCivID2 = warData.nDefender;
-/*      */
-/*  853 */         Game.menuManager.rebuildInGame_Info(Game.lang.get("War"), Game.getCiv(warData.nAggressor).getCivName() + " - " + Game.getCiv(warData.nDefender).getCivName());
-/*  854 */         InGame_Info.imgID = Images.infoWar;
-/*      */
-/*  856 */         Game.soundsManager.loadNextMusicWar();
-/*      */
-/*  858 */         Game.menuManager.WAR_TIME = CFG.currentTimeMillis;
-/*      */       }
-/*  860 */     } catch (Exception ex) {
-/*  861 */       CFG.exceptionStack(ex);
-/*      */     }
+/*      */         
+/*  862 */         Game.menuManager.rebuildInGame_Wars();
+/*      */         
+/*  864 */         InGame_Info.iCivID = paramM_DeclareWarData.nAggressor;
+/*  865 */         InGame_Info.iCivID2 = paramM_DeclareWarData.nDefender;
+/*      */         
+/*  867 */         Game.menuManager.rebuildInGame_Info(Game.lang.get("War"), Game.getCiv(paramM_DeclareWarData.nAggressor).getCivName() + " - " + Game.getCiv(paramM_DeclareWarData.nAggressor).getCivName());
+/*  868 */         InGame_Info.imgID = Images.infoWar;
+/*      */         
+/*  870 */         Game.soundsManager.loadNextMusicWar();
+/*      */         
+/*  872 */         Game.menuManager.WAR_TIME = CFG.currentTimeMillis;
+/*      */       } 
+/*  874 */     } catch (Exception exception) {
+/*  875 */       CFG.exceptionStack(exception);
+/*      */     } 
 /*      */   }
-/*      */
-/*      */   public static final void declareWar_NeighborsRelationChange(int civID, int civWarDeclaredOn) {
+/*      */   
+/*      */   public static final void declareWar_NeighborsRelationChange(int paramInt1, int paramInt2) {
 /*      */     try {
-/*  867 */       Civilization civ = Game.getCiv(civID);
-/*      */
-/*  869 */       int capitalProvinceID = -1;
-/*      */
-/*  871 */       if (civ.getCapitalProvinceID() >= 0) {
-/*  872 */         capitalProvinceID = civ.getCapitalProvinceID();
-/*  873 */       } else if (civ.getNumOfProvinces() > 0) {
-/*  874 */         capitalProvinceID = civ.getProvinceID(0);
-/*      */       }
-/*      */
-/*  877 */       if (capitalProvinceID < 0) {
+/*  881 */       Civilization civilization = Game.getCiv(paramInt1);
+/*      */       
+/*  883 */       int i = -1;
+/*      */       
+/*  885 */       if (civilization.getCapitalProvinceID() >= 0) {
+/*  886 */         i = civilization.getCapitalProvinceID();
+/*  887 */       } else if (civilization.getNumOfProvinces() > 0) {
+/*  888 */         i = civilization.getProvinceID(0);
+/*      */       } 
+/*      */       
+/*  891 */       if (i < 0) {
 /*      */         return;
 /*      */       }
-/*      */
-/*  881 */       List<Integer> civsList = new ArrayList<>();
-/*      */
-/*  883 */       for (int i = 0; i < civ.civNeighbors.civsSize; i++) {
-/*  884 */         if (!civsList.contains(Integer.valueOf(((CivilizationsNeighbors.CivNeighbor)civ.civNeighbors.civs.get(i)).civID)) && ((CivilizationsNeighbors.CivNeighbor)civ.civNeighbors.civs.get(i)).civID != civID && ((CivilizationsNeighbors.CivNeighbor)civ.civNeighbors.civs.get(i)).civID != civWarDeclaredOn) {
-/*  885 */           civsList.add(Integer.valueOf(((CivilizationsNeighbors.CivNeighbor)civ.civNeighbors.civs.get(i)).civID));
+/*      */       
+/*  895 */       ArrayList<Integer> arrayList = new ArrayList();
+/*      */       
+/*  897 */       for (byte b1 = 0; b1 < civilization.civNeighbors.civsSize; b1++) {
+/*  898 */         if (!arrayList.contains(Integer.valueOf(((CivilizationsNeighbors.CivNeighbor)civilization.civNeighbors.civs.get(b1)).civID)) && ((CivilizationsNeighbors.CivNeighbor)civilization.civNeighbors.civs.get(b1)).civID != paramInt1 && ((CivilizationsNeighbors.CivNeighbor)civilization.civNeighbors.civs.get(b1)).civID != paramInt2) {
+/*  899 */           arrayList.add(Integer.valueOf(((CivilizationsNeighbors.CivNeighbor)civilization.civNeighbors.civs.get(b1)).civID));
 /*      */         }
-/*      */
-/*  888 */         for (int k = 0; k < (Game.getCiv(((CivilizationsNeighbors.CivNeighbor)civ.civNeighbors.civs.get(i)).civID)).civNeighbors.civsSize; k++) {
-/*  889 */           if (!civsList.contains(Integer.valueOf(((CivilizationsNeighbors.CivNeighbor)(Game.getCiv(((CivilizationsNeighbors.CivNeighbor)civ.civNeighbors.civs.get(i)).civID)).civNeighbors.civs.get(k)).civID)) && ((CivilizationsNeighbors.CivNeighbor)(Game.getCiv(((CivilizationsNeighbors.CivNeighbor)civ.civNeighbors.civs.get(i)).civID)).civNeighbors.civs.get(k)).civID != civID && ((CivilizationsNeighbors.CivNeighbor)(Game.getCiv(((CivilizationsNeighbors.CivNeighbor)civ.civNeighbors.civs.get(i)).civID)).civNeighbors.civs.get(k)).civID != civWarDeclaredOn) {
-/*  890 */             civsList.add(Integer.valueOf(((CivilizationsNeighbors.CivNeighbor)(Game.getCiv(((CivilizationsNeighbors.CivNeighbor)civ.civNeighbors.civs.get(i)).civID)).civNeighbors.civs.get(k)).civID));
+/*      */         
+/*  902 */         for (byte b = 0; b < (Game.getCiv(((CivilizationsNeighbors.CivNeighbor)civilization.civNeighbors.civs.get(b1)).civID)).civNeighbors.civsSize; b++) {
+/*  903 */           if (!arrayList.contains(Integer.valueOf(((CivilizationsNeighbors.CivNeighbor)(Game.getCiv(((CivilizationsNeighbors.CivNeighbor)civilization.civNeighbors.civs.get(b1)).civID)).civNeighbors.civs.get(b)).civID)) && ((CivilizationsNeighbors.CivNeighbor)(Game.getCiv(((CivilizationsNeighbors.CivNeighbor)civilization.civNeighbors.civs.get(b1)).civID)).civNeighbors.civs.get(b)).civID != paramInt1 && ((CivilizationsNeighbors.CivNeighbor)(Game.getCiv(((CivilizationsNeighbors.CivNeighbor)civilization.civNeighbors.civs.get(b1)).civID)).civNeighbors.civs.get(b)).civID != paramInt2) {
+/*  904 */             arrayList.add(Integer.valueOf(((CivilizationsNeighbors.CivNeighbor)(Game.getCiv(((CivilizationsNeighbors.CivNeighbor)civilization.civNeighbors.civs.get(b1)).civID)).civNeighbors.civs.get(b)).civID));
 /*      */           }
-/*      */         }
-/*      */       }
-/*      */
-/*  895 */       float distance = 0.0F;
-/*  896 */       for (int j = 0, iSize = civsList.size(); j < iSize; j++) {
-/*  897 */         distance = GameValues.aggressiveExpansion.DECLARE_WAR_RELATION_CHANGE_WITH_NEIGHBORS * (1.0F - Game.getDistance_PercOfMax(capitalProvinceID, Game.getCiv(((Integer)civsList.get(j)).intValue()).getCapitalProvinceID()));
-/*      */
-/*  899 */         (Game.getCiv(civID)).diplomacy.updateRelation(civID, ((Integer)civsList.get(j)).intValue(), distance);
-/*  900 */         (Game.getCiv(((Integer)civsList.get(j)).intValue())).diplomacy.updateRelation(((Integer)civsList.get(j)).intValue(), civID, distance);
-/*      */       }
-/*  902 */     } catch (Exception ex) {
-/*  903 */       CFG.exceptionStack(ex);
-/*      */     }
+/*      */         } 
+/*      */       } 
+/*      */       
+/*  909 */       float f = 0.0F; byte b2; int j;
+/*  910 */       for (b2 = 0, j = arrayList.size(); b2 < j; b2++) {
+/*  911 */         f = GameValues.aggressiveExpansion.DECLARE_WAR_RELATION_CHANGE_WITH_NEIGHBORS * (1.0F - Game.getDistance_PercOfMax(i, Game.getCiv(((Integer)arrayList.get(b2)).intValue()).getCapitalProvinceID()));
+/*      */         
+/*  913 */         (Game.getCiv(paramInt1)).diplomacy.updateRelation(paramInt1, ((Integer)arrayList.get(b2)).intValue(), f);
+/*  914 */         (Game.getCiv(((Integer)arrayList.get(b2)).intValue())).diplomacy.updateRelation(((Integer)arrayList.get(b2)).intValue(), paramInt1, f);
+/*      */       } 
+/*  916 */     } catch (Exception exception) {
+/*  917 */       CFG.exceptionStack(exception);
+/*      */     } 
 /*      */   }
-/*      */
-/*      */   public static final void declareWar_UpdateRelation(int iCivA, int iCivB) {
-/*  908 */     if (iCivA == iCivB) {
+/*      */   
+/*      */   public static final void declareWar_UpdateRelation(int paramInt1, int paramInt2) {
+/*  922 */     if (paramInt1 == paramInt2) {
 /*      */       return;
 /*      */     }
-/*      */
+/*      */     
 /*      */     try {
-/*  913 */       (Game.getCiv(iCivA)).diplomacy.removeImproveRelations(iCivB);
-/*  914 */       (Game.getCiv(iCivB)).diplomacy.removeImproveRelations(iCivA);
-/*  915 */     } catch (Exception exception) {}
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*  949 */     (Game.getCiv(iCivA)).diplomacy.setRelation_War(iCivB, getRelationAtWar());
-/*  950 */     (Game.getCiv(iCivB)).diplomacy.setRelation_War(iCivA, getRelationAtWar());
-/*      */
-/*  952 */     if (Game.getCiv(iCivA).getPuppetOfCivID() == iCivB) {
-/*  953 */       Game.getCiv(iCivA).setPuppetOfCivID(iCivA);
+/*  927 */       (Game.getCiv(paramInt1)).diplomacy.removeImproveRelations(paramInt2);
+/*  928 */       (Game.getCiv(paramInt2)).diplomacy.removeImproveRelations(paramInt1);
+/*  929 */     } catch (Exception exception) {}
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */     
+/*  963 */     (Game.getCiv(paramInt1)).diplomacy.setRelation_War(paramInt2, getRelationAtWar());
+/*  964 */     (Game.getCiv(paramInt2)).diplomacy.setRelation_War(paramInt1, getRelationAtWar());
+/*      */     
+/*  966 */     if (Game.getCiv(paramInt1).getPuppetOfCivID() == paramInt2) {
+/*  967 */       Game.getCiv(paramInt1).setPuppetOfCivID(paramInt1);
 /*      */     }
-/*      */
-/*  956 */     if (Game.getCiv(iCivB).getPuppetOfCivID() == iCivA) {
-/*  957 */       Game.getCiv(iCivB).setPuppetOfCivID(iCivB);
+/*      */     
+/*  970 */     if (Game.getCiv(paramInt2).getPuppetOfCivID() == paramInt1) {
+/*  971 */       Game.getCiv(paramInt2).setPuppetOfCivID(paramInt2);
 /*      */     }
-/*      */
-/*  960 */     if ((Game.getCiv(iCivA)).diplomacy.haveAlliance(iCivB)) {
-/*  961 */       (Game.getCiv(iCivA)).diplomacy.removeAlliance(iCivB);
-/*  962 */       (Game.getCiv(iCivB)).diplomacy.removeAlliance(iCivA);
-/*      */     }
-/*      */
-/*  965 */     if ((Game.getCiv(iCivB)).diplomacy.haveAlliance(iCivA)) {
-/*  966 */       (Game.getCiv(iCivB)).diplomacy.removeAlliance(iCivA);
-/*  967 */       (Game.getCiv(iCivA)).diplomacy.removeAlliance(iCivB);
-/*      */     }
+/*      */     
+/*  974 */     if ((Game.getCiv(paramInt1)).diplomacy.haveAlliance(paramInt2)) {
+/*  975 */       (Game.getCiv(paramInt1)).diplomacy.removeAlliance(paramInt2);
+/*  976 */       (Game.getCiv(paramInt2)).diplomacy.removeAlliance(paramInt1);
+/*      */     } 
+/*      */     
+/*  979 */     if ((Game.getCiv(paramInt2)).diplomacy.haveAlliance(paramInt1)) {
+/*  980 */       (Game.getCiv(paramInt2)).diplomacy.removeAlliance(paramInt1);
+/*  981 */       (Game.getCiv(paramInt1)).diplomacy.removeAlliance(paramInt2);
+/*      */     } 
 /*      */   }
-/*      */
-/*      */   public static final void declareWar_UpdateRelation_Peace(int iCivA, int iCivB, String warKey) {
-/*  972 */     (Game.getCiv(iCivA)).diplomacy.removeImproveRelations(iCivB);
-/*  973 */     (Game.getCiv(iCivB)).diplomacy.removeImproveRelations(iCivA);
-/*      */
-/*  975 */     int tRandom = 0;
-/*      */
-/*  977 */     if (GameValues.peace.PEACE_RELATION_RANDOM * 100 != 0) {
+/*      */   
+/*      */   public static final void declareWar_UpdateRelation_Peace(int paramInt1, int paramInt2, String paramString) {
+/*  986 */     (Game.getCiv(paramInt1)).diplomacy.removeImproveRelations(paramInt2);
+/*  987 */     (Game.getCiv(paramInt2)).diplomacy.removeImproveRelations(paramInt1);
+/*      */     
+/*  989 */     int i = 0;
+/*      */     
+/*  991 */     if (GameValues.peace.PEACE_RELATION_RANDOM * 100 != 0) {
 /*      */       try {
-/*  979 */         tRandom = (int)(-GameValues.peace.PEACE_RELATION_RANDOM + Game.oR.nextInt(Math.abs(GameValues.peace.PEACE_RELATION_RANDOM * 2 * 100)) / 100.0F);
-/*  980 */       } catch (Exception ex) {
-/*  981 */         CFG.exceptionStack(ex);
-/*      */       }
+/*  993 */         i = (int)(-GameValues.peace.PEACE_RELATION_RANDOM + Game.oR.nextInt(Math.abs(GameValues.peace.PEACE_RELATION_RANDOM * 2 * 100)) / 100.0F);
+/*  994 */       } catch (Exception exception) {
+/*  995 */         CFG.exceptionStack(exception);
+/*      */       } 
 /*      */     }
-/*      */
-/*  985 */     (Game.getCiv(iCivA)).diplomacy.setRelation_Peace(iCivB, GameValues.peace.PEACE_RELATION + tRandom, warKey);
-/*  986 */     (Game.getCiv(iCivB)).diplomacy.setRelation_Peace(iCivA, GameValues.peace.PEACE_RELATION + tRandom, warKey);
+/*      */     
+/*  999 */     (Game.getCiv(paramInt1)).diplomacy.setRelation_Peace(paramInt2, GameValues.peace.PEACE_RELATION + i, paramString);
+/* 1000 */     (Game.getCiv(paramInt2)).diplomacy.setRelation_Peace(paramInt1, GameValues.peace.PEACE_RELATION + i, paramString);
 /*      */   }
-/*      */
-/*      */
-/*      */
-/*      */   public static final List<Integer> civAllies(int iCivA) {
-/*  992 */     List<Integer> out = new ArrayList<>();
-/*      */
-/*  994 */     if ((Game.getCiv(iCivA)).diplomacy.alliance.size() > 0) {
-/*  995 */       for (Map.Entry<Integer, Diplomacy.DiplomacyData> entry : (Game.getCiv(iCivA)).diplomacy.alliance.entrySet()) {
-/*  996 */         if (((Diplomacy.DiplomacyData)entry.getValue()).iCivID != iCivA && !out.contains(Integer.valueOf(((Diplomacy.DiplomacyData)entry.getValue()).iCivID))) {
-/*  997 */           out.add(Integer.valueOf(((Diplomacy.DiplomacyData)entry.getValue()).iCivID));
+/*      */ 
+/*      */ 
+/*      */   
+/*      */   public static final List<Integer> civAllies(int paramInt) {
+/* 1006 */     ArrayList<Integer> arrayList = new ArrayList();
+/*      */     
+/* 1008 */     if ((Game.getCiv(paramInt)).diplomacy.alliance.size() > 0) {
+/* 1009 */       for (Map.Entry<Integer, Diplomacy.DiplomacyData> entry : (Game.getCiv(paramInt)).diplomacy.alliance.entrySet()) {
+/* 1010 */         if (((Diplomacy.DiplomacyData)entry.getValue()).iCivID != paramInt && !arrayList.contains(Integer.valueOf(((Diplomacy.DiplomacyData)entry.getValue()).iCivID))) {
+/* 1011 */           arrayList.add(Integer.valueOf(((Diplomacy.DiplomacyData)entry.getValue()).iCivID));
 /*      */         }
-/*      */       }
+/*      */       } 
 /*      */     }
-/*      */
-/* 1002 */     if (Game.ENABLE_CALL_VASSALS) {
-/* 1003 */       for (int j = 0; j < (Game.getCiv(iCivA)).diplomacy.iVassalsSize; j++) {
-/* 1004 */         if (((Vassal)(Game.getCiv(iCivA)).diplomacy.lVassals.get(j)).c != iCivA && !out.contains(Integer.valueOf(((Vassal)(Game.getCiv(iCivA)).diplomacy.lVassals.get(j)).c))) {
-/* 1005 */           out.add(Integer.valueOf(((Vassal)(Game.getCiv(iCivA)).diplomacy.lVassals.get(j)).c));
+/*      */     
+/* 1016 */     if (Game.ENABLE_CALL_VASSALS) {
+/* 1017 */       for (byte b = 0; b < (Game.getCiv(paramInt)).diplomacy.iVassalsSize; b++) {
+/* 1018 */         if (((Vassal)(Game.getCiv(paramInt)).diplomacy.lVassals.get(b)).c != paramInt && !arrayList.contains(Integer.valueOf(((Vassal)(Game.getCiv(paramInt)).diplomacy.lVassals.get(b)).c))) {
+/* 1019 */           arrayList.add(Integer.valueOf(((Vassal)(Game.getCiv(paramInt)).diplomacy.lVassals.get(b)).c));
 /*      */         }
-/*      */       }
+/*      */       } 
 /*      */     }
-/*      */
-/* 1010 */     for (int i = out.size() - 1; i >= 0; i--) {
-/* 1011 */       if (((Integer)out.get(i)).intValue() < 1 || Game.getCiv(((Integer)out.get(i)).intValue()).getNumOfProvinces() <= 0) {
-/* 1012 */         out.remove(i);
+/*      */     
+/* 1024 */     for (int i = arrayList.size() - 1; i >= 0; i--) {
+/* 1025 */       if (((Integer)arrayList.get(i)).intValue() < 1 || Game.getCiv(((Integer)arrayList.get(i)).intValue()).getNumOfProvinces() <= 0) {
+/* 1026 */         arrayList.remove(i);
 /*      */       }
-/* 1014 */       else if (((Integer)out.get(i)).intValue() == iCivA) {
-/* 1015 */         out.remove(i);
-/*      */       }
-/*      */     }
-/*      */
-/* 1019 */     return out;
+/* 1028 */       else if (((Integer)arrayList.get(i)).intValue() == paramInt) {
+/* 1029 */         arrayList.remove(i);
+/*      */       } 
+/*      */     } 
+/*      */     
+/* 1033 */     return arrayList;
 /*      */   }
-/*      */
-/*      */   public static final boolean isAlly(int iCivA, int isAlly) {
-/* 1023 */     if (iCivA == isAlly) {
-/* 1024 */       return true;
+/*      */   
+/*      */   public static final boolean isAlly(int paramInt1, int paramInt2) {
+/* 1037 */     if (paramInt1 == paramInt2) {
+/* 1038 */       return true;
 /*      */     }
-/*      */
-/* 1027 */     if ((Game.getCiv(iCivA)).diplomacy.alliance.size() > 0) {
-/* 1028 */       for (Map.Entry<Integer, Diplomacy.DiplomacyData> entry : (Game.getCiv(iCivA)).diplomacy.alliance.entrySet()) {
-/* 1029 */         if (((Diplomacy.DiplomacyData)entry.getValue()).iCivID == isAlly) {
-/* 1030 */           return true;
+/*      */     
+/* 1041 */     if ((Game.getCiv(paramInt1)).diplomacy.alliance.size() > 0) {
+/* 1042 */       for (Map.Entry<Integer, Diplomacy.DiplomacyData> entry : (Game.getCiv(paramInt1)).diplomacy.alliance.entrySet()) {
+/* 1043 */         if (((Diplomacy.DiplomacyData)entry.getValue()).iCivID == paramInt2) {
+/* 1044 */           return true;
 /*      */         }
+/*      */       } 
+/*      */     }
+/*      */     
+/* 1049 */     for (byte b = 0; b < (Game.getCiv(paramInt1)).diplomacy.iVassalsSize; b++) {
+/* 1050 */       if (((Vassal)(Game.getCiv(paramInt1)).diplomacy.lVassals.get(b)).c == paramInt2) {
+/* 1051 */         return true;
 /*      */       }
+/*      */     } 
+/*      */     
+/* 1055 */     if (Game.getCiv(paramInt1).getPuppetOfCivID() == paramInt2) {
+/* 1056 */       return true;
 /*      */     }
-/*      */
-/* 1035 */     for (int i = 0; i < (Game.getCiv(iCivA)).diplomacy.iVassalsSize; i++) {
-/* 1036 */       if (((Vassal)(Game.getCiv(iCivA)).diplomacy.lVassals.get(i)).c == isAlly) {
-/* 1037 */         return true;
-/*      */       }
-/*      */     }
-/*      */
-/* 1041 */     if (Game.getCiv(iCivA).getPuppetOfCivID() == isAlly) {
-/* 1042 */       return true;
-/*      */     }
-/*      */
-/* 1045 */     return false;
+/*      */     
+/* 1059 */     return false;
 /*      */   }
-/*      */
-/*      */   public static final boolean isAlly_AllianceCheck(int iCivA, int isAlly) {
-/* 1049 */     if ((Game.getCiv(iCivA)).diplomacy.alliance.size() > 0) {
-/* 1050 */       for (Map.Entry<Integer, Diplomacy.DiplomacyData> entry : (Game.getCiv(iCivA)).diplomacy.alliance.entrySet()) {
-/* 1051 */         if (((Diplomacy.DiplomacyData)entry.getValue()).iCivID == isAlly) {
-/* 1052 */           return true;
+/*      */   
+/*      */   public static final boolean isAlly_AllianceCheck(int paramInt1, int paramInt2) {
+/* 1063 */     if ((Game.getCiv(paramInt1)).diplomacy.alliance.size() > 0) {
+/* 1064 */       for (Map.Entry<Integer, Diplomacy.DiplomacyData> entry : (Game.getCiv(paramInt1)).diplomacy.alliance.entrySet()) {
+/* 1065 */         if (((Diplomacy.DiplomacyData)entry.getValue()).iCivID == paramInt2) {
+/* 1066 */           return true;
 /*      */         }
-/*      */       }
+/*      */       } 
 /*      */     }
-/*      */
-/* 1057 */     return false;
+/*      */     
+/* 1071 */     return false;
 /*      */   }
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */   public static final List<Integer> declareWar_AlliesAttacker(int civAllies, int civEnemy) {
-/* 1068 */     List<Integer> out = new ArrayList<>();
-/*      */
-/* 1070 */     if ((Game.getCiv(civAllies)).diplomacy.alliance.size() > 0) {
-/* 1071 */       for (Map.Entry<Integer, Diplomacy.DiplomacyData> entry : (Game.getCiv(civAllies)).diplomacy.alliance.entrySet()) {
-/* 1072 */         if (((Diplomacy.DiplomacyData)entry.getValue()).iCivID != civAllies && ((Diplomacy.DiplomacyData)entry.getValue()).iCivID != civEnemy && !out.contains(Integer.valueOf(((Diplomacy.DiplomacyData)entry.getValue()).iCivID))) {
-/* 1073 */           out.add(Integer.valueOf(((Diplomacy.DiplomacyData)entry.getValue()).iCivID));
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */   
+/*      */   public static final List<Integer> declareWar_AlliesAttacker(int paramInt1, int paramInt2) {
+/* 1082 */     ArrayList<Integer> arrayList = new ArrayList();
+/*      */     
+/* 1084 */     if ((Game.getCiv(paramInt1)).diplomacy.alliance.size() > 0) {
+/* 1085 */       for (Map.Entry<Integer, Diplomacy.DiplomacyData> entry : (Game.getCiv(paramInt1)).diplomacy.alliance.entrySet()) {
+/* 1086 */         if (((Diplomacy.DiplomacyData)entry.getValue()).iCivID != paramInt1 && ((Diplomacy.DiplomacyData)entry.getValue()).iCivID != paramInt2 && !arrayList.contains(Integer.valueOf(((Diplomacy.DiplomacyData)entry.getValue()).iCivID))) {
+/* 1087 */           arrayList.add(Integer.valueOf(((Diplomacy.DiplomacyData)entry.getValue()).iCivID));
 /*      */         }
-/*      */       }
+/*      */       } 
 /*      */     }
-/*      */
-/* 1078 */     if (Game.ENABLE_CALL_VASSALS) {
-/* 1079 */       for (int j = 0; j < (Game.getCiv(civAllies)).diplomacy.iVassalsSize; j++) {
-/* 1080 */         if (((Vassal)(Game.getCiv(civAllies)).diplomacy.lVassals.get(j)).c != civAllies && ((Vassal)(Game.getCiv(civAllies)).diplomacy.lVassals.get(j)).c != civEnemy && !out.contains(Integer.valueOf(((Vassal)(Game.getCiv(civAllies)).diplomacy.lVassals.get(j)).c))) {
-/* 1081 */           out.add(Integer.valueOf(((Vassal)(Game.getCiv(civAllies)).diplomacy.lVassals.get(j)).c));
+/*      */     
+/* 1092 */     if (Game.ENABLE_CALL_VASSALS) {
+/* 1093 */       for (byte b = 0; b < (Game.getCiv(paramInt1)).diplomacy.iVassalsSize; b++) {
+/* 1094 */         if (((Vassal)(Game.getCiv(paramInt1)).diplomacy.lVassals.get(b)).c != paramInt1 && ((Vassal)(Game.getCiv(paramInt1)).diplomacy.lVassals.get(b)).c != paramInt2 && !arrayList.contains(Integer.valueOf(((Vassal)(Game.getCiv(paramInt1)).diplomacy.lVassals.get(b)).c))) {
+/* 1095 */           arrayList.add(Integer.valueOf(((Vassal)(Game.getCiv(paramInt1)).diplomacy.lVassals.get(b)).c));
 /*      */         }
-/*      */       }
+/*      */       } 
 /*      */     }
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/* 1093 */     for (int i = out.size() - 1; i >= 0; i--) {
-/* 1094 */       if (((Integer)out.get(i)).intValue() < 1 || Game.getCiv(((Integer)out.get(i)).intValue()).getNumOfProvinces() <= 0) {
-/* 1095 */         out.remove(i);
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */     
+/* 1107 */     for (int i = arrayList.size() - 1; i >= 0; i--) {
+/* 1108 */       if (((Integer)arrayList.get(i)).intValue() < 1 || Game.getCiv(((Integer)arrayList.get(i)).intValue()).getNumOfProvinces() <= 0) {
+/* 1109 */         arrayList.remove(i);
 /*      */       }
-/* 1097 */       else if (((Integer)out.get(i)).intValue() == civAllies || ((Integer)out.get(i)).intValue() == civEnemy) {
-/* 1098 */         out.remove(i);
-/*      */       }
-/*      */     }
-/*      */
-/* 1102 */     return out;
+/* 1111 */       else if (((Integer)arrayList.get(i)).intValue() == paramInt1 || ((Integer)arrayList.get(i)).intValue() == paramInt2) {
+/* 1112 */         arrayList.remove(i);
+/*      */       } 
+/*      */     } 
+/*      */     
+/* 1116 */     return arrayList;
 /*      */   }
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */   public static final List<Integer> declareWar_AlliesDefender(int findCivAllies, int enemyCiv) {
-/* 1111 */     List<Integer> out = new ArrayList<>();
-/*      */
-/* 1113 */     Civilization civAllies = Game.getCiv(findCivAllies);
-/*      */
-/* 1115 */     if (civAllies.inAllianceSize > 0) {
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */   
+/*      */   public static final List<Integer> declareWar_AlliesDefender(int paramInt1, int paramInt2) {
+/* 1125 */     ArrayList<Integer> arrayList = new ArrayList();
+/*      */     
+/* 1127 */     Civilization civilization = Game.getCiv(paramInt1);
+/*      */     
+/* 1129 */     if (civilization.inAllianceSize > 0) {
 /*      */       try {
-/* 1117 */         for (int j = 0; j < civAllies.inAllianceSize; j++) {
-/* 1118 */           if (!((Alliance)Game.alliancesSpecial.get(((Integer)civAllies.inAlliance.get(j)).intValue())).isInAlliance(enemyCiv))
+/* 1131 */         for (byte b = 0; b < civilization.inAllianceSize; b++) {
+/* 1132 */           if (!((Alliance)Game.alliancesSpecial.get(((Integer)civilization.inAlliance.get(b)).intValue())).isInAlliance(paramInt2))
 /*      */           {
-/*      */
-/*      */
-/*      */
-/* 1123 */             if (((Alliance)Game.alliancesSpecial.get(((Integer)civAllies.inAlliance.get(j)).intValue())).typeOfAlliance == 0) {
-/* 1124 */               if (GameValues.hre.HRE_EMPEROR_WAR_DEFEND_HRE &&
-/* 1125 */                 ((Alliance)Game.alliancesSpecial.get(((Integer)civAllies.inAlliance.get(j)).intValue())).iLeaderCivID > 0 && Game.getCiv(((Alliance)Game.alliancesSpecial.get(((Integer)civAllies.inAlliance.get(j)).intValue())).iLeaderCivID).getNumOfProvinces() > 0 &&
-/* 1126 */                 !out.contains(Integer.valueOf(((Alliance)Game.alliancesSpecial.get(((Integer)civAllies.inAlliance.get(j)).intValue())).iLeaderCivID))) {
-/* 1127 */                 out.add(Integer.valueOf(((Alliance)Game.alliancesSpecial.get(((Integer)civAllies.inAlliance.get(j)).intValue())).iLeaderCivID));
+/*      */ 
+/*      */ 
+/*      */             
+/* 1137 */             if (((Alliance)Game.alliancesSpecial.get(((Integer)civilization.inAlliance.get(b)).intValue())).typeOfAlliance == 0) {
+/* 1138 */               if (GameValues.hre.HRE_EMPEROR_WAR_DEFEND_HRE && ((Alliance)Game.alliancesSpecial
+/* 1139 */                 .get(((Integer)civilization.inAlliance.get(b)).intValue())).iLeaderCivID > 0 && Game.getCiv(((Alliance)Game.alliancesSpecial.get(((Integer)civilization.inAlliance.get(b)).intValue())).iLeaderCivID).getNumOfProvinces() > 0 && 
+/* 1140 */                 !arrayList.contains(Integer.valueOf(((Alliance)Game.alliancesSpecial.get(((Integer)civilization.inAlliance.get(b)).intValue())).iLeaderCivID))) {
+/* 1141 */                 arrayList.add(Integer.valueOf(((Alliance)Game.alliancesSpecial.get(((Integer)civilization.inAlliance.get(b)).intValue())).iLeaderCivID));
 /*      */               }
-/*      */
-/*      */
-/*      */
-/* 1132 */               if (GameValues.hre.HRE_ELECTORS_WAR_DEFEND_HRE) {
-/* 1133 */                 for (int a = 0; a < ((Alliance)Game.alliancesSpecial.get(((Integer)civAllies.inAlliance.get(j)).intValue())).firstTier.size(); a++) {
-/* 1134 */                   if (!out.contains(((Alliance)Game.alliancesSpecial.get(((Integer)civAllies.inAlliance.get(j)).intValue())).firstTier.get(a)) && (
-/* 1135 */                     (Integer)((Alliance)Game.alliancesSpecial.get(((Integer)civAllies.inAlliance.get(j)).intValue())).firstTier.get(a)).intValue() != findCivAllies) {
-/* 1136 */                     out.add(((Alliance)Game.alliancesSpecial.get(((Integer)civAllies.inAlliance.get(j)).intValue())).firstTier.get(a));
+/*      */ 
+/*      */ 
+/*      */               
+/* 1146 */               if (GameValues.hre.HRE_ELECTORS_WAR_DEFEND_HRE) {
+/* 1147 */                 for (byte b1 = 0; b1 < ((Alliance)Game.alliancesSpecial.get(((Integer)civilization.inAlliance.get(b)).intValue())).firstTier.size(); b1++) {
+/* 1148 */                   if (!arrayList.contains(((Alliance)Game.alliancesSpecial.get(((Integer)civilization.inAlliance.get(b)).intValue())).firstTier.get(b1)) && (
+/* 1149 */                     (Integer)((Alliance)Game.alliancesSpecial.get(((Integer)civilization.inAlliance.get(b)).intValue())).firstTier.get(b1)).intValue() != paramInt1) {
+/* 1150 */                     arrayList.add(((Alliance)Game.alliancesSpecial.get(((Integer)civilization.inAlliance.get(b)).intValue())).firstTier.get(b1));
+/*      */                   }
+/*      */                 } 
+/*      */               }
+/*      */               
+/* 1155 */               if (GameValues.hre.HRE_PRINCES_WAR_DEFEND_HRE) {
+/* 1156 */                 for (byte b1 = 0; b1 < ((Alliance)Game.alliancesSpecial.get(((Integer)civilization.inAlliance.get(b)).intValue())).secondTier.size(); b1++) {
+/* 1157 */                   if (!arrayList.contains(((Alliance)Game.alliancesSpecial.get(((Integer)civilization.inAlliance.get(b)).intValue())).secondTier.get(b1)) && (
+/* 1158 */                     (Integer)((Alliance)Game.alliancesSpecial.get(((Integer)civilization.inAlliance.get(b)).intValue())).secondTier.get(b1)).intValue() != paramInt1) {
+/* 1159 */                     arrayList.add(((Alliance)Game.alliancesSpecial.get(((Integer)civilization.inAlliance.get(b)).intValue())).secondTier.get(b1));
 /*      */                   }
 /*      */                 }
+/*      */               
 /*      */               }
-/*      */
-/* 1141 */               if (GameValues.hre.HRE_PRINCES_WAR_DEFEND_HRE) {
-/* 1142 */                 for (int a = 0; a < ((Alliance)Game.alliancesSpecial.get(((Integer)civAllies.inAlliance.get(j)).intValue())).secondTier.size(); a++) {
-/* 1143 */                   if (!out.contains(((Alliance)Game.alliancesSpecial.get(((Integer)civAllies.inAlliance.get(j)).intValue())).secondTier.get(a)) && (
-/* 1144 */                     (Integer)((Alliance)Game.alliancesSpecial.get(((Integer)civAllies.inAlliance.get(j)).intValue())).secondTier.get(a)).intValue() != findCivAllies) {
-/* 1145 */                     out.add(((Alliance)Game.alliancesSpecial.get(((Integer)civAllies.inAlliance.get(j)).intValue())).secondTier.get(a));
-/*      */                   }
+/* 1164 */             } else if (((Alliance)Game.alliancesSpecial.get(((Integer)civilization.inAlliance.get(b)).intValue())).typeOfAlliance == 1) {
+/* 1165 */               byte b1; for (b1 = 0; b1 < ((Alliance)Game.alliancesSpecial.get(((Integer)civilization.inAlliance.get(b)).intValue())).firstTier.size(); b1++) {
+/* 1166 */                 if (!arrayList.contains(((Alliance)Game.alliancesSpecial.get(((Integer)civilization.inAlliance.get(b)).intValue())).firstTier.get(b1)) && (
+/* 1167 */                   (Integer)((Alliance)Game.alliancesSpecial.get(((Integer)civilization.inAlliance.get(b)).intValue())).firstTier.get(b1)).intValue() != paramInt1) {
+/* 1168 */                   arrayList.add(((Alliance)Game.alliancesSpecial.get(((Integer)civilization.inAlliance.get(b)).intValue())).firstTier.get(b1));
 /*      */                 }
-/*      */
-/*      */               }
-/* 1150 */             } else if (((Alliance)Game.alliancesSpecial.get(((Integer)civAllies.inAlliance.get(j)).intValue())).typeOfAlliance == 1) {
-/* 1151 */               int a; for (a = 0; a < ((Alliance)Game.alliancesSpecial.get(((Integer)civAllies.inAlliance.get(j)).intValue())).firstTier.size(); a++) {
-/* 1152 */                 if (!out.contains(((Alliance)Game.alliancesSpecial.get(((Integer)civAllies.inAlliance.get(j)).intValue())).firstTier.get(a)) && (
-/* 1153 */                   (Integer)((Alliance)Game.alliancesSpecial.get(((Integer)civAllies.inAlliance.get(j)).intValue())).firstTier.get(a)).intValue() != findCivAllies) {
-/* 1154 */                   out.add(((Alliance)Game.alliancesSpecial.get(((Integer)civAllies.inAlliance.get(j)).intValue())).firstTier.get(a));
+/*      */               } 
+/*      */               
+/* 1172 */               for (b1 = 0; b1 < ((Alliance)Game.alliancesSpecial.get(((Integer)civilization.inAlliance.get(b)).intValue())).secondTier.size(); b1++) {
+/* 1173 */                 if (!arrayList.contains(((Alliance)Game.alliancesSpecial.get(((Integer)civilization.inAlliance.get(b)).intValue())).secondTier.get(b1)) && (
+/* 1174 */                   (Integer)((Alliance)Game.alliancesSpecial.get(((Integer)civilization.inAlliance.get(b)).intValue())).secondTier.get(b1)).intValue() != paramInt1) {
+/* 1175 */                   arrayList.add(((Alliance)Game.alliancesSpecial.get(((Integer)civilization.inAlliance.get(b)).intValue())).secondTier.get(b1));
 /*      */                 }
-/*      */               }
-/*      */
-/* 1158 */               for (a = 0; a < ((Alliance)Game.alliancesSpecial.get(((Integer)civAllies.inAlliance.get(j)).intValue())).secondTier.size(); a++) {
-/* 1159 */                 if (!out.contains(((Alliance)Game.alliancesSpecial.get(((Integer)civAllies.inAlliance.get(j)).intValue())).secondTier.get(a)) && (
-/* 1160 */                   (Integer)((Alliance)Game.alliancesSpecial.get(((Integer)civAllies.inAlliance.get(j)).intValue())).secondTier.get(a)).intValue() != findCivAllies) {
-/* 1161 */                   out.add(((Alliance)Game.alliancesSpecial.get(((Integer)civAllies.inAlliance.get(j)).intValue())).secondTier.get(a));
-/*      */                 }
-/*      */               }
-/*      */
-/* 1165 */               if (!out.contains(Integer.valueOf(((Alliance)Game.alliancesSpecial.get(((Integer)civAllies.inAlliance.get(j)).intValue())).iLeaderCivID)) &&
-/* 1166 */                 ((Alliance)Game.alliancesSpecial.get(((Integer)civAllies.inAlliance.get(j)).intValue())).iLeaderCivID != findCivAllies)
-/* 1167 */                 out.add(Integer.valueOf(((Alliance)Game.alliancesSpecial.get(((Integer)civAllies.inAlliance.get(j)).intValue())).iLeaderCivID));
-/*      */             }
+/*      */               } 
+/*      */               
+/* 1179 */               if (!arrayList.contains(Integer.valueOf(((Alliance)Game.alliancesSpecial.get(((Integer)civilization.inAlliance.get(b)).intValue())).iLeaderCivID)) && ((Alliance)Game.alliancesSpecial
+/* 1180 */                 .get(((Integer)civilization.inAlliance.get(b)).intValue())).iLeaderCivID != paramInt1)
+/* 1181 */                 arrayList.add(Integer.valueOf(((Alliance)Game.alliancesSpecial.get(((Integer)civilization.inAlliance.get(b)).intValue())).iLeaderCivID)); 
+/*      */             } 
 /*      */           }
+/*      */         } 
+/* 1185 */       } catch (Exception exception) {
+/* 1186 */         CFG.exceptionStack(exception);
+/*      */       } 
+/*      */     }
+/*      */     
+/* 1190 */     if (civilization.diplomacy.alliance.size() > 0) {
+/* 1191 */       for (Map.Entry<Integer, Diplomacy.DiplomacyData> entry : civilization.diplomacy.alliance.entrySet()) {
+/* 1192 */         if (((Diplomacy.DiplomacyData)entry.getValue()).iCivID != paramInt2 && ((Diplomacy.DiplomacyData)entry.getValue()).iCivID != paramInt1 && !arrayList.contains(Integer.valueOf(((Diplomacy.DiplomacyData)entry.getValue()).iCivID))) {
+/* 1193 */           arrayList.add(Integer.valueOf(((Diplomacy.DiplomacyData)entry.getValue()).iCivID));
 /*      */         }
-/* 1171 */       } catch (Exception ex) {
-/* 1172 */         CFG.exceptionStack(ex);
-/*      */       }
+/*      */       } 
 /*      */     }
-/*      */
-/* 1176 */     if (civAllies.diplomacy.alliance.size() > 0) {
-/* 1177 */       for (Map.Entry<Integer, Diplomacy.DiplomacyData> entry : civAllies.diplomacy.alliance.entrySet()) {
-/* 1178 */         if (((Diplomacy.DiplomacyData)entry.getValue()).iCivID != enemyCiv && ((Diplomacy.DiplomacyData)entry.getValue()).iCivID != findCivAllies && !out.contains(Integer.valueOf(((Diplomacy.DiplomacyData)entry.getValue()).iCivID))) {
-/* 1179 */           out.add(Integer.valueOf(((Diplomacy.DiplomacyData)entry.getValue()).iCivID));
+/*      */     
+/* 1198 */     if (civilization.diplomacy.defensivePact.size() > 0) {
+/* 1199 */       for (Map.Entry<Integer, Diplomacy.DiplomacyData> entry : civilization.diplomacy.defensivePact.entrySet()) {
+/* 1200 */         if (((Diplomacy.DiplomacyData)entry.getValue()).iCivID != paramInt2 && ((Diplomacy.DiplomacyData)entry.getValue()).iCivID != paramInt1 && !arrayList.contains(Integer.valueOf(((Diplomacy.DiplomacyData)entry.getValue()).iCivID))) {
+/* 1201 */           arrayList.add(Integer.valueOf(((Diplomacy.DiplomacyData)entry.getValue()).iCivID));
 /*      */         }
-/*      */       }
+/*      */       } 
 /*      */     }
-/*      */
-/* 1184 */     if (civAllies.diplomacy.defensivePact.size() > 0) {
-/* 1185 */       for (Map.Entry<Integer, Diplomacy.DiplomacyData> entry : civAllies.diplomacy.defensivePact.entrySet()) {
-/* 1186 */         if (((Diplomacy.DiplomacyData)entry.getValue()).iCivID != enemyCiv && ((Diplomacy.DiplomacyData)entry.getValue()).iCivID != findCivAllies && !out.contains(Integer.valueOf(((Diplomacy.DiplomacyData)entry.getValue()).iCivID))) {
-/* 1187 */           out.add(Integer.valueOf(((Diplomacy.DiplomacyData)entry.getValue()).iCivID));
+/*      */     
+/* 1206 */     if (civilization.diplomacy.guaranteeByCivID.size() > 0) {
+/* 1207 */       for (Map.Entry<Integer, Diplomacy.DiplomacyData> entry : civilization.diplomacy.guaranteeByCivID.entrySet()) {
+/* 1208 */         if (((Diplomacy.DiplomacyData)entry.getValue()).iCivID != paramInt2 && ((Diplomacy.DiplomacyData)entry.getValue()).iCivID != paramInt1 && !arrayList.contains(Integer.valueOf(((Diplomacy.DiplomacyData)entry.getValue()).iCivID))) {
+/* 1209 */           arrayList.add(Integer.valueOf(((Diplomacy.DiplomacyData)entry.getValue()).iCivID));
 /*      */         }
-/*      */       }
+/*      */       } 
 /*      */     }
-/*      */
-/* 1192 */     if (civAllies.diplomacy.guaranteeByCivID.size() > 0) {
-/* 1193 */       for (Map.Entry<Integer, Diplomacy.DiplomacyData> entry : civAllies.diplomacy.guaranteeByCivID.entrySet()) {
-/* 1194 */         if (((Diplomacy.DiplomacyData)entry.getValue()).iCivID != enemyCiv && ((Diplomacy.DiplomacyData)entry.getValue()).iCivID != findCivAllies && !out.contains(Integer.valueOf(((Diplomacy.DiplomacyData)entry.getValue()).iCivID))) {
-/* 1195 */           out.add(Integer.valueOf(((Diplomacy.DiplomacyData)entry.getValue()).iCivID));
+/*      */     
+/* 1214 */     if (Game.ENABLE_CALL_VASSALS) {
+/* 1215 */       for (byte b = 0; b < civilization.diplomacy.iVassalsSize; b++) {
+/* 1216 */         if (((Vassal)civilization.diplomacy.lVassals.get(b)).c != paramInt2 && ((Vassal)civilization.diplomacy.lVassals.get(b)).c != paramInt1 && !arrayList.contains(Integer.valueOf(((Vassal)civilization.diplomacy.lVassals.get(b)).c))) {
+/* 1217 */           arrayList.add(Integer.valueOf(((Vassal)civilization.diplomacy.lVassals.get(b)).c));
 /*      */         }
-/*      */       }
+/*      */       } 
 /*      */     }
-/*      */
-/* 1200 */     if (Game.ENABLE_CALL_VASSALS) {
-/* 1201 */       for (int j = 0; j < civAllies.diplomacy.iVassalsSize; j++) {
-/* 1202 */         if (((Vassal)civAllies.diplomacy.lVassals.get(j)).c != enemyCiv && ((Vassal)civAllies.diplomacy.lVassals.get(j)).c != findCivAllies && !out.contains(Integer.valueOf(((Vassal)civAllies.diplomacy.lVassals.get(j)).c))) {
-/* 1203 */           out.add(Integer.valueOf(((Vassal)civAllies.diplomacy.lVassals.get(j)).c));
-/*      */         }
-/*      */       }
+/*      */     
+/* 1222 */     if (GameValues.vassal.LORD_AUTO_JOIN_VASSALS_DEFENSIVE_WAR && civilization
+/* 1223 */       .getPuppetOfCivID() != paramInt1 && 
+/* 1224 */       Game.getCiv(paramInt2).getPuppetOfCivID() != civilization.getPuppetOfCivID() && !arrayList.contains(Integer.valueOf(civilization.getPuppetOfCivID()))) {
+/* 1225 */       arrayList.add(Integer.valueOf(civilization.getPuppetOfCivID()));
 /*      */     }
-/*      */
-/* 1208 */     if (GameValues.vassal.LORD_AUTO_JOIN_VASSALS_DEFENSIVE_WAR &&
-/* 1209 */       civAllies.getPuppetOfCivID() != findCivAllies &&
-/* 1210 */       Game.getCiv(enemyCiv).getPuppetOfCivID() != civAllies.getPuppetOfCivID() && !out.contains(Integer.valueOf(civAllies.getPuppetOfCivID()))) {
-/* 1211 */       out.add(Integer.valueOf(civAllies.getPuppetOfCivID()));
-/*      */     }
-/*      */
-/*      */
-/*      */
-/* 1216 */     for (int i = out.size() - 1; i >= 0; i--) {
-/* 1217 */       if (((Integer)out.get(i)).intValue() < 1 || Game.getCiv(((Integer)out.get(i)).intValue()).getNumOfProvinces() <= 0) {
-/* 1218 */         out.remove(i);
+/*      */ 
+/*      */ 
+/*      */     
+/* 1230 */     for (int i = arrayList.size() - 1; i >= 0; i--) {
+/* 1231 */       if (((Integer)arrayList.get(i)).intValue() < 1 || Game.getCiv(((Integer)arrayList.get(i)).intValue()).getNumOfProvinces() <= 0) {
+/* 1232 */         arrayList.remove(i);
 /*      */       }
-/* 1220 */       else if (((Integer)out.get(i)).intValue() == enemyCiv || ((Integer)out.get(i)).intValue() == findCivAllies) {
-/* 1221 */         out.remove(i);
-/*      */       }
-/*      */     }
-/*      */
-/* 1225 */     return out;
+/* 1234 */       else if (((Integer)arrayList.get(i)).intValue() == paramInt2 || ((Integer)arrayList.get(i)).intValue() == paramInt1) {
+/* 1235 */         arrayList.remove(i);
+/*      */       } 
+/*      */     } 
+/*      */     
+/* 1239 */     return arrayList;
 /*      */   }
-/*      */
-/*      */
-/*      */
+/*      */ 
+/*      */ 
+/*      */   
 /*      */   public static float getRelationAtWar() {
-/* 1231 */     return GameValues.diplomacy.DIPLOMACY_RELATIONS_MIN - GameValues.diplomacy.DIPLOMACY_RELATIONS_WAR_EXTRA;
+/* 1245 */     return GameValues.diplomacy.DIPLOMACY_RELATIONS_MIN - GameValues.diplomacy.DIPLOMACY_RELATIONS_WAR_EXTRA;
 /*      */   }
-/*      */
-/*      */   public static boolean isAtWar(int iCivA, int iCivB) {
-/* 1235 */     return ((Game.getCiv(iCivA)).diplomacy.getRelation(iCivB) <= getRelationAtWar() || (iCivA < 0 && iCivB >= 0) || (iCivA >= 0 && iCivB < 0));
+/*      */   
+/*      */   public static boolean isAtWar(int paramInt1, int paramInt2) {
+/* 1249 */     return ((Game.getCiv(paramInt1)).diplomacy.getRelation(paramInt2) <= getRelationAtWar() || (paramInt1 < 0 && paramInt2 >= 0) || (paramInt1 >= 0 && paramInt2 < 0));
 /*      */   }
-/*      */
-/*      */
-/*      */
-/*      */   public static final boolean sendInsult(int iFromCivID, int iCivB) {
-/* 1241 */     return sendInsult(iFromCivID, iCivB, false);
+/*      */ 
+/*      */ 
+/*      */   
+/*      */   public static final boolean sendInsult(int paramInt1, int paramInt2) {
+/* 1255 */     return sendInsult(paramInt1, paramInt2, false);
 /*      */   }
-/*      */
-/*      */   public static final boolean sendInsult(int iFromCivID, int iCivB, boolean fromMulti) {
-/* 1245 */     if (!fromMulti) {
-/* 1246 */       if ((Game.getCiv(iFromCivID)).fLegacy < -GameValues.diplomacy.DIPLOMACY_SEND_AN_INSULT_COST_LEGACY) {
-/* 1247 */         return false;
+/*      */   
+/*      */   public static final boolean sendInsult(int paramInt1, int paramInt2, boolean paramBoolean) {
+/* 1259 */     if (!paramBoolean) {
+/* 1260 */       if ((Game.getCiv(paramInt1)).fLegacy < -GameValues.diplomacy.DIPLOMACY_SEND_AN_INSULT_COST_LEGACY) {
+/* 1261 */         return false;
 /*      */       }
-/* 1249 */       if ((Game.getCiv(iFromCivID)).fDiplomacy < GameValues.diplomacy.DIPLOMACY_SEND_INSULT_COST) {
-/* 1250 */         return false;
+/* 1263 */       if ((Game.getCiv(paramInt1)).fDiplomacy < GameValues.diplomacy.DIPLOMACY_SEND_INSULT_COST) {
+/* 1264 */         return false;
 /*      */       }
-/*      */
-/* 1253 */       if (isAtWar(iFromCivID, iCivB)) {
-/* 1254 */         return false;
+/*      */       
+/* 1267 */       if (isAtWar(paramInt1, paramInt2)) {
+/* 1268 */         return false;
 /*      */       }
-/*      */
-/* 1257 */       if (SteamMultiManager.isHost()) {
-/* 1258 */         M_SendInsult.data.add(new M_DiplomacyData2(iFromCivID, iCivB));
+/*      */       
+/* 1271 */       if (SteamMultiManager.isHost()) {
+/* 1272 */         M_SendInsult.data.add(new M_DiplomacyData2(paramInt1, paramInt2));
 /*      */       } else {
-/*      */
-/* 1261 */         M_SendInsult.requestCommand(iFromCivID, iCivB);
-/* 1262 */         return true;
+/*      */         
+/* 1275 */         M_SendInsult.requestCommand(paramInt1, paramInt2);
+/* 1276 */         return true;
+/*      */       } 
+/*      */     } 
+/*      */     
+/* 1280 */     if (paramInt2 == Game.player.iCivID) {
+/* 1281 */       Game.player.addMessage((PMessage)new PMessageInsult(paramInt1, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
+/*      */     }
+/*      */     
+/* 1284 */     (Game.getCiv(paramInt1)).diplomacy.updateRelation(paramInt1, paramInt2, GameValues.diplomacy.DIPLOMACY_SEND_AN_INSULT_DAMAGE);
+/* 1285 */     (Game.getCiv(paramInt2)).diplomacy.updateRelation(paramInt2, paramInt1, GameValues.diplomacy.DIPLOMACY_SEND_AN_INSULT_DAMAGE);
+/*      */     
+/* 1287 */     Game.getCiv(paramInt1).addLegacy(GameValues.diplomacy.DIPLOMACY_SEND_AN_INSULT_COST_LEGACY);
+/* 1288 */     (Game.getCiv(paramInt1)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_SEND_INSULT_COST;
+/*      */     
+/* 1290 */     if (paramInt1 == Game.player.iCivID) {
+/* 1291 */       InGame_Info.iCivID = Game.player.iCivID;
+/* 1292 */       InGame_Info.iCivID2 = paramInt2;
+/*      */       
+/* 1294 */       Game.menuManager.rebuildInGame_Info(Game.lang.get("AnInsultHasBeenSent"), Game.lang.get("Opinion") + ": " + Game.lang.get("Opinion"));
+/* 1295 */       InGame_Info.imgID = Images.infoDiplomacy;
+/*      */       
+/* 1297 */       ProvinceDraw.addDiplomacyLines(Game.getCiv(Game.player.iCivID).getCapitalProvinceID(), Game.getCiv(paramInt2).getCapitalProvinceID(), COLOR_INSULT);
+/*      */     } 
+/*      */     
+/* 1300 */     return true;
+/*      */   }
+/*      */ 
+/*      */ 
+/*      */   
+/*      */   public static final boolean startEspionageMission(int paramInt) {
+/* 1306 */     if ((Game.getCiv(Game.player.iCivID)).fGold < sendSpyCost(Game.player.iCivID, paramInt)) {
+/* 1307 */       return false;
+/*      */     }
+/* 1309 */     if (Game.player.playerData.espionage.espionageMission_IsAdded(paramInt)) {
+/* 1310 */       return false;
+/*      */     }
+/*      */     
+/* 1313 */     (Game.getCiv(Game.player.iCivID)).fGold -= sendSpyCost(Game.player.iCivID, paramInt);
+/*      */     
+/* 1315 */     Game.player.playerData.espionage.addEspionageMission(paramInt);
+/*      */     
+/* 1317 */     return true;
+/*      */   }
+/*      */   
+/*      */   public static final int sendSpyCost(int paramInt1, int paramInt2) {
+/* 1321 */     return 
+/*      */       
+/* 1323 */       (int)((GameValues.spy.SEND_SPY_COST + Game.getCiv(paramInt2).getNumOfProvinces() * GameValues.spy.SEND_SPY_COST_PER_PROVINCE) * (1.0F + ((Game.getCiv(paramInt1)).diplomacy.isRival(paramInt2) ? -GameValues.spy.SEND_SPY_TO_RIVAL_COST_REDUCTION : 0.0F) + Game.getDistance_PercOfMax(Game.getCiv(paramInt1).getCapitalProvinceID(), Game.getCiv(paramInt2).getCapitalProvinceID()) * GameValues.spy.SEND_SPY_DISTANCE_COST_MODIFIER));
+/*      */   }
+/*      */   
+/*      */   public static final int sendSpyTime(int paramInt1, int paramInt2) {
+/* 1327 */     return 
+/*      */       
+/* 1329 */       (int)((GameValues.spy.SEND_SPY_TIME + Game.getCiv(paramInt2).getNumOfProvinces() * GameValues.spy.SEND_SPY_TIME_PER_PROVINCE) * (1.0F + ((Game.getCiv(paramInt1)).diplomacy.isRival(paramInt2) ? -GameValues.spy.SEND_SPY_TO_RIVAL_TIME_REDUCTION : 0.0F) + Game.getDistance_PercOfMax(Game.getCiv(paramInt1).getCapitalProvinceID(), Game.getCiv(paramInt2).getCapitalProvinceID()) * GameValues.spy.SEND_SPY_DISTANCE_TIME_MODIFIER));
+/*      */   }
+/*      */ 
+/*      */ 
+/*      */   
+/*      */   public static final boolean giftGold(int paramInt1, int paramInt2, int paramInt3) {
+/* 1335 */     if ((Game.getCiv(paramInt1)).fDiplomacy < GameValues.diplomacy.DIPLOMACY_GIFT_COST) {
+/* 1336 */       return false;
+/*      */     }
+/*      */     
+/* 1339 */     float f = paramInt3 * GameValues.diplomacy.DIPLOMACY_GIFT_GOLD_PER_CLICK;
+/*      */     
+/* 1341 */     if ((Game.getCiv(paramInt1)).fGold < f) {
+/* 1342 */       return false;
+/*      */     }
+/*      */     
+/* 1345 */     (Game.getCiv(paramInt1)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_GIFT_COST;
+/*      */     
+/* 1347 */     (Game.getCiv(paramInt1)).fGold -= f;
+/* 1348 */     (Game.getCiv(paramInt2)).fGold += f;
+/*      */     
+/* 1350 */     if (!isAtWar(paramInt1, paramInt2)) {
+/* 1351 */       (Game.getCiv(paramInt1)).diplomacy.setRelation(paramInt1, paramInt2, (Game.getCiv(paramInt1)).diplomacy.getRelation(paramInt2) + paramInt3 * GameValues.diplomacy.DIPLOMACY_GIFT_RELATION_PER_CLICK);
+/* 1352 */       (Game.getCiv(paramInt2)).diplomacy.setRelation(paramInt2, paramInt1, (Game.getCiv(paramInt2)).diplomacy.getRelation(paramInt1) + paramInt3 * GameValues.diplomacy.DIPLOMACY_GIFT_RELATION_PER_CLICK);
+/*      */     } 
+/*      */     
+/* 1355 */     if (paramInt2 == Game.player.iCivID) {
+/* 1356 */       Game.player.addMessage((PMessage)new PMessageGift(paramInt1, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS, (int)f));
+/*      */     }
+/*      */     
+/* 1359 */     return true;
+/*      */   }
+/*      */ 
+/*      */ 
+/*      */   
+/*      */   public static final boolean offerAlliance(int paramInt1, int paramInt2) {
+/* 1365 */     return offerAlliance(paramInt1, paramInt2, false);
+/*      */   }
+/*      */   
+/*      */   public static final boolean offerAlliance(int paramInt1, int paramInt2, boolean paramBoolean) {
+/* 1369 */     if (paramBoolean) {
+/* 1370 */       (Game.getCiv(paramInt1)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_ALLIANCE_COST;
+/*      */       
+/* 1372 */       if (paramInt2 == Game.player.iCivID) {
+/* 1373 */         Game.player.addMessage((PMessage)new PMessageAlliance(paramInt1, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
 /*      */       }
+/*      */       
+/* 1376 */       return true;
+/*      */     } 
+/*      */ 
+/*      */     
+/* 1380 */     if (Game.getCiv(paramInt2).getPuppetOfCivID() != paramInt2 && !M_Players.isPlayer(paramInt2) && !M_Players.isPlayer(paramInt1)) {
+/* 1381 */       return false;
 /*      */     }
-/*      */
-/* 1266 */     if (iCivB == Game.player.iCivID) {
-/* 1267 */       Game.player.addMessage((PMessage)new PMessageInsult(iFromCivID, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
+/*      */     
+/* 1384 */     if ((Game.getCiv(paramInt1)).fDiplomacy < GameValues.diplomacy.DIPLOMACY_ALLIANCE_COST) {
+/* 1385 */       return false;
 /*      */     }
-/*      */
-/* 1270 */     (Game.getCiv(iFromCivID)).diplomacy.updateRelation(iFromCivID, iCivB, GameValues.diplomacy.DIPLOMACY_SEND_AN_INSULT_DAMAGE);
-/* 1271 */     (Game.getCiv(iCivB)).diplomacy.updateRelation(iCivB, iFromCivID, GameValues.diplomacy.DIPLOMACY_SEND_AN_INSULT_DAMAGE);
-/*      */
-/* 1273 */     Game.getCiv(iFromCivID).addLegacy(GameValues.diplomacy.DIPLOMACY_SEND_AN_INSULT_COST_LEGACY);
-/* 1274 */     (Game.getCiv(iFromCivID)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_SEND_INSULT_COST;
-/*      */
-/* 1276 */     if (iFromCivID == Game.player.iCivID) {
-/* 1277 */       InGame_Info.iCivID = Game.player.iCivID;
-/* 1278 */       InGame_Info.iCivID2 = iCivB;
-/*      */
-/* 1280 */       Game.menuManager.rebuildInGame_Info(Game.lang.get("AnInsultHasBeenSent"), Game.lang.get("Opinion") + ": " + CFG.getPrecision2(GameValues.diplomacy.DIPLOMACY_SEND_AN_INSULT_DAMAGE, 1));
-/* 1281 */       InGame_Info.imgID = Images.infoDiplomacy;
-/*      */
-/* 1283 */       ProvinceDraw.addDiplomacyLines(Game.getCiv(Game.player.iCivID).getCapitalProvinceID(), Game.getCiv(iCivB).getCapitalProvinceID(), COLOR_INSULT);
+/*      */     
+/* 1388 */     if (isAtWar(paramInt1, paramInt2)) {
+/* 1389 */       return false;
 /*      */     }
-/*      */
-/* 1286 */     return true;
-/*      */   }
-/*      */
-/*      */
-/*      */
-/*      */   public static final boolean startEspionageMission(int spyCivID) {
-/* 1292 */     if ((Game.getCiv(Game.player.iCivID)).fGold < sendSpyCost(Game.player.iCivID, spyCivID)) {
-/* 1293 */       return false;
-/*      */     }
-/* 1295 */     if (Game.player.playerData.espionage.espionageMission_IsAdded(spyCivID)) {
-/* 1296 */       return false;
-/*      */     }
-/*      */
-/* 1299 */     (Game.getCiv(Game.player.iCivID)).fGold -= sendSpyCost(Game.player.iCivID, spyCivID);
-/*      */
-/* 1301 */     Game.player.playerData.espionage.addEspionageMission(spyCivID);
-/*      */
-/* 1303 */     return true;
-/*      */   }
-/*      */
-/*      */   public static final int sendSpyCost(int byCivID, int spyCivID) {
-/* 1307 */     return
-/*      */
-/* 1309 */       (int)((GameValues.spy.SEND_SPY_COST + Game.getCiv(spyCivID).getNumOfProvinces() * GameValues.spy.SEND_SPY_COST_PER_PROVINCE) * (1.0F + ((Game.getCiv(byCivID)).diplomacy.isRival(spyCivID) ? -GameValues.spy.SEND_SPY_TO_RIVAL_COST_REDUCTION : 0.0F) + Game.getDistance_PercOfMax(Game.getCiv(byCivID).getCapitalProvinceID(), Game.getCiv(spyCivID).getCapitalProvinceID()) * GameValues.spy.SEND_SPY_DISTANCE_COST_MODIFIER));
-/*      */   }
-/*      */
-/*      */   public static final int sendSpyTime(int byCivID, int spyCivID) {
-/* 1313 */     return
-/*      */
-/* 1315 */       (int)((GameValues.spy.SEND_SPY_TIME + Game.getCiv(spyCivID).getNumOfProvinces() * GameValues.spy.SEND_SPY_TIME_PER_PROVINCE) * (1.0F + ((Game.getCiv(byCivID)).diplomacy.isRival(spyCivID) ? -GameValues.spy.SEND_SPY_TO_RIVAL_TIME_REDUCTION : 0.0F) + Game.getDistance_PercOfMax(Game.getCiv(byCivID).getCapitalProvinceID(), Game.getCiv(spyCivID).getCapitalProvinceID()) * GameValues.spy.SEND_SPY_DISTANCE_TIME_MODIFIER));
-/*      */   }
-/*      */
-/*      */
-/*      */
-/*      */   public static final boolean giftGold(int iFromCivID, int iToCivID, int iClicks) {
-/* 1321 */     if ((Game.getCiv(iFromCivID)).fDiplomacy < GameValues.diplomacy.DIPLOMACY_GIFT_COST) {
-/* 1322 */       return false;
-/*      */     }
-/*      */
-/* 1325 */     float goldToGive = iClicks * GameValues.diplomacy.DIPLOMACY_GIFT_GOLD_PER_CLICK;
-/*      */
-/* 1327 */     if ((Game.getCiv(iFromCivID)).fGold < goldToGive) {
-/* 1328 */       return false;
-/*      */     }
-/*      */
-/* 1331 */     (Game.getCiv(iFromCivID)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_GIFT_COST;
-/*      */
-/* 1333 */     (Game.getCiv(iFromCivID)).fGold -= goldToGive;
-/* 1334 */     (Game.getCiv(iToCivID)).fGold += goldToGive;
-/*      */
-/* 1336 */     if (!isAtWar(iFromCivID, iToCivID)) {
-/* 1337 */       (Game.getCiv(iFromCivID)).diplomacy.setRelation(iFromCivID, iToCivID, (Game.getCiv(iFromCivID)).diplomacy.getRelation(iToCivID) + iClicks * GameValues.diplomacy.DIPLOMACY_GIFT_RELATION_PER_CLICK);
-/* 1338 */       (Game.getCiv(iToCivID)).diplomacy.setRelation(iToCivID, iFromCivID, (Game.getCiv(iToCivID)).diplomacy.getRelation(iFromCivID) + iClicks * GameValues.diplomacy.DIPLOMACY_GIFT_RELATION_PER_CLICK);
-/*      */     }
-/*      */
-/* 1341 */     if (iToCivID == Game.player.iCivID) {
-/* 1342 */       Game.player.addMessage((PMessage)new PMessageGift(iFromCivID, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS, (int)goldToGive));
-/*      */     }
-/*      */
-/* 1345 */     return true;
-/*      */   }
-/*      */
-/*      */
-/*      */
-/*      */   public static final boolean offerAlliance(int iFromCivID, int iToCivID) {
-/* 1351 */     return offerAlliance(iFromCivID, iToCivID, false);
-/*      */   }
-/*      */
-/*      */   public static final boolean offerAlliance(int iFromCivID, int iToCivID, boolean fromMulti) {
-/* 1355 */     if (fromMulti) {
-/* 1356 */       (Game.getCiv(iFromCivID)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_ALLIANCE_COST;
-/*      */
-/* 1358 */       if (iToCivID == Game.player.iCivID) {
-/* 1359 */         Game.player.addMessage((PMessage)new PMessageAlliance(iFromCivID, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
+/*      */     
+/* 1392 */     (Game.getCiv(paramInt1)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_ALLIANCE_COST;
+/*      */     
+/* 1394 */     if (paramInt2 == Game.player.iCivID) {
+/* 1395 */       Game.player.addMessage((PMessage)new PMessageAlliance(paramInt1, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
+/*      */       
+/* 1397 */       return true;
+/*      */     } 
+/* 1399 */     if (M_Players.isPlayer(paramInt2)) {
+/* 1400 */       if (!getCanJoinNewAlliance(paramInt1) || !getCanJoinNewAlliance(paramInt2)) {
+/* 1401 */         return false;
 /*      */       }
-/*      */
-/* 1362 */       return true;
-/*      */     }
-/*      */
-/*      */
-/* 1366 */     if (Game.getCiv(iToCivID).getPuppetOfCivID() != iToCivID && !M_Players.isPlayer(iToCivID) && !M_Players.isPlayer(iFromCivID)) {
-/* 1367 */       return false;
-/*      */     }
-/*      */
-/* 1370 */     if ((Game.getCiv(iFromCivID)).fDiplomacy < GameValues.diplomacy.DIPLOMACY_ALLIANCE_COST) {
-/* 1371 */       return false;
-/*      */     }
-/*      */
-/* 1374 */     if (isAtWar(iFromCivID, iToCivID)) {
-/* 1375 */       return false;
-/*      */     }
-/*      */
-/* 1378 */     (Game.getCiv(iFromCivID)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_ALLIANCE_COST;
-/*      */
-/* 1380 */     if (iToCivID == Game.player.iCivID) {
-/* 1381 */       Game.player.addMessage((PMessage)new PMessageAlliance(iFromCivID, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
-/*      */
-/* 1383 */       return true;
-/*      */     }
-/* 1385 */     if (M_Players.isPlayer(iToCivID)) {
-/* 1386 */       if (!getCanJoinNewAlliance(iFromCivID) || !getCanJoinNewAlliance(iToCivID)) {
-/* 1387 */         return false;
-/*      */       }
-/*      */
-/* 1390 */       M_AllianceOffer_Player.serializeCommand(iFromCivID, iToCivID);
-/* 1391 */       return true;
-/*      */     }
-/*      */
-/* 1394 */     if (getAlliance_Score(iFromCivID, iToCivID) >= 0) {
-/* 1395 */       acceptAllianceOffer(iFromCivID, iToCivID);
+/*      */       
+/* 1404 */       M_AllianceOffer_Player.serializeCommand(paramInt1, paramInt2);
+/* 1405 */       return true;
+/*      */     } 
+/*      */     
+/* 1408 */     if (getAlliance_Score(paramInt1, paramInt2) >= 0) {
+/* 1409 */       acceptAllianceOffer(paramInt1, paramInt2);
 /*      */     } else {
-/*      */
-/* 1398 */       declineAllianceOffer(iFromCivID, iToCivID);
+/*      */       
+/* 1412 */       declineAllianceOffer(paramInt1, paramInt2);
+/*      */     } 
+/* 1414 */     if (!SteamMultiManager.isHost()) {
+/* 1415 */       M_Alliance.requestCommand(paramInt1, paramInt2);
 /*      */     }
-/* 1400 */     if (!SteamMultiManager.isHost()) {
-/* 1401 */       M_Alliance.requestCommand(iFromCivID, iToCivID);
+/*      */     
+/* 1418 */     return true;
+/*      */   }
+/*      */   
+/*      */   public static int getMaxNumberOfAlliances(int paramInt) {
+/* 1422 */     return GameValues.diplomacy.BASE_MAX_NUM_OF_ALLIANCES + (Game.getCiv(paramInt)).civBonuses.MaxNumOfAlliances;
+/*      */   }
+/*      */   
+/*      */   public static boolean getCanJoinNewAlliance(int paramInt) {
+/* 1426 */     return (getMaxNumberOfAlliances(paramInt) > (Game.getCiv(paramInt)).diplomacy.alliance.size());
+/*      */   }
+/*      */   
+/*      */   public static final void acceptAllianceOffer(int paramInt1, int paramInt2) {
+/* 1430 */     acceptAllianceOffer(paramInt1, paramInt2, false);
+/*      */   }
+/*      */   
+/*      */   public static final void acceptAllianceOffer(int paramInt1, int paramInt2, boolean paramBoolean) {
+/* 1434 */     if (paramInt1 == Game.player.iCivID || paramInt2 == Game.player.iCivID) {
+/* 1435 */       InGame_Info.iCivID = paramInt1;
+/* 1436 */       InGame_Info.iCivID2 = paramInt2;
+/*      */       
+/* 1438 */       Game.menuManager.rebuildInGame_Info(Game.lang.get("AllianceProposalAccepted"), Game.getCiv(paramInt1).getCivName() + " - " + Game.getCiv(paramInt1).getCivName());
+/* 1439 */       InGame_Info.imgID = Images.infoDiplomacy;
+/*      */       
+/* 1441 */       SteamAchievementsManager.unlockAchievement(SteamAchievementsManager.ALLIANCE);
+/*      */     } 
+/*      */     
+/* 1444 */     boolean bool = (M_Players.isPlayer(paramInt2) || paramInt2 == Game.player.iCivID) ? true : false;
+/* 1445 */     addAlliance(paramInt1, paramInt2, 0, (paramBoolean || !SteamMultiManager.isHost() || bool));
+/*      */     
+/* 1447 */     if (paramInt1 != Game.player.iCivID && GameValues.value.DRAW_DIPLOMACY_LINES_WHEN_ALLIANCE_SIGNED && 
+/* 1448 */       Game.getCiv(paramInt1).getCapitalProvinceID() >= 0 && Game.getCiv(paramInt2).getCapitalProvinceID() >= 0) {
+/* 1449 */       ProvinceDraw.addDiplomacyLines(Game.getCiv(paramInt1).getCapitalProvinceID(), Game.getCiv(paramInt2).getCapitalProvinceID(), COLOR_ALLIANCE);
 /*      */     }
-/*      */
-/* 1404 */     return true;
-/*      */   }
-/*      */
-/*      */   public static int getMaxNumberOfAlliances(int civID) {
-/* 1405 */     return GameValues.diplomacy.BASE_MAX_NUM_OF_ALLIANCES + (Game.getCiv(civID)).civBonuses.MaxNumOfAlliances;
-/*      */   }
-/*      */
-/*      */   public static boolean getCanJoinNewAlliance(int civID) {
-/* 1409 */     return (getMaxNumberOfAlliances(civID) > (Game.getCiv(civID)).diplomacy.alliance.size());
-/*      */   }
-/*      */
-/*      */   public static final void acceptAllianceOffer(int iCivA, int iCivB) {
-/* 1413 */     acceptAllianceOffer(iCivA, iCivB, false);
-/*      */   }
-/*      */
-/*      */   public static final void acceptAllianceOffer(int iCivA, int iCivB, boolean fromMulti) {
-/* 1417 */     if (iCivA == Game.player.iCivID || iCivB == Game.player.iCivID) {
-/* 1418 */       InGame_Info.iCivID = iCivA;
-/* 1419 */       InGame_Info.iCivID2 = iCivB;
-/*      */
-/* 1421 */       Game.menuManager.rebuildInGame_Info(Game.lang.get("AllianceProposalAccepted"), Game.getCiv(iCivA).getCivName() + " - " + Game.getCiv(iCivB).getCivName());
-/* 1422 */       InGame_Info.imgID = Images.infoDiplomacy;
-/*      */
-/* 1424 */       SteamAchievementsManager.unlockAchievement(SteamAchievementsManager.ALLIANCE);
-/*      */     }
-/*      */
-/* 1427 */     boolean playerTarget = (M_Players.isPlayer(iCivB) || iCivB == Game.player.iCivID);
-/* 1428 */     addAlliance(iCivA, iCivB, 0, (fromMulti || !SteamMultiManager.isHost() || playerTarget));
-/*      */
-/* 1430 */     if (iCivA != Game.player.iCivID && GameValues.value.DRAW_DIPLOMACY_LINES_WHEN_ALLIANCE_SIGNED &&
-/* 1431 */       Game.getCiv(iCivA).getCapitalProvinceID() >= 0 && Game.getCiv(iCivB).getCapitalProvinceID() >= 0) {
-/* 1432 */       ProvinceDraw.addDiplomacyLines(Game.getCiv(iCivA).getCapitalProvinceID(), Game.getCiv(iCivB).getCapitalProvinceID(), COLOR_ALLIANCE);
-/*      */     }
-/*      */
-/*      */
-/* 1436 */     (Game.getCiv(iCivA)).aiCivDiplomacy.removePreparingForAllianceWithCivID(iCivB);
-/* 1437 */     (Game.getCiv(iCivB)).aiCivDiplomacy.removePreparingForAllianceWithCivID(iCivA);
-/*      */
-/* 1439 */     if (!fromMulti && playerTarget) {
-/* 1440 */       M_AllianceAccept_Player.serializeCommand(iCivA, iCivB);
-/*      */     }
-/*      */   }
-/*      */
-/*      */   public static final void declineAllianceOffer(int iCivA, int iCivB) {
-/* 1444 */     if (iCivA == Game.player.iCivID || iCivB == Game.player.iCivID) {
-/* 1445 */       InGame_Info.iCivID = iCivA;
-/* 1446 */       InGame_Info.iCivID2 = iCivB;
-/*      */
-/* 1448 */       Game.menuManager.rebuildInGame_Info(Game.lang.get("AllianceProposalWasRejected"), Game.getCiv(iCivA).getCivName() + " - " + Game.getCiv(iCivB).getCivName());
-/* 1449 */       InGame_Info.imgID = Images.infoDiplomacy;
+/*      */ 
+/*      */     
+/* 1453 */     (Game.getCiv(paramInt1)).aiCivDiplomacy.removePreparingForAllianceWithCivID(paramInt2);
+/* 1454 */     (Game.getCiv(paramInt2)).aiCivDiplomacy.removePreparingForAllianceWithCivID(paramInt1);
+/*      */     
+/* 1456 */     if (!paramBoolean && bool) {
+/* 1457 */       M_AllianceAccept_Player.serializeCommand(paramInt1, paramInt2);
 /*      */     }
 /*      */   }
-/*      */
-/*      */   public static final void addAlliance(int iCivA, int iCivB) {
-/* 1454 */     addAlliance(iCivA, iCivB, 0, false);
+/*      */   
+/*      */   public static final void declineAllianceOffer(int paramInt1, int paramInt2) {
+/* 1462 */     if (paramInt1 == Game.player.iCivID || paramInt2 == Game.player.iCivID) {
+/* 1463 */       InGame_Info.iCivID = paramInt1;
+/* 1464 */       InGame_Info.iCivID2 = paramInt2;
+/*      */       
+/* 1466 */       Game.menuManager.rebuildInGame_Info(Game.lang.get("AllianceProposalWasRejected"), Game.getCiv(paramInt1).getCivName() + " - " + Game.getCiv(paramInt1).getCivName());
+/* 1467 */       InGame_Info.imgID = Images.infoDiplomacy;
+/*      */     } 
 /*      */   }
-/*      */
-/*      */   public static final void addAlliance(int iCivA, int iCivB, int turn, boolean fromMulti) {
-/* 1458 */     if (iCivA == iCivB) {
+/*      */   
+/*      */   public static final void addAlliance(int paramInt1, int paramInt2) {
+/* 1472 */     addAlliance(paramInt1, paramInt2, 0, false);
+/*      */   }
+/*      */   
+/*      */   public static final void addAlliance(int paramInt1, int paramInt2, int paramInt3, boolean paramBoolean) {
+/* 1476 */     if (paramInt1 == paramInt2) {
 /*      */       return;
 /*      */     }
-/*      */
-/* 1462 */     if (isAtWar(iCivA, iCivB)) {
+/*      */     
+/* 1480 */     if (isAtWar(paramInt1, paramInt2)) {
 /*      */       return;
 /*      */     }
-/*      */
-/* 1466 */     boolean hadAlliance = (Game.getCiv(iCivA)).diplomacy.haveAlliance(iCivB);
-/* 1467 */     int extraRand = (GameValues.diplomacy.DIPLOMACY_ALLIANCE_EXPIRES_EXTRA_RANDOM > 0) ? Game.oR.nextInt(GameValues.diplomacy.DIPLOMACY_ALLIANCE_EXPIRES_EXTRA_RANDOM) : 0;
-/* 1468 */     int turnID = Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_ALLIANCE_EXPIRES + extraRand;
-/*      */
-/* 1470 */     if (turn > 0) {
-/* 1471 */       turnID = turn;
-/* 1472 */       if (!hadAlliance) {
-/* 1473 */         (Game.getCiv(iCivA)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_ALLIANCE_COST;
+/*      */     
+/* 1484 */     boolean bool = (Game.getCiv(paramInt1)).diplomacy.haveAlliance(paramInt2);
+/* 1485 */     byte b = (GameValues.diplomacy.DIPLOMACY_ALLIANCE_EXPIRES_EXTRA_RANDOM > 0) ? Game.oR.nextInt(GameValues.diplomacy.DIPLOMACY_ALLIANCE_EXPIRES_EXTRA_RANDOM) : 0;
+/* 1486 */     int i = Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_ALLIANCE_EXPIRES + b;
+/*      */     
+/* 1488 */     if (paramInt3 > 0) {
+/* 1489 */       i = paramInt3;
+/* 1490 */       if (!bool) {
+/* 1491 */         (Game.getCiv(paramInt1)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_ALLIANCE_COST;
 /*      */       }
-/*      */     }
-/*      */
-/* 1476 */     if (!fromMulti) {
-/* 1477 */       if (!getCanJoinNewAlliance(iCivA)) {
+/*      */     } 
+/*      */     
+/* 1495 */     if (!paramBoolean) {
+/* 1496 */       if (!getCanJoinNewAlliance(paramInt1)) {
 /*      */         return;
 /*      */       }
-/*      */
-/* 1481 */       if (!getCanJoinNewAlliance(iCivB)) {
+/*      */       
+/* 1500 */       if (!getCanJoinNewAlliance(paramInt2)) {
 /*      */         return;
 /*      */       }
-/*      */
-/* 1485 */       if (SteamMultiManager.isHost()) {
-/* 1486 */         M_Alliance.data.add(new M_DiplomacyData(iCivA, iCivB, turnID));
+/*      */       
+/* 1504 */       if (SteamMultiManager.isHost()) {
+/* 1505 */         M_Alliance.data.add(new M_DiplomacyData(paramInt1, paramInt2, i));
 /*      */       }
+/*      */     } 
+/* 1508 */     (Game.getCiv(paramInt1)).diplomacy.addAlliance(paramInt2, i);
+/* 1509 */     (Game.getCiv(paramInt2)).diplomacy.addAlliance(paramInt1, i);
+/*      */     
+/* 1511 */     if (paramInt1 == Game.player.iCivID) {
+/* 1512 */       Game.getCiv(paramInt2).updateArmyImgID();
+/* 1513 */       Game.player.fog.updateFogOfWar_Civ(paramInt2);
 /*      */     }
-/* 1490 */     (Game.getCiv(iCivA)).diplomacy.addAlliance(iCivB, turnID);
-/* 1491 */     (Game.getCiv(iCivB)).diplomacy.addAlliance(iCivA, turnID);
-/*      */
-/* 1493 */     if (iCivA == Game.player.iCivID) {
-/* 1494 */       Game.getCiv(iCivB).updateArmyImgID();
-/* 1495 */       Game.player.fog.updateFogOfWar_Civ(iCivB);
-/*      */     }
-/* 1497 */     else if (iCivB == Game.player.iCivID) {
-/* 1498 */       Game.getCiv(iCivA).updateArmyImgID();
-/* 1499 */       Game.player.fog.updateFogOfWar_Civ(iCivA);
-/*      */     }
+/* 1515 */     else if (paramInt2 == Game.player.iCivID) {
+/* 1516 */       Game.getCiv(paramInt1).updateArmyImgID();
+/* 1517 */       Game.player.fog.updateFogOfWar_Civ(paramInt1);
+/*      */     } 
 /*      */   }
-/*      */
-/*      */   public static final void removeAlliance(int iCivA, int iCivB) {
-/* 1506 */     (Game.getCiv(iCivA)).diplomacy.removeAlliance(iCivB);
-/* 1507 */     (Game.getCiv(iCivB)).diplomacy.removeAlliance(iCivA);
-/*      */
-/* 1509 */     if (iCivA == Game.player.iCivID) {
-/* 1510 */       Game.getCiv(iCivB).updateArmyImgID();
-/* 1511 */       Game.player.fog.updateFogOfWar_Civ(iCivB);
+/*      */   
+/*      */   public static final void removeAlliance(int paramInt1, int paramInt2) {
+/* 1522 */     (Game.getCiv(paramInt1)).diplomacy.removeAlliance(paramInt2);
+/* 1523 */     (Game.getCiv(paramInt2)).diplomacy.removeAlliance(paramInt1);
+/*      */     
+/* 1525 */     if (paramInt1 == Game.player.iCivID) {
+/* 1526 */       Game.getCiv(paramInt2).updateArmyImgID();
+/* 1527 */       Game.player.fog.updateFogOfWar_Civ(paramInt2);
 /*      */     }
-/* 1513 */     else if (iCivB == Game.player.iCivID) {
-/* 1514 */       Game.getCiv(iCivA).updateArmyImgID();
-/* 1515 */       Game.player.fog.updateFogOfWar_Civ(iCivA);
-/*      */     }
+/* 1529 */     else if (paramInt2 == Game.player.iCivID) {
+/* 1530 */       Game.getCiv(paramInt1).updateArmyImgID();
+/* 1531 */       Game.player.fog.updateFogOfWar_Civ(paramInt1);
+/*      */     } 
 /*      */   }
-/*      */
-/*      */
-/*      */
-/*      */   public static final float getAlliance_Score_BASE_VALUE(int civFrom, int civTo) {
-/* 1522 */     return GameValues.diplomacy.ALLIANCE_SCORE_BASE_VALUE * Math.max(GameValues.diplomacy.ALLIANCE_SCORE_BASE_RANK_SCORE_MIN, Math.min(GameValues.diplomacy.ALLIANCE_SCORE_BASE_RANK_SCORE_MAX, (Game.getCiv(civTo)).iCivRankScore / (Game.getCiv(civFrom)).iCivRankScore));
+/*      */ 
+/*      */ 
+/*      */   
+/*      */   public static final float getAlliance_Score_BASE_VALUE(int paramInt1, int paramInt2) {
+/* 1538 */     return GameValues.diplomacy.ALLIANCE_SCORE_BASE_VALUE * Math.max(GameValues.diplomacy.ALLIANCE_SCORE_BASE_RANK_SCORE_MIN, Math.min(GameValues.diplomacy.ALLIANCE_SCORE_BASE_RANK_SCORE_MAX, (Game.getCiv(paramInt2)).iCivRankScore / (Game.getCiv(paramInt1)).iCivRankScore));
 /*      */   }
-/*      */
-/*      */   public static final float getAlliance_Score_SameRivals(int civFrom, int civTo) {
-/* 1526 */     float out = 0.0F;
-/*      */
-/* 1528 */     if ((Game.getCiv(civFrom)).diplomacy.rivals.size() > 0) {
-/* 1529 */       Iterator<Map.Entry<Integer, Diplomacy.DiplomacyData>> it = (Game.getCiv(civFrom)).diplomacy.rivals.entrySet().iterator();
-/*      */
-/*      */
-/* 1532 */       while (it.hasNext()) {
-/* 1533 */         Diplomacy.DiplomacyData tData = (Diplomacy.DiplomacyData)((Map.Entry)it.next()).getValue();
-/*      */
-/* 1535 */         if ((Game.getCiv(civTo)).diplomacy.isRival(tData.iCivID)) {
-/* 1536 */           out += GameValues.diplomacy.ALLIANCE_SCORE_PER_SAME_RIVAL;
+/*      */   
+/*      */   public static final float getAlliance_Score_SameRivals(int paramInt1, int paramInt2) {
+/* 1542 */     float f = 0.0F;
+/*      */     
+/* 1544 */     if ((Game.getCiv(paramInt1)).diplomacy.rivals.size() > 0) {
+/* 1545 */       Iterator<Map.Entry> iterator = (Game.getCiv(paramInt1)).diplomacy.rivals.entrySet().iterator();
+/*      */ 
+/*      */       
+/* 1548 */       while (iterator.hasNext()) {
+/* 1549 */         Diplomacy.DiplomacyData diplomacyData = (Diplomacy.DiplomacyData)((Map.Entry)iterator.next()).getValue();
+/*      */         
+/* 1551 */         if ((Game.getCiv(paramInt2)).diplomacy.isRival(diplomacyData.iCivID)) {
+/* 1552 */           f += GameValues.diplomacy.ALLIANCE_SCORE_PER_SAME_RIVAL;
 /*      */         }
-/*      */       }
-/*      */     }
-/*      */
-/* 1541 */     return out;
+/*      */       } 
+/*      */     } 
+/*      */     
+/* 1557 */     return f;
 /*      */   }
-/*      */
-/*      */   public static final int getAlliance_Score(int civFrom, int civTo) {
-/* 1545 */     if (!getCanJoinNewAlliance(civFrom) || !getCanJoinNewAlliance(civTo)) {
-/* 1546 */       return GameValues.diplomacy.ALLIANCE_SCORE_MAX_NUM_OF_ALLIANCES;
+/*      */   
+/*      */   public static final int getAlliance_Score(int paramInt1, int paramInt2) {
+/* 1561 */     if (!getCanJoinNewAlliance(paramInt1) || !getCanJoinNewAlliance(paramInt2)) {
+/* 1562 */       return GameValues.diplomacy.ALLIANCE_SCORE_MAX_NUM_OF_ALLIANCES;
 /*      */     }
-/*      */
-/* 1549 */     if ((Game.getCiv(civFrom)).diplomacy.isAtWar()) {
-/* 1550 */       return (int)GameValues.diplomacy.ALLIANCE_SCORE_AT_WAR;
+/*      */     
+/* 1565 */     if ((Game.getCiv(paramInt1)).diplomacy.isAtWar()) {
+/* 1566 */       return (int)GameValues.diplomacy.ALLIANCE_SCORE_AT_WAR;
 /*      */     }
-/*      */
-/* 1553 */     return
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/* 1570 */       (int)(getAlliance_Score_BASE_VALUE(civFrom, civTo) + (Game.getCiv(civTo)).diplomacy.getRelation(civFrom) * GameValues.diplomacy.ALLIANCE_SCORE_PER_RELATION + GameValues.diplomacy.ALLIANCE_SCORE_DISTANCE * Game.getDistance_PercOfMax(Game.getCiv(civFrom).getCapitalProvinceID(), Game.getCiv(civTo).getCapitalProvinceID()) + ((Game.getCiv(civTo)).diplomacy.isRival(civFrom) ? GameValues.diplomacy.ALLIANCE_SCORE_RIVALS : 0.0F) + ((Game.getCiv(civFrom)).diplomacy.isRival(civTo) ? GameValues.diplomacy.ALLIANCE_SCORE_RIVALS : 0.0F) + getAlliance_Score_SameRivals(civFrom, civTo) + ((Game.getCiv(civTo).getPuppetOfCivID() == civFrom) ? GameValues.diplomacy.ALLIANCE_SCORE_FOR_VASSAL_OF_CIV : 0.0F) + Game.getCiv(civFrom).getAggressiveExpansion() * GameValues.diplomacy.ALLIANCE_SCORE_PER_AGGRESSIVE_EXPANSION + ((Game.getCiv(civFrom).getReligionID() != Game.getCiv(civTo).getReligionID()) ? (((Game.religionManager.getReligion(Game.getCiv(civFrom).getReligionID())).ReligionGroupID != (Game.religionManager.getReligion(Game.getCiv(civTo).getReligionID())).ReligionGroupID) ? GameValues.diplomacy.ALLIANCE_SCORE_DIFFERENT_RELIGION_GROUP : GameValues.diplomacy.ALLIANCE_SCORE_DIFFERENT_RELIGION) : 0.0F) + ((Game.getCiv(civFrom).getIdeologyID() != Game.getCiv(civTo).getIdeologyID()) ? (((Game.ideologiesManager.getIdeology(Game.getCiv(civFrom).getIdeologyID())).GOV_GROUP_ID != (Game.ideologiesManager.getIdeology(Game.getCiv(civTo).getIdeologyID())).GOV_GROUP_ID) ? GameValues.diplomacy.ALLIANCE_SCORE_DIFFERENT_GOVERNMENT_GROUP : GameValues.diplomacy.ALLIANCE_SCORE_DIFFERENT_GOVERNMENT) : 0.0F));
+/*      */     
+/* 1569 */     return 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */       
+/* 1586 */       (int)(getAlliance_Score_BASE_VALUE(paramInt1, paramInt2) + (Game.getCiv(paramInt2)).diplomacy.getRelation(paramInt1) * GameValues.diplomacy.ALLIANCE_SCORE_PER_RELATION + GameValues.diplomacy.ALLIANCE_SCORE_DISTANCE * Game.getDistance_PercOfMax(Game.getCiv(paramInt1).getCapitalProvinceID(), Game.getCiv(paramInt2).getCapitalProvinceID()) + ((Game.getCiv(paramInt2)).diplomacy.isRival(paramInt1) ? GameValues.diplomacy.ALLIANCE_SCORE_RIVALS : 0.0F) + ((Game.getCiv(paramInt1)).diplomacy.isRival(paramInt2) ? GameValues.diplomacy.ALLIANCE_SCORE_RIVALS : 0.0F) + getAlliance_Score_SameRivals(paramInt1, paramInt2) + ((Game.getCiv(paramInt2).getPuppetOfCivID() == paramInt1) ? GameValues.diplomacy.ALLIANCE_SCORE_FOR_VASSAL_OF_CIV : 0.0F) + Game.getCiv(paramInt1).getAggressiveExpansion() * GameValues.diplomacy.ALLIANCE_SCORE_PER_AGGRESSIVE_EXPANSION + ((Game.getCiv(paramInt1).getReligionID() != Game.getCiv(paramInt2).getReligionID()) ? (((Game.religionManager.getReligion(Game.getCiv(paramInt1).getReligionID())).ReligionGroupID != (Game.religionManager.getReligion(Game.getCiv(paramInt2).getReligionID())).ReligionGroupID) ? GameValues.diplomacy.ALLIANCE_SCORE_DIFFERENT_RELIGION_GROUP : GameValues.diplomacy.ALLIANCE_SCORE_DIFFERENT_RELIGION) : 0.0F) + ((Game.getCiv(paramInt1).getIdeologyID() != Game.getCiv(paramInt2).getIdeologyID()) ? (((Game.ideologiesManager.getIdeology(Game.getCiv(paramInt1).getIdeologyID())).GOV_GROUP_ID != (Game.ideologiesManager.getIdeology(Game.getCiv(paramInt2).getIdeologyID())).GOV_GROUP_ID) ? GameValues.diplomacy.ALLIANCE_SCORE_DIFFERENT_GOVERNMENT_GROUP : GameValues.diplomacy.ALLIANCE_SCORE_DIFFERENT_GOVERNMENT) : 0.0F));
 /*      */   }
-/*      */
-/*      */
-/*      */
-/*      */   public static final float getDefensivePact_Score_BASE_VALUE(int civFrom, int civTo) {
-/* 1576 */     return GameValues.diplomacy.DEFENSIVE_PACT_SCORE_BASE_VALUE * Math.max(GameValues.diplomacy.DEFENSIVE_PACT_SCORE_BASE_RANK_SCORE_MIN, Math.min(GameValues.diplomacy.DEFENSIVE_PACT_SCORE_BASE_RANK_SCORE_MAX, (Game.getCiv(civTo)).iCivRankScore / (Game.getCiv(civFrom)).iCivRankScore));
+/*      */ 
+/*      */ 
+/*      */   
+/*      */   public static final float getDefensivePact_Score_BASE_VALUE(int paramInt1, int paramInt2) {
+/* 1592 */     return GameValues.diplomacy.DEFENSIVE_PACT_SCORE_BASE_VALUE * Math.max(GameValues.diplomacy.DEFENSIVE_PACT_SCORE_BASE_RANK_SCORE_MIN, Math.min(GameValues.diplomacy.DEFENSIVE_PACT_SCORE_BASE_RANK_SCORE_MAX, (Game.getCiv(paramInt2)).iCivRankScore / (Game.getCiv(paramInt1)).iCivRankScore));
 /*      */   }
-/*      */
-/*      */   public static final float getDefensivePact_Score_SameRivals(int civFrom, int civTo) {
-/* 1580 */     float out = 0.0F;
-/*      */
-/* 1582 */     if ((Game.getCiv(civFrom)).diplomacy.rivals.size() > 0) {
-/* 1583 */       Iterator<Map.Entry<Integer, Diplomacy.DiplomacyData>> it = (Game.getCiv(civFrom)).diplomacy.rivals.entrySet().iterator();
-/*      */
-/*      */
-/* 1586 */       while (it.hasNext()) {
-/* 1587 */         Diplomacy.DiplomacyData tData = (Diplomacy.DiplomacyData)((Map.Entry)it.next()).getValue();
-/*      */
-/* 1589 */         if ((Game.getCiv(civTo)).diplomacy.isRival(tData.iCivID)) {
-/* 1590 */           out += GameValues.diplomacy.DEFENSIVE_PACT_SCORE_PER_SAME_RIVAL;
+/*      */   
+/*      */   public static final float getDefensivePact_Score_SameRivals(int paramInt1, int paramInt2) {
+/* 1596 */     float f = 0.0F;
+/*      */     
+/* 1598 */     if ((Game.getCiv(paramInt1)).diplomacy.rivals.size() > 0) {
+/* 1599 */       Iterator<Map.Entry> iterator = (Game.getCiv(paramInt1)).diplomacy.rivals.entrySet().iterator();
+/*      */ 
+/*      */       
+/* 1602 */       while (iterator.hasNext()) {
+/* 1603 */         Diplomacy.DiplomacyData diplomacyData = (Diplomacy.DiplomacyData)((Map.Entry)iterator.next()).getValue();
+/*      */         
+/* 1605 */         if ((Game.getCiv(paramInt2)).diplomacy.isRival(diplomacyData.iCivID)) {
+/* 1606 */           f += GameValues.diplomacy.DEFENSIVE_PACT_SCORE_PER_SAME_RIVAL;
 /*      */         }
-/*      */       }
+/*      */       } 
+/*      */     } 
+/*      */     
+/* 1611 */     return f;
+/*      */   }
+/*      */   
+/*      */   public static final int getDefensivePact_Score(int paramInt1, int paramInt2) {
+/* 1615 */     if ((Game.getCiv(paramInt1)).diplomacy.isAtWar()) {
+/* 1616 */       return (int)GameValues.diplomacy.DEFENSIVE_PACT_SCORE_AT_WAR;
 /*      */     }
-/*      */
-/* 1595 */     return out;
+/*      */     
+/* 1619 */     return 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */       
+/* 1637 */       (int)(getDefensivePact_Score_BASE_VALUE(paramInt1, paramInt2) + (Game.getCiv(paramInt2)).diplomacy.getRelation(paramInt1) * GameValues.diplomacy.DEFENSIVE_PACT_SCORE_PER_RELATION + GameValues.diplomacy.DEFENSIVE_PACT_SCORE_DISTANCE * Game.getDistance_PercOfMax(Game.getCiv(paramInt1).getCapitalProvinceID(), Game.getCiv(paramInt2).getCapitalProvinceID()) + ((Game.getCiv(paramInt2)).diplomacy.isRival(paramInt1) ? GameValues.diplomacy.DEFENSIVE_PACT_SCORE_RIVALS : 0.0F) + ((Game.getCiv(paramInt1)).diplomacy.isRival(paramInt2) ? GameValues.diplomacy.DEFENSIVE_PACT_SCORE_RIVALS : 0.0F) + getDefensivePact_Score_SameRivals(paramInt1, paramInt2) + Game.getCiv(paramInt1).getAggressiveExpansion() * GameValues.diplomacy.DEFENSIVE_PACT_SCORE_PER_AGGRESSIVE_EXPANSION + ((Game.getCiv(paramInt1)).diplomacy.defensivePact.size() + (Game.getCiv(paramInt2)).diplomacy.defensivePact.size()) * GameValues.diplomacy.DEFENSIVE_PACT_SCORE_PER_DEFENSIVE_PACT + ((Game.getCiv(paramInt1).getReligionID() != Game.getCiv(paramInt2).getReligionID()) ? (((Game.religionManager.getReligion(Game.getCiv(paramInt1).getReligionID())).ReligionGroupID != (Game.religionManager.getReligion(Game.getCiv(paramInt2).getReligionID())).ReligionGroupID) ? GameValues.diplomacy.DEFENSIVE_PACT_SCORE_DIFFERENT_RELIGION_GROUP : GameValues.diplomacy.DEFENSIVE_PACT_SCORE_DIFFERENT_RELIGION) : 0.0F) + ((Game.getCiv(paramInt1).getIdeologyID() != Game.getCiv(paramInt2).getIdeologyID()) ? (((Game.ideologiesManager.getIdeology(Game.getCiv(paramInt1).getIdeologyID())).GOV_GROUP_ID != (Game.ideologiesManager.getIdeology(Game.getCiv(paramInt2).getIdeologyID())).GOV_GROUP_ID) ? GameValues.diplomacy.DEFENSIVE_PACT_SCORE_DIFFERENT_GOVERNMENT_GROUP : GameValues.diplomacy.DEFENSIVE_PACT_SCORE_DIFFERENT_GOVERNMENT) : 0.0F));
 /*      */   }
-/*      */
-/*      */   public static final int getDefensivePact_Score(int civFrom, int civTo) {
-/* 1599 */     if ((Game.getCiv(civFrom)).diplomacy.isAtWar()) {
-/* 1600 */       return (int)GameValues.diplomacy.DEFENSIVE_PACT_SCORE_AT_WAR;
-/*      */     }
-/*      */
-/* 1603 */     return
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/* 1621 */       (int)(getDefensivePact_Score_BASE_VALUE(civFrom, civTo) + (Game.getCiv(civTo)).diplomacy.getRelation(civFrom) * GameValues.diplomacy.DEFENSIVE_PACT_SCORE_PER_RELATION + GameValues.diplomacy.DEFENSIVE_PACT_SCORE_DISTANCE * Game.getDistance_PercOfMax(Game.getCiv(civFrom).getCapitalProvinceID(), Game.getCiv(civTo).getCapitalProvinceID()) + ((Game.getCiv(civTo)).diplomacy.isRival(civFrom) ? GameValues.diplomacy.DEFENSIVE_PACT_SCORE_RIVALS : 0.0F) + ((Game.getCiv(civFrom)).diplomacy.isRival(civTo) ? GameValues.diplomacy.DEFENSIVE_PACT_SCORE_RIVALS : 0.0F) + getDefensivePact_Score_SameRivals(civFrom, civTo) + Game.getCiv(civFrom).getAggressiveExpansion() * GameValues.diplomacy.DEFENSIVE_PACT_SCORE_PER_AGGRESSIVE_EXPANSION + ((Game.getCiv(civFrom)).diplomacy.defensivePact.size() + (Game.getCiv(civTo)).diplomacy.defensivePact.size()) * GameValues.diplomacy.DEFENSIVE_PACT_SCORE_PER_DEFENSIVE_PACT + ((Game.getCiv(civFrom).getReligionID() != Game.getCiv(civTo).getReligionID()) ? (((Game.religionManager.getReligion(Game.getCiv(civFrom).getReligionID())).ReligionGroupID != (Game.religionManager.getReligion(Game.getCiv(civTo).getReligionID())).ReligionGroupID) ? GameValues.diplomacy.DEFENSIVE_PACT_SCORE_DIFFERENT_RELIGION_GROUP : GameValues.diplomacy.DEFENSIVE_PACT_SCORE_DIFFERENT_RELIGION) : 0.0F) + ((Game.getCiv(civFrom).getIdeologyID() != Game.getCiv(civTo).getIdeologyID()) ? (((Game.ideologiesManager.getIdeology(Game.getCiv(civFrom).getIdeologyID())).GOV_GROUP_ID != (Game.ideologiesManager.getIdeology(Game.getCiv(civTo).getIdeologyID())).GOV_GROUP_ID) ? GameValues.diplomacy.DEFENSIVE_PACT_SCORE_DIFFERENT_GOVERNMENT_GROUP : GameValues.diplomacy.DEFENSIVE_PACT_SCORE_DIFFERENT_GOVERNMENT) : 0.0F));
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */   
+/*      */   public static final float getNonAggression_Score_BASE_VALUE(int paramInt1, int paramInt2) {
+/* 1645 */     return GameValues.diplomacy.NON_AGGRESSION_SCORE_BASE_VALUE * Math.max(GameValues.diplomacy.NON_AGGRESSION_SCORE_BASE_RANK_SCORE_MIN, Math.min(GameValues.diplomacy.NON_AGGRESSION_SCORE_BASE_RANK_SCORE_MAX, (Game.getCiv(paramInt2)).iCivRankScore / (Game.getCiv(paramInt1)).iCivRankScore));
 /*      */   }
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */   public static final float getNonAggression_Score_BASE_VALUE(int civFrom, int civTo) {
-/* 1629 */     return GameValues.diplomacy.NON_AGGRESSION_SCORE_BASE_VALUE * Math.max(GameValues.diplomacy.NON_AGGRESSION_SCORE_BASE_RANK_SCORE_MIN, Math.min(GameValues.diplomacy.NON_AGGRESSION_SCORE_BASE_RANK_SCORE_MAX, (Game.getCiv(civTo)).iCivRankScore / (Game.getCiv(civFrom)).iCivRankScore));
-/*      */   }
-/*      */
-/*      */   public static final float getNonAggression_Score_SameRivals(int civFrom, int civTo) {
-/* 1633 */     float out = 0.0F;
-/*      */
-/* 1635 */     if ((Game.getCiv(civFrom)).diplomacy.rivals.size() > 0) {
-/* 1636 */       Iterator<Map.Entry<Integer, Diplomacy.DiplomacyData>> it = (Game.getCiv(civFrom)).diplomacy.rivals.entrySet().iterator();
-/*      */
-/*      */
-/* 1639 */       while (it.hasNext()) {
-/* 1640 */         Diplomacy.DiplomacyData tData = (Diplomacy.DiplomacyData)((Map.Entry)it.next()).getValue();
-/*      */
-/* 1642 */         if ((Game.getCiv(civTo)).diplomacy.isRival(tData.iCivID)) {
-/* 1643 */           out += GameValues.diplomacy.NON_AGGRESSION_SCORE_PER_SAME_RIVAL;
+/*      */   
+/*      */   public static final float getNonAggression_Score_SameRivals(int paramInt1, int paramInt2) {
+/* 1649 */     float f = 0.0F;
+/*      */     
+/* 1651 */     if ((Game.getCiv(paramInt1)).diplomacy.rivals.size() > 0) {
+/* 1652 */       Iterator<Map.Entry> iterator = (Game.getCiv(paramInt1)).diplomacy.rivals.entrySet().iterator();
+/*      */ 
+/*      */       
+/* 1655 */       while (iterator.hasNext()) {
+/* 1656 */         Diplomacy.DiplomacyData diplomacyData = (Diplomacy.DiplomacyData)((Map.Entry)iterator.next()).getValue();
+/*      */         
+/* 1658 */         if ((Game.getCiv(paramInt2)).diplomacy.isRival(diplomacyData.iCivID)) {
+/* 1659 */           f += GameValues.diplomacy.NON_AGGRESSION_SCORE_PER_SAME_RIVAL;
 /*      */         }
-/*      */       }
-/*      */     }
-/*      */
-/* 1648 */     return out;
+/*      */       } 
+/*      */     } 
+/*      */     
+/* 1664 */     return f;
 /*      */   }
-/*      */
-/*      */   public static final int getNonAggression_Score(int civFrom, int civTo) {
-/* 1652 */     if ((Game.getCiv(civFrom)).diplomacy.isAtWar()) {
-/* 1653 */       return (int)GameValues.diplomacy.NON_AGGRESSION_SCORE_AT_WAR;
+/*      */   
+/*      */   public static final int getNonAggression_Score(int paramInt1, int paramInt2) {
+/* 1668 */     if ((Game.getCiv(paramInt1)).diplomacy.isAtWar()) {
+/* 1669 */       return (int)GameValues.diplomacy.NON_AGGRESSION_SCORE_AT_WAR;
 /*      */     }
-/*      */
-/* 1656 */     return
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/* 1672 */       (int)(getDefensivePact_Score_BASE_VALUE(civFrom, civTo) + (Game.getCiv(civTo)).diplomacy.getRelation(civFrom) * GameValues.diplomacy.NON_AGGRESSION_SCORE_PER_RELATION + GameValues.diplomacy.NON_AGGRESSION_SCORE_DISTANCE * Game.getDistance_PercOfMax(Game.getCiv(civFrom).getCapitalProvinceID(), Game.getCiv(civTo).getCapitalProvinceID()) + ((Game.getCiv(civTo)).diplomacy.isRival(civFrom) ? GameValues.diplomacy.NON_AGGRESSION_SCORE_RIVALS : 0.0F) + ((Game.getCiv(civFrom)).diplomacy.isRival(civTo) ? GameValues.diplomacy.NON_AGGRESSION_SCORE_RIVALS : 0.0F) + ((Game.getCiv(civFrom)).diplomacy.nonAggressionPact.size() + (Game.getCiv(civTo)).diplomacy.nonAggressionPact.size()) * GameValues.diplomacy.NON_AGGRESSION_SCORE_PER_NON_AGGRESSION_PACTS + getNonAggression_Score_SameRivals(civFrom, civTo) + ((Game.getCiv(civFrom).getReligionID() != Game.getCiv(civTo).getReligionID()) ? (((Game.religionManager.getReligion(Game.getCiv(civFrom).getReligionID())).ReligionGroupID != (Game.religionManager.getReligion(Game.getCiv(civTo).getReligionID())).ReligionGroupID) ? GameValues.diplomacy.NON_AGGRESSION_SCORE_DIFFERENT_RELIGION_GROUP : GameValues.diplomacy.NON_AGGRESSION_SCORE_DIFFERENT_RELIGION) : 0.0F) + ((Game.getCiv(civFrom).getIdeologyID() != Game.getCiv(civTo).getIdeologyID()) ? (((Game.ideologiesManager.getIdeology(Game.getCiv(civFrom).getIdeologyID())).GOV_GROUP_ID != (Game.ideologiesManager.getIdeology(Game.getCiv(civTo).getIdeologyID())).GOV_GROUP_ID) ? GameValues.diplomacy.NON_AGGRESSION_SCORE_DIFFERENT_GOVERNMENT_GROUP : GameValues.diplomacy.NON_AGGRESSION_SCORE_DIFFERENT_GOVERNMENT) : 0.0F));
+/*      */     
+/* 1672 */     return 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */       
+/* 1688 */       (int)(getDefensivePact_Score_BASE_VALUE(paramInt1, paramInt2) + (Game.getCiv(paramInt2)).diplomacy.getRelation(paramInt1) * GameValues.diplomacy.NON_AGGRESSION_SCORE_PER_RELATION + GameValues.diplomacy.NON_AGGRESSION_SCORE_DISTANCE * Game.getDistance_PercOfMax(Game.getCiv(paramInt1).getCapitalProvinceID(), Game.getCiv(paramInt2).getCapitalProvinceID()) + ((Game.getCiv(paramInt2)).diplomacy.isRival(paramInt1) ? GameValues.diplomacy.NON_AGGRESSION_SCORE_RIVALS : 0.0F) + ((Game.getCiv(paramInt1)).diplomacy.isRival(paramInt2) ? GameValues.diplomacy.NON_AGGRESSION_SCORE_RIVALS : 0.0F) + ((Game.getCiv(paramInt1)).diplomacy.nonAggressionPact.size() + (Game.getCiv(paramInt2)).diplomacy.nonAggressionPact.size()) * GameValues.diplomacy.NON_AGGRESSION_SCORE_PER_NON_AGGRESSION_PACTS + getNonAggression_Score_SameRivals(paramInt1, paramInt2) + ((Game.getCiv(paramInt1).getReligionID() != Game.getCiv(paramInt2).getReligionID()) ? (((Game.religionManager.getReligion(Game.getCiv(paramInt1).getReligionID())).ReligionGroupID != (Game.religionManager.getReligion(Game.getCiv(paramInt2).getReligionID())).ReligionGroupID) ? GameValues.diplomacy.NON_AGGRESSION_SCORE_DIFFERENT_RELIGION_GROUP : GameValues.diplomacy.NON_AGGRESSION_SCORE_DIFFERENT_RELIGION) : 0.0F) + ((Game.getCiv(paramInt1).getIdeologyID() != Game.getCiv(paramInt2).getIdeologyID()) ? (((Game.ideologiesManager.getIdeology(Game.getCiv(paramInt1).getIdeologyID())).GOV_GROUP_ID != (Game.ideologiesManager.getIdeology(Game.getCiv(paramInt2).getIdeologyID())).GOV_GROUP_ID) ? GameValues.diplomacy.NON_AGGRESSION_SCORE_DIFFERENT_GOVERNMENT_GROUP : GameValues.diplomacy.NON_AGGRESSION_SCORE_DIFFERENT_GOVERNMENT) : 0.0F));
 /*      */   }
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */
-/*      */   public static final void addVassal(int iCivA, int iCivB) {
-/* 1680 */     if (iCivA == iCivB) {
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */   
+/*      */   public static final void addVassal(int paramInt1, int paramInt2) {
+/* 1696 */     if (paramInt1 == paramInt2) {
 /*      */       return;
 /*      */     }
-/*      */
-/* 1684 */     if (isAtWar(iCivA, iCivB)) {
+/*      */     
+/* 1700 */     if (isAtWar(paramInt1, paramInt2)) {
 /*      */       return;
 /*      */     }
-/*      */
-/* 1688 */     Game.getCiv(iCivB).setPuppetOfCivID(iCivA);
-/*      */
-/* 1690 */     if (iCivA == Game.player.iCivID) {
-/* 1691 */       Game.getCiv(iCivB).updateArmyImgID();
-/* 1692 */       Game.player.fog.updateFogOfWar_Civ(iCivB);
+/*      */     
+/* 1704 */     Game.getCiv(paramInt2).setPuppetOfCivID(paramInt1);
+/*      */     
+/* 1706 */     if (paramInt1 == Game.player.iCivID) {
+/* 1707 */       Game.getCiv(paramInt2).updateArmyImgID();
+/* 1708 */       Game.player.fog.updateFogOfWar_Civ(paramInt2);
 /*      */     }
-/* 1694 */     else if (iCivB == Game.player.iCivID) {
-/* 1695 */       Game.getCiv(iCivA).updateArmyImgID();
-/* 1696 */       Game.player.fog.updateFogOfWar_Civ(iCivA);
-/*      */     }
+/* 1710 */     else if (paramInt2 == Game.player.iCivID) {
+/* 1711 */       Game.getCiv(paramInt1).updateArmyImgID();
+/* 1712 */       Game.player.fog.updateFogOfWar_Civ(paramInt1);
+/*      */     } 
 /*      */   }
-/*      */
-/*      */   public static final void removeVassal(int iCivA) {
-/* 1701 */     if (Game.getCiv(iCivA).getPuppetOfCivID() != iCivA) {
-/* 1702 */       int updateFog = Game.getCiv(iCivA).getPuppetOfCivID();
-/*      */
-/* 1704 */       Game.getCiv(iCivA).setPuppetOfCivID(iCivA);
-/*      */
-/* 1706 */       if (iCivA == Game.player.iCivID) {
-/* 1707 */         Game.getCiv(updateFog).updateArmyImgID();
-/* 1708 */         Game.player.fog.updateFogOfWar_Civ(updateFog);
+/*      */   
+/*      */   public static final void removeVassal(int paramInt) {
+/* 1717 */     if (Game.getCiv(paramInt).getPuppetOfCivID() != paramInt) {
+/* 1718 */       int i = Game.getCiv(paramInt).getPuppetOfCivID();
+/*      */       
+/* 1720 */       Game.getCiv(paramInt).setPuppetOfCivID(paramInt);
+/*      */       
+/* 1722 */       if (paramInt == Game.player.iCivID) {
+/* 1723 */         Game.getCiv(i).updateArmyImgID();
+/* 1724 */         Game.player.fog.updateFogOfWar_Civ(i);
 /*      */       }
-/* 1710 */       else if (updateFog == Game.player.iCivID) {
-/* 1711 */         Game.getCiv(iCivA).updateArmyImgID();
-/* 1712 */         Game.player.fog.updateFogOfWar_Civ(iCivA);
-/*      */       }
-/*      */     }
+/* 1726 */       else if (i == Game.player.iCivID) {
+/* 1727 */         Game.getCiv(paramInt).updateArmyImgID();
+/* 1728 */         Game.player.fog.updateFogOfWar_Civ(paramInt);
+/*      */       } 
+/*      */     } 
 /*      */   }
-/*      */
-/*      */
-/*      */
-/*      */   public static final void addTruce(int iCivA, int iCivB) {
-/* 1720 */     if (iCivA == iCivB) {
+/*      */ 
+/*      */ 
+/*      */   
+/*      */   public static final void addTruce(int paramInt1, int paramInt2) {
+/* 1736 */     if (paramInt1 == paramInt2) {
 /*      */       return;
 /*      */     }
-/*      */
-/* 1724 */     if (isAtWar(iCivA, iCivB)) {
+/*      */     
+/* 1740 */     if (isAtWar(paramInt1, paramInt2)) {
 /*      */       return;
 /*      */     }
-/*      */
-/* 1728 */     (Game.getCiv(iCivA)).diplomacy.addTruce(iCivB, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_TRUCE_EXPIRES);
-/* 1729 */     (Game.getCiv(iCivB)).diplomacy.addTruce(iCivA, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_TRUCE_EXPIRES);
+/*      */     
+/* 1744 */     (Game.getCiv(paramInt1)).diplomacy.addTruce(paramInt2, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_TRUCE_EXPIRES);
+/* 1745 */     (Game.getCiv(paramInt2)).diplomacy.addTruce(paramInt1, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_TRUCE_EXPIRES);
 /*      */   }
-/*      */
-/*      */   public static final void removeTruce(int iCivA, int iCivB) {
-/* 1733 */     (Game.getCiv(iCivA)).diplomacy.removeTruce(iCivB);
-/* 1734 */     (Game.getCiv(iCivB)).diplomacy.removeTruce(iCivA);
+/*      */   
+/*      */   public static final void removeTruce(int paramInt1, int paramInt2) {
+/* 1749 */     (Game.getCiv(paramInt1)).diplomacy.removeTruce(paramInt2);
+/* 1750 */     (Game.getCiv(paramInt2)).diplomacy.removeTruce(paramInt1);
 /*      */   }
-/*      */
-/*      */
-/*      */
-/*      */   public static final boolean offerDefensivePact(int iFromCivID, int iToCivID) {
-/* 1740 */     return offerDefensivePact(iFromCivID, iToCivID, false);
+/*      */ 
+/*      */ 
+/*      */   
+/*      */   public static final boolean offerDefensivePact(int paramInt1, int paramInt2) {
+/* 1756 */     return offerDefensivePact(paramInt1, paramInt2, false);
 /*      */   }
-/*      */
-/*      */   public static final boolean offerDefensivePact(int iFromCivID, int iToCivID, boolean fromMulti) {
-/* 1744 */     if (fromMulti) {
-/* 1745 */       (Game.getCiv(iFromCivID)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_DEFENSIVE_PACT_COST;
-/*      */
-/* 1747 */       if (iToCivID == Game.player.iCivID) {
-/* 1748 */         Game.player.addMessage((PMessage)new PMessageDefensivePact(iFromCivID, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
+/*      */   
+/*      */   public static final boolean offerDefensivePact(int paramInt1, int paramInt2, boolean paramBoolean) {
+/* 1760 */     if (paramBoolean) {
+/* 1761 */       (Game.getCiv(paramInt1)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_DEFENSIVE_PACT_COST;
+/*      */       
+/* 1763 */       if (paramInt2 == Game.player.iCivID) {
+/* 1764 */         Game.player.addMessage((PMessage)new PMessageDefensivePact(paramInt1, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
 /*      */       }
-/*      */
-/* 1751 */       return true;
-/*      */     }
-/*      */
-/* 1754 */     if ((Game.getCiv(iFromCivID)).fDiplomacy < GameValues.diplomacy.DIPLOMACY_DEFENSIVE_PACT_COST) {
-/* 1755 */       return false;
-/*      */     }
-/*      */
-/* 1758 */     if (isAtWar(iFromCivID, iToCivID)) {
-/* 1759 */       return false;
-/*      */     }
-/*      */
-/* 1762 */     (Game.getCiv(iFromCivID)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_DEFENSIVE_PACT_COST;
-/*      */
-/* 1764 */     if (iToCivID == Game.player.iCivID) {
-/* 1765 */       Game.player.addMessage((PMessage)new PMessageDefensivePact(iFromCivID, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
-/*      */
+/*      */       
 /* 1767 */       return true;
+/*      */     } 
+/*      */     
+/* 1770 */     if ((Game.getCiv(paramInt1)).fDiplomacy < GameValues.diplomacy.DIPLOMACY_DEFENSIVE_PACT_COST) {
+/* 1771 */       return false;
 /*      */     }
-/* 1769 */     if (M_Players.isPlayer(iToCivID)) {
-/* 1770 */       M_DefensivePactOffer_Player.serializeCommand(iFromCivID, iToCivID);
-/* 1771 */       return true;
+/*      */     
+/* 1774 */     if (isAtWar(paramInt1, paramInt2)) {
+/* 1775 */       return false;
 /*      */     }
-/*      */
-/* 1774 */     if (getDefensivePact_Score(iFromCivID, iToCivID) >= 0) {
-/* 1775 */       acceptDefensivePactOffer(iFromCivID, iToCivID);
+/*      */     
+/* 1778 */     (Game.getCiv(paramInt1)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_DEFENSIVE_PACT_COST;
+/*      */     
+/* 1780 */     if (paramInt2 == Game.player.iCivID) {
+/* 1781 */       Game.player.addMessage((PMessage)new PMessageDefensivePact(paramInt1, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
+/*      */       
+/* 1783 */       return true;
+/*      */     } 
+/* 1785 */     if (M_Players.isPlayer(paramInt2)) {
+/* 1786 */       M_DefensivePactOffer_Player.serializeCommand(paramInt1, paramInt2);
+/* 1787 */       return true;
+/*      */     } 
+/*      */     
+/* 1790 */     if (getDefensivePact_Score(paramInt1, paramInt2) >= 0) {
+/* 1791 */       acceptDefensivePactOffer(paramInt1, paramInt2);
 /*      */     } else {
-/*      */
-/* 1778 */       declineDefensivePactOffer(iFromCivID, iToCivID);
+/*      */       
+/* 1794 */       declineDefensivePactOffer(paramInt1, paramInt2);
+/*      */     } 
+/*      */     
+/* 1797 */     if (!SteamMultiManager.isHost()) {
+/* 1798 */       M_DefensivePact.requestCommand(paramInt1, paramInt2);
 /*      */     }
-/*      */
-/* 1781 */     if (!SteamMultiManager.isHost()) {
-/* 1782 */       M_DefensivePact.requestCommand(iFromCivID, iToCivID);
-/*      */     }
-/*      */
-/* 1785 */     return true;
+/*      */     
+/* 1801 */     return true;
 /*      */   }
-/*      */
-/*      */   public static final void acceptDefensivePactOffer(int iCivA, int iCivB) {
-/* 1789 */     acceptDefensivePactOffer(iCivA, iCivB, false);
+/*      */   
+/*      */   public static final void acceptDefensivePactOffer(int paramInt1, int paramInt2) {
+/* 1805 */     acceptDefensivePactOffer(paramInt1, paramInt2, false);
 /*      */   }
-/*      */
-/*      */   public static final void acceptDefensivePactOffer(int iCivA, int iCivB, boolean fromMulti) {
-/* 1793 */     if (iCivA == Game.player.iCivID || iCivB == Game.player.iCivID) {
-/* 1794 */       InGame_Info.iCivID = iCivA;
-/* 1795 */       InGame_Info.iCivID2 = iCivB;
-/*      */
-/* 1797 */       Game.menuManager.rebuildInGame_Info(Game.lang.get("DefensivePact"), Game.getCiv(iCivA).getCivName() + " - " + Game.getCiv(iCivB).getCivName());
-/* 1798 */       InGame_Info.imgID = Images.infoDiplomacy;
+/*      */   
+/*      */   public static final void acceptDefensivePactOffer(int paramInt1, int paramInt2, boolean paramBoolean) {
+/* 1809 */     if (paramInt1 == Game.player.iCivID || paramInt2 == Game.player.iCivID) {
+/* 1810 */       InGame_Info.iCivID = paramInt1;
+/* 1811 */       InGame_Info.iCivID2 = paramInt2;
+/*      */       
+/* 1813 */       Game.menuManager.rebuildInGame_Info(Game.lang.get("DefensivePact"), Game.getCiv(paramInt1).getCivName() + " - " + Game.getCiv(paramInt1).getCivName());
+/* 1814 */       InGame_Info.imgID = Images.infoDiplomacy;
+/*      */     } 
+/*      */     
+/* 1817 */     boolean bool = (M_Players.isPlayer(paramInt2) || paramInt2 == Game.player.iCivID) ? true : false;
+/* 1818 */     addDefensivePact(paramInt1, paramInt2, 0, (paramBoolean || !SteamMultiManager.isHost() || bool));
+/*      */     
+/* 1820 */     if (paramInt1 != Game.player.iCivID && GameValues.value.DRAW_DIPLOMACY_LINES_WHEN_DEFENSIVE_PACT_SIGNED && 
+/* 1821 */       Game.getCiv(paramInt1).getCapitalProvinceID() >= 0 && Game.getCiv(paramInt2).getCapitalProvinceID() >= 0) {
+/* 1822 */       ProvinceDraw.addDiplomacyLines(Game.getCiv(paramInt1).getCapitalProvinceID(), Game.getCiv(paramInt2).getCapitalProvinceID(), COLOR_DEFENSIVE_PACT);
 /*      */     }
-/*      */
-/* 1801 */     boolean playerTarget = (M_Players.isPlayer(iCivB) || iCivB == Game.player.iCivID);
-/* 1802 */     addDefensivePact(iCivA, iCivB, 0, (fromMulti || !SteamMultiManager.isHost() || playerTarget));
-/*      */
-/* 1804 */     if (iCivA != Game.player.iCivID && GameValues.value.DRAW_DIPLOMACY_LINES_WHEN_DEFENSIVE_PACT_SIGNED &&
-/* 1805 */       Game.getCiv(iCivA).getCapitalProvinceID() >= 0 && Game.getCiv(iCivB).getCapitalProvinceID() >= 0) {
-/* 1806 */       ProvinceDraw.addDiplomacyLines(Game.getCiv(iCivA).getCapitalProvinceID(), Game.getCiv(iCivB).getCapitalProvinceID(), COLOR_DEFENSIVE_PACT);
-/*      */     }
-/*      */
-/* 1809 */     if (!fromMulti && playerTarget) {
-/* 1810 */       M_DefensivePactAccept_Player.serializeCommand(iCivA, iCivB);
-/*      */     }
-/*      */   }
-/*      */
-/*      */
-/*      */   public static final void declineDefensivePactOffer(int iCivA, int iCivB) {
-/* 1815 */     if (iCivA == Game.player.iCivID || iCivB == Game.player.iCivID) {
-/* 1816 */       InGame_Info.iCivID = iCivA;
-/* 1817 */       InGame_Info.iCivID2 = iCivB;
-/*      */
-/* 1819 */       Game.menuManager.rebuildInGame_Info(Game.lang.get("ProposalWasRejected"), Game.getCiv(iCivA).getCivName() + " - " + Game.getCiv(iCivB).getCivName());
-/* 1820 */       InGame_Info.imgID = Images.infoDiplomacy;
+/*      */     
+/* 1825 */     if (!paramBoolean && bool) {
+/* 1826 */       M_DefensivePactAccept_Player.serializeCommand(paramInt1, paramInt2);
 /*      */     }
 /*      */   }
-/*      */
-/*      */   public static final void addDefensivePact(int iCivA, int iCivB) {
-/* 1825 */     addDefensivePact(iCivA, iCivB, 0, false);
+/*      */ 
+/*      */   
+/*      */   public static final void declineDefensivePactOffer(int paramInt1, int paramInt2) {
+/* 1832 */     if (paramInt1 == Game.player.iCivID || paramInt2 == Game.player.iCivID) {
+/* 1833 */       InGame_Info.iCivID = paramInt1;
+/* 1834 */       InGame_Info.iCivID2 = paramInt2;
+/*      */       
+/* 1836 */       Game.menuManager.rebuildInGame_Info(Game.lang.get("ProposalWasRejected"), Game.getCiv(paramInt1).getCivName() + " - " + Game.getCiv(paramInt1).getCivName());
+/* 1837 */       InGame_Info.imgID = Images.infoDiplomacy;
+/*      */     } 
 /*      */   }
-/*      */
-/*      */   public static final void addDefensivePact(int iCivA, int iCivB, int turn, boolean fromMulti) {
-/* 1829 */     if (iCivA == iCivB) {
+/*      */   
+/*      */   public static final void addDefensivePact(int paramInt1, int paramInt2) {
+/* 1842 */     addDefensivePact(paramInt1, paramInt2, 0, false);
+/*      */   }
+/*      */   
+/*      */   public static final void addDefensivePact(int paramInt1, int paramInt2, int paramInt3, boolean paramBoolean) {
+/* 1846 */     if (paramInt1 == paramInt2) {
 /*      */       return;
 /*      */     }
-/*      */
-/* 1833 */     if (isAtWar(iCivA, iCivB)) {
+/*      */     
+/* 1850 */     if (isAtWar(paramInt1, paramInt2)) {
 /*      */       return;
 /*      */     }
-/*      */
-/* 1837 */     boolean hadDefensivePact = (Game.getCiv(iCivA)).diplomacy.haveDefensivePact(iCivB);
-/* 1838 */     int turnID = Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_DEFENSIVE_PACT_EXPIRES;
-/*      */
-/* 1840 */     if (turn > 0) {
-/* 1841 */       turnID = turn;
-/* 1842 */       if (!hadDefensivePact) {
-/* 1843 */         (Game.getCiv(iCivA)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_DEFENSIVE_PACT_COST;
+/*      */     
+/* 1854 */     boolean bool = (Game.getCiv(paramInt1)).diplomacy.haveDefensivePact(paramInt2);
+/* 1855 */     int i = Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_DEFENSIVE_PACT_EXPIRES;
+/*      */     
+/* 1857 */     if (paramInt3 > 0) {
+/* 1858 */       i = paramInt3;
+/* 1859 */       if (!bool) {
+/* 1860 */         (Game.getCiv(paramInt1)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_DEFENSIVE_PACT_COST;
 /*      */       }
+/*      */     } 
+/*      */     
+/* 1864 */     if (!paramBoolean && SteamMultiManager.isHost()) {
+/* 1865 */       M_DefensivePact.data.add(new M_DiplomacyData(paramInt1, paramInt2, i));
 /*      */     }
-/*      */
-/* 1847 */     if (!fromMulti && SteamMultiManager.isHost()) {
-/* 1848 */       M_DefensivePact.data.add(new M_DiplomacyData(iCivA, iCivB, turnID));
-/*      */     }
-/*      */
-/* 1851 */     (Game.getCiv(iCivA)).diplomacy.addDefensivePact(iCivB, turnID);
-/* 1852 */     (Game.getCiv(iCivB)).diplomacy.addDefensivePact(iCivA, turnID);
+/*      */     
+/* 1868 */     (Game.getCiv(paramInt1)).diplomacy.addDefensivePact(paramInt2, i);
+/* 1869 */     (Game.getCiv(paramInt2)).diplomacy.addDefensivePact(paramInt1, i);
 /*      */   }
-/*      */
-/*      */   public static final void removeDefensivePact(int iCivA, int iCivB) {
-/* 1810 */     (Game.getCiv(iCivA)).diplomacy.removeDefensivePact(iCivB);
-/* 1811 */     (Game.getCiv(iCivB)).diplomacy.removeDefensivePact(iCivA);
+/*      */   
+/*      */   public static final void removeDefensivePact(int paramInt1, int paramInt2) {
+/* 1873 */     (Game.getCiv(paramInt1)).diplomacy.removeDefensivePact(paramInt2);
+/* 1874 */     (Game.getCiv(paramInt2)).diplomacy.removeDefensivePact(paramInt1);
 /*      */   }
-/*      */
-/*      */
-/*      */
-/*      */   public static final boolean offerNonAggressionPact(int iFromCivID, int iToCivID) {
-/* 1856 */     return offerNonAggressionPact(iFromCivID, iToCivID, false);
+/*      */ 
+/*      */ 
+/*      */   
+/*      */   public static final boolean offerNonAggressionPact(int paramInt1, int paramInt2) {
+/* 1880 */     return offerNonAggressionPact(paramInt1, paramInt2, false);
 /*      */   }
-/*      */
-/*      */   public static final boolean offerNonAggressionPact(int iFromCivID, int iToCivID, boolean fromMulti) {
-/* 1860 */     if (fromMulti) {
-/* 1861 */       (Game.getCiv(iFromCivID)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_NON_AGGRESSION_PACT_COST;
-/*      */
-/* 1863 */       if (iToCivID == Game.player.iCivID) {
-/* 1864 */         Game.player.addMessage((PMessage)new PMessageNonAggressionPact(iFromCivID, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
+/*      */   
+/*      */   public static final boolean offerNonAggressionPact(int paramInt1, int paramInt2, boolean paramBoolean) {
+/* 1884 */     if (paramBoolean) {
+/* 1885 */       (Game.getCiv(paramInt1)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_NON_AGGRESSION_PACT_COST;
+/*      */       
+/* 1887 */       if (paramInt2 == Game.player.iCivID) {
+/* 1888 */         Game.player.addMessage((PMessage)new PMessageNonAggressionPact(paramInt1, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
 /*      */       }
-/*      */
-/* 1867 */       return true;
+/*      */       
+/* 1891 */       return true;
+/*      */     } 
+/*      */     
+/* 1894 */     if ((Game.getCiv(paramInt1)).fDiplomacy < GameValues.diplomacy.DIPLOMACY_NON_AGGRESSION_PACT_COST) {
+/* 1895 */       return false;
 /*      */     }
-/*      */
-/* 1870 */     if ((Game.getCiv(iFromCivID)).fDiplomacy < GameValues.diplomacy.DIPLOMACY_NON_AGGRESSION_PACT_COST) {
-/* 1871 */       return false;
+/*      */     
+/* 1898 */     if (isAtWar(paramInt1, paramInt2)) {
+/* 1899 */       return false;
 /*      */     }
-/*      */
-/* 1874 */     if (isAtWar(iFromCivID, iToCivID)) {
-/* 1875 */       return false;
-/*      */     }
-/*      */
-/* 1878 */     (Game.getCiv(iFromCivID)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_NON_AGGRESSION_PACT_COST;
-/*      */
-/* 1880 */     if (iToCivID == Game.player.iCivID) {
-/* 1881 */       Game.player.addMessage((PMessage)new PMessageNonAggressionPact(iFromCivID, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
-/*      */
-/* 1883 */       return true;
-/*      */     }
-/* 1885 */     if (M_Players.isPlayer(iToCivID)) {
-/* 1886 */       M_NonAggressionPactOffer_Player.serializeCommand(iFromCivID, iToCivID);
-/* 1887 */       return true;
-/*      */     }
-/*      */
-/* 1890 */     if (getNonAggression_Score(iFromCivID, iToCivID) >= 0) {
-/* 1891 */       acceptNonAggressionOffer(iFromCivID, iToCivID);
+/*      */     
+/* 1902 */     (Game.getCiv(paramInt1)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_NON_AGGRESSION_PACT_COST;
+/*      */     
+/* 1904 */     if (paramInt2 == Game.player.iCivID) {
+/* 1905 */       Game.player.addMessage((PMessage)new PMessageNonAggressionPact(paramInt1, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
+/*      */       
+/* 1907 */       return true;
+/*      */     } 
+/* 1909 */     if (M_Players.isPlayer(paramInt2)) {
+/* 1910 */       M_NonAggressionPactOffer_Player.serializeCommand(paramInt1, paramInt2);
+/* 1911 */       return true;
+/*      */     } 
+/*      */     
+/* 1914 */     if (getNonAggression_Score(paramInt1, paramInt2) >= 0) {
+/* 1915 */       acceptNonAggressionOffer(paramInt1, paramInt2);
 /*      */     } else {
-/*      */
-/* 1894 */       declineNonAggressionOffer(iFromCivID, iToCivID);
+/*      */       
+/* 1918 */       declineNonAggressionOffer(paramInt1, paramInt2);
+/*      */     } 
+/*      */     
+/* 1921 */     if (!SteamMultiManager.isHost()) {
+/* 1922 */       M_NonAggressionPact.requestCommand(paramInt1, paramInt2);
 /*      */     }
-/*      */
-/* 1897 */     if (!SteamMultiManager.isHost()) {
-/* 1898 */       M_NonAggressionPact.requestCommand(iFromCivID, iToCivID);
-/*      */     }
-/*      */
-/* 1901 */     return true;
+/*      */     
+/* 1925 */     return true;
 /*      */   }
-/*      */
-/*      */   public static final void acceptNonAggressionOffer(int iCivA, int iCivB) {
-/* 1905 */     acceptNonAggressionOffer(iCivA, iCivB, false);
+/*      */   
+/*      */   public static final void acceptNonAggressionOffer(int paramInt1, int paramInt2) {
+/* 1929 */     acceptNonAggressionOffer(paramInt1, paramInt2, false);
 /*      */   }
-/*      */
-/*      */   public static final void acceptNonAggressionOffer(int iCivA, int iCivB, boolean fromMulti) {
-/* 1909 */     if (iCivA == Game.player.iCivID || iCivB == Game.player.iCivID) {
-/* 1910 */       InGame_Info.iCivID = iCivA;
-/* 1911 */       InGame_Info.iCivID2 = iCivB;
-/*      */
-/* 1913 */       Game.menuManager.rebuildInGame_Info(Game.lang.get("NonAggressionPact"), Game.getCiv(iCivA).getCivName() + " - " + Game.getCiv(iCivB).getCivName());
-/* 1914 */       InGame_Info.imgID = Images.infoDiplomacy;
+/*      */   
+/*      */   public static final void acceptNonAggressionOffer(int paramInt1, int paramInt2, boolean paramBoolean) {
+/* 1933 */     if (paramInt1 == Game.player.iCivID || paramInt2 == Game.player.iCivID) {
+/* 1934 */       InGame_Info.iCivID = paramInt1;
+/* 1935 */       InGame_Info.iCivID2 = paramInt2;
+/*      */       
+/* 1937 */       Game.menuManager.rebuildInGame_Info(Game.lang.get("NonAggressionPact"), Game.getCiv(paramInt1).getCivName() + " - " + Game.getCiv(paramInt1).getCivName());
+/* 1938 */       InGame_Info.imgID = Images.infoDiplomacy;
+/*      */     } 
+/*      */     
+/* 1941 */     boolean bool = (M_Players.isPlayer(paramInt2) || paramInt2 == Game.player.iCivID) ? true : false;
+/* 1942 */     addNonAggressionPact(paramInt1, paramInt2, 0, (paramBoolean || !SteamMultiManager.isHost() || bool));
+/*      */     
+/* 1944 */     if (paramInt1 != Game.player.iCivID && GameValues.value.DRAW_DIPLOMACY_LINES_WHEN_NON_AGGRESSION_SIGNED && 
+/* 1945 */       Game.getCiv(paramInt1).getCapitalProvinceID() >= 0 && Game.getCiv(paramInt2).getCapitalProvinceID() >= 0) {
+/* 1946 */       ProvinceDraw.addDiplomacyLines(Game.getCiv(paramInt1).getCapitalProvinceID(), Game.getCiv(paramInt2).getCapitalProvinceID(), COLOR_NON_AGGRESSION_PACT);
 /*      */     }
-/*      */
-/* 1917 */     boolean playerTarget = (M_Players.isPlayer(iCivB) || iCivB == Game.player.iCivID);
-/* 1918 */     addNonAggressionPact(iCivA, iCivB, 0, (fromMulti || !SteamMultiManager.isHost() || playerTarget));
-/*      */
-/* 1920 */     if (iCivA != Game.player.iCivID && GameValues.value.DRAW_DIPLOMACY_LINES_WHEN_NON_AGGRESSION_SIGNED &&
-/* 1921 */       Game.getCiv(iCivA).getCapitalProvinceID() >= 0 && Game.getCiv(iCivB).getCapitalProvinceID() >= 0) {
-/* 1922 */       ProvinceDraw.addDiplomacyLines(Game.getCiv(iCivA).getCapitalProvinceID(), Game.getCiv(iCivB).getCapitalProvinceID(), COLOR_NON_AGGRESSION_PACT);
-/*      */     }
-/*      */
-/* 1925 */     if (!fromMulti && playerTarget) {
-/* 1926 */       M_NonAggressionPactAccept_Player.serializeCommand(iCivA, iCivB);
-/*      */     }
-/*      */   }
-/*      */
-/*      */
-/*      */   public static final void declineNonAggressionOffer(int iCivA, int iCivB) {
-/* 1931 */     if (iCivA == Game.player.iCivID || iCivB == Game.player.iCivID) {
-/* 1932 */       InGame_Info.iCivID = iCivA;
-/* 1933 */       InGame_Info.iCivID2 = iCivB;
-/*      */
-/* 1935 */       Game.menuManager.rebuildInGame_Info(Game.lang.get("ProposalWasRejected"), Game.getCiv(iCivA).getCivName() + " - " + Game.getCiv(iCivB).getCivName());
-/* 1936 */       InGame_Info.imgID = Images.infoDiplomacy;
+/*      */     
+/* 1949 */     if (!paramBoolean && bool) {
+/* 1950 */       M_NonAggressionPactAccept_Player.serializeCommand(paramInt1, paramInt2);
 /*      */     }
 /*      */   }
-/*      */
-/*      */
-/*      */   public static final void addNonAggressionPact(int iCivA, int iCivB) {
-/* 1941 */     addNonAggressionPact(iCivA, iCivB, 0, false);
+/*      */ 
+/*      */   
+/*      */   public static final void declineNonAggressionOffer(int paramInt1, int paramInt2) {
+/* 1956 */     if (paramInt1 == Game.player.iCivID || paramInt2 == Game.player.iCivID) {
+/* 1957 */       InGame_Info.iCivID = paramInt1;
+/* 1958 */       InGame_Info.iCivID2 = paramInt2;
+/*      */       
+/* 1960 */       Game.menuManager.rebuildInGame_Info(Game.lang.get("ProposalWasRejected"), Game.getCiv(paramInt1).getCivName() + " - " + Game.getCiv(paramInt1).getCivName());
+/* 1961 */       InGame_Info.imgID = Images.infoDiplomacy;
+/*      */     } 
 /*      */   }
-/*      */
-/*      */   public static final void addNonAggressionPact(int iCivA, int iCivB, int turn, boolean fromMulti) {
-/* 1945 */     if (iCivA == iCivB) {
+/*      */ 
+/*      */   
+/*      */   public static final void addNonAggressionPact(int paramInt1, int paramInt2) {
+/* 1967 */     addNonAggressionPact(paramInt1, paramInt2, 0, false);
+/*      */   }
+/*      */   
+/*      */   public static final void addNonAggressionPact(int paramInt1, int paramInt2, int paramInt3, boolean paramBoolean) {
+/* 1971 */     if (paramInt1 == paramInt2) {
 /*      */       return;
 /*      */     }
-/*      */
-/* 1949 */     if (isAtWar(iCivA, iCivB)) {
+/*      */     
+/* 1975 */     if (isAtWar(paramInt1, paramInt2)) {
 /*      */       return;
 /*      */     }
-/*      */
-/* 1953 */     boolean hadNonAggressionPact = (Game.getCiv(iCivA)).diplomacy.haveNonAggressionPact(iCivB);
-/* 1954 */     int turnID = Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_NON_AGGRESSION_PACT_EXPIRES;
-/*      */
-/* 1956 */     if (turn > 0) {
-/* 1957 */       turnID = turn;
-/* 1958 */       if (!hadNonAggressionPact) {
-/* 1959 */         (Game.getCiv(iCivA)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_NON_AGGRESSION_PACT_COST;
+/*      */     
+/* 1979 */     boolean bool = (Game.getCiv(paramInt1)).diplomacy.haveNonAggressionPact(paramInt2);
+/* 1980 */     int i = Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_NON_AGGRESSION_PACT_EXPIRES;
+/*      */     
+/* 1982 */     if (paramInt3 > 0) {
+/* 1983 */       i = paramInt3;
+/* 1984 */       if (!bool) {
+/* 1985 */         (Game.getCiv(paramInt1)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_NON_AGGRESSION_PACT_COST;
 /*      */       }
+/*      */     } 
+/*      */     
+/* 1989 */     if (!paramBoolean && SteamMultiManager.isHost()) {
+/* 1990 */       M_NonAggressionPact.data.add(new M_DiplomacyData(paramInt1, paramInt2, i));
 /*      */     }
-/*      */
-/* 1963 */     if (!fromMulti && SteamMultiManager.isHost()) {
-/* 1964 */       M_NonAggressionPact.data.add(new M_DiplomacyData(iCivA, iCivB, turnID));
-/*      */     }
-/*      */
-/* 1967 */     (Game.getCiv(iCivA)).diplomacy.addNonAggressionPact(iCivB, turnID);
-/* 1968 */     (Game.getCiv(iCivB)).diplomacy.addNonAggressionPact(iCivA, turnID);
+/*      */     
+/* 1993 */     (Game.getCiv(paramInt1)).diplomacy.addNonAggressionPact(paramInt2, i);
+/* 1994 */     (Game.getCiv(paramInt2)).diplomacy.addNonAggressionPact(paramInt1, i);
 /*      */   }
-/*      */
-/*      */   public static final void removeNonAggressionPact(int iCivA, int iCivB) {
-/* 1887 */     (Game.getCiv(iCivA)).diplomacy.removeNonAggressionPact(iCivB);
-/* 1888 */     (Game.getCiv(iCivB)).diplomacy.removeNonAggressionPact(iCivA);
+/*      */   
+/*      */   public static final void removeNonAggressionPact(int paramInt1, int paramInt2) {
+/* 1998 */     (Game.getCiv(paramInt1)).diplomacy.removeNonAggressionPact(paramInt2);
+/* 1999 */     (Game.getCiv(paramInt2)).diplomacy.removeNonAggressionPact(paramInt1);
 /*      */   }
-/*      */
-/*      */
-/*      */
-/*      */   public static final boolean offerMilitaryAccess(int iFromCivID, int iToCivID) {
-/* 1973 */     return offerMilitaryAccess(iFromCivID, iToCivID, false);
+/*      */ 
+/*      */ 
+/*      */   
+/*      */   public static final boolean offerMilitaryAccess(int paramInt1, int paramInt2) {
+/* 2005 */     return offerMilitaryAccess(paramInt1, paramInt2, false);
 /*      */   }
-/*      */
-/*      */   public static final boolean offerMilitaryAccess(int iFromCivID, int iToCivID, boolean fromMulti) {
-/* 1977 */     if (fromMulti) {
-/* 1978 */       (Game.getCiv(iFromCivID)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_OFFER_MILITARY_ACCESS_COST;
-/* 1979 */       acceptOfferMilitaryAccess(iFromCivID, iToCivID, true);
-/* 1980 */       return true;
+/*      */   
+/*      */   public static final boolean offerMilitaryAccess(int paramInt1, int paramInt2, boolean paramBoolean) {
+/* 2009 */     if (paramBoolean) {
+/* 2010 */       (Game.getCiv(paramInt1)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_OFFER_MILITARY_ACCESS_COST;
+/* 2011 */       acceptOfferMilitaryAccess(paramInt1, paramInt2, true);
+/* 2012 */       return true;
+/*      */     } 
+/*      */     
+/* 2015 */     if ((Game.getCiv(paramInt1)).fDiplomacy < GameValues.diplomacy.DIPLOMACY_OFFER_MILITARY_ACCESS_COST) {
+/* 2016 */       return false;
 /*      */     }
-/*      */
-/* 1983 */     if ((Game.getCiv(iFromCivID)).fDiplomacy < GameValues.diplomacy.DIPLOMACY_OFFER_MILITARY_ACCESS_COST) {
-/* 1984 */       return false;
+/*      */     
+/* 2019 */     if (isAtWar(paramInt1, paramInt2)) {
+/* 2020 */       return false;
 /*      */     }
-/*      */
-/* 1987 */     if (isAtWar(iFromCivID, iToCivID)) {
-/* 1988 */       return false;
+/*      */     
+/* 2023 */     (Game.getCiv(paramInt1)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_OFFER_MILITARY_ACCESS_COST;
+/*      */     
+/* 2025 */     if (M_Players.isPlayer(paramInt2)) {
+/* 2026 */       acceptOfferMilitaryAccess(paramInt1, paramInt2, true);
+/* 2027 */       M_OfferMilitaryAccess_Player.serializeCommand(paramInt1, paramInt2);
+/* 2028 */       return true;
+/*      */     } 
+/*      */     
+/* 2031 */     acceptOfferMilitaryAccess(paramInt1, paramInt2, !SteamMultiManager.isHost());
+/*      */     
+/* 2033 */     if (!SteamMultiManager.isHost()) {
+/* 2034 */       M_OfferMilitaryAccess.requestCommand(paramInt1, paramInt2);
 /*      */     }
-/*      */
-/* 1991 */     (Game.getCiv(iFromCivID)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_OFFER_MILITARY_ACCESS_COST;
-/*      */
-/* 1993 */     if (M_Players.isPlayer(iToCivID)) {
-/* 1994 */       acceptOfferMilitaryAccess(iFromCivID, iToCivID, true);
-/* 1995 */       M_OfferMilitaryAccess_Player.serializeCommand(iFromCivID, iToCivID);
-/* 1996 */       return true;
-/*      */     }
-/*      */
-/* 1999 */     acceptOfferMilitaryAccess(iFromCivID, iToCivID, !SteamMultiManager.isHost());
-/*      */
-/* 2001 */     if (!SteamMultiManager.isHost()) {
-/* 2002 */       M_OfferMilitaryAccess.requestCommand(iFromCivID, iToCivID);
-/*      */     }
-/*      */
-/* 2005 */     return true;
+/*      */     
+/* 2037 */     return true;
 /*      */   }
-/*      */
-/*      */
-/*      */
-/*      */   public static final boolean demandMilitaryAccess(int fromCivID, int toCivID) {
-/* 2009 */     return demandMilitaryAccess(fromCivID, toCivID, false);
+/*      */ 
+/*      */ 
+/*      */   
+/*      */   public static final boolean demandMilitaryAccess(int paramInt1, int paramInt2) {
+/* 2043 */     return demandMilitaryAccess(paramInt1, paramInt2, false);
 /*      */   }
-/*      */
-/*      */   public static final void acceptOfferMilitaryAccess(int iCivA, int iCivB) {
-/* 2013 */     acceptOfferMilitaryAccess(iCivA, iCivB, false);
+/*      */   
+/*      */   public static final void acceptOfferMilitaryAccess(int paramInt1, int paramInt2) {
+/* 2047 */     acceptOfferMilitaryAccess(paramInt1, paramInt2, false);
 /*      */   }
-/*      */
-/*      */   public static final void acceptOfferMilitaryAccess(int iCivA, int iCivB, boolean fromMulti) {
-/* 2017 */     if (iCivA == Game.player.iCivID || iCivB == Game.player.iCivID) {
-/* 2018 */       InGame_Info.iCivID = iCivB;
-/* 2019 */       InGame_Info.iCivID2 = iCivA;
-/*      */
-/* 2021 */       Game.menuManager.rebuildInGame_Info(Game.lang.get("MilitaryAccess"), Game.getCiv(iCivB).getCivName() + " - " + Game.getCiv(iCivA).getCivName());
-/* 2022 */       InGame_Info.imgID = Images.infoDiplomacy;
-/*      */     }
-/*      */
-/* 2025 */     addMilitaryAccess(iCivB, iCivA, 0, fromMulti);
+/*      */   
+/*      */   public static final void acceptOfferMilitaryAccess(int paramInt1, int paramInt2, boolean paramBoolean) {
+/* 2051 */     if (paramInt1 == Game.player.iCivID || paramInt2 == Game.player.iCivID) {
+/* 2052 */       InGame_Info.iCivID = paramInt2;
+/* 2053 */       InGame_Info.iCivID2 = paramInt1;
+/*      */       
+/* 2055 */       Game.menuManager.rebuildInGame_Info(Game.lang.get("MilitaryAccess"), Game.getCiv(paramInt2).getCivName() + " - " + Game.getCiv(paramInt2).getCivName());
+/* 2056 */       InGame_Info.imgID = Images.infoDiplomacy;
+/*      */     } 
+/*      */     
+/* 2059 */     addMilitaryAccess(paramInt2, paramInt1, 0, paramBoolean);
 /*      */   }
-/*      */
-/*      */
-/*      */
-/*      */   public static final boolean demandMilitaryAccess(int fromCivID, int toCivID, boolean fromMulti) {
-/* 2031 */     if (fromMulti) {
-/* 2032 */       (Game.getCiv(fromCivID)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_DEMAND_MILITARY_ACCESS_COST;
-/*      */
-/* 2034 */       if (toCivID == Game.player.iCivID) {
-/* 2035 */         Game.player.addMessage((PMessage)new PMessageDemandMilitaryAccess(fromCivID, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
+/*      */ 
+/*      */ 
+/*      */   
+/*      */   public static final boolean demandMilitaryAccess(int paramInt1, int paramInt2, boolean paramBoolean) {
+/* 2065 */     if (paramBoolean) {
+/* 2066 */       (Game.getCiv(paramInt1)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_DEMAND_MILITARY_ACCESS_COST;
+/*      */       
+/* 2068 */       if (paramInt2 == Game.player.iCivID) {
+/* 2069 */         Game.player.addMessage((PMessage)new PMessageDemandMilitaryAccess(paramInt1, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
 /*      */       }
-/*      */
-/* 2038 */       return true;
+/*      */       
+/* 2072 */       return true;
+/*      */     } 
+/*      */     
+/* 2075 */     if ((Game.getCiv(paramInt1)).fDiplomacy < GameValues.diplomacy.DIPLOMACY_DEMAND_MILITARY_ACCESS_COST) {
+/* 2076 */       return false;
 /*      */     }
-/*      */
-/* 2041 */     if ((Game.getCiv(fromCivID)).fDiplomacy < GameValues.diplomacy.DIPLOMACY_DEMAND_MILITARY_ACCESS_COST) {
-/* 2042 */       return false;
+/*      */     
+/* 2079 */     if (isAtWar(paramInt1, paramInt2)) {
+/* 2080 */       return false;
 /*      */     }
-/*      */
-/* 2045 */     if (isAtWar(fromCivID, toCivID)) {
-/* 2046 */       return false;
-/*      */     }
-/*      */
-/* 2049 */     (Game.getCiv(fromCivID)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_DEMAND_MILITARY_ACCESS_COST;
-/*      */
-/* 2051 */     if (toCivID == Game.player.iCivID) {
-/* 2052 */       Game.player.addMessage((PMessage)new PMessageDemandMilitaryAccess(fromCivID, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
-/*      */
-/* 2054 */       return true;
-/*      */     }
-/* 2056 */     if (M_Players.isPlayer(toCivID)) {
-/* 2057 */       M_DemandMilitaryAccess_Player.serializeCommand(fromCivID, toCivID);
-/* 2058 */       return true;
-/*      */     }
-/*      */
-/* 2061 */     if ((Game.getCiv(fromCivID)).diplomacy.getRelation(toCivID) < (Game.aiValuesDiplomacy.AI_MILITARY_ACCESS_DECLINE_IF_RELATIONS_BELOW + (
-/* 2062 */       (Game.getCiv(toCivID)).diplomacy.isRival(fromCivID) ? Game.aiValuesDiplomacy.AI_MILITARY_ACCESS_DECLINE_IF_RELATIONS_BELOW_EXTRA_RIVAL : 0) + (
-/* 2063 */       (Game.getCiv(fromCivID).getReligionID() != Game.getCiv(toCivID).getReligionID()) ? Game.aiValuesDiplomacy.AI_MILITARY_ACCESS_DECLINE_IF_RELATIONS_BELOW_EXTRA_DIFFERENT_RELIGION : 0) + (
-/* 2064 */       (Game.getCiv(fromCivID).getIdeologyID() != Game.getCiv(toCivID).getIdeologyID()) ? Game.aiValuesDiplomacy.AI_MILITARY_ACCESS_DECLINE_IF_RELATIONS_BELOW_EXTRA_DIFFERENT_GOVERNMENT : 0))) {
-/*      */
-/* 2066 */       if (fromCivID == Game.player.iCivID) {
-/* 2067 */         Game.player.addMessage((PMessage)new PMessageMilitaryAccessRefused(toCivID, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
+/*      */     
+/* 2083 */     (Game.getCiv(paramInt1)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_DEMAND_MILITARY_ACCESS_COST;
+/*      */     
+/* 2085 */     if (paramInt2 == Game.player.iCivID) {
+/* 2086 */       Game.player.addMessage((PMessage)new PMessageDemandMilitaryAccess(paramInt1, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
+/*      */       
+/* 2088 */       return true;
+/*      */     } 
+/* 2090 */     if (M_Players.isPlayer(paramInt2)) {
+/* 2091 */       M_DemandMilitaryAccess_Player.serializeCommand(paramInt1, paramInt2);
+/* 2092 */       return true;
+/*      */     } 
+/*      */     
+/* 2095 */     if ((Game.getCiv(paramInt1)).diplomacy.getRelation(paramInt2) < (Game.aiValuesDiplomacy.AI_MILITARY_ACCESS_DECLINE_IF_RELATIONS_BELOW + (
+/* 2096 */       (Game.getCiv(paramInt2)).diplomacy.isRival(paramInt1) ? Game.aiValuesDiplomacy.AI_MILITARY_ACCESS_DECLINE_IF_RELATIONS_BELOW_EXTRA_RIVAL : 0) + (
+/* 2097 */       (Game.getCiv(paramInt1).getReligionID() != Game.getCiv(paramInt2).getReligionID()) ? Game.aiValuesDiplomacy.AI_MILITARY_ACCESS_DECLINE_IF_RELATIONS_BELOW_EXTRA_DIFFERENT_RELIGION : 0) + (
+/* 2098 */       (Game.getCiv(paramInt1).getIdeologyID() != Game.getCiv(paramInt2).getIdeologyID()) ? Game.aiValuesDiplomacy.AI_MILITARY_ACCESS_DECLINE_IF_RELATIONS_BELOW_EXTRA_DIFFERENT_GOVERNMENT : 0))) {
+/*      */       
+/* 2100 */       if (paramInt1 == Game.player.iCivID) {
+/* 2101 */         Game.player.addMessage((PMessage)new PMessageMilitaryAccessRefused(paramInt2, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
 /*      */       }
-/*      */
-/* 2070 */       if (!SteamMultiManager.isHost()) {
-/* 2071 */         M_DemandMilitaryAccess.requestCommand(fromCivID, toCivID);
+/*      */       
+/* 2104 */       if (!SteamMultiManager.isHost()) {
+/* 2105 */         M_DemandMilitaryAccess.requestCommand(paramInt1, paramInt2);
 /*      */       }
-/*      */
-/* 2074 */       return false;
+/*      */       
+/* 2108 */       return false;
+/*      */     } 
+/*      */     
+/* 2111 */     acceptDemandMilitaryAccess(paramInt1, paramInt2);
+/*      */     
+/* 2113 */     if (!SteamMultiManager.isHost()) {
+/* 2114 */       M_DemandMilitaryAccess.requestCommand(paramInt1, paramInt2);
 /*      */     }
-/*      */
-/* 2077 */     acceptDemandMilitaryAccess(fromCivID, toCivID);
-/*      */
-/* 2079 */     if (!SteamMultiManager.isHost()) {
-/* 2080 */       M_DemandMilitaryAccess.requestCommand(fromCivID, toCivID);
-/*      */     }
-/*      */
-/* 2083 */     return true;
+/*      */     
+/* 2117 */     return true;
 /*      */   }
-/*      */
-/*      */   public static final void acceptDemandMilitaryAccess(int iCivA, int iCivB) {
-/* 2087 */     acceptDemandMilitaryAccess(iCivA, iCivB, false);
+/*      */   
+/*      */   public static final void acceptDemandMilitaryAccess(int paramInt1, int paramInt2) {
+/* 2121 */     acceptDemandMilitaryAccess(paramInt1, paramInt2, false);
 /*      */   }
-/*      */
-/*      */   public static final void acceptDemandMilitaryAccess(int iCivA, int iCivB, boolean fromMulti) {
-/* 2091 */     if (iCivA == Game.player.iCivID || iCivB == Game.player.iCivID) {
-/* 2092 */       InGame_Info.iCivID = iCivA;
-/* 2093 */       InGame_Info.iCivID2 = iCivB;
-/*      */
-/* 2095 */       Game.menuManager.rebuildInGame_Info(Game.lang.get("MilitaryAccess"), Game.getCiv(iCivA).getCivName() + " - " + Game.getCiv(iCivB).getCivName());
-/* 2096 */       InGame_Info.imgID = Images.infoDiplomacy;
-/*      */     }
-/*      */
-/* 2099 */     boolean playerTarget = (M_Players.isPlayer(iCivB) || iCivB == Game.player.iCivID);
-/* 2100 */     addMilitaryAccess(iCivA, iCivB, 0, (fromMulti || !SteamMultiManager.isHost() || playerTarget));
-/*      */
-/* 2102 */     if (!fromMulti && playerTarget) {
-/* 2103 */       M_DemandMilitaryAccessAccept_Player.serializeCommand(iCivA, iCivB);
+/*      */   
+/*      */   public static final void acceptDemandMilitaryAccess(int paramInt1, int paramInt2, boolean paramBoolean) {
+/* 2125 */     if (paramInt1 == Game.player.iCivID || paramInt2 == Game.player.iCivID) {
+/* 2126 */       InGame_Info.iCivID = paramInt1;
+/* 2127 */       InGame_Info.iCivID2 = paramInt2;
+/*      */       
+/* 2129 */       Game.menuManager.rebuildInGame_Info(Game.lang.get("MilitaryAccess"), Game.getCiv(paramInt1).getCivName() + " - " + Game.getCiv(paramInt1).getCivName());
+/* 2130 */       InGame_Info.imgID = Images.infoDiplomacy;
+/*      */     } 
+/*      */     
+/* 2133 */     boolean bool = (M_Players.isPlayer(paramInt2) || paramInt2 == Game.player.iCivID) ? true : false;
+/* 2134 */     addMilitaryAccess(paramInt1, paramInt2, 0, (paramBoolean || !SteamMultiManager.isHost() || bool));
+/*      */     
+/* 2136 */     if (!paramBoolean && bool) {
+/* 2137 */       M_DemandMilitaryAccessAccept_Player.serializeCommand(paramInt1, paramInt2);
 /*      */     }
 /*      */   }
-/*      */
-/*      */
-/*      */   public static final boolean addMilitaryAccess(int iCivA, int iCivB) {
-/* 2108 */     return addMilitaryAccess(iCivA, iCivB, 0, false);
+/*      */ 
+/*      */   
+/*      */   public static final boolean addMilitaryAccess(int paramInt1, int paramInt2) {
+/* 2143 */     return addMilitaryAccess(paramInt1, paramInt2, 0, false);
 /*      */   }
-/*      */
-/*      */   public static final boolean addMilitaryAccess(int iCivA, int iCivB, int turn, boolean fromMulti) {
-/* 2112 */     if (iCivA == iCivB) {
-/* 2113 */       return false;
+/*      */   
+/*      */   public static final boolean addMilitaryAccess(int paramInt1, int paramInt2, int paramInt3, boolean paramBoolean) {
+/* 2147 */     if (paramInt1 == paramInt2) {
+/* 2148 */       return false;
 /*      */     }
-/*      */
-/* 2116 */     if (isAtWar(iCivA, iCivB)) {
-/* 2117 */       return false;
+/*      */     
+/* 2151 */     if (isAtWar(paramInt1, paramInt2)) {
+/* 2152 */       return false;
 /*      */     }
-/*      */
-/* 2120 */     boolean hadMilitaryAccess = (Game.getCiv(iCivA)).diplomacy.haveMilitaryAccess(iCivB);
-/* 2121 */     int turnID = Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MILITARY_ACCESS_EXPIRES;
-/*      */
-/* 2123 */     if (turn > 0) {
-/* 2124 */       turnID = turn;
+/*      */     
+/* 2155 */     boolean bool = (Game.getCiv(paramInt1)).diplomacy.haveMilitaryAccess(paramInt2);
+/* 2156 */     int i = Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MILITARY_ACCESS_EXPIRES;
+/*      */     
+/* 2158 */     if (paramInt3 > 0) {
+/* 2159 */       i = paramInt3;
 /*      */     }
-/*      */
-/* 2127 */     if (!fromMulti && SteamMultiManager.isHost()) {
-/* 2128 */       M_OfferMilitaryAccess.data.add(new M_DiplomacyData(iCivA, iCivB, turnID));
+/*      */     
+/* 2162 */     if (!paramBoolean && SteamMultiManager.isHost()) {
+/* 2163 */       M_OfferMilitaryAccess.data.add(new M_DiplomacyData(paramInt1, paramInt2, i));
 /*      */     }
-/*      */
-/* 2131 */     (Game.getCiv(iCivA)).diplomacy.addMilitaryAccess(iCivB, turnID);
-/*      */
-/* 2133 */     return true;
+/*      */     
+/* 2166 */     (Game.getCiv(paramInt1)).diplomacy.addMilitaryAccess(paramInt2, i);
+/*      */     
+/* 2168 */     return true;
 /*      */   }
-/*      */
-/*      */   public static final void removeMilitaryAccess(int iCivA, int iCivB) {
-/* 1995 */     (Game.getCiv(iCivA)).diplomacy.removeMilitaryAccess(iCivB);
+/*      */   
+/*      */   public static final void removeMilitaryAccess(int paramInt1, int paramInt2) {
+/* 2172 */     (Game.getCiv(paramInt1)).diplomacy.removeMilitaryAccess(paramInt2);
 /*      */   }
-/*      */
-/*      */
-/*      */
-/*      */   public static final boolean offerGuarantee(int iFromCivID, int iToCivID) {
-/* 2142 */     return offerGuarantee(iFromCivID, iToCivID, false);
+/*      */ 
+/*      */ 
+/*      */   
+/*      */   public static final boolean offerGuarantee(int paramInt1, int paramInt2) {
+/* 2178 */     return offerGuarantee(paramInt1, paramInt2, false);
 /*      */   }
-/*      */
-/*      */   public static final boolean offerGuarantee(int iFromCivID, int iToCivID, boolean fromMulti) {
-/* 2146 */     if (fromMulti) {
-/* 2147 */       (Game.getCiv(iFromCivID)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_GUARANTEE_COST;
-/*      */
-/* 2149 */       if (iToCivID == Game.player.iCivID) {
-/* 2150 */         Game.player.addMessage((PMessage)new PMessageGuarantee(iFromCivID, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
+/*      */   
+/*      */   public static final boolean offerGuarantee(int paramInt1, int paramInt2, boolean paramBoolean) {
+/* 2182 */     if (paramBoolean) {
+/* 2183 */       (Game.getCiv(paramInt1)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_GUARANTEE_COST;
+/*      */       
+/* 2185 */       if (paramInt2 == Game.player.iCivID) {
+/* 2186 */         Game.player.addMessage((PMessage)new PMessageGuarantee(paramInt1, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
 /*      */       }
-/*      */
-/* 2153 */       return true;
+/*      */       
+/* 2189 */       return true;
+/*      */     } 
+/*      */     
+/* 2192 */     if ((Game.getCiv(paramInt1)).fDiplomacy < GameValues.diplomacy.DIPLOMACY_GUARANTEE_COST) {
+/* 2193 */       return false;
 /*      */     }
-/*      */
-/* 2156 */     if ((Game.getCiv(iFromCivID)).fDiplomacy < GameValues.diplomacy.DIPLOMACY_GUARANTEE_COST) {
-/* 2157 */       return false;
+/*      */     
+/* 2196 */     if (isAtWar(paramInt1, paramInt2)) {
+/* 2197 */       return false;
 /*      */     }
-/*      */
-/* 2160 */     if (isAtWar(iFromCivID, iToCivID)) {
-/* 2161 */       return false;
+/*      */     
+/* 2200 */     (Game.getCiv(paramInt1)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_GUARANTEE_COST;
+/*      */     
+/* 2202 */     if (paramInt2 == Game.player.iCivID) {
+/* 2203 */       Game.player.addMessage((PMessage)new PMessageGuarantee(paramInt1, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
+/*      */       
+/* 2205 */       return true;
+/*      */     } 
+/* 2207 */     if (M_Players.isPlayer(paramInt2)) {
+/* 2208 */       M_GuaranteeOffer_Player.serializeCommand(paramInt1, paramInt2);
+/* 2209 */       return true;
+/*      */     } 
+/*      */     
+/* 2212 */     acceptGuaranteeOffer(paramInt1, paramInt2);
+/*      */     
+/* 2214 */     if (!SteamMultiManager.isHost()) {
+/* 2215 */       M_Guarantee.requestCommand(paramInt1, paramInt2);
 /*      */     }
-/*      */
-/* 2164 */     (Game.getCiv(iFromCivID)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_GUARANTEE_COST;
-/*      */
-/* 2166 */     if (iToCivID == Game.player.iCivID) {
-/* 2167 */       Game.player.addMessage((PMessage)new PMessageGuarantee(iFromCivID, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
-/*      */
-/* 2169 */       return true;
-/*      */     }
-/* 2171 */     if (M_Players.isPlayer(iToCivID)) {
-/* 2172 */       M_GuaranteeOffer_Player.serializeCommand(iFromCivID, iToCivID);
-/* 2173 */       return true;
-/*      */     }
-/*      */
-/* 2176 */     acceptGuaranteeOffer(iFromCivID, iToCivID);
-/*      */
-/* 2178 */     if (!SteamMultiManager.isHost()) {
-/* 2179 */       M_Guarantee.requestCommand(iFromCivID, iToCivID);
-/*      */     }
-/*      */
-/* 2182 */     return true;
+/*      */     
+/* 2218 */     return true;
 /*      */   }
-/*      */
-/*      */   public static final void acceptGuaranteeOffer(int iCivA, int iCivB) {
-/* 2186 */     acceptGuaranteeOffer(iCivA, iCivB, false);
+/*      */   
+/*      */   public static final void acceptGuaranteeOffer(int paramInt1, int paramInt2) {
+/* 2222 */     acceptGuaranteeOffer(paramInt1, paramInt2, false);
 /*      */   }
-/*      */
-/*      */   public static final void acceptGuaranteeOffer(int iCivA, int iCivB, boolean fromMulti) {
-/* 2190 */     if (iCivA == Game.player.iCivID || iCivB == Game.player.iCivID) {
-/* 2191 */       InGame_Info.iCivID = iCivA;
-/* 2192 */       InGame_Info.iCivID2 = iCivB;
-/*      */
-/* 2194 */       Game.menuManager.rebuildInGame_Info(Game.lang.get("GuaranteeIndependence"), Game.getCiv(iCivA).getCivName() + " - " + Game.getCiv(iCivB).getCivName());
-/* 2195 */       InGame_Info.imgID = Images.infoDiplomacy;
+/*      */   
+/*      */   public static final void acceptGuaranteeOffer(int paramInt1, int paramInt2, boolean paramBoolean) {
+/* 2226 */     if (paramInt1 == Game.player.iCivID || paramInt2 == Game.player.iCivID) {
+/* 2227 */       InGame_Info.iCivID = paramInt1;
+/* 2228 */       InGame_Info.iCivID2 = paramInt2;
+/*      */       
+/* 2230 */       Game.menuManager.rebuildInGame_Info(Game.lang.get("GuaranteeIndependence"), Game.getCiv(paramInt1).getCivName() + " - " + Game.getCiv(paramInt1).getCivName());
+/* 2231 */       InGame_Info.imgID = Images.infoDiplomacy;
+/*      */     } 
+/*      */     
+/* 2234 */     boolean bool = (M_Players.isPlayer(paramInt2) || paramInt2 == Game.player.iCivID) ? true : false;
+/* 2235 */     addGuarantee(paramInt1, paramInt2, 0, (paramBoolean || !SteamMultiManager.isHost() || bool));
+/*      */     
+/* 2237 */     if (!paramBoolean && bool) {
+/* 2238 */       M_GuaranteeAccept_Player.serializeCommand(paramInt1, paramInt2);
 /*      */     }
-/*      */
-/* 2198 */     boolean playerTarget = (M_Players.isPlayer(iCivB) || iCivB == Game.player.iCivID);
-/* 2199 */     addGuarantee(iCivA, iCivB, 0, (fromMulti || !SteamMultiManager.isHost() || playerTarget));
-/*      */
-/* 2201 */     if (!fromMulti && playerTarget) {
-/* 2202 */       M_GuaranteeAccept_Player.serializeCommand(iCivA, iCivB);
-/*      */     }
 /*      */   }
-/*      */
-/*      */
-/*      */   public static final void addGuarantee(int iCivA, int iCivB) {
-/* 2208 */     addGuarantee(iCivA, iCivB, 0, false);
+/*      */ 
+/*      */   
+/*      */   public static final void addGuarantee(int paramInt1, int paramInt2) {
+/* 2244 */     addGuarantee(paramInt1, paramInt2, 0, false);
 /*      */   }
-/*      */
-/*      */   public static final void addGuarantee(int iCivA, int iCivB, int turn, boolean fromMulti) {
-/* 2212 */     if (iCivA == iCivB) {
+/*      */   
+/*      */   public static final void addGuarantee(int paramInt1, int paramInt2, int paramInt3, boolean paramBoolean) {
+/* 2248 */     if (paramInt1 == paramInt2) {
 /*      */       return;
 /*      */     }
-/*      */
-/* 2216 */     if (isAtWar(iCivA, iCivB)) {
+/*      */     
+/* 2252 */     if (isAtWar(paramInt1, paramInt2)) {
 /*      */       return;
 /*      */     }
-/*      */
-/* 2220 */     boolean hadGuarantee = (Game.getCiv(iCivA)).diplomacy.haveGuarantee(iCivB);
-/* 2221 */     int turnID = Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_GUARANTEE_EXPIRES;
-/*      */
-/* 2223 */     if (turn > 0) {
-/* 2224 */       turnID = turn;
-/* 2225 */       if (!hadGuarantee) {
-/* 2226 */         (Game.getCiv(iCivA)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_GUARANTEE_COST;
+/*      */     
+/* 2256 */     boolean bool = (Game.getCiv(paramInt1)).diplomacy.haveGuarantee(paramInt2);
+/* 2257 */     int i = Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_GUARANTEE_EXPIRES;
+/*      */     
+/* 2259 */     if (paramInt3 > 0) {
+/* 2260 */       i = paramInt3;
+/* 2261 */       if (!bool) {
+/* 2262 */         (Game.getCiv(paramInt1)).fDiplomacy -= GameValues.diplomacy.DIPLOMACY_GUARANTEE_COST;
 /*      */       }
+/*      */     } 
+/*      */     
+/* 2266 */     if (!paramBoolean && SteamMultiManager.isHost()) {
+/* 2267 */       M_Guarantee.data.add(new M_DiplomacyData(paramInt1, paramInt2, i));
 /*      */     }
-/*      */
-/* 2230 */     if (!fromMulti && SteamMultiManager.isHost()) {
-/* 2231 */       M_Guarantee.data.add(new M_DiplomacyData(iCivA, iCivB, turnID));
-/*      */     }
-/*      */
-/* 2234 */     (Game.getCiv(iCivA)).diplomacy.addGuarantee(iCivB, turnID);
-/* 2235 */     (Game.getCiv(iCivB)).diplomacy.addGuaranteeByCivID(iCivA, turnID);
+/*      */     
+/* 2270 */     (Game.getCiv(paramInt1)).diplomacy.addGuarantee(paramInt2, i);
+/* 2271 */     (Game.getCiv(paramInt2)).diplomacy.addGuaranteeByCivID(paramInt1, i);
 /*      */   }
-/*      */
-/*      */   public static final void removeGuarantee(int iCivA, int iCivB) {
-/* 2053 */     (Game.getCiv(iCivA)).diplomacy.removeGuarantee(iCivB);
-/* 2054 */     (Game.getCiv(iCivB)).diplomacy.removeGuaranteeByCivID(iCivA);
+/*      */   
+/*      */   public static final void removeGuarantee(int paramInt1, int paramInt2) {
+/* 2275 */     (Game.getCiv(paramInt1)).diplomacy.removeGuarantee(paramInt2);
+/* 2276 */     (Game.getCiv(paramInt2)).diplomacy.removeGuaranteeByCivID(paramInt1);
 /*      */   }
-/*      */
-/*      */
-/*      */
-/*      */   public static final boolean whitePeace(String warKey) {
+/*      */ 
+/*      */ 
+/*      */   
+/*      */   public static final boolean whitePeace(String paramString) {
 /*      */     try {
-/* 2061 */       if (WarManager.lWars.containsKey(warKey)) {
-/* 2062 */         ((War)WarManager.lWars.get(warKey)).peaceTreaty();
-/*      */
-/* 2064 */         WarManager.lWars.remove(warKey);
-/*      */       }
-/* 2066 */     } catch (Exception ex) {
-/* 2067 */       CFG.exceptionStack(ex);
-/* 2068 */       return false;
-/*      */     }
-/*      */
-/*      */
-/* 2072 */     return true;
+/* 2283 */       if (WarManager.lWars.containsKey(paramString)) {
+/* 2284 */         ((War)WarManager.lWars.get(paramString)).peaceTreaty();
+/*      */         
+/* 2286 */         WarManager.lWars.remove(paramString);
+/*      */       } 
+/* 2288 */     } catch (Exception exception) {
+/* 2289 */       CFG.exceptionStack(exception);
+/* 2290 */       return false;
+/*      */     } 
+/*      */ 
+/*      */     
+/* 2294 */     return true;
 /*      */   }
-/*      */
-/*      */   public static final boolean surrenderWar(String warKey, int civID) {
+/*      */   
+/*      */   public static final boolean surrenderWar(String paramString, int paramInt) {
 /*      */     try {
-/* 2077 */       if (WarManager.lWars.containsKey(warKey) && (((WarCivilization)((War)WarManager.lWars.get(warKey)).lAggressors.get(0)).iCivID == civID || ((WarCivilization)((War)WarManager.lWars.get(warKey)).lDefenders.get(0)).iCivID == civID)) {
-/* 2078 */         ((War)WarManager.lWars.get(warKey)).warScore = (((War)WarManager.lWars.get(warKey)).isAggressor(civID) ? -1 : 1) * GameValues.peace.WAR_MAKE_DEMANDS_MIN_WAR_SCORE * 2.0F;
-/*      */
-/* 2080 */         AI_PeaceTreaty.peaceTreaty(warKey, ((War)WarManager.lWars.get(warKey)).isDefender(civID) ? ((WarCivilization)((War)WarManager.lWars.get(warKey)).lAggressors.get(0)).iCivID : ((WarCivilization)((War)WarManager.lWars.get(warKey)).lDefenders.get(0)).iCivID, civID);
-/*      */       }
-/* 2082 */     } catch (Exception ex) {
-/* 2083 */       CFG.exceptionStack(ex);
-/* 2084 */       return false;
-/*      */     }
-/*      */
-/*      */
-/* 2088 */     return true;
+/* 2299 */       if (WarManager.lWars.containsKey(paramString) && (((WarCivilization)((War)WarManager.lWars.get(paramString)).lAggressors.get(0)).iCivID == paramInt || ((WarCivilization)((War)WarManager.lWars.get(paramString)).lDefenders.get(0)).iCivID == paramInt)) {
+/* 2300 */         ((War)WarManager.lWars.get(paramString)).warScore = (((War)WarManager.lWars.get(paramString)).isAggressor(paramInt) ? -1 : true) * GameValues.peace.WAR_MAKE_DEMANDS_MIN_WAR_SCORE * 2.0F;
+/*      */         
+/* 2302 */         AI_PeaceTreaty.peaceTreaty(paramString, ((War)WarManager.lWars.get(paramString)).isDefender(paramInt) ? ((WarCivilization)((War)WarManager.lWars.get(paramString)).lAggressors.get(0)).iCivID : ((WarCivilization)((War)WarManager.lWars.get(paramString)).lDefenders.get(0)).iCivID, paramInt);
+/*      */       } 
+/* 2304 */     } catch (Exception exception) {
+/* 2305 */       CFG.exceptionStack(exception);
+/* 2306 */       return false;
+/*      */     } 
+/*      */ 
+/*      */     
+/* 2310 */     return true;
 /*      */   }
 /*      */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi.jar!\aoc\kingdoms\lukasz\map\diplomacy\DiplomacyManager.class
- * Java compiler version: 8 (52.0)
+/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\map\diplomacy\DiplomacyManager.class
+ * Java compiler version: 23 (67.0)
  * JD-Core Version:       1.1.3
  */

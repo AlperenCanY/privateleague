@@ -18,37 +18,37 @@
 /* 18 */         if (Game.menuManager.getInGame() || Game.menuManager.getInMultiLobby() || Game.menuManager.getInGameLegacies()) {
 /*    */           try {
 /* 20 */             SteamMultiManager.updateLobbyData();
-/* 21 */           } catch (Exception ex) {
-/* 22 */             CFG.exceptionStack(ex);
+/* 21 */           } catch (Exception exception) {
+/* 22 */             CFG.exceptionStack(exception);
 /*    */           } 
 /*    */           
 /*    */           try {
 /* 26 */             M_ReadPacket.processIncomingP2PPacket(M_ReadPacket.BUFFER_SIZE_GAME_STATE, M_ReadPacket.channelGameState);
-/* 27 */           } catch (Exception ex) {
-/* 28 */             CFG.exceptionStack(ex);
+/* 27 */           } catch (Exception exception) {
+/* 28 */             CFG.exceptionStack(exception);
 /*    */           } 
 /*    */           
 /*    */           try {
 /* 32 */             M_ReadPacket.processIncomingP2PPacket(M_ReadPacket.BUFFER_SIZE, M_ReadPacket.channelMain);
-/* 33 */           } catch (Exception ex) {
-/* 34 */             CFG.exceptionStack(ex);
+/* 33 */           } catch (Exception exception) {
+/* 34 */             CFG.exceptionStack(exception);
 /*    */           } 
 /*    */         } 
 /*    */         
 /*    */         try {
-/* 39 */           Thread.sleep(Math.max(2L, MULTI_SLEEP - (System.currentTimeMillis() - calculationsTime)));
+/* 39 */           Thread.sleep(Math.max(2L, MULTI_SLEEP - System.currentTimeMillis() - calculationsTime));
 /* 40 */         } catch (InterruptedException interruptedException) {}
 /*    */       
 /*    */       }
-/* 43 */       catch (Exception ex) {
-/* 44 */         CFG.exceptionStack(ex);
+/* 43 */       catch (Exception exception) {
+/* 44 */         CFG.exceptionStack(exception);
 /*    */       } 
 /*    */     } 
 /*    */   }
 /*    */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi.jar!\aoc\kingdoms\lukasz\jakowski\GameThreads\GameThread_Multi_Default.class
- * Java compiler version: 8 (52.0)
+/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\jakowski\GameThreads\GameThread_Multi_Default.class
+ * Java compiler version: 23 (67.0)
  * JD-Core Version:       1.1.3
  */

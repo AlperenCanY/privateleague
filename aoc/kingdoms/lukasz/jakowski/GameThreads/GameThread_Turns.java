@@ -69,15 +69,15 @@
 /*     */         try {
 /*  70 */           this.timeSleep = System.currentTimeMillis();
 /*     */           
-/*  72 */           if ((Game.menuManager.getInGame() || Game.menuManager.getInGameLegacies()) && 
-/*  73 */             Game_Calendar.TURN_ID != this.iLastUpdateTurnID) {
-/*  74 */             int turns = Math.max(1, Game_Calendar.TURN_ID - this.iLastUpdateTurnID);
+/*  72 */           if ((Game.menuManager.getInGame() || Game.menuManager.getInGameLegacies()) && Game_Calendar.TURN_ID != this.iLastUpdateTurnID)
+/*     */           {
+/*  74 */             int i = Math.max(1, Game_Calendar.TURN_ID - this.iLastUpdateTurnID);
 /*  75 */             this.THREAD_TURN_ID++;
 /*     */             
-/*  77 */             updateBuildingsUnderConstruction(turns);
+/*  77 */             updateBuildingsUnderConstruction(i);
 /*     */             
-/*  79 */             updateProvinceConvertReligion(turns);
-/*  80 */             updateProvinceCoreCreation(turns);
+/*  79 */             updateProvinceConvertReligion(i);
+/*  80 */             updateProvinceCoreCreation(i);
 /*     */             
 /*  82 */             updateProvinceInvestEconomy();
 /*  83 */             updateProvinceIncreaseManpower();
@@ -121,327 +121,327 @@
 /* 121 */             PlagueManager.runPlagues();
 /* 122 */             PlagueManager.startDisease();
 /*     */             
-/* 124 */             updateCivsNukes(turns);
+/* 124 */             updateCivsNukes(i);
 /*     */             
 /* 126 */             this.iLastUpdateTurnID = Game_Calendar.TURN_ID;
 /*     */           }
 /*     */         
 /*     */         }
-/* 130 */         catch (Exception ex) {
-/* 131 */           CFG.exceptionStack(ex);
+/* 130 */         catch (Exception exception) {
+/* 131 */           CFG.exceptionStack(exception);
 /*     */         } 
 /*     */         
 /*     */         try {
-/* 135 */           Thread.sleep(Math.max(1L, 15L - (System.currentTimeMillis() - this.timeSleep)));
+/* 135 */           Thread.sleep(Math.max(1L, 15L - System.currentTimeMillis() - this.timeSleep));
 /* 136 */         } catch (InterruptedException interruptedException) {}
 /*     */       
 /*     */       }
-/* 139 */       catch (Exception ex) {
-/* 140 */         CFG.exceptionStack(ex);
+/* 139 */       catch (Exception exception) {
+/* 140 */         CFG.exceptionStack(exception);
 /*     */       } 
 /*     */     } 
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public final void addProvinceBuildingsUnderConstruction(int iProvinceID) {
+/*     */   public final void addProvinceBuildingsUnderConstruction(int paramInt) {
 /*     */     try {
-/* 149 */       if (this.provincesBuildingsUnderConstruction.contains(Integer.valueOf(iProvinceID))) {
+/* 149 */       if (this.provincesBuildingsUnderConstruction.contains(Integer.valueOf(paramInt))) {
 /*     */         return;
 /*     */       }
 /*     */       
-/* 153 */       this.provincesBuildingsUnderConstruction.add(Integer.valueOf(iProvinceID));
-/* 154 */     } catch (Exception ex) {
-/* 155 */       CFG.exceptionStack(ex);
+/* 153 */       this.provincesBuildingsUnderConstruction.add(Integer.valueOf(paramInt));
+/* 154 */     } catch (Exception exception) {
+/* 155 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public final void removeProvinceBuildingsUnderConstruction(int iProvinceID) {
+/*     */   public final void removeProvinceBuildingsUnderConstruction(int paramInt) {
 /*     */     try {
-/* 161 */       this.provincesBuildingsUnderConstruction.remove(Integer.valueOf(iProvinceID));
-/* 162 */     } catch (Exception ex) {
-/* 163 */       CFG.exceptionStack(ex);
+/* 161 */       this.provincesBuildingsUnderConstruction.remove(Integer.valueOf(paramInt));
+/* 162 */     } catch (Exception exception) {
+/* 163 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public final void updateBuildingsUnderConstruction(int turns) {
+/*     */   public final void updateBuildingsUnderConstruction(int paramInt) {
 /*     */     try {
-/* 169 */       for (Integer provinceID : this.provincesBuildingsUnderConstruction) {
+/* 169 */       for (Integer integer : this.provincesBuildingsUnderConstruction) {
 /*     */         try {
-/* 171 */           if ((Game.getProvince(provinceID.intValue())).iBuildingsConstructionSize > 0) {
-/* 172 */             Game.getProvince(provinceID.intValue()).updateBuildingsUnderConstrucion(turns);
+/* 171 */           if ((Game.getProvince(integer.intValue())).iBuildingsConstructionSize > 0) {
+/* 172 */             Game.getProvince(integer.intValue()).updateBuildingsUnderConstrucion(paramInt);
 /*     */             continue;
 /*     */           } 
-/* 175 */           this.provincesBuildingsUnderConstruction.remove(provinceID);
+/* 175 */           this.provincesBuildingsUnderConstruction.remove(integer);
 /*     */         }
-/* 177 */         catch (Exception ex) {
-/* 178 */           CFG.exceptionStack(ex);
-/* 179 */           this.provincesBuildingsUnderConstruction.remove(provinceID);
+/* 177 */         catch (Exception exception) {
+/* 178 */           CFG.exceptionStack(exception);
+/* 179 */           this.provincesBuildingsUnderConstruction.remove(integer);
 /*     */         } 
 /*     */       } 
-/* 182 */     } catch (Exception ex) {
-/* 183 */       CFG.exceptionStack(ex);
+/* 182 */     } catch (Exception exception) {
+/* 183 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public final void addProvinceInvest(int iProvinceID) {
+/*     */   public final void addProvinceInvest(int paramInt) {
 /*     */     try {
-/* 191 */       if (this.provincesInvest.contains(Integer.valueOf(iProvinceID))) {
+/* 191 */       if (this.provincesInvest.contains(Integer.valueOf(paramInt))) {
 /*     */         return;
 /*     */       }
 /*     */       
-/* 195 */       this.provincesInvest.add(Integer.valueOf(iProvinceID));
-/* 196 */     } catch (Exception ex) {
-/* 197 */       CFG.exceptionStack(ex);
+/* 195 */       this.provincesInvest.add(Integer.valueOf(paramInt));
+/* 196 */     } catch (Exception exception) {
+/* 197 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public final void removeProvinceInvest(int iProvinceID) {
+/*     */   public final void removeProvinceInvest(int paramInt) {
 /*     */     try {
-/* 203 */       this.provincesInvest.remove(Integer.valueOf(iProvinceID));
-/* 204 */     } catch (Exception ex) {
-/* 205 */       CFG.exceptionStack(ex);
+/* 203 */       this.provincesInvest.remove(Integer.valueOf(paramInt));
+/* 204 */     } catch (Exception exception) {
+/* 205 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
 /*     */   public final void updateProvinceInvestEconomy() {
 /*     */     try {
-/* 211 */       for (Integer provinceID : this.provincesInvest) {
-/* 212 */         Game.getProvince(provinceID.intValue()).updateInvestEconomy();
+/* 211 */       for (Integer integer : this.provincesInvest) {
+/* 212 */         Game.getProvince(integer.intValue()).updateInvestEconomy();
 /*     */       }
-/* 214 */     } catch (Exception ex) {
-/* 215 */       CFG.exceptionStack(ex);
+/* 214 */     } catch (Exception exception) {
+/* 215 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public final void addProvinceIncreaseTaxEfficiency(int iProvinceID) {
+/*     */   public final void addProvinceIncreaseTaxEfficiency(int paramInt) {
 /*     */     try {
-/* 223 */       if (this.provincesIncreaseTaxEfficiency.contains(Integer.valueOf(iProvinceID))) {
+/* 223 */       if (this.provincesIncreaseTaxEfficiency.contains(Integer.valueOf(paramInt))) {
 /*     */         return;
 /*     */       }
 /*     */       
-/* 227 */       this.provincesIncreaseTaxEfficiency.add(Integer.valueOf(iProvinceID));
-/* 228 */     } catch (Exception ex) {
-/* 229 */       CFG.exceptionStack(ex);
+/* 227 */       this.provincesIncreaseTaxEfficiency.add(Integer.valueOf(paramInt));
+/* 228 */     } catch (Exception exception) {
+/* 229 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public final void removeProvinceIncreaseTaxEfficiency(int iProvinceID) {
+/*     */   public final void removeProvinceIncreaseTaxEfficiency(int paramInt) {
 /*     */     try {
-/* 235 */       this.provincesIncreaseTaxEfficiency.remove(Integer.valueOf(iProvinceID));
-/* 236 */     } catch (Exception ex) {
-/* 237 */       CFG.exceptionStack(ex);
+/* 235 */       this.provincesIncreaseTaxEfficiency.remove(Integer.valueOf(paramInt));
+/* 236 */     } catch (Exception exception) {
+/* 237 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
 /*     */   public final void updateProvinceIncreaseTaxEfficiency() {
 /*     */     try {
-/* 243 */       for (Integer provinceID : this.provincesIncreaseTaxEfficiency) {
-/* 244 */         Game.getProvince(provinceID.intValue()).updateIncreaseTaxEfficiency();
+/* 243 */       for (Integer integer : this.provincesIncreaseTaxEfficiency) {
+/* 244 */         Game.getProvince(integer.intValue()).updateIncreaseTaxEfficiency();
 /*     */       }
-/* 246 */     } catch (Exception ex) {
-/* 247 */       CFG.exceptionStack(ex);
+/* 246 */     } catch (Exception exception) {
+/* 247 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public final void addProvinceIncreaseGrowthRate(int iProvinceID) {
+/*     */   public final void addProvinceIncreaseGrowthRate(int paramInt) {
 /*     */     try {
-/* 255 */       if (this.provincesIncreaseGrowthRate.contains(Integer.valueOf(iProvinceID))) {
+/* 255 */       if (this.provincesIncreaseGrowthRate.contains(Integer.valueOf(paramInt))) {
 /*     */         return;
 /*     */       }
 /*     */       
-/* 259 */       this.provincesIncreaseGrowthRate.add(Integer.valueOf(iProvinceID));
-/* 260 */     } catch (Exception ex) {
-/* 261 */       CFG.exceptionStack(ex);
+/* 259 */       this.provincesIncreaseGrowthRate.add(Integer.valueOf(paramInt));
+/* 260 */     } catch (Exception exception) {
+/* 261 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public final void removeProvinceIncreaseGrowthRate(int iProvinceID) {
+/*     */   public final void removeProvinceIncreaseGrowthRate(int paramInt) {
 /*     */     try {
-/* 267 */       this.provincesIncreaseGrowthRate.remove(Integer.valueOf(iProvinceID));
-/* 268 */     } catch (Exception ex) {
-/* 269 */       CFG.exceptionStack(ex);
+/* 267 */       this.provincesIncreaseGrowthRate.remove(Integer.valueOf(paramInt));
+/* 268 */     } catch (Exception exception) {
+/* 269 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
 /*     */   public final void updateProvinceIncreaseGrowthRate() {
 /*     */     try {
-/* 275 */       for (Integer provinceID : this.provincesIncreaseGrowthRate) {
-/* 276 */         Game.getProvince(provinceID.intValue()).updateIncreaseGrowthRate();
+/* 275 */       for (Integer integer : this.provincesIncreaseGrowthRate) {
+/* 276 */         Game.getProvince(integer.intValue()).updateIncreaseGrowthRate();
 /*     */       }
-/* 278 */     } catch (Exception ex) {
-/* 279 */       CFG.exceptionStack(ex);
+/* 278 */     } catch (Exception exception) {
+/* 279 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public final void addProvinceDevelopInfrastructure(int iProvinceID) {
+/*     */   public final void addProvinceDevelopInfrastructure(int paramInt) {
 /*     */     try {
-/* 287 */       if (this.provincesDevelopInfrastructure.contains(Integer.valueOf(iProvinceID))) {
+/* 287 */       if (this.provincesDevelopInfrastructure.contains(Integer.valueOf(paramInt))) {
 /*     */         return;
 /*     */       }
 /*     */       
-/* 291 */       this.provincesDevelopInfrastructure.add(Integer.valueOf(iProvinceID));
-/* 292 */     } catch (Exception ex) {
-/* 293 */       CFG.exceptionStack(ex);
+/* 291 */       this.provincesDevelopInfrastructure.add(Integer.valueOf(paramInt));
+/* 292 */     } catch (Exception exception) {
+/* 293 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public final void removeProvinceDevelopInfrastructure(int iProvinceID) {
+/*     */   public final void removeProvinceDevelopInfrastructure(int paramInt) {
 /*     */     try {
-/* 299 */       this.provincesDevelopInfrastructure.remove(Integer.valueOf(iProvinceID));
-/* 300 */     } catch (Exception ex) {
-/* 301 */       CFG.exceptionStack(ex);
+/* 299 */       this.provincesDevelopInfrastructure.remove(Integer.valueOf(paramInt));
+/* 300 */     } catch (Exception exception) {
+/* 301 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
 /*     */   public final void updateProvinceDevelopInfrastructure() {
 /*     */     try {
-/* 307 */       Iterator<Integer> it = this.provincesDevelopInfrastructure.iterator();
-/* 308 */       while (it.hasNext()) {
-/* 309 */         Game.getProvince(((Integer)it.next()).intValue()).updateDevelopInfrastructure();
+/* 307 */       Iterator<Integer> iterator = this.provincesDevelopInfrastructure.iterator();
+/* 308 */       while (iterator.hasNext()) {
+/* 309 */         Game.getProvince(((Integer)iterator.next()).intValue()).updateDevelopInfrastructure();
 /*     */       }
-/* 311 */     } catch (Exception ex) {
-/* 312 */       CFG.exceptionStack(ex);
+/* 311 */     } catch (Exception exception) {
+/* 312 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public final void addProvinceIncreaseManpower(int iProvinceID) {
+/*     */   public final void addProvinceIncreaseManpower(int paramInt) {
 /*     */     try {
-/* 320 */       if (this.provincesIncreaseManpower.contains(Integer.valueOf(iProvinceID))) {
+/* 320 */       if (this.provincesIncreaseManpower.contains(Integer.valueOf(paramInt))) {
 /*     */         return;
 /*     */       }
 /*     */       
-/* 324 */       this.provincesIncreaseManpower.add(Integer.valueOf(iProvinceID));
-/* 325 */     } catch (Exception ex) {
-/* 326 */       CFG.exceptionStack(ex);
+/* 324 */       this.provincesIncreaseManpower.add(Integer.valueOf(paramInt));
+/* 325 */     } catch (Exception exception) {
+/* 326 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public final void removeProvinceIncreaseManpower(int iProvinceID) {
+/*     */   public final void removeProvinceIncreaseManpower(int paramInt) {
 /*     */     try {
-/* 332 */       this.provincesIncreaseManpower.remove(Integer.valueOf(iProvinceID));
-/* 333 */     } catch (Exception ex) {
-/* 334 */       CFG.exceptionStack(ex);
+/* 332 */       this.provincesIncreaseManpower.remove(Integer.valueOf(paramInt));
+/* 333 */     } catch (Exception exception) {
+/* 334 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
 /*     */   public final void updateProvinceIncreaseManpower() {
 /*     */     try {
-/* 340 */       Iterator<Integer> it = this.provincesIncreaseManpower.iterator();
-/* 341 */       while (it.hasNext()) {
-/* 342 */         Game.getProvince(((Integer)it.next()).intValue()).updateIncreaseManpower();
+/* 340 */       Iterator<Integer> iterator = this.provincesIncreaseManpower.iterator();
+/* 341 */       while (iterator.hasNext()) {
+/* 342 */         Game.getProvince(((Integer)iterator.next()).intValue()).updateIncreaseManpower();
 /*     */       }
-/* 344 */     } catch (Exception ex) {
-/* 345 */       CFG.exceptionStack(ex);
+/* 344 */     } catch (Exception exception) {
+/* 345 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public final void addProvinceConvertReligion(int iProvinceID) {
+/*     */   public final void addProvinceConvertReligion(int paramInt) {
 /*     */     try {
-/* 353 */       if (this.provincesConvertReligion.contains(Integer.valueOf(iProvinceID))) {
+/* 353 */       if (this.provincesConvertReligion.contains(Integer.valueOf(paramInt))) {
 /*     */         return;
 /*     */       }
 /*     */       
-/* 357 */       this.provincesConvertReligion.add(Integer.valueOf(iProvinceID));
-/* 358 */     } catch (Exception ex) {
-/* 359 */       CFG.exceptionStack(ex);
+/* 357 */       this.provincesConvertReligion.add(Integer.valueOf(paramInt));
+/* 358 */     } catch (Exception exception) {
+/* 359 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public final void removeProvinceConvertReligion(int iProvinceID) {
+/*     */   public final void removeProvinceConvertReligion(int paramInt) {
 /*     */     try {
-/* 365 */       this.provincesConvertReligion.remove(Integer.valueOf(iProvinceID));
-/* 366 */     } catch (Exception ex) {
-/* 367 */       CFG.exceptionStack(ex);
+/* 365 */       this.provincesConvertReligion.remove(Integer.valueOf(paramInt));
+/* 366 */     } catch (Exception exception) {
+/* 367 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public final void updateProvinceConvertReligion(int turns) {
+/*     */   public final void updateProvinceConvertReligion(int paramInt) {
 /*     */     try {
-/* 373 */       Iterator<Integer> it = this.provincesConvertReligion.iterator();
-/* 374 */       while (it.hasNext()) {
-/* 375 */         Game.getProvince(((Integer)it.next()).intValue()).updateReligionConversion(turns);
+/* 373 */       Iterator<Integer> iterator = this.provincesConvertReligion.iterator();
+/* 374 */       while (iterator.hasNext()) {
+/* 375 */         Game.getProvince(((Integer)iterator.next()).intValue()).updateReligionConversion(paramInt);
 /*     */       }
-/* 377 */     } catch (Exception ex) {
-/* 378 */       CFG.exceptionStack(ex);
+/* 377 */     } catch (Exception exception) {
+/* 378 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public final void addProvinceCoreCreation(int iProvinceID) {
+/*     */   public final void addProvinceCoreCreation(int paramInt) {
 /*     */     try {
-/* 386 */       if (this.provincesCoreCreation.contains(Integer.valueOf(iProvinceID))) {
+/* 386 */       if (this.provincesCoreCreation.contains(Integer.valueOf(paramInt))) {
 /*     */         return;
 /*     */       }
 /*     */       
-/* 390 */       this.provincesCoreCreation.add(Integer.valueOf(iProvinceID));
-/* 391 */     } catch (Exception ex) {
-/* 392 */       CFG.exceptionStack(ex);
+/* 390 */       this.provincesCoreCreation.add(Integer.valueOf(paramInt));
+/* 391 */     } catch (Exception exception) {
+/* 392 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public final void removeProvinceCoreCreation(int iProvinceID) {
+/*     */   public final void removeProvinceCoreCreation(int paramInt) {
 /*     */     try {
-/* 398 */       this.provincesCoreCreation.remove(Integer.valueOf(iProvinceID));
-/* 399 */     } catch (Exception ex) {
-/* 400 */       CFG.exceptionStack(ex);
+/* 398 */       this.provincesCoreCreation.remove(Integer.valueOf(paramInt));
+/* 399 */     } catch (Exception exception) {
+/* 400 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public final void updateProvinceCoreCreation(int turns) {
+/*     */   public final void updateProvinceCoreCreation(int paramInt) {
 /*     */     try {
-/* 406 */       Iterator<Integer> it = this.provincesCoreCreation.iterator();
-/* 407 */       while (it.hasNext()) {
-/* 408 */         Game.getProvince(((Integer)it.next()).intValue()).updateCoreCreation(turns);
+/* 406 */       Iterator<Integer> iterator = this.provincesCoreCreation.iterator();
+/* 407 */       while (iterator.hasNext()) {
+/* 408 */         Game.getProvince(((Integer)iterator.next()).intValue()).updateCoreCreation(paramInt);
 /*     */       }
-/* 410 */     } catch (Exception ex) {
-/* 411 */       CFG.exceptionStack(ex);
+/* 410 */     } catch (Exception exception) {
+/* 411 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public final void addProvinceWonderConstruction(int iProvinceID) {
+/*     */   public final void addProvinceWonderConstruction(int paramInt) {
 /*     */     try {
-/* 419 */       if (this.provincesWonderConstruction.contains(Integer.valueOf(iProvinceID))) {
+/* 419 */       if (this.provincesWonderConstruction.contains(Integer.valueOf(paramInt))) {
 /*     */         return;
 /*     */       }
 /*     */       
-/* 423 */       this.provincesWonderConstruction.add(Integer.valueOf(iProvinceID));
-/* 424 */     } catch (Exception ex) {
-/* 425 */       CFG.exceptionStack(ex);
+/* 423 */       this.provincesWonderConstruction.add(Integer.valueOf(paramInt));
+/* 424 */     } catch (Exception exception) {
+/* 425 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public final void removeProvinceWonderConstruction(int iProvinceID) {
+/*     */   public final void removeProvinceWonderConstruction(int paramInt) {
 /*     */     try {
-/* 431 */       this.provincesWonderConstruction.remove(Integer.valueOf(iProvinceID));
-/* 432 */     } catch (Exception ex) {
-/* 433 */       CFG.exceptionStack(ex);
+/* 431 */       this.provincesWonderConstruction.remove(Integer.valueOf(paramInt));
+/* 432 */     } catch (Exception exception) {
+/* 433 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
 /*     */   public final void updateProvinceWonderConstruction() {
 /*     */     try {
-/* 439 */       Iterator<Integer> it = this.provincesWonderConstruction.iterator();
-/* 440 */       while (it.hasNext()) {
-/* 441 */         Game.getProvince(((Integer)it.next()).intValue()).updateWonderConstruction();
+/* 439 */       Iterator<Integer> iterator = this.provincesWonderConstruction.iterator();
+/* 440 */       while (iterator.hasNext()) {
+/* 441 */         Game.getProvince(((Integer)iterator.next()).intValue()).updateWonderConstruction();
 /*     */       }
-/* 443 */     } catch (Exception ex) {
-/* 444 */       CFG.exceptionStack(ex);
+/* 443 */     } catch (Exception exception) {
+/* 444 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
@@ -454,12 +454,12 @@
 /* 454 */           if (Game.getCiv(i).getNumOfProvinces() > 0) {
 /* 455 */             Game.advisorManager.update_ChanceOfDeathAdvisor_Administrative(i);
 /*     */           }
-/* 457 */         } catch (Exception ex) {
-/* 458 */           CFG.exceptionStack(ex);
+/* 457 */         } catch (Exception exception) {
+/* 458 */           CFG.exceptionStack(exception);
 /*     */         } 
 /*     */       } 
-/* 461 */     } catch (Exception ex) {
-/* 462 */       CFG.exceptionStack(ex);
+/* 461 */     } catch (Exception exception) {
+/* 462 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
@@ -470,12 +470,12 @@
 /* 470 */           if (Game.getCiv(i).getNumOfProvinces() > 0) {
 /* 471 */             Game.advisorManager.update_ChanceOfDeathAdvisor_Economic(i);
 /*     */           }
-/* 473 */         } catch (Exception ex) {
-/* 474 */           CFG.exceptionStack(ex);
+/* 473 */         } catch (Exception exception) {
+/* 474 */           CFG.exceptionStack(exception);
 /*     */         } 
 /*     */       } 
-/* 477 */     } catch (Exception ex) {
-/* 478 */       CFG.exceptionStack(ex);
+/* 477 */     } catch (Exception exception) {
+/* 478 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
@@ -486,12 +486,12 @@
 /* 486 */           if (Game.getCiv(i).getNumOfProvinces() > 0) {
 /* 487 */             Game.advisorManager.update_ChanceOfDeathAdvisor_Innovation(i);
 /*     */           }
-/* 489 */         } catch (Exception ex) {
-/* 490 */           CFG.exceptionStack(ex);
+/* 489 */         } catch (Exception exception) {
+/* 490 */           CFG.exceptionStack(exception);
 /*     */         } 
 /*     */       } 
-/* 493 */     } catch (Exception ex) {
-/* 494 */       CFG.exceptionStack(ex);
+/* 493 */     } catch (Exception exception) {
+/* 494 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
@@ -503,12 +503,12 @@
 /* 503 */           if (Game.getCiv(i).getNumOfProvinces() > 0) {
 /* 504 */             Game.advisorManager.update_ChanceOfDeathAdvisor_Military(i);
 /*     */           }
-/* 506 */         } catch (Exception ex) {
-/* 507 */           CFG.exceptionStack(ex);
+/* 506 */         } catch (Exception exception) {
+/* 507 */           CFG.exceptionStack(exception);
 /*     */         } 
 /*     */       } 
-/* 510 */     } catch (Exception ex) {
-/* 511 */       CFG.exceptionStack(ex);
+/* 510 */     } catch (Exception exception) {
+/* 511 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
@@ -521,12 +521,12 @@
 /* 521 */           if (Game.getCiv(i).getNumOfProvinces() > 0) {
 /* 522 */             Game.getCiv(i).update_ChanceOfGeneral_NotAssigned();
 /*     */           }
-/* 524 */         } catch (Exception ex) {
-/* 525 */           CFG.exceptionStack(ex);
+/* 524 */         } catch (Exception exception) {
+/* 525 */           CFG.exceptionStack(exception);
 /*     */         } 
 /*     */       } 
-/* 528 */     } catch (Exception ex) {
-/* 529 */       CFG.exceptionStack(ex);
+/* 528 */     } catch (Exception exception) {
+/* 529 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
@@ -538,7 +538,7 @@
 /* 538 */             if ((Game.getProvince(i).getArmy(j)).armyGeneral != null && 
 /* 539 */               RulersManager.characterDies((Game.getProvince(i).getArmy(j)).civID, (Game.getProvince(i).getArmy(j)).armyGeneral.y)) {
 /* 540 */               if ((Game.getProvince(i).getArmy(j)).civID == Game.player.iCivID) {
-/* 541 */                 Game.player.addNotification(new Notification(Notification.Notification_Type.GENERAL_DIED, Game.lang.get("GeneralDied") + ": " + (Game.getProvince(i).getArmy(j)).armyGeneral.n, Images.general, this.THREAD_TURN_ID, Notification.Notification_BG.RED, Game.player.iCivID));
+/* 541 */                 Game.player.addNotification(new Notification(Notification.Notification_Type.GENERAL_DIED, Game.lang.get("GeneralDied") + ": " + Game.lang.get("GeneralDied"), Images.general, this.THREAD_TURN_ID, Notification.Notification_BG.RED, Game.player.iCivID));
 /*     */               }
 /*     */ 
 /*     */ 
@@ -549,21 +549,21 @@
 /*     */             }
 /*     */           
 /*     */           } 
-/* 552 */         } catch (Exception ex) {
-/* 553 */           CFG.exceptionStack(ex);
+/* 552 */         } catch (Exception exception) {
+/* 553 */           CFG.exceptionStack(exception);
 /*     */         } 
 /*     */       } 
-/* 556 */     } catch (Exception ex) {
-/* 557 */       CFG.exceptionStack(ex);
+/* 556 */     } catch (Exception exception) {
+/* 557 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public static void generalDied_Multi(int provinceID, String armyKey, int civID) {
+/*     */   public static void generalDied_Multi(int paramInt1, String paramString, int paramInt2) {
 /*     */     try {
-/* 563 */       ArmyDivision armyDivision = Game.getProvince(provinceID).getArmyKey(armyKey);
+/* 563 */       ArmyDivision armyDivision = Game.getProvince(paramInt1).getArmyKey(paramString);
 /*     */       
 /* 565 */       if (armyDivision == null) {
-/* 566 */         Game.ArmyPos armyPos = Game.findArmy(civID, armyKey);
+/* 566 */         Game.ArmyPos armyPos = Game.findArmy(paramInt2, paramString);
 /*     */         
 /* 568 */         if (armyPos != null) {
 /* 569 */           armyDivision = Game.getProvince(armyPos.iProvinceID).getArmy(armyPos.iID);
@@ -575,14 +575,14 @@
 /*     */       
 /* 576 */       if (armyDivision != null) {
 /* 577 */         if (armyDivision.civID == Game.player.iCivID) {
-/* 578 */           Game.player.addNotification(new Notification(Notification.Notification_Type.GENERAL_DIED, Game.lang.get("GeneralDied") + ": " + armyDivision.armyGeneral.n, Images.general, Game_Calendar.TURN_ID, Notification.Notification_BG.RED, Game.player.iCivID));
+/* 578 */           Game.player.addNotification(new Notification(Notification.Notification_Type.GENERAL_DIED, Game.lang.get("GeneralDied") + ": " + Game.lang.get("GeneralDied"), Images.general, Game_Calendar.TURN_ID, Notification.Notification_BG.RED, Game.player.iCivID));
 /*     */         }
 /*     */ 
 /*     */         
 /* 582 */         armyDivision.setArmyGeneral(null);
 /*     */       } 
-/* 584 */     } catch (Exception ex) {
-/* 585 */       CFG.exceptionStack(ex);
+/* 584 */     } catch (Exception exception) {
+/* 585 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
@@ -596,12 +596,12 @@
 /* 596 */           if (Game.getCiv(i).getNumOfProvinces() > 0) {
 /* 597 */             RulersManager.update_ChanceOfDeathOfRuler(i);
 /*     */           }
-/* 599 */         } catch (Exception ex) {
-/* 600 */           CFG.exceptionStack(ex);
+/* 599 */         } catch (Exception exception) {
+/* 600 */           CFG.exceptionStack(exception);
 /*     */         } 
 /*     */       } 
-/* 603 */     } catch (Exception ex) {
-/* 604 */       CFG.exceptionStack(ex);
+/* 603 */     } catch (Exception exception) {
+/* 604 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
@@ -615,8 +615,8 @@
 /* 615 */           Game.getProvince(i).updateLoot();
 /*     */         } 
 /*     */       } 
-/* 618 */     } catch (Exception ex) {
-/* 619 */       CFG.exceptionStack(ex);
+/* 618 */     } catch (Exception exception) {
+/* 619 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
@@ -629,8 +629,8 @@
 /* 629 */           Game.getProvince(i).updateProvinceValue();
 /*     */         }
 /*     */       } 
-/* 632 */     } catch (Exception ex) {
-/* 633 */       CFG.exceptionStack(ex);
+/* 632 */     } catch (Exception exception) {
+/* 633 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
@@ -643,41 +643,41 @@
 /* 643 */           Game.getProvince(i).updateRevolutionaryRisk();
 /*     */         }
 /*     */       } 
-/* 646 */     } catch (Exception ex) {
-/* 647 */       CFG.exceptionStack(ex);
+/* 646 */     } catch (Exception exception) {
+/* 647 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public final void addCivsNukes(int iCivID) {
+/*     */   public final void addCivsNukes(int paramInt) {
 /*     */     try {
-/* 655 */       if (this.civsNukes.contains(Integer.valueOf(iCivID))) {
+/* 655 */       if (this.civsNukes.contains(Integer.valueOf(paramInt))) {
 /*     */         return;
 /*     */       }
 /*     */       
-/* 659 */       this.civsNukes.add(Integer.valueOf(iCivID));
-/* 660 */     } catch (Exception ex) {
-/* 661 */       CFG.exceptionStack(ex);
+/* 659 */       this.civsNukes.add(Integer.valueOf(paramInt));
+/* 660 */     } catch (Exception exception) {
+/* 661 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public final void removeCivsNukes(int iCivID) {
+/*     */   public final void removeCivsNukes(int paramInt) {
 /*     */     try {
-/* 667 */       this.civsNukes.remove(Integer.valueOf(iCivID));
-/* 668 */     } catch (Exception ex) {
-/* 669 */       CFG.exceptionStack(ex);
+/* 667 */       this.civsNukes.remove(Integer.valueOf(paramInt));
+/* 668 */     } catch (Exception exception) {
+/* 669 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public final void updateCivsNukes(int turns) {
+/*     */   public final void updateCivsNukes(int paramInt) {
 /*     */     try {
-/* 675 */       Iterator<Integer> it = this.civsNukes.iterator();
-/* 676 */       while (it.hasNext()) {
-/* 677 */         Game.getCiv(((Integer)it.next()).intValue()).updateNukeProduction(turns);
+/* 675 */       Iterator<Integer> iterator = this.civsNukes.iterator();
+/* 676 */       while (iterator.hasNext()) {
+/* 677 */         Game.getCiv(((Integer)iterator.next()).intValue()).updateNukeProduction(paramInt);
 /*     */       }
-/* 679 */     } catch (Exception ex) {
-/* 680 */       CFG.exceptionStack(ex);
+/* 679 */     } catch (Exception exception) {
+/* 680 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
@@ -692,19 +692,19 @@
 /* 692 */           updateDiplomacy(i);
 /*     */         }
 /*     */       } 
-/* 695 */     } catch (Exception ex) {
-/* 696 */       CFG.exceptionStack(ex);
+/* 695 */     } catch (Exception exception) {
+/* 696 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public final void updateDiplomacy(int civID) {
-/* 701 */     (Game.getCiv(civID)).diplomacy.updateTruces(civID);
-/* 702 */     (Game.getCiv(civID)).diplomacy.updateDefensivePact(civID);
-/* 703 */     (Game.getCiv(civID)).diplomacy.updateNonAggressionPact(civID);
-/* 704 */     (Game.getCiv(civID)).diplomacy.updateGuarantee(civID);
-/* 705 */     (Game.getCiv(civID)).diplomacy.updateAlliance(civID);
-/* 706 */     (Game.getCiv(civID)).diplomacy.updateMilitaryAccess(civID);
-/* 707 */     (Game.getCiv(civID)).diplomacy.updateRivals(civID);
+/*     */   public final void updateDiplomacy(int paramInt) {
+/* 701 */     (Game.getCiv(paramInt)).diplomacy.updateTruces(paramInt);
+/* 702 */     (Game.getCiv(paramInt)).diplomacy.updateDefensivePact(paramInt);
+/* 703 */     (Game.getCiv(paramInt)).diplomacy.updateNonAggressionPact(paramInt);
+/* 704 */     (Game.getCiv(paramInt)).diplomacy.updateGuarantee(paramInt);
+/* 705 */     (Game.getCiv(paramInt)).diplomacy.updateAlliance(paramInt);
+/* 706 */     (Game.getCiv(paramInt)).diplomacy.updateMilitaryAccess(paramInt);
+/* 707 */     (Game.getCiv(paramInt)).diplomacy.updateRivals(paramInt);
 /*     */   }
 /*     */ 
 /*     */ 
@@ -715,8 +715,8 @@
 /* 715 */         (Game.getCiv(i)).diplomacy.updateImproveRelations(i);
 /* 716 */         (Game.getCiv(i)).diplomacy.updateDamageRelations(i);
 /*     */       } 
-/* 718 */     } catch (Exception ex) {
-/* 719 */       CFG.exceptionStack(ex);
+/* 718 */     } catch (Exception exception) {
+/* 719 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
@@ -729,34 +729,34 @@
 /* 729 */           Game.getCiv(i).updateColonizationProvince();
 /*     */         }
 /*     */       } 
-/* 732 */     } catch (Exception ex) {
-/* 733 */       CFG.exceptionStack(ex);
+/* 732 */     } catch (Exception exception) {
+/* 733 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public final void addCivUpdateMaxManpower(int iCivID) {
+/*     */   public final void addCivUpdateMaxManpower(int paramInt) {
 /*     */     try {
-/* 741 */       if (this.civsUpdateMaxManpower.contains(Integer.valueOf(iCivID))) {
+/* 741 */       if (this.civsUpdateMaxManpower.contains(Integer.valueOf(paramInt))) {
 /*     */         return;
 /*     */       }
 /*     */       
-/* 745 */       this.civsUpdateMaxManpower.add(Integer.valueOf(iCivID));
-/* 746 */     } catch (Exception ex) {
-/* 747 */       CFG.exceptionStack(ex);
+/* 745 */       this.civsUpdateMaxManpower.add(Integer.valueOf(paramInt));
+/* 746 */     } catch (Exception exception) {
+/* 747 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
 /*     */   public final void updateMaxManpower() {
 /*     */     try {
 /* 753 */       for (int i = this.civsUpdateMaxManpower.size() - 1; i >= 0; i--) {
-/* 754 */         int nCivID = ((Integer)this.civsUpdateMaxManpower.remove()).intValue();
+/* 754 */         int j = ((Integer)this.civsUpdateMaxManpower.remove()).intValue();
 /*     */         
-/* 756 */         Game.getCiv(nCivID).updateManpowerPerMonth();
+/* 756 */         Game.getCiv(j).updateManpowerPerMonth();
 /*     */       } 
-/* 758 */     } catch (Exception ex) {
-/* 759 */       CFG.exceptionStack(ex);
+/* 758 */     } catch (Exception exception) {
+/* 759 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
@@ -769,12 +769,12 @@
 /* 769 */           if (Game.getCiv(i).getNumOfProvinces() > 0) {
 /* 770 */             Game.getCiv(i).updateRegimentsLimit();
 /*     */           }
-/* 772 */         } catch (Exception ex) {
-/* 773 */           CFG.exceptionStack(ex);
+/* 772 */         } catch (Exception exception) {
+/* 773 */           CFG.exceptionStack(exception);
 /*     */         } 
 /*     */       } 
-/* 776 */     } catch (Exception ex) {
-/* 777 */       CFG.exceptionStack(ex);
+/* 776 */     } catch (Exception exception) {
+/* 777 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
@@ -790,40 +790,40 @@
 /*     */         }
 /*     */       
 /*     */       } 
-/* 793 */     } catch (Exception ex) {
-/* 794 */       CFG.exceptionStack(ex);
+/* 793 */     } catch (Exception exception) {
+/* 794 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public final void updateGoldenAge_Prosperity(int i) {
+/*     */   public final void updateGoldenAge_Prosperity(int paramInt) {
 /*     */     try {
-/* 802 */       if ((Game.getCiv(i)).goldenAge.getGoldenAgeProsperity() < GameValues.iGoldenAge_ProsperitySize && 
-/* 803 */         (Game.getCiv(i)).eventsData.getInvestedInEconomy() / 100.0F >= GameValues.goldenAge.GA_PROSPERITY_INVESTED_IN_ECONOMY[(Game.getCiv(i)).goldenAge.getGoldenAgeProsperity()] && 
-/* 804 */         (Game.getCiv(i)).eventsData2.getEconomyBuildingsConstructed() >= GameValues.goldenAge.GA_PROSPERITY_ECONOMY_BUILDINGS[(Game.getCiv(i)).goldenAge.getGoldenAgeProsperity()]) {
-/* 805 */         unlockGoldenAge_Prosperity(i);
+/* 802 */       if ((Game.getCiv(paramInt)).goldenAge.getGoldenAgeProsperity() < GameValues.iGoldenAge_ProsperitySize && 
+/* 803 */         (Game.getCiv(paramInt)).eventsData.getInvestedInEconomy() / 100.0F >= GameValues.goldenAge.GA_PROSPERITY_INVESTED_IN_ECONOMY[(Game.getCiv(paramInt)).goldenAge.getGoldenAgeProsperity()] && 
+/* 804 */         (Game.getCiv(paramInt)).eventsData2.getEconomyBuildingsConstructed() >= GameValues.goldenAge.GA_PROSPERITY_ECONOMY_BUILDINGS[(Game.getCiv(paramInt)).goldenAge.getGoldenAgeProsperity()]) {
+/* 805 */         unlockGoldenAge_Prosperity(paramInt);
 /*     */       
 /*     */       }
 /*     */     }
-/* 809 */     catch (Exception ex) {
-/* 810 */       CFG.exceptionStack(ex);
+/* 809 */     catch (Exception exception) {
+/* 810 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public final void unlockGoldenAge_Prosperity(int i) {
-/* 815 */     CivilizationBonuses nCivBonus = new CivilizationBonuses();
+/*     */   public final void unlockGoldenAge_Prosperity(int paramInt) {
+/* 815 */     CivilizationBonuses civilizationBonuses = new CivilizationBonuses();
 /*     */     
-/* 817 */     nCivBonus.MonthlyIncome = GameValues.goldenAge.GA_PROSPERITY_MONTHLY_INCOME[(Game.getCiv(i)).goldenAge.getGoldenAgeProsperity()];
-/* 818 */     nCivBonus.IncomeProduction = GameValues.goldenAge.GA_PROSPERITY_INCOME_PRODUCTION[(Game.getCiv(i)).goldenAge.getGoldenAgeProsperity()];
+/* 817 */     civilizationBonuses.MonthlyIncome = GameValues.goldenAge.GA_PROSPERITY_MONTHLY_INCOME[(Game.getCiv(paramInt)).goldenAge.getGoldenAgeProsperity()];
+/* 818 */     civilizationBonuses.IncomeProduction = GameValues.goldenAge.GA_PROSPERITY_INCOME_PRODUCTION[(Game.getCiv(paramInt)).goldenAge.getGoldenAgeProsperity()];
 /*     */     
-/* 820 */     nCivBonus.TempTurnID = Game_Calendar.TURN_ID + GameValues.goldenAge.GA_PROSPERITY_DURATION_DAYS[(Game.getCiv(i)).goldenAge.getGoldenAgeProsperity()];
+/* 820 */     civilizationBonuses.TempTurnID = Game_Calendar.TURN_ID + GameValues.goldenAge.GA_PROSPERITY_DURATION_DAYS[(Game.getCiv(paramInt)).goldenAge.getGoldenAgeProsperity()];
 /*     */     
-/* 822 */     Game.getCiv(i).addCivilizationBonus_Temporary(nCivBonus);
+/* 822 */     Game.getCiv(paramInt).addCivilizationBonus_Temporary(civilizationBonuses);
 /*     */     
-/* 824 */     (Game.getCiv(i)).goldenAge.setGoldenAgeProsperity((Game.getCiv(i)).goldenAge.getGoldenAgeProsperity() + 1);
+/* 824 */     (Game.getCiv(paramInt)).goldenAge.setGoldenAgeProsperity((Game.getCiv(paramInt)).goldenAge.getGoldenAgeProsperity() + 1);
 /*     */     
-/* 826 */     if (i == Game.player.iCivID) {
+/* 826 */     if (paramInt == Game.player.iCivID) {
 /* 827 */       Game.player.addMessage((PMessage)new PMessageGoldenAgeProsperity(Game.player.iCivID, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
 /*     */       
 /* 829 */       SteamAchievementsManager.unlockAchievement(SteamAchievementsManager.GOLDEN_PROSPERITY);
@@ -832,34 +832,34 @@
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public final void updateGoldenAge_Military(int i) {
+/*     */   public final void updateGoldenAge_Military(int paramInt) {
 /*     */     try {
-/* 837 */       if ((Game.getCiv(i)).goldenAge.getGoldenAgeMilitary() < GameValues.iGoldenAge_MilitarySize && 
-/* 838 */         (Game.getCiv(i)).eventsData.getIncreasedManpower() / 100.0F >= GameValues.goldenAge.GA_MILITARY_INCREASED_MANPOWER[(Game.getCiv(i)).goldenAge.getGoldenAgeMilitary()] && 
-/* 839 */         (Game.getCiv(i)).eventsData2.getMilitaryBuildingsConstructed() >= GameValues.goldenAge.GA_MILITARY_MILITARY_BUILDINGS[(Game.getCiv(i)).goldenAge.getGoldenAgeMilitary()]) {
-/* 840 */         unlockGoldenAge_Military(i);
+/* 837 */       if ((Game.getCiv(paramInt)).goldenAge.getGoldenAgeMilitary() < GameValues.iGoldenAge_MilitarySize && 
+/* 838 */         (Game.getCiv(paramInt)).eventsData.getIncreasedManpower() / 100.0F >= GameValues.goldenAge.GA_MILITARY_INCREASED_MANPOWER[(Game.getCiv(paramInt)).goldenAge.getGoldenAgeMilitary()] && 
+/* 839 */         (Game.getCiv(paramInt)).eventsData2.getMilitaryBuildingsConstructed() >= GameValues.goldenAge.GA_MILITARY_MILITARY_BUILDINGS[(Game.getCiv(paramInt)).goldenAge.getGoldenAgeMilitary()]) {
+/* 840 */         unlockGoldenAge_Military(paramInt);
 /*     */       
 /*     */       }
 /*     */     }
-/* 844 */     catch (Exception ex) {
-/* 845 */       CFG.exceptionStack(ex);
+/* 844 */     catch (Exception exception) {
+/* 845 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public final void unlockGoldenAge_Military(int i) {
-/* 850 */     CivilizationBonuses nCivBonus = new CivilizationBonuses();
+/*     */   public final void unlockGoldenAge_Military(int paramInt) {
+/* 850 */     CivilizationBonuses civilizationBonuses = new CivilizationBonuses();
 /*     */     
-/* 852 */     nCivBonus.UnitsAttack = GameValues.goldenAge.GA_MILITARY_UNITS_ATTACK[(Game.getCiv(i)).goldenAge.getGoldenAgeMilitary()];
-/* 853 */     nCivBonus.UnitsDefense = GameValues.goldenAge.GA_MILITARY_UNITS_DEFENSE[(Game.getCiv(i)).goldenAge.getGoldenAgeMilitary()];
-/* 854 */     nCivBonus.MaxManpower_Percentage = GameValues.goldenAge.GA_MILITARY_MAX_MANPOWER_PERC[(Game.getCiv(i)).goldenAge.getGoldenAgeMilitary()];
+/* 852 */     civilizationBonuses.UnitsAttack = GameValues.goldenAge.GA_MILITARY_UNITS_ATTACK[(Game.getCiv(paramInt)).goldenAge.getGoldenAgeMilitary()];
+/* 853 */     civilizationBonuses.UnitsDefense = GameValues.goldenAge.GA_MILITARY_UNITS_DEFENSE[(Game.getCiv(paramInt)).goldenAge.getGoldenAgeMilitary()];
+/* 854 */     civilizationBonuses.MaxManpower_Percentage = GameValues.goldenAge.GA_MILITARY_MAX_MANPOWER_PERC[(Game.getCiv(paramInt)).goldenAge.getGoldenAgeMilitary()];
 /*     */     
-/* 856 */     nCivBonus.TempTurnID = Game_Calendar.TURN_ID + GameValues.goldenAge.GA_MILITARY_DURATION_DAYS[(Game.getCiv(i)).goldenAge.getGoldenAgeMilitary()];
+/* 856 */     civilizationBonuses.TempTurnID = Game_Calendar.TURN_ID + GameValues.goldenAge.GA_MILITARY_DURATION_DAYS[(Game.getCiv(paramInt)).goldenAge.getGoldenAgeMilitary()];
 /*     */     
-/* 858 */     Game.getCiv(i).addCivilizationBonus_Temporary(nCivBonus);
+/* 858 */     Game.getCiv(paramInt).addCivilizationBonus_Temporary(civilizationBonuses);
 /*     */     
-/* 860 */     (Game.getCiv(i)).goldenAge.setGoldenAgeMilitary((Game.getCiv(i)).goldenAge.getGoldenAgeMilitary() + 1);
+/* 860 */     (Game.getCiv(paramInt)).goldenAge.setGoldenAgeMilitary((Game.getCiv(paramInt)).goldenAge.getGoldenAgeMilitary() + 1);
 /*     */     
-/* 862 */     if (i == Game.player.iCivID) {
+/* 862 */     if (paramInt == Game.player.iCivID) {
 /* 863 */       Game.player.addMessage((PMessage)new PMessageGoldenAgeMilitary(Game.player.iCivID, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
 /*     */       
 /* 865 */       SteamAchievementsManager.unlockAchievement(SteamAchievementsManager.GOLDEN_MILITARY);
@@ -868,33 +868,33 @@
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public final void updateGoldenAge_Science(int i) {
+/*     */   public final void updateGoldenAge_Science(int paramInt) {
 /*     */     try {
-/* 873 */       if ((Game.getCiv(i)).goldenAge.getGoldenAgeScience() < GameValues.iGoldenAge_ScienceSize && 
-/* 874 */         (Game.getCiv(i)).eventsData.getDevelopedInfrastructure() >= GameValues.goldenAge.GA_SCIENCE_DEVELOPED_INFRASTRUCTURE[(Game.getCiv(i)).goldenAge.getGoldenAgeScience()] && 
-/* 875 */         (Game.getCiv(i)).eventsData2.getAdministrativeBuildingsConstructed() >= GameValues.goldenAge.GA_SCIENCE_ADMINISTRATIVE_BUILDINGS[(Game.getCiv(i)).goldenAge.getGoldenAgeScience()]) {
-/* 876 */         unlockGoldenAge_Science(i);
+/* 873 */       if ((Game.getCiv(paramInt)).goldenAge.getGoldenAgeScience() < GameValues.iGoldenAge_ScienceSize && 
+/* 874 */         (Game.getCiv(paramInt)).eventsData.getDevelopedInfrastructure() >= GameValues.goldenAge.GA_SCIENCE_DEVELOPED_INFRASTRUCTURE[(Game.getCiv(paramInt)).goldenAge.getGoldenAgeScience()] && 
+/* 875 */         (Game.getCiv(paramInt)).eventsData2.getAdministrativeBuildingsConstructed() >= GameValues.goldenAge.GA_SCIENCE_ADMINISTRATIVE_BUILDINGS[(Game.getCiv(paramInt)).goldenAge.getGoldenAgeScience()]) {
+/* 876 */         unlockGoldenAge_Science(paramInt);
 /*     */       
 /*     */       }
 /*     */     }
-/* 880 */     catch (Exception ex) {
-/* 881 */       CFG.exceptionStack(ex);
+/* 880 */     catch (Exception exception) {
+/* 881 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public final void unlockGoldenAge_Science(int i) {
-/* 886 */     CivilizationBonuses nCivBonus = new CivilizationBonuses();
+/*     */   public final void unlockGoldenAge_Science(int paramInt) {
+/* 886 */     CivilizationBonuses civilizationBonuses = new CivilizationBonuses();
 /*     */     
-/* 888 */     nCivBonus.ResearchPoints = GameValues.goldenAge.GA_SCIENCE_RESEARCH[(Game.getCiv(i)).goldenAge.getGoldenAgeScience()];
-/* 889 */     nCivBonus.MonthlyLegacy = GameValues.goldenAge.GA_SCIENCE_LEGACY[(Game.getCiv(i)).goldenAge.getGoldenAgeScience()];
+/* 888 */     civilizationBonuses.ResearchPoints = GameValues.goldenAge.GA_SCIENCE_RESEARCH[(Game.getCiv(paramInt)).goldenAge.getGoldenAgeScience()];
+/* 889 */     civilizationBonuses.MonthlyLegacy = GameValues.goldenAge.GA_SCIENCE_LEGACY[(Game.getCiv(paramInt)).goldenAge.getGoldenAgeScience()];
 /*     */     
-/* 891 */     nCivBonus.TempTurnID = Game_Calendar.TURN_ID + GameValues.goldenAge.GA_SCIENCE_DURATION_DAYS[(Game.getCiv(i)).goldenAge.getGoldenAgeScience()];
+/* 891 */     civilizationBonuses.TempTurnID = Game_Calendar.TURN_ID + GameValues.goldenAge.GA_SCIENCE_DURATION_DAYS[(Game.getCiv(paramInt)).goldenAge.getGoldenAgeScience()];
 /*     */     
-/* 893 */     Game.getCiv(i).addCivilizationBonus_Temporary(nCivBonus);
+/* 893 */     Game.getCiv(paramInt).addCivilizationBonus_Temporary(civilizationBonuses);
 /*     */     
-/* 895 */     (Game.getCiv(i)).goldenAge.setGoldenAgeScience((Game.getCiv(i)).goldenAge.getGoldenAgeScience() + 1);
+/* 895 */     (Game.getCiv(paramInt)).goldenAge.setGoldenAgeScience((Game.getCiv(paramInt)).goldenAge.getGoldenAgeScience() + 1);
 /*     */     
-/* 897 */     if (i == Game.player.iCivID) {
+/* 897 */     if (paramInt == Game.player.iCivID) {
 /* 898 */       Game.player.addMessage((PMessage)new PMessageGoldenAgeScience(Game.player.iCivID, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
 /*     */       
 /* 900 */       SteamAchievementsManager.unlockAchievement(SteamAchievementsManager.GOLDEN_SCIENCE);
@@ -903,7 +903,7 @@
 /*     */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi.jar!\aoc\kingdoms\lukasz\jakowski\GameThreads\GameThread_Turns.class
- * Java compiler version: 8 (52.0)
+/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\jakowski\GameThreads\GameThread_Turns.class
+ * Java compiler version: 23 (67.0)
  * JD-Core Version:       1.1.3
  */

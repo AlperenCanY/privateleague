@@ -7,31 +7,37 @@
 /*    */ import java.nio.ByteBuffer;
 /*    */ 
 /*    */ public class M_DemandMilitaryAccess_Player {
-/*    */   public static void serializeCommand(int fromCivID, int toCivID) {
+/*    */   public static void serializeCommand(int paramInt1, int paramInt2) {
 /*    */     try {
-/* 13 */       ByteBuffer buffer = ByteBuffer.allocateDirect(12);
+/* 12 */       ByteBuffer byteBuffer = ByteBuffer.allocateDirect(12);
 /*    */       
-/* 15 */       buffer.putInt(M_MessageType.DIPLOMACY_DEMAND_MILITARY_ACCESS_PLAYER.ordinal());
+/* 14 */       byteBuffer.putInt(M_MessageType.DIPLOMACY_DEMAND_MILITARY_ACCESS_PLAYER.ordinal());
 /*    */       
-/* 17 */       buffer.putInt(fromCivID);
-/* 18 */       buffer.putInt(toCivID);
+/* 16 */       byteBuffer.putInt(paramInt1);
+/* 17 */       byteBuffer.putInt(paramInt2);
 /*    */       
-/* 20 */       buffer.flip();
+/* 19 */       byteBuffer.flip();
 /*    */       
-/* 22 */       SteamMultiManager.sendDataToPlayers_Command(buffer);
-/* 23 */     } catch (Exception ex) {
-/* 24 */       CFG.exceptionStack(ex);
+/* 21 */       SteamMultiManager.sendDataToPlayers_Command(byteBuffer);
+/* 22 */     } catch (Exception exception) {
+/* 23 */       CFG.exceptionStack(exception);
 /*    */     } 
 /*    */   }
 /*    */   
-/*    */   public static void readCommand(ByteBuffer buffer) {
+/*    */   public static void readCommand(ByteBuffer paramByteBuffer) {
 /*    */     try {
-/* 30 */       int fromCivID = buffer.getInt();
-/* 31 */       int toCivID = buffer.getInt();
+/* 29 */       int i = paramByteBuffer.getInt();
+/* 30 */       int j = paramByteBuffer.getInt();
 /*    */       
-/* 33 */       DiplomacyManager.demandMilitaryAccess(fromCivID, toCivID, true);
-/* 34 */     } catch (Exception ex) {
-/* 35 */       CFG.exceptionStack(ex);
+/* 32 */       DiplomacyManager.demandMilitaryAccess(i, j, true);
+/* 33 */     } catch (Exception exception) {
+/* 34 */       CFG.exceptionStack(exception);
 /*    */     } 
 /*    */   }
 /*    */ }
+
+
+/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\Diplomacy\M_DemandMilitaryAccess_Player.class
+ * Java compiler version: 23 (67.0)
+ * JD-Core Version:       1.1.3
+ */
