@@ -82,7 +82,7 @@
 /*     */     
 /*  83 */     this.iXPos = (int)(CFG.GAME_WIDTH / 10.0F * CFG.GUI_SCALE);
 /*  84 */     this.iWidth = (int)Math.max(CFG.LEFT_MENU_WIDTH, Math.min(this.iWidth, CFG.GAME_WIDTH / 4) * CFG.GUI_SCALE);
-/*  85 */     this.iHeight = paddingTopBot * 2 + paddingTopBot / 2 + (CFG.BUTTON_HEIGHT + CFG.PADDING * 2) * 5;
+/*  85 */     this.iHeight = paddingTopBot * 2 + paddingTopBot / 2 + (CFG.BUTTON_HEIGHT + CFG.PADDING * 2) * 6;
 /*     */     
 /*  87 */     this.iYPos = (int)(0.5F * (CFG.GAME_HEIGHT - this.iHeight - ImageManager.getImage(Images.mainTitle).getHeight()));
 /*     */     
@@ -284,7 +284,15 @@
 /*     */         });
 /* 285 */     buttonY += ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight() + CFG.PADDING * 2;
 /*     */     
-/* 287 */     int statsW = CFG.BUTTON_WIDTH;
+/* 287 */     menuElements.add(new ButtonGame2Sparks(Game.lang.get("LoadGame"), 1, -1, this.iXPos + paddingLeft, buttonY, this.iWidth - paddingLeft * 2, true)
+/*     */         {
+/*     */           public void actionElement() {
+/* 290 */             Game.menuManager.setViewID(View.LOAD_GAMES_LIST);
+/*     */           }
+/*     */         });
+/* 293 */     buttonY += ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight() + CFG.PADDING * 2;
+/*     */     
+/* 295 */     int statsW = CFG.BUTTON_WIDTH;
 /*     */ 
 /*     */ 
 /*     */ 

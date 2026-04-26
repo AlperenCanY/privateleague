@@ -49,9 +49,11 @@
 /*    */   
 /*    */   public static void readGameState(ByteBuffer buffer) {
 /*    */     try {
-/* 48 */       Game_Calendar.TURN_ID_HOST = buffer.getInt();
-/* 49 */     } catch (Exception ex) {
-/* 50 */       CFG.exceptionStack(ex);
+/* 48 */       int turnID = buffer.getInt();
+/* 49 */       Game_Calendar.TURN_ID_HOST = turnID;
+/* 50 */       M_GameState.syncHostPlayerTurnID(turnID);
+/* 51 */     } catch (Exception ex) {
+/* 52 */       CFG.exceptionStack(ex);
 /*    */     } 
 /*    */   }
 /*    */ 

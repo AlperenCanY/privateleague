@@ -16,6 +16,7 @@
 /*     */ import aoc.kingdoms.lukasz.menu_element.Status;
 /*     */ import aoc.kingdoms.lukasz.menu_element.button.ButtonGame;
 /*     */ import aoc.kingdoms.lukasz.menu_element.button.Button_LoadGame;
+/*     */ import aoc.kingdoms.lukasz.menu_element.button.Button_LoadGameH;
 /*     */ import aoc.kingdoms.lukasz.menu_element.button.Button_LoadGameX;
 /*     */ import aoc.kingdoms.lukasz.textures.Image;
 /*     */ import aoc.kingdoms.lukasz.textures.ImageManager;
@@ -123,26 +124,34 @@
 /*     */ 
 /*     */           
 /* 125 */           menuElements.add(new Button_LoadGame(Game.lang.getCiv(((SaveGameManager.SaveDetails)savedGames.get(j)).sCivTag), "" + ((SaveGameManager.SaveDetails)savedGames
-/* 126 */                 .get(j)).iDay + " " + Game_Calendar.getMonthName(((SaveGameManager.SaveDetails)savedGames.get(j)).iMonth) + " " + Game.gameAges.getYear(((SaveGameManager.SaveDetails)savedGames.get(j)).iYear), paddingLeft, buttonY, menuWidth - paddingLeft * 2 - CFG.PADDING - CFG.BUTTON_WIDTH, j)
+/* 126 */                 .get(j)).iDay + " " + Game_Calendar.getMonthName(((SaveGameManager.SaveDetails)savedGames.get(j)).iMonth) + " " + Game.gameAges.getYear(((SaveGameManager.SaveDetails)savedGames.get(j)).iYear), paddingLeft, buttonY, menuWidth - paddingLeft * 2 - CFG.PADDING * 2 - CFG.BUTTON_WIDTH * 2, j)
 /*     */               {
 /*     */                 public void actionElement()
 /*     */                 {
-/* 130 */                   LoadSavedGameManager.key = Menu_LoadGames_List.savedGamesKey.get(getCurrent());
+/* 130 */                   LoadSavedGameManager.prepareLoad_MultiJoin(Menu_LoadGames_List.savedGamesKey.get(getCurrent()));
 /*     */                   
 /* 132 */                   Game.menuManager.setViewIDWithoutAnimation(View.LOAD_SAVED_GAME);
 /*     */                 }
 /*     */               });
 /*     */           
-/* 136 */           menuElements.add(new Button_LoadGameX("X", menuWidth - paddingLeft - CFG.BUTTON_WIDTH, buttonY, CFG.BUTTON_WIDTH, ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight(), j)
+/* 136 */           menuElements.add(new Button_LoadGameH("H", menuWidth - paddingLeft - CFG.BUTTON_WIDTH * 2 - CFG.PADDING, buttonY, CFG.BUTTON_WIDTH, ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight(), j)
 /*     */               {
 /*     */                 public void actionElement() {
-/* 139 */                   SaveGameManager.deleteSavedGameKey = Menu_LoadGames_List.savedGamesKey.get(getCurrent());
-/*     */                   
-/* 141 */                   Dialog.setDialogType(Dialog.DialogType.DELETE_SAVE);
+/* 139 */                   LoadSavedGameManager.prepareLoad_MultiHost(Menu_LoadGames_List.savedGamesKey.get(getCurrent()));
+/* 140 */                   Game.menuManager.setViewIDWithoutAnimation(View.LOAD_SAVED_GAME);
 /*     */                 }
 /*     */               });
 /*     */           
-/* 145 */           buttonY += ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight() + CFG.PADDING;
+/* 144 */           menuElements.add(new Button_LoadGameX("X", menuWidth - paddingLeft - CFG.BUTTON_WIDTH, buttonY, CFG.BUTTON_WIDTH, ((MenuElement)menuElements.get(menuElements.size() - 2)).getHeight(), j)
+/*     */               {
+/*     */                 public void actionElement() {
+/* 147 */                   SaveGameManager.deleteSavedGameKey = Menu_LoadGames_List.savedGamesKey.get(getCurrent());
+/*     */                   
+/* 149 */                   Dialog.setDialogType(Dialog.DialogType.DELETE_SAVE);
+/*     */                 }
+/*     */               });
+/*     */           
+/* 153 */           buttonY += ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight() + CFG.PADDING;
 /*     */         }
 /*     */       
 /*     */       } 
@@ -176,7 +185,7 @@
 /*     */           public long getTime() {
 /* 177 */             return Menu_LoadGames_List.lTime;
 /*     */           }
-/*     */         }CFG.GAME_WIDTH / 10, menuY, menuWidth, menuHeight, menuElements, true, false);
+/*     */         }, CFG.GAME_WIDTH / 10, menuY, menuWidth, menuHeight, menuElements, true, false);
 /*     */   }
 /*     */ 
 /*     */ 

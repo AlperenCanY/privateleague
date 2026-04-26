@@ -1,6 +1,7 @@
 /*    */ package aoc.kingdoms.lukasz.jakowski.Steam.Multi;
 /*    */ 
 /*    */ import aoc.kingdoms.lukasz.jakowski.Game;
+/*    */ import aoc.kingdoms.lukasz.jakowski.SaveLoad.LoadSavedGameManager;
 /*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Advisor.M_Advisor;
 /*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.M_Ruler;
 /*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Synchronize.Diplomacy.M_SyncAlliance;
@@ -22,6 +23,8 @@
 /*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Synchronize.M_SyncProvincesCores;
 /*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Synchronize.M_SyncProvincesPopulation;
 /*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Synchronize.M_SyncTechnologiesInitGame;
+/*    */ import aoc.kingdoms.lukasz.map.province.ProvinceDraw;
+/*    */ import aoc.kingdoms.lukasz.menu.View;
 /*    */ import aoc.kingdoms.lukasz.menus.NewGame.NewGame;
 /*    */ import com.codedisaster.steamworks.SteamID;
 /*    */ 
@@ -38,7 +41,8 @@
 /*    */   }
 /*    */   
 /*    */   public static void startGameAll() {
-/* 41 */     if (!SteamMultiManager.isHost()) {
+/* 41 */     boolean saveLobby = SteamMultiManager.lobbyData.saveKey != null && SteamMultiManager.lobbyData.saveKey.length() > 0;
+/* 42 */     if (!SteamMultiManager.isHost() && !saveLobby) {
 /* 42 */       int i; for (i = 0; i < Game.getProvincesSize(); i++) {
 /* 43 */         Game.getProvince(i).clearArmies();
 /*    */       }
@@ -51,7 +55,20 @@
 /* 51 */     Game.FOG_OF_WAR = SteamMultiManager.lobbyData.FOG_OF_WAR;
 /* 52 */     Game.difficultyID = SteamMultiManager.lobbyData.difficulty;
 /*    */     
-/* 54 */     NewGame.play();
+/* 54 */     if (saveLobby) {
+/* 55 */       Game.menuManager.setViewID(View.IN_GAME);
+/* 56 */       Game.menuManager.rebuildInGame();
+/* 57 */       Game.menuManager.rebuildInGame_Messages();
+/* 58 */       Game.menuManager.rebuildInGame_Wars();
+/* 59 */       Game.menuManager.rebuildInGame_Right();
+/* 60 */       Game.menuManager.setOrderOfMenu_InGame();
+/* 61 */       Game.player.fog.buildFogOfWar(Game.player.iCivID);
+/* 62 */       LoadSavedGameManager.loadBuild_ProvincesUnderSiege();
+/* 63 */       LoadSavedGameManager.loadBuild_ProvincesOccupied();
+/* 64 */       ProvinceDraw.updateDrawExtraDetails();
+/*    */     } else {
+/* 66 */       NewGame.play();
+/*    */     } 
 /*    */     
 /* 56 */     if (SteamMultiManager.isHost())
 /*    */     {
