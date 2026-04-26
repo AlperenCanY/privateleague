@@ -55,6 +55,21 @@
 /*  55 */     return false;
 /*     */   }
 /*     */   
+/*     */   public static boolean removePlayer(SteamID playerID) {
+/*     */     try {
+/*     */       for (int a = players.size() - 1; a >= 0; a--) {
+/*     */         if (((PlayerCiv)players.get(a)).playerID.equals(playerID)) {
+/*     */           players.remove(a);
+/*     */           return true;
+/*     */         } 
+/*     */       } 
+/*     */     } catch (Exception ex) {
+/*     */       CFG.exceptionStack(ex);
+/*     */     } 
+/*     */     
+/*     */     return false;
+/*     */   }
+/*     */   
 /*     */   public static void updateHostCiv() {
 /*     */     try {
 /*  60 */       if (SteamMultiManager.lobbyData.gameStarted) {

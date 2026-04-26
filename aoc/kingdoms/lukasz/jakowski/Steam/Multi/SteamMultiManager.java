@@ -32,6 +32,7 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Province.M_Invest;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Province.M_TaxEfficiency;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Province.M_Wonder;
+/*     */ import aoc.kingdoms.lukasz.map.diplomacy.DiplomacyManager;
 /*     */ import aoc.kingdoms.lukasz.map.map.Map_Data;
 /*     */ import aoc.kingdoms.lukasz.menu.View;
 /*     */ import aoc.kingdoms.lukasz.menus.Multi.MultiLobbyCreate;
@@ -91,6 +92,7 @@
 /*  91 */   public static List<Lobby_MultiData> lobbiesList = new ArrayList<>();
 /*     */   
 /*  93 */   public static List<String> lobbyChat = new ArrayList<>();
+/*     */   public static final String MULTI_GIFT_PREFIX = "[AOH3_MULTI_GIFT];";
 /*     */   
 /*     */   public static void clearData() {
 /*  96 */     lobbyChat.clear();
@@ -346,6 +348,10 @@
 /*     */               } 
 /*     */             } 
 /*     */             
+/*     */             if (param1ChatMemberStateChange.equals(SteamMatchmaking.ChatMemberStateChange.Left) || param1ChatMemberStateChange.equals(SteamMatchmaking.ChatMemberStateChange.Disconnected) || param1ChatMemberStateChange.equals(SteamMatchmaking.ChatMemberStateChange.Kicked) || param1ChatMemberStateChange.equals(SteamMatchmaking.ChatMemberStateChange.Banned)) {
+/*     */               SteamMultiManager.handleLobbyMemberLeft(param1SteamID2);
+/*     */             }
+/*     */             
 /* 349 */             if (param1ChatMemberStateChange.equals(SteamMatchmaking.ChatMemberStateChange.Entered) && 
 /* 350 */               SteamMultiManager.isHost()) {
 /* 351 */               ByteBuffer byteBuffer = ByteBuffer.allocateDirect(8);
@@ -407,6 +413,9 @@
 /*     */ 
 /*     */ 
 /*     */                     
+/*     */                     if (SteamMultiManager.handleHiddenLobbyCommand(str)) {
+/*     */                       return;
+/*     */                     }
 /* 410 */                     if (Game.menuManager.getInMultiLobby() && str.indexOf(M_StartGame.START_GAME) >= 0) {
 /* 411 */                       M_StartGame.startGameAll();
 /*     */                       
@@ -597,13 +606,13 @@
 /*     */   
 /*     */   public static void sendLobbyMessage(SteamID paramSteamID, String paramString) {
 /* 599 */     if (steamMatchmaking != null && paramSteamID != null && paramString != null && paramString.length() > 0) {
-/* 600 */       steamMatchmaking.sendLobbyChatMsg(paramSteamID, steamFriends.getPersonaName() + ": " + steamFriends.getPersonaName());
+/* 600 */       steamMatchmaking.sendLobbyChatMsg(paramSteamID, steamFriends.getPersonaName() + ": " + paramString);
 /*     */     }
 /*     */   }
 /*     */   
 /*     */   public static void sendLobbyMessage2(SteamID paramSteamID, String paramString) {
 /* 605 */     if (steamMatchmaking != null && paramSteamID != null && paramString != null && paramString.length() > 0) {
-/* 606 */       steamMatchmaking.sendLobbyChatMsg(paramSteamID, steamFriends.getPersonaName() + steamFriends.getPersonaName());
+/* 606 */       steamMatchmaking.sendLobbyChatMsg(paramSteamID, steamFriends.getPersonaName() + paramString);
 /*     */     }
 /*     */   }
 /*     */   
@@ -615,7 +624,7 @@
 /*     */   
 /*     */   public static void sendLobbyMessage_InGame(SteamID paramSteamID, String paramString) {
 /* 617 */     if (steamMatchmaking != null && paramSteamID != null && paramString != null && paramString.length() > 0) {
-/* 618 */       steamMatchmaking.sendLobbyChatMsg(paramSteamID, "" + Game.player.iCivID + ";" + Game.player.iCivID);
+/* 618 */       steamMatchmaking.sendLobbyChatMsg(paramSteamID, "" + Game.player.iCivID + ";" + paramString);
 /*     */     }
 /*     */   }
 /*     */   
@@ -625,6 +634,27 @@
 /* 625 */     if (lobbyChat.size() > 15) {
 /* 626 */       lobbyChat.remove(0);
 /*     */     }
+/*     */   }
+/*     */ 
+/*     */   public static boolean handleHiddenLobbyCommand(String paramString) {
+/*     */     try {
+/*     */       if (paramString == null || !paramString.startsWith(MULTI_GIFT_PREFIX)) {
+/*     */         return false;
+/*     */       }
+/*     */       String[] data = paramString.substring(MULTI_GIFT_PREFIX.length()).split(";");
+/*     */       if (data.length >= 3) {
+/*     */         int fromCivID = Integer.parseInt(data[0].trim());
+/*     */         int toCivID = Integer.parseInt(data[1].trim());
+/*     */         int clicks = Integer.parseInt(data[2].trim());
+/*     */         if (fromCivID != Game.player.iCivID) {
+/*     */           DiplomacyManager.giftGold(fromCivID, toCivID, clicks);
+/*     */         }
+/*     */       }
+/*     */     } catch (Exception exception) {
+/*     */       CFG.exceptionStack(exception);
+/*     */     }
+/*     */     
+/*     */     return true;
 /*     */   }
 /*     */ 
 /*     */ 
@@ -646,9 +676,39 @@
 /* 646 */     } catch (Exception exception) {}
 /*     */   }
 /*     */ 
+/*     */   public static boolean isLobbyMember(SteamID paramSteamID) {
+/*     */     try {
+/*     */       int i = steamMatchmaking.getNumLobbyMembers(lobbyData.lobbyID);
+/*     */       for (byte b = 0; b < i; b++) {
+/*     */         if (steamMatchmaking.getLobbyMemberByIndex(lobbyData.lobbyID, b).equals(paramSteamID)) {
+/*     */           return true;
+/*     */         }
+/*     */       }
+/*     */     } catch (Exception exception) {
+/*     */       CFG.exceptionStack(exception);
+/*     */     } 
+/*     */     
+/*     */     return false;
+/*     */   }
+/*     */   
+/*     */   public static void handleLobbyMemberLeft(SteamID paramSteamID) {
+/*     */     try {
+/*     */       boolean removed = M_Players.removePlayer(paramSteamID);
+/*     */       updateIsHost();
+/*     */       if (removed && isHost()) {
+/*     */         Game.gameThread.play = true;
+/*     */         M_Players.updateCivToAll();
+/*     */         aoc.kingdoms.lukasz.jakowski.Steam.Multi.Synchronize.M_GameState.updateGameState();
+/*     */       }
+/*     */     } catch (Exception exception) {
+/*     */       CFG.exceptionStack(exception);
+/*     */     } 
+/*     */   }
+/*     */ 
 /*     */ 
 /*     */   
 /*     */   public static boolean isHost() {
+/*     */     updateIsHost();
 /* 652 */     return isHost;
 /*     */   }
 /*     */   

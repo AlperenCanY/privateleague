@@ -133,6 +133,22 @@
 /*     */           
 /* 134 */           peaceTreaty.enforceDemands(byPlayer, true);
 /*     */         } 
+/*     */         Game.addSimpleTask(new Game.SimpleTask("multiPeaceCleanup")
+/*     */             {
+/*     */               public void update() {
+/*     */                 try {
+/*     */                   if (Game.menuManager.getVisibleInGame_Peace()) {
+/*     */                     Game.menuManager.setVisibleInGame_Peace(false);
+/*     */                   }
+/*     */                   if (Game.menuManager.getVisibleInGame_War()) {
+/*     */                     Game.menuManager.setVisibleInGame_War(false);
+/*     */                   }
+/*     */                   Game.menuManager.rebuildInGame_Wars();
+/*     */                 } catch (Exception ex) {
+/*     */                   CFG.exceptionStack(ex);
+/*     */                 }
+/*     */               }
+/*     */             });
 /*     */       } else {
 /*     */         
 /* 138 */         CFG.LOG("PeaceTreaty: WAR KEY IS NULL, WAR NOT FOUND !!! " + Game.getCiv(peaceTreaty.iCivID).getCivName() + " vs " + Game.getCiv(peaceTreaty.iCivID2).getCivName());

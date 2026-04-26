@@ -1077,6 +1077,9 @@
 /*      */ 
 /*      */   
 /*      */   public final void loadNextMusicWar() {
+/*      */     if (GameValues.inGame.WAR_MUSIC_BREAK_BETWEEN_LAST_TIME_PLAYED >= 0) {
+/*      */       return;
+/*      */     }
 /*      */     try {
 /*      */       if (!isWarMusicPlaying && CFG.currentTimeMillis - this.WAR_MUSIC_LAST_TIME_PLAYED > GameValues.inGame.WAR_MUSIC_BREAK_BETWEEN_LAST_TIME_PLAYED) {
 /*      */         disposeCurrentMusic();
@@ -1250,7 +1253,7 @@
 /*      */   }
 /*      */   
 /*      */   public final void setMusicVolume(float nMusicVolume) {
-/*      */     this;
+/*      */     
 /*      */     musicVolume = nMusicVolume;
 /*      */     try {
 /*      */       if (this.currentMusic != null) {
@@ -1269,12 +1272,12 @@
 /*      */   }
 /*      */   
 /*      */   public final void setSoundsVolume(float soundsVolume) {
-/*      */     this;
+/*      */     
 /*      */     SoundsManager.soundsVolume = soundsVolume;
 /*      */   }
 /*      */   
 /*      */   public final void setAmbienceVolume(float ambienceVolume) {
-/*      */     this;
+/*      */     
 /*      */     SoundsManager.ambienceVolume = ambienceVolume;
 /*      */   }
 /*      */   
@@ -1287,7 +1290,7 @@
 /*      */   }
 /*      */   
 /*      */   public final void setMasterVolume(float masterVolume) {
-/*      */     this;
+/*      */     
 /*      */     SoundsManager.masterVolume = masterVolume;
 /*      */     setMusicVolume(getMusicVolume());
 /*      */   }
