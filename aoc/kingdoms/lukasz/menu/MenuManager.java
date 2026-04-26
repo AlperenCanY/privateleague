@@ -359,7 +359,6 @@
 /*      */ import java.util.List;
 /*      */ 
 /*      */ 
-/*      */ 
 /*      */ public class MenuManager
 /*      */ {
 /*  364 */   private List<List<Menu>> menus = new ArrayList<>();
@@ -5180,14 +5179,8 @@
 /*      */ 
 /*      */ 
 /*      */ 
-/*      */   
-/*      */   public final void rebuildInGame_SellProvince(int sellToCivID) {
-/* 5184 */     ((List<InGame_SellProvince>)this.menus.get(this.IN_GAME)).set(this.IN_GAME_POP_UP, new InGame_SellProvince(sellToCivID));
-/* 5185 */     ((Menu)((List<Menu>)this.menus.get(this.IN_GAME)).get(this.IN_GAME_POP_UP)).setVisible(true);
-/* 5186 */     setOrderOfMenu(this.IN_GAME_POP_UP);
-/*      */     
-/* 5188 */     IN_GAME_POP_UP_MENU_ID = 41;
-/*      */   }
+/*      */ 
+/*      */ 
 /*      */ 
 /*      */ 
 /*      */ 
@@ -6841,10 +6834,17 @@
 /* 6834 */       CFG.exceptionStack(ex);
 /*      */     } 
 /*      */   }
+/*      */   
+/*      */   public final void rebuildInGame_SellProvince(int paramInt) {
+/*      */     ((List<InGame_SellProvince>)this.menus.get(this.IN_GAME)).set(this.IN_GAME_POP_UP, new InGame_SellProvince(paramInt));
+/*      */     ((Menu)((List<Menu>)this.menus.get(this.IN_GAME)).get(this.IN_GAME_POP_UP)).setVisible(true);
+/*      */     setOrderOfMenu(this.IN_GAME_POP_UP);
+/*      */     IN_GAME_POP_UP_MENU_ID = 41;
+/*      */   }
 /*      */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi.jar!\aoc\kingdoms\lukasz\menu\MenuManager.class
+/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\menu\MenuManager.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

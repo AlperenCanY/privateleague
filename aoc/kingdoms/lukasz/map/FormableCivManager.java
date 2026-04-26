@@ -5,12 +5,13 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.FileManager;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game;
 /*     */ import aoc.kingdoms.lukasz.jakowski.GameValues;
+/*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.M_FormCiv;
+/*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.SteamAchievementsManager;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.SteamManager;
 /*     */ import aoc.kingdoms.lukasz.menu.Colors;
 /*     */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_Hover;
 /*     */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement;
-/*     */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type;
 /*     */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type_Image;
 /*     */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type_Text;
 /*     */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type_TextTitle_BG;
@@ -23,7 +24,6 @@
 /*     */ import com.codedisaster.steamworks.SteamUGC;
 /*     */ import java.util.ArrayList;
 /*     */ import java.util.List;
-/*     */ 
 /*     */ 
 /*     */ public class FormableCivManager
 /*     */ {
@@ -47,72 +47,72 @@
 /*     */ 
 /*     */ 
 /*     */     
-/*     */     public final void addProvince(int id) {
-/*  51 */       if (id < 0) {
+/*     */     public final void addProvince(int param1Int) {
+/*  51 */       if (param1Int < 0) {
 /*     */         return;
 /*     */       }
 /*     */       
-/*  55 */       for (int i = 0; i < this.Provinces.size(); i++) {
-/*  56 */         if (((Integer)this.Provinces.get(i)).intValue() == id) {
+/*  55 */       for (byte b = 0; b < this.Provinces.size(); b++) {
+/*  56 */         if (((Integer)this.Provinces.get(b)).intValue() == param1Int) {
 /*     */           return;
 /*     */         }
 /*     */       } 
 /*     */       
-/*  61 */       this.Provinces.add(Integer.valueOf(id));
+/*  61 */       this.Provinces.add(Integer.valueOf(param1Int));
 /*     */     }
 /*     */     
-/*     */     public final void removeProvince(int id) {
-/*  65 */       if (id < 0) {
+/*     */     public final void removeProvince(int param1Int) {
+/*  65 */       if (param1Int < 0) {
 /*     */         return;
 /*     */       }
 /*     */       
-/*  69 */       for (int i = 0; i < this.Provinces.size(); i++) {
-/*  70 */         if (((Integer)this.Provinces.get(i)).intValue() == id) {
-/*  71 */           this.Provinces.remove(i);
+/*  69 */       for (byte b = 0; b < this.Provinces.size(); b++) {
+/*  70 */         if (((Integer)this.Provinces.get(b)).intValue() == param1Int) {
+/*  71 */           this.Provinces.remove(b);
 /*     */           return;
 /*     */         } 
 /*     */       } 
 /*     */     }
 /*     */     
-/*     */     public final void addClaimant(String nTag) {
-/*  78 */       if (this.FormableCivTag != null && this.FormableCivTag.equals(nTag)) {
+/*     */     public final void addClaimant(String param1String) {
+/*  78 */       if (this.FormableCivTag != null && this.FormableCivTag.equals(param1String)) {
 /*     */         return;
 /*     */       }
 /*     */       
-/*  82 */       for (int i = 0; i < this.ClaimantsTag.size(); i++) {
-/*  83 */         if (((String)this.ClaimantsTag.get(i)).equals(nTag)) {
+/*  82 */       for (byte b = 0; b < this.ClaimantsTag.size(); b++) {
+/*  83 */         if (((String)this.ClaimantsTag.get(b)).equals(param1String)) {
 /*     */           return;
 /*     */         }
 /*     */       } 
 /*     */       
-/*  88 */       this.ClaimantsTag.add(nTag);
+/*  88 */       this.ClaimantsTag.add(param1String);
 /*     */     }
 /*     */     
-/*     */     public final void removeClaimant(String nTag) {
-/*  92 */       for (int i = 0; i < this.ClaimantsTag.size(); i++) {
-/*  93 */         if (((String)this.ClaimantsTag.get(i)).equals(nTag)) {
-/*  94 */           this.ClaimantsTag.remove(i);
+/*     */     public final void removeClaimant(String param1String) {
+/*  92 */       for (byte b = 0; b < this.ClaimantsTag.size(); b++) {
+/*  93 */         if (((String)this.ClaimantsTag.get(b)).equals(param1String)) {
+/*  94 */           this.ClaimantsTag.remove(b);
 /*     */           return;
 /*     */         } 
 /*     */       } 
 /*     */     }
 /*     */     
-/*     */     public int getControlledProvinces(int civID) {
-/* 101 */       int out = 0;
+/*     */     public int getControlledProvinces(int param1Int) {
+/* 101 */       byte b = 0;
 /*     */       
 /* 103 */       for (int i = getProvincesSize() - 1; i >= 0; i--) {
-/* 104 */         if (Game.getProvince(((Integer)this.Provinces.get(i)).intValue()).getCivID() == civID) {
-/* 105 */           out++;
+/* 104 */         if (Game.getProvince(((Integer)this.Provinces.get(i)).intValue()).getCivID() == param1Int) {
+/* 105 */           b++;
 /*     */         }
 /*     */       } 
 /*     */       
-/* 109 */       return out;
+/* 109 */       return b;
 /*     */     }
 /*     */     
-/*     */     public boolean controlsAllProvinces(int civID) {
+/*     */     public boolean controlsAllProvinces(int param1Int) {
 /* 113 */       for (int i = getProvincesSize() - 1; i >= 0; i--) {
 /*     */         
-/* 115 */         if (Game.getProvince(((Integer)this.Provinces.get(i)).intValue()).getWasteland() < 0 && Game.getProvince(((Integer)this.Provinces.get(i)).intValue()).getCivID() != civID && Game.getCiv(Game.getProvince(((Integer)this.Provinces.get(i)).intValue()).getCivID()).getPuppetOfCivID() != civID && Game.getProvince(((Integer)this.Provinces.get(i)).intValue()).getCivID() != 0) {
+/* 115 */         if (Game.getProvince(((Integer)this.Provinces.get(i)).intValue()).getWasteland() < 0 && Game.getProvince(((Integer)this.Provinces.get(i)).intValue()).getCivID() != param1Int && Game.getCiv(Game.getProvince(((Integer)this.Provinces.get(i)).intValue()).getCivID()).getPuppetOfCivID() != param1Int && Game.getProvince(((Integer)this.Provinces.get(i)).intValue()).getCivID() != 0) {
 /* 116 */           return false;
 /*     */         }
 /*     */       } 
@@ -131,45 +131,45 @@
 /*     */     }
 /*     */     
 /*     */     public int getProvincesSize_WithoutNeutral() {
-/* 134 */       int out = 0;
+/* 134 */       byte b = 0;
 /*     */       
 /* 136 */       for (int i = this.Provinces.size() - 1; i >= 0; i--) {
 /* 137 */         if (Game.getProvince(((Integer)this.Provinces.get(i)).intValue()).getCivID() > 0) {
-/* 138 */           out++;
+/* 138 */           b++;
 /*     */         }
 /*     */       } 
 /*     */       
-/* 142 */       return out;
+/* 142 */       return b;
 /*     */     }
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public static final void loadActiveFormableCivilization(String sFile) {
+/*     */   public static final void loadActiveFormableCivilization(String paramString) {
 /*     */     try {
-/* 150 */       FileHandle fileList = FileManager.loadFile("map/" + Game.map.getFile_ActiveMap_Path() + "formableCivs/" + "data/" + sFile);
+/* 150 */       FileHandle fileHandle = FileManager.loadFile("map/" + Game.map.getFile_ActiveMap_Path() + "formableCivs/data/" + paramString);
 /*     */       
-/* 152 */       String fileContent = fileList.readString();
+/* 152 */       String str = fileHandle.readString();
 /* 153 */       Json json = new Json();
 /*     */       
 /* 155 */       json.setElementType(ConfigJson.class, "Data", FormableCiv.class);
-/* 156 */       activeFormableCiv = (FormableCiv)json.fromJson(FormableCiv.class, fileContent);
-/* 157 */     } catch (Exception ex) {
-/* 158 */       CFG.LOG(ex);
+/* 156 */       activeFormableCiv = (FormableCiv)json.fromJson(FormableCiv.class, str);
+/* 157 */     } catch (Exception exception) {
+/* 158 */       CFG.LOG(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public static final FormableCiv getFormableCivilization(String sFile) {
+/*     */   public static final FormableCiv getFormableCivilization(String paramString) {
 /*     */     try {
-/* 164 */       FileHandle fileList = FileManager.loadFile("map/" + Game.map.getFile_ActiveMap_Path() + "formableCivs/" + "data/" + sFile + ".txt");
+/* 164 */       FileHandle fileHandle = FileManager.loadFile("map/" + Game.map.getFile_ActiveMap_Path() + "formableCivs/data/" + paramString + ".txt");
 /*     */       
-/* 166 */       String fileContent = fileList.readString();
+/* 166 */       String str = fileHandle.readString();
 /* 167 */       Json json = new Json();
 /*     */       
 /* 169 */       json.setElementType(ConfigJson.class, "Data", FormableCiv.class);
-/* 170 */       return (FormableCiv)json.fromJson(FormableCiv.class, fileContent);
-/* 171 */     } catch (Exception ex) {
-/* 172 */       CFG.LOG(ex);
+/* 170 */       return (FormableCiv)json.fromJson(FormableCiv.class, str);
+/* 171 */     } catch (Exception exception) {
+/* 172 */       CFG.LOG(exception);
 /*     */ 
 /*     */       
 /* 175 */       return null;
@@ -178,93 +178,93 @@
 /*     */ 
 /*     */   
 /*     */   public static final void buildFormableCivilizations() {
-/* 181 */     for (int i = 0; i < Game.getCivsSize(); i++) {
-/* 182 */       Game.getCiv(i).clearTagsCanForm();
+/* 181 */     for (byte b = 0; b < Game.getCivsSize(); b++) {
+/* 182 */       Game.getCiv(b).clearTagsCanForm();
 /*     */     }
 /*     */     
-/* 185 */     if (FileManager.loadFile("map/" + Game.map.getFile_ActiveMap_Path() + "formableCivs/" + "AoH.txt").exists()) {
-/* 186 */       FileHandle tempFileT = FileManager.loadFile("map/" + Game.map.getFile_ActiveMap_Path() + "formableCivs/" + "AoH.txt");
-/* 187 */       String tempT = tempFileT.readString();
-/* 188 */       String[] tagsSPLITED = tempT.split(";");
-/*     */       int j, iSize;
-/* 190 */       for (j = 0, iSize = tagsSPLITED.length; j < iSize; j++) {
+/* 185 */     if (FileManager.loadFile("map/" + Game.map.getFile_ActiveMap_Path() + "formableCivs/AoH.txt").exists()) {
+/* 186 */       FileHandle fileHandle = FileManager.loadFile("map/" + Game.map.getFile_ActiveMap_Path() + "formableCivs/AoH.txt");
+/* 187 */       String str = fileHandle.readString();
+/* 188 */       String[] arrayOfString = str.split(";"); byte b1;
+/*     */       int i;
+/* 190 */       for (b1 = 0, i = arrayOfString.length; b1 < i; b1++) {
 /*     */         try {
-/* 192 */           loadActiveFormableCivilization(tagsSPLITED[j]);
+/* 192 */           loadActiveFormableCivilization(arrayOfString[b1]);
 /*     */           
-/* 194 */           String formableRealTag = Game.ideologiesManager.getRealTag(activeFormableCiv.FormableCivTag);
-/*     */           
-/* 196 */           for (int k = 0, jSize = activeFormableCiv.ClaimantsTag.size(); k < jSize; k++) {
-/* 197 */             String claimantTag = activeFormableCiv.ClaimantsTag.get(k);
+/* 194 */           String str1 = Game.ideologiesManager.getRealTag(activeFormableCiv.FormableCivTag); byte b2;
+/*     */           int j;
+/* 196 */           for (b2 = 0, j = activeFormableCiv.ClaimantsTag.size(); b2 < j; b2++) {
+/* 197 */             String str2 = activeFormableCiv.ClaimantsTag.get(b2);
 /*     */             
-/* 199 */             for (int m = 1; m < Game.getCivsSize(); m++) {
-/* 200 */               if (Game.getCiv(m).getCivTag().equals(claimantTag) || ((Game.getCiv(m)).realTag.equals(claimantTag) && !(Game.getCiv(m)).realTag.equals(formableRealTag))) {
-/* 201 */                 Game.getCiv(m).addTagsCanForm(activeFormableCiv.FormableCivTag);
+/* 199 */             for (byte b3 = 1; b3 < Game.getCivsSize(); b3++) {
+/* 200 */               if (Game.getCiv(b3).getCivTag().equals(str2) || ((Game.getCiv(b3)).realTag.equals(str2) && !(Game.getCiv(b3)).realTag.equals(str1))) {
+/* 201 */                 Game.getCiv(b3).addTagsCanForm(activeFormableCiv.FormableCivTag);
 /*     */               }
 /*     */             } 
 /*     */           } 
-/* 205 */         } catch (Exception ex) {
-/* 206 */           CFG.exceptionStack(ex);
+/* 205 */         } catch (Exception exception) {
+/* 206 */           CFG.exceptionStack(exception);
 /*     */         } 
 /*     */       } 
 /*     */       
-/* 210 */       for (j = 0; j < SteamManager.modsFoldersSize; j++) {
-/*     */         FileHandle[] files;
+/* 210 */       for (b1 = 0; b1 < SteamManager.modsFoldersSize; b1++) {
+/*     */         FileHandle[] arrayOfFileHandle;
 /*     */         
 /* 213 */         if (FileManager.IS_MAC) {
-/* 214 */           files = Gdx.files.external((String)SteamManager.modsFolders.get(j) + "map/" + Game.map.getFile_ActiveMap_Path() + "formableCivs/").list();
+/* 214 */           arrayOfFileHandle = Gdx.files.external((String)SteamManager.modsFolders.get(b1) + "map/" + Game.map.getFile_ActiveMap_Path() + "formableCivs/").list();
 /*     */         } else {
-/* 216 */           files = Gdx.files.internal((String)SteamManager.modsFolders.get(j) + "map/" + Game.map.getFile_ActiveMap_Path() + "formableCivs/").list();
+/* 216 */           arrayOfFileHandle = Gdx.files.internal((String)SteamManager.modsFolders.get(b1) + "map/" + Game.map.getFile_ActiveMap_Path() + "formableCivs/").list();
 /*     */         } 
 /*     */         
-/* 219 */         for (FileHandle file : files) {
+/* 219 */         for (FileHandle fileHandle1 : arrayOfFileHandle) {
 /*     */           try {
-/* 221 */             String fileContent = file.readString();
+/* 221 */             String str1 = fileHandle1.readString();
 /* 222 */             Json json = new Json();
 /*     */             
 /* 224 */             json.setElementType(ConfigJson.class, "Data", FormableCiv.class);
-/* 225 */             activeFormableCiv = (FormableCiv)json.fromJson(FormableCiv.class, fileContent);
+/* 225 */             activeFormableCiv = (FormableCiv)json.fromJson(FormableCiv.class, str1);
 /*     */             
-/* 227 */             String formableRealTag = Game.ideologiesManager.getRealTag(activeFormableCiv.FormableCivTag);
-/*     */             
-/* 229 */             for (int k = 0, jSize = activeFormableCiv.ClaimantsTag.size(); k < jSize; k++) {
-/* 230 */               String claimantTag = activeFormableCiv.ClaimantsTag.get(k);
+/* 227 */             String str2 = Game.ideologiesManager.getRealTag(activeFormableCiv.FormableCivTag); byte b2;
+/*     */             int j;
+/* 229 */             for (b2 = 0, j = activeFormableCiv.ClaimantsTag.size(); b2 < j; b2++) {
+/* 230 */               String str3 = activeFormableCiv.ClaimantsTag.get(b2);
 /*     */               
-/* 232 */               for (int m = 1; m < Game.getCivsSize(); m++) {
-/* 233 */                 if (Game.getCiv(m).getCivTag().equals(claimantTag) || (Game.ideologiesManager.getRealTag(Game.getCiv(m).getCivTag()).equals(claimantTag) && !Game.ideologiesManager.getRealTag(Game.getCiv(m).getCivTag()).equals(formableRealTag))) {
-/* 234 */                   Game.getCiv(m).addTagsCanForm(activeFormableCiv.FormableCivTag);
+/* 232 */               for (byte b3 = 1; b3 < Game.getCivsSize(); b3++) {
+/* 233 */                 if (Game.getCiv(b3).getCivTag().equals(str3) || (Game.ideologiesManager.getRealTag(Game.getCiv(b3).getCivTag()).equals(str3) && !Game.ideologiesManager.getRealTag(Game.getCiv(b3).getCivTag()).equals(str2))) {
+/* 234 */                   Game.getCiv(b3).addTagsCanForm(activeFormableCiv.FormableCivTag);
 /*     */                 }
 /*     */               } 
 /*     */             } 
-/* 238 */           } catch (Exception ex) {
-/* 239 */             CFG.exceptionStack(ex);
+/* 238 */           } catch (Exception exception) {
+/* 239 */             CFG.exceptionStack(exception);
 /*     */           } 
 /*     */         } 
 /*     */       } 
 /*     */       
-/* 244 */       for (j = 0; j < SteamManager.itemsInstalledSize; j++) {
-/* 245 */         FileHandle[] files = Gdx.files.absolute(((SteamUGC.ItemInstallInfo)SteamManager.itemsInstalled.get(j)).getFolder() + "/" + "map/" + Game.map.getFile_ActiveMap_Path() + "formableCivs/").list();
+/* 244 */       for (b1 = 0; b1 < SteamManager.itemsInstalledSize; b1++) {
+/* 245 */         FileHandle[] arrayOfFileHandle = Gdx.files.absolute(((SteamUGC.ItemInstallInfo)SteamManager.itemsInstalled.get(b1)).getFolder() + "/map/" + Game.map.getFile_ActiveMap_Path() + "formableCivs/").list();
 /*     */         
-/* 247 */         for (FileHandle file : files) {
+/* 247 */         for (FileHandle fileHandle1 : arrayOfFileHandle) {
 /*     */           try {
-/* 249 */             String fileContent = file.readString();
+/* 249 */             String str1 = fileHandle1.readString();
 /* 250 */             Json json = new Json();
 /*     */             
 /* 252 */             json.setElementType(ConfigJson.class, "Data", FormableCiv.class);
-/* 253 */             activeFormableCiv = (FormableCiv)json.fromJson(FormableCiv.class, fileContent);
+/* 253 */             activeFormableCiv = (FormableCiv)json.fromJson(FormableCiv.class, str1);
 /*     */             
-/* 255 */             String formableRealTag = Game.ideologiesManager.getRealTag(activeFormableCiv.FormableCivTag);
-/*     */             
-/* 257 */             for (int k = 0, jSize = activeFormableCiv.ClaimantsTag.size(); k < jSize; k++) {
-/* 258 */               String claimantTag = activeFormableCiv.ClaimantsTag.get(k);
+/* 255 */             String str2 = Game.ideologiesManager.getRealTag(activeFormableCiv.FormableCivTag); byte b2;
+/*     */             int j;
+/* 257 */             for (b2 = 0, j = activeFormableCiv.ClaimantsTag.size(); b2 < j; b2++) {
+/* 258 */               String str3 = activeFormableCiv.ClaimantsTag.get(b2);
 /*     */               
-/* 260 */               for (int m = 1; m < Game.getCivsSize(); m++) {
-/* 261 */                 if (Game.getCiv(m).getCivTag().equals(claimantTag) || ((Game.getCiv(m)).realTag.equals(claimantTag) && !(Game.getCiv(m)).realTag.equals(formableRealTag))) {
-/* 262 */                   Game.getCiv(m).addTagsCanForm(activeFormableCiv.FormableCivTag);
+/* 260 */               for (byte b3 = 1; b3 < Game.getCivsSize(); b3++) {
+/* 261 */                 if (Game.getCiv(b3).getCivTag().equals(str3) || ((Game.getCiv(b3)).realTag.equals(str3) && !(Game.getCiv(b3)).realTag.equals(str2))) {
+/* 262 */                   Game.getCiv(b3).addTagsCanForm(activeFormableCiv.FormableCivTag);
 /*     */                 }
 /*     */               } 
 /*     */             } 
-/* 266 */           } catch (Exception ex) {
-/* 267 */             CFG.exceptionStack(ex);
+/* 266 */           } catch (Exception exception) {
+/* 267 */             CFG.exceptionStack(exception);
 /*     */           } 
 /*     */         } 
 /*     */       } 
@@ -273,174 +273,188 @@
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public static final void updateFormableCivilizations(int nCivID) {
+/*     */   public static final void updateFormableCivilizations(int paramInt) {
 /*     */     try {
-/* 278 */       Game.getCiv(nCivID).clearTagsCanForm();
+/* 278 */       Game.getCiv(paramInt).clearTagsCanForm();
 /*     */       
-/* 280 */       if (FileManager.loadFile("map/" + Game.map.getFile_ActiveMap_Path() + "formableCivs/" + "AoH.txt").exists()) {
-/* 281 */         FileHandle tempFileT = FileManager.loadFile("map/" + Game.map.getFile_ActiveMap_Path() + "formableCivs/" + "AoH.txt");
-/* 282 */         String tempT = tempFileT.readString();
-/* 283 */         String[] tagsSPLITED = tempT.split(";");
-/*     */         
-/* 285 */         for (int i = 0, iSize = tagsSPLITED.length; i < iSize; i++) {
+/* 280 */       if (FileManager.loadFile("map/" + Game.map.getFile_ActiveMap_Path() + "formableCivs/AoH.txt").exists()) {
+/* 281 */         FileHandle fileHandle = FileManager.loadFile("map/" + Game.map.getFile_ActiveMap_Path() + "formableCivs/AoH.txt");
+/* 282 */         String str = fileHandle.readString();
+/* 283 */         String[] arrayOfString = str.split(";"); byte b;
+/*     */         int i;
+/* 285 */         for (b = 0, i = arrayOfString.length; b < i; b++) {
 /*     */           try {
-/* 287 */             loadActiveFormableCivilization(tagsSPLITED[i]);
+/* 287 */             loadActiveFormableCivilization(arrayOfString[b]);
 /*     */             
-/* 289 */             String formableRealTag = Game.ideologiesManager.getRealTag(activeFormableCiv.FormableCivTag);
-/*     */             
-/* 291 */             for (int j = 0, jSize = activeFormableCiv.ClaimantsTag.size(); j < jSize; j++) {
-/* 292 */               if (Game.getCiv(nCivID).getCivTag().equals(activeFormableCiv.ClaimantsTag.get(j)) || ((Game.getCiv(nCivID)).realTag.equals(activeFormableCiv.ClaimantsTag.get(j)) && !(Game.getCiv(nCivID)).realTag.equals(formableRealTag))) {
-/* 293 */                 Game.getCiv(nCivID).addTagsCanForm(activeFormableCiv.FormableCivTag);
+/* 289 */             String str1 = Game.ideologiesManager.getRealTag(activeFormableCiv.FormableCivTag); byte b1;
+/*     */             int j;
+/* 291 */             for (b1 = 0, j = activeFormableCiv.ClaimantsTag.size(); b1 < j; b1++) {
+/* 292 */               if (Game.getCiv(paramInt).getCivTag().equals(activeFormableCiv.ClaimantsTag.get(b1)) || ((Game.getCiv(paramInt)).realTag.equals(activeFormableCiv.ClaimantsTag.get(b1)) && !(Game.getCiv(paramInt)).realTag.equals(str1))) {
+/* 293 */                 Game.getCiv(paramInt).addTagsCanForm(activeFormableCiv.FormableCivTag);
 /*     */               }
 /*     */             } 
-/* 296 */           } catch (Exception ex) {
-/* 297 */             CFG.exceptionStack(ex);
+/* 296 */           } catch (Exception exception) {
+/* 297 */             CFG.exceptionStack(exception);
 /*     */           } 
 /*     */         } 
 /*     */       } 
-/* 301 */     } catch (Exception ex) {
-/* 302 */       CFG.exceptionStack(ex);
+/* 301 */     } catch (Exception exception) {
+/* 302 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public static boolean formCiv(int civID, String nCivTag) {
-/* 309 */     if (!canFormACiv(civID, nCivTag)) {
-/* 310 */       return false;
+/*     */   public static boolean formCiv(int paramInt, String paramString) {
+/* 309 */     return formCiv(paramInt, paramString, false);
+/*     */   }
+/*     */   
+/*     */   public static boolean formCiv(int paramInt, String paramString, boolean paramBoolean) {
+/* 313 */     if (paramString == null || paramString.length() == 0) {
+/* 314 */       return false;
 /*     */     }
-/*     */     
-/*     */     try {
-/* 314 */       if (civID == Game.player.iCivID) {
-/* 315 */         SteamAchievementsManager.unlockFormable(nCivTag);
+/* 316 */     if (!paramBoolean) {
+/* 317 */       if (!canFormACiv(paramInt, paramString)) {
+/* 318 */         return false;
 /*     */       }
-/* 317 */     } catch (Exception exception) {}
-/*     */ 
-/*     */ 
+/* 320 */       if (SteamMultiManager.isHost()) {
+/* 321 */         M_FormCiv.serializeCommand(paramInt, paramString);
+/*     */       } else {
+/* 323 */         M_FormCiv.requestCommand(paramInt, paramString);
+/* 324 */         return true;
+/*     */       } 
+/*     */     } 
+/* 327 */     if (paramString.equals(Game.getCiv(paramInt).getCivTag())) {
+/* 328 */       return true;
+/*     */     }
+/*     */     try {
+/* 331 */       if (paramInt == Game.player.iCivID) {
+/* 332 */         SteamAchievementsManager.unlockFormable(paramString);
+/*     */       }
+/* 334 */     } catch (Exception exception) {}
 /*     */     
-/* 321 */     (Game.getCiv(civID)).fGold -= GameValues.government.FORM_CIV_COST_GOLD;
+/* 336 */     (Game.getCiv(paramInt)).fGold -= GameValues.government.FORM_CIV_COST_GOLD;
 /*     */     
-/* 323 */     Game.LoadCivilizationData civData = Game.loadCivilization(nCivTag);
+/* 338 */     Game.LoadCivilizationData loadCivilizationData = Game.loadCivilization(paramString);
 /*     */     
-/* 325 */     Game.getCiv(civID).updateCivilizationTAG(nCivTag, civData.iR, civData.iG, civData.iB);
+/* 340 */     Game.getCiv(paramInt).updateCivilizationTAG(paramString, loadCivilizationData.iR, loadCivilizationData.iG, loadCivilizationData.iB);
 /*     */     
-/* 327 */     Game.getCiv(civID).clearTagsCanForm();
+/* 342 */     Game.getCiv(paramInt).clearTagsCanForm();
 /*     */     
-/* 329 */     Game.addSimpleTask_First(new Game.SimpleTask("loadRuler" + civID, civID)
+/* 344 */     Game.addSimpleTask_First(new Game.SimpleTask("loadRuler" + paramInt, paramInt)
 /*     */         {
 /*     */           public void update() {
-/* 332 */             RulersManager.loadRuler(this.id, Game.getCiv(this.id).getCivTag(), false);
+/* 347 */             RulersManager.loadRuler(this.id, Game.getCiv(this.id).getCivTag(), false);
 /*     */           }
 /*     */         });
 /*     */     
-/* 336 */     Game.addSimpleTask_First(new Game.SimpleTask("updateFormableCivilizations" + civID, civID)
+/* 351 */     Game.addSimpleTask_First(new Game.SimpleTask("updateFormableCivilizations" + paramInt, paramInt)
 /*     */         {
 /*     */           public void update() {
-/* 339 */             FormableCivManager.updateFormableCivilizations(this.id);
+/* 354 */             FormableCivManager.updateFormableCivilizations(this.id);
 /*     */             
-/* 341 */             if (this.id == Game.player.iCivID) {
-/* 342 */               Game.player.loadFormableCivs();
-/* 343 */               InGame_Court_Government.reloadFlags = true;
+/* 356 */             if (this.id == Game.player.iCivID) {
+/* 357 */               Game.player.loadFormableCivs();
+/* 358 */               InGame_Court_Government.reloadFlags = true;
 /*     */             } 
 /*     */             
-/* 346 */             FBOProvincesBG.redrawnProvinces();
+/* 361 */             FBOProvincesBG.redrawnProvinces();
 /*     */           }
 /*     */         });
 /*     */     
-/* 350 */     return true;
+/* 365 */     return true;
 /*     */   }
-/*     */ 
 /*     */   
-/*     */   public static boolean canFormACiv(int civID, String nCivTag) {
-/* 355 */     if (!doesNotExists_FormableCiv(nCivTag)) {
-/* 356 */       return false;
-/*     */     }
-/*     */ 
-/*     */     
-/* 360 */     if ((Game.getCiv(civID)).diplomacy.isAtWar()) {
-/* 361 */       return false;
-/*     */     }
-/*     */ 
-/*     */     
-/* 365 */     if (Game.getCiv(civID).getPuppetOfCivID() != civID) {
-/* 366 */       return false;
-/*     */     }
-/*     */     
-/* 369 */     if ((Game.getCiv(civID)).fGold < GameValues.government.FORM_CIV_COST_GOLD) {
+/*     */   public static boolean canFormACiv(int paramInt, String paramString) {
+/* 369 */     if (!doesNotExists_FormableCiv(paramString)) {
 /* 370 */       return false;
 /*     */     }
 /*     */ 
 /*     */     
-/* 374 */     FormableCiv formableCiv = getFormableCivilization(nCivTag);
-/*     */     
-/* 376 */     if (formableCiv == null) {
-/* 377 */       return false;
+/* 374 */     if ((Game.getCiv(paramInt)).diplomacy.isAtWar()) {
+/* 375 */       return false;
 /*     */     }
 /*     */ 
 /*     */     
-/* 381 */     if (!formableCiv.controlsAllProvinces(civID)) {
-/* 382 */       return false;
+/* 379 */     if (Game.getCiv(paramInt).getPuppetOfCivID() != paramInt) {
+/* 380 */       return false;
 /*     */     }
 /*     */     
-/* 385 */     return true;
+/* 383 */     if ((Game.getCiv(paramInt)).fGold < GameValues.government.FORM_CIV_COST_GOLD) {
+/* 384 */       return false;
+/*     */     }
+/*     */ 
+/*     */     
+/* 388 */     FormableCiv formableCiv = getFormableCivilization(paramString);
+/*     */     
+/* 390 */     if (formableCiv == null) {
+/* 391 */       return false;
+/*     */     }
+/*     */ 
+/*     */     
+/* 395 */     if (!formableCiv.controlsAllProvinces(paramInt)) {
+/* 396 */       return false;
+/*     */     }
+/*     */     
+/* 399 */     return true;
 /*     */   }
 /*     */   
-/*     */   protected static final boolean doesNotExists_FormableCiv(String nCivTag) {
-/* 389 */     for (int i = 1; i < Game.getCivsSize(); i++) {
-/* 390 */       if (nCivTag.equals(Game.getCiv(i).getCivTag())) {
-/* 391 */         return false;
+/*     */   protected static final boolean doesNotExists_FormableCiv(String paramString) {
+/* 403 */     for (byte b = 1; b < Game.getCivsSize(); b++) {
+/* 404 */       if (paramString.equals(Game.getCiv(b).getCivTag())) {
+/* 405 */         return false;
 /*     */       }
 /*     */     } 
 /*     */     
-/* 395 */     return true;
+/* 409 */     return true;
 /*     */   }
 /*     */   
-/*     */   public static MenuElement_Hover getHover(int playerTagID) {
-/* 399 */     List<MenuElement_HoverElement> nElements = new ArrayList<>();
-/* 400 */     List<MenuElement_HoverElement_Type> nData = new ArrayList<>();
+/*     */   public static MenuElement_Hover getHover(int paramInt) {
+/* 413 */     ArrayList<MenuElement_HoverElement> arrayList = new ArrayList();
+/* 414 */     ArrayList<MenuElement_HoverElement_Type_TextTitle_BG> arrayList1 = new ArrayList();
 /*     */     
 /*     */     try {
-/* 403 */       nData.add(new MenuElement_HoverElement_Type_TextTitle_BG(Game.lang.get("Form") + ": "));
-/* 404 */       nData.add(new MenuElement_HoverElement_Type_TextTitle_BG_Clear("" + Game.lang.getCiv((Game.getCiv(Game.player.iCivID)).sTagsCanForm.get(playerTagID)), CFG.FONT_BOLD, Colors.HOVER_GOLD));
-/* 405 */       nElements.add(new MenuElement_HoverElement(nData));
-/* 406 */       nData.clear();
+/* 417 */       arrayList1.add(new MenuElement_HoverElement_Type_TextTitle_BG(Game.lang.get("Form") + ": "));
+/* 418 */       arrayList1.add(new MenuElement_HoverElement_Type_TextTitle_BG_Clear("" + Game.lang.getCiv((Game.getCiv(Game.player.iCivID)).sTagsCanForm.get(paramInt)), CFG.FONT_BOLD, Colors.HOVER_GOLD));
+/* 419 */       arrayList.add(new MenuElement_HoverElement(arrayList1));
+/* 420 */       arrayList1.clear();
 /*     */       
-/* 408 */       nData.add(new MenuElement_HoverElement_Type_Text(Game.lang.get("Cost") + ": ", CFG.FONT_REGULAR_SMALL));
-/* 409 */       nData.add(new MenuElement_HoverElement_Type_Text(CFG.getPrecision2(GameValues.government.FORM_CIV_COST_GOLD, 1), CFG.FONT_BOLD_SMALL, Colors.HOVER_GOLD));
-/* 410 */       nData.add(new MenuElement_HoverElement_Type_Image(Images.gold, CFG.PADDING, 0));
-/* 411 */       nData.add(new MenuElement_HoverElement_Type_Image(((Game.getCiv(Game.player.iCivID)).fGold >= GameValues.government.FORM_CIV_COST_GOLD) ? Images.v : Images.x, CFG.PADDING, 0));
-/* 412 */       nElements.add(new MenuElement_HoverElement(nData));
-/* 413 */       nData.clear();
+/* 422 */       arrayList1.add(new MenuElement_HoverElement_Type_Text(Game.lang.get("Cost") + ": ", CFG.FONT_REGULAR_SMALL));
+/* 423 */       arrayList1.add(new MenuElement_HoverElement_Type_Text(CFG.getPrecision2(GameValues.government.FORM_CIV_COST_GOLD, 1), CFG.FONT_BOLD_SMALL, Colors.HOVER_GOLD));
+/* 424 */       arrayList1.add(new MenuElement_HoverElement_Type_Image(Images.gold, CFG.PADDING, 0));
+/* 425 */       arrayList1.add(new MenuElement_HoverElement_Type_Image(((Game.getCiv(Game.player.iCivID)).fGold >= GameValues.government.FORM_CIV_COST_GOLD) ? Images.v : Images.x, CFG.PADDING, 0));
+/* 426 */       arrayList.add(new MenuElement_HoverElement(arrayList1));
+/* 427 */       arrayList1.clear();
 /*     */       
-/* 415 */       nData.add(new MenuElement_HoverElement_Type_Text(Game.lang.get("AtPeace"), CFG.FONT_REGULAR_SMALL));
-/* 416 */       nData.add(new MenuElement_HoverElement_Type_Image((Game.getCiv(Game.player.iCivID)).diplomacy.isAtWar() ? Images.x : Images.v, CFG.PADDING, 0));
-/* 417 */       nElements.add(new MenuElement_HoverElement(nData));
-/* 418 */       nData.clear();
+/* 429 */       arrayList1.add(new MenuElement_HoverElement_Type_Text(Game.lang.get("AtPeace"), CFG.FONT_REGULAR_SMALL));
+/* 430 */       arrayList1.add(new MenuElement_HoverElement_Type_Image((Game.getCiv(Game.player.iCivID)).diplomacy.isAtWar() ? Images.x : Images.v, CFG.PADDING, 0));
+/* 431 */       arrayList.add(new MenuElement_HoverElement(arrayList1));
+/* 432 */       arrayList1.clear();
 /*     */       
-/* 420 */       nData.add(new MenuElement_HoverElement_Type_Text(Game.lang.get("IsNotAVassal"), CFG.FONT_REGULAR_SMALL));
-/* 421 */       nData.add(new MenuElement_HoverElement_Type_Image((Game.getCiv(Game.player.iCivID).getPuppetOfCivID() == Game.player.iCivID) ? Images.v : Images.x, CFG.PADDING, 0));
-/* 422 */       nElements.add(new MenuElement_HoverElement(nData));
-/* 423 */       nData.clear();
+/* 434 */       arrayList1.add(new MenuElement_HoverElement_Type_Text(Game.lang.get("IsNotAVassal"), CFG.FONT_REGULAR_SMALL));
+/* 435 */       arrayList1.add(new MenuElement_HoverElement_Type_Image((Game.getCiv(Game.player.iCivID).getPuppetOfCivID() == Game.player.iCivID) ? Images.v : Images.x, CFG.PADDING, 0));
+/* 436 */       arrayList.add(new MenuElement_HoverElement(arrayList1));
+/* 437 */       arrayList1.clear();
 /*     */       
-/* 425 */       nData.add(new MenuElement_HoverElement_Type_Text(Game.lang.get("XDoesNotExist", Game.lang.getCiv((Game.getCiv(Game.player.iCivID)).sTagsCanForm.get(playerTagID))), CFG.FONT_REGULAR_SMALL));
-/* 426 */       nData.add(new MenuElement_HoverElement_Type_Image(doesNotExists_FormableCiv((Game.getCiv(Game.player.iCivID)).sTagsCanForm.get(playerTagID)) ? Images.v : Images.x, CFG.PADDING, 0));
-/* 427 */       nElements.add(new MenuElement_HoverElement(nData));
-/* 428 */       nData.clear();
+/* 439 */       arrayList1.add(new MenuElement_HoverElement_Type_Text(Game.lang.get("XDoesNotExist", Game.lang.getCiv((Game.getCiv(Game.player.iCivID)).sTagsCanForm.get(paramInt))), CFG.FONT_REGULAR_SMALL));
+/* 440 */       arrayList1.add(new MenuElement_HoverElement_Type_Image(doesNotExists_FormableCiv((Game.getCiv(Game.player.iCivID)).sTagsCanForm.get(paramInt)) ? Images.v : Images.x, CFG.PADDING, 0));
+/* 441 */       arrayList.add(new MenuElement_HoverElement(arrayList1));
+/* 442 */       arrayList1.clear();
 /*     */       
-/* 430 */       nData.add(new MenuElement_HoverElement_Type_Text(Game.lang.get("OwnsAllProvinces"), CFG.FONT_REGULAR_SMALL));
-/* 431 */       nData.add(new MenuElement_HoverElement_Type_Image(((FormableCiv)Game.player.formableCivs.get(playerTagID)).controlsAllProvinces(Game.player.iCivID) ? Images.v : Images.x, CFG.PADDING, 0));
-/* 432 */       nElements.add(new MenuElement_HoverElement(nData));
-/* 433 */       nData.clear();
-/* 434 */     } catch (Exception ex) {
-/* 435 */       CFG.exceptionStack(ex);
+/* 444 */       arrayList1.add(new MenuElement_HoverElement_Type_Text(Game.lang.get("OwnsAllProvinces"), CFG.FONT_REGULAR_SMALL));
+/* 445 */       arrayList1.add(new MenuElement_HoverElement_Type_Image(((FormableCiv)Game.player.formableCivs.get(paramInt)).controlsAllProvinces(Game.player.iCivID) ? Images.v : Images.x, CFG.PADDING, 0));
+/* 446 */       arrayList.add(new MenuElement_HoverElement(arrayList1));
+/* 447 */       arrayList1.clear();
+/* 448 */     } catch (Exception exception) {
+/* 449 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */     
-/* 438 */     return new MenuElement_Hover(nElements);
+/* 452 */     return new MenuElement_Hover(arrayList);
 /*     */   }
 /*     */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi.jar!\aoc\kingdoms\lukasz\map\FormableCivManager.class
+/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\map\FormableCivManager.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

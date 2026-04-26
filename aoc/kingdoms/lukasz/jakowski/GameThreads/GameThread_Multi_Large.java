@@ -17,25 +17,25 @@
 /* 17 */         if (Game.menuManager.getInGame() || Game.menuManager.getInMultiLobby() || Game.menuManager.getInGameLegacies()) {
 /*    */           try {
 /* 19 */             M_ReadPacket.processIncomingP2PPacket(M_ReadPacket.BUFFER_SIZE_LARGE, M_ReadPacket.channelLarge);
-/* 20 */           } catch (Exception ex) {
-/* 21 */             CFG.exceptionStack(ex);
+/* 20 */           } catch (Exception exception) {
+/* 21 */             CFG.exceptionStack(exception);
 /*    */           } 
 /*    */         }
 /*    */         
 /*    */         try {
-/* 26 */           Thread.sleep(Math.max(2L, MULTI_SLEEP - (System.currentTimeMillis() - calculationsTime)));
+/* 26 */           Thread.sleep(Math.max(2L, MULTI_SLEEP - System.currentTimeMillis() - calculationsTime));
 /* 27 */         } catch (InterruptedException interruptedException) {}
 /*    */       
 /*    */       }
-/* 30 */       catch (Exception ex) {
-/* 31 */         CFG.exceptionStack(ex);
+/* 30 */       catch (Exception exception) {
+/* 31 */         CFG.exceptionStack(exception);
 /*    */       } 
 /*    */     } 
 /*    */   }
 /*    */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi.jar!\aoc\kingdoms\lukasz\jakowski\GameThreads\GameThread_Multi_Large.class
- * Java compiler version: 8 (52.0)
+/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\jakowski\GameThreads\GameThread_Multi_Large.class
+ * Java compiler version: 23 (67.0)
  * JD-Core Version:       1.1.3
  */
