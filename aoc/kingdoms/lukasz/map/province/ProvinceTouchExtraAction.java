@@ -23,7 +23,6 @@
 /*      */ import aoc.kingdoms.lukasz.menu.MenuManager;
 /*      */ import aoc.kingdoms.lukasz.menu_element.Toast;
 /*      */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement;
-/*      */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type;
 /*      */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type_Image;
 /*      */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type_Text;
 /*      */ import aoc.kingdoms.lukasz.menusInGame.Buildings.InGame_BuildingsGroup;
@@ -63,7 +62,8 @@
 /*      */ import aoc.kingdoms.lukasz.menusScenarioEditor.Wasteland.ScenarioWasteland;
 /*      */ import aoc.kingdoms.lukasz.textures.Images;
 /*      */ import java.util.ArrayList;
-/*      */ import java.util.List;
+/*      */ 
+/*      */ 
 /*      */ 
 /*      */ 
 /*      */ 
@@ -97,7 +97,7 @@
 /*      */   private static final void updateActionDown_ExtraAction() {
 /*   98 */     actionDown_ExtraAction = new ExtraAction()
 /*      */       {
-/*      */         public void extraAction(int nPosX, int nPosY, int nPointer, int button) {}
+/*      */         public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {}
 /*      */       };
 /*      */   }
 /*      */ 
@@ -111,7 +111,7 @@
 /*      */   private static final void updateActionMove_ExtraAction() {
 /*  112 */     actionMove_ExtraAction = new ExtraAction()
 /*      */       {
-/*      */         public void extraAction(int nPosX, int nPosY, int nPointer, int button) {}
+/*      */         public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {}
 /*      */       };
 /*      */   }
 /*      */ 
@@ -125,7 +125,7 @@
 /*      */   private static final void updateActionUp_ExtraAction() {
 /*  126 */     actionUp_ExtraAction = new ExtraAction()
 /*      */       {
-/*      */         public void extraAction(int nPosX, int nPosY, int nPointer, int button) {}
+/*      */         public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {}
 /*      */       };
 /*      */   }
 /*      */ 
@@ -139,21 +139,21 @@
 /*  139 */       if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_RECRUIT_ARMY) {
 /*  140 */         actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */           {
-/*      */             public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */             public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /*  143 */               if (Game.iActiveProvince >= 0 && (
 /*  144 */                 Game.getProvince(Game.iActiveProvince).getCivID() == Game.player.iCivID || Game.getCiv(Game.getProvince(Game.iActiveProvince).getCivID()).getPuppetOfCivID() == Game.player.iCivID)) {
-/*  145 */                 if (button == 0) {
+/*  145 */                 if (param1Int4 == 0) {
 /*  146 */                   if (AA_KeyManager.CTRL_HOLD) {
 /*  147 */                     if ((Game.getCiv(Game.player.iCivID)).fGold < ArmyManager.getRecruitmentCost(Game.player.iCivID, Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID)) {
-/*  148 */                       Game.menuManager.addToastInsufficient(Game.lang.get("InsufficientGold") + ": ", "" + CFG.getPrecision2(ArmyManager.getRecruitmentCost(Game.player.iCivID, Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID), 10), Images.gold);
+/*  148 */                       Game.menuManager.addToastInsufficient(Game.lang.get("InsufficientGold") + ": ", CFG.getPrecision2(ArmyManager.getRecruitmentCost(Game.player.iCivID, Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID), 10), Images.gold);
 /*  149 */                       Game.soundsManager.playSound(SoundsManager.SOUND_PROVINCE, SoundsManager.PERC_VOLUME_SELECT_PROVINCE);
 /*      */                     }
 /*  151 */                     else if ((Game.getCiv(Game.player.iCivID)).fManpower < ((Game_Ages.Data_Ages)Game.gameAges.lAges.get(Game_Calendar.CURRENT_AGEID)).REGIMENT_SIZE) {
-/*  152 */                       Game.menuManager.addToastInsufficient(Game.lang.get("Manpower") + ": ", CFG.getPrecision2((Game.getCiv(Game.player.iCivID)).fManpower, 1) + " / " + ((Game_Ages.Data_Ages)Game.gameAges.lAges.get(Game_Calendar.CURRENT_AGEID)).REGIMENT_SIZE, Game_Calendar.IMG_MANPOWER);
+/*  152 */                       Game.menuManager.addToastInsufficient(Game.lang.get("Manpower") + ": ", CFG.getPrecision2((Game.getCiv(Game.player.iCivID)).fManpower, 1) + " / " + CFG.getPrecision2((Game.getCiv(Game.player.iCivID)).fManpower, 1), Game_Calendar.IMG_MANPOWER);
 /*  153 */                       Game.soundsManager.playSound(SoundsManager.SOUND_PROVINCE, SoundsManager.PERC_VOLUME_SELECT_PROVINCE);
 /*      */                     } else {
 /*      */                       
-/*  156 */                       for (int i = 0; i < 5; i++) {
+/*  156 */                       for (byte b = 0; b < 5; b++) {
 /*  157 */                         Game.getCiv(Game.player.iCivID).recruitArmy(new ArmyRecruit(Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID, Game.armyRecruit.toArmyKey));
 /*      */                       }
 /*  159 */                       Game.soundsManager.playRecruitArmy();
@@ -161,26 +161,26 @@
 /*      */                   
 /*  162 */                   } else if (AA_KeyManager.SHIFT_HOLD) {
 /*  163 */                     if ((Game.getCiv(Game.player.iCivID)).fGold < ArmyManager.getRecruitmentCost(Game.player.iCivID, Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID)) {
-/*  164 */                       Game.menuManager.addToastInsufficient(Game.lang.get("InsufficientGold") + ": ", "" + CFG.getPrecision2(ArmyManager.getRecruitmentCost(Game.player.iCivID, Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID), 10), Images.gold);
+/*  164 */                       Game.menuManager.addToastInsufficient(Game.lang.get("InsufficientGold") + ": ", CFG.getPrecision2(ArmyManager.getRecruitmentCost(Game.player.iCivID, Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID), 10), Images.gold);
 /*  165 */                       Game.soundsManager.playSound(SoundsManager.SOUND_PROVINCE, SoundsManager.PERC_VOLUME_SELECT_PROVINCE);
 /*      */                     }
 /*  167 */                     else if ((Game.getCiv(Game.player.iCivID)).fManpower < ((Game_Ages.Data_Ages)Game.gameAges.lAges.get(Game_Calendar.CURRENT_AGEID)).REGIMENT_SIZE) {
-/*  168 */                       Game.menuManager.addToastInsufficient(Game.lang.get("Manpower") + ": ", CFG.getPrecision2((Game.getCiv(Game.player.iCivID)).fManpower, 1) + " / " + ((Game_Ages.Data_Ages)Game.gameAges.lAges.get(Game_Calendar.CURRENT_AGEID)).REGIMENT_SIZE, Game_Calendar.IMG_MANPOWER);
+/*  168 */                       Game.menuManager.addToastInsufficient(Game.lang.get("Manpower") + ": ", CFG.getPrecision2((Game.getCiv(Game.player.iCivID)).fManpower, 1) + " / " + CFG.getPrecision2((Game.getCiv(Game.player.iCivID)).fManpower, 1), Game_Calendar.IMG_MANPOWER);
 /*  169 */                       Game.soundsManager.playSound(SoundsManager.SOUND_PROVINCE, SoundsManager.PERC_VOLUME_SELECT_PROVINCE);
 /*      */                     } else {
 /*      */                       
-/*  172 */                       int added = 1;
+/*  172 */                       byte b1 = 1;
 /*      */                       
 /*  174 */                       Game.getCiv(Game.player.iCivID).recruitArmy(new ArmyRecruit(Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID, Game.armyRecruit.toArmyKey));
-/*      */                       int i;
-/*  176 */                       for (i = 0; i < Game.getProvince(Game.iActiveProvince).getNeighboringProvincesSize() && added < 5; i++) {
-/*  177 */                         if (Game.getProvince(Game.getProvince(Game.iActiveProvince).getNeighboringProvinces(i)).getCivID() == Game.player.iCivID || Game.getCiv(Game.getProvince(Game.getProvince(Game.iActiveProvince).getNeighboringProvinces(i)).getCivID()).getPuppetOfCivID() == Game.player.iCivID) {
-/*  178 */                           Game.getCiv(Game.player.iCivID).recruitArmy(new ArmyRecruit(Game.getProvince(Game.iActiveProvince).getNeighboringProvinces(i), Game.armyRecruit.unitID, Game.armyRecruit.armyID, Game.armyRecruit.toArmyKey));
-/*  179 */                           added++;
+/*      */                       byte b2;
+/*  176 */                       for (b2 = 0; b2 < Game.getProvince(Game.iActiveProvince).getNeighboringProvincesSize() && b1 < 5; b2++) {
+/*  177 */                         if (Game.getProvince(Game.getProvince(Game.iActiveProvince).getNeighboringProvinces(b2)).getCivID() == Game.player.iCivID || Game.getCiv(Game.getProvince(Game.getProvince(Game.iActiveProvince).getNeighboringProvinces(b2)).getCivID()).getPuppetOfCivID() == Game.player.iCivID) {
+/*  178 */                           Game.getCiv(Game.player.iCivID).recruitArmy(new ArmyRecruit(Game.getProvince(Game.iActiveProvince).getNeighboringProvinces(b2), Game.armyRecruit.unitID, Game.armyRecruit.armyID, Game.armyRecruit.toArmyKey));
+/*  179 */                           b1++;
 /*      */                         } 
 /*      */                       } 
 /*      */                       
-/*  183 */                       for (i = added; i < 5; i++) {
+/*  183 */                       for (b2 = b1; b2 < 5; b2++) {
 /*  184 */                         Game.getCiv(Game.player.iCivID).recruitArmy(new ArmyRecruit(Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID, Game.armyRecruit.toArmyKey));
 /*      */                       }
 /*      */                       
@@ -189,11 +189,11 @@
 /*      */                   
 /*      */                   }
 /*  191 */                   else if ((Game.getCiv(Game.player.iCivID)).fGold < ArmyManager.getRecruitmentCost(Game.player.iCivID, Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID)) {
-/*  192 */                     Game.menuManager.addToastInsufficient(Game.lang.get("InsufficientGold") + ": ", "" + CFG.getPrecision2(ArmyManager.getRecruitmentCost(Game.player.iCivID, Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID), 10), Images.gold);
+/*  192 */                     Game.menuManager.addToastInsufficient(Game.lang.get("InsufficientGold") + ": ", CFG.getPrecision2(ArmyManager.getRecruitmentCost(Game.player.iCivID, Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID), 10), Images.gold);
 /*  193 */                     Game.soundsManager.playSound(SoundsManager.SOUND_PROVINCE, SoundsManager.PERC_VOLUME_SELECT_PROVINCE);
 /*      */                   }
 /*  195 */                   else if ((Game.getCiv(Game.player.iCivID)).fManpower < ((Game_Ages.Data_Ages)Game.gameAges.lAges.get(Game_Calendar.CURRENT_AGEID)).REGIMENT_SIZE) {
-/*  196 */                     Game.menuManager.addToastInsufficient(Game.lang.get("Manpower") + ": ", CFG.getPrecision2((Game.getCiv(Game.player.iCivID)).fManpower, 1) + " / " + ((Game_Ages.Data_Ages)Game.gameAges.lAges.get(Game_Calendar.CURRENT_AGEID)).REGIMENT_SIZE, Game_Calendar.IMG_MANPOWER);
+/*  196 */                     Game.menuManager.addToastInsufficient(Game.lang.get("Manpower") + ": ", CFG.getPrecision2((Game.getCiv(Game.player.iCivID)).fManpower, 1) + " / " + CFG.getPrecision2((Game.getCiv(Game.player.iCivID)).fManpower, 1), Game_Calendar.IMG_MANPOWER);
 /*  197 */                     Game.soundsManager.playSound(SoundsManager.SOUND_PROVINCE, SoundsManager.PERC_VOLUME_SELECT_PROVINCE);
 /*      */                   
 /*      */                   }
@@ -206,7 +206,7 @@
 /*      */                   
 /*  207 */                   Game.soundsManager.playRecruitArmyCancel();
 /*      */                   
-/*  209 */                   if (button == 1 && !Game.getCiv(Game.player.iCivID).cancelRecruitArmy(new ArmyRecruit(Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID, Game.armyRecruit.toArmyKey))) {
+/*  209 */                   if (param1Int4 == 1 && !Game.getCiv(Game.player.iCivID).cancelRecruitArmy(new ArmyRecruit(Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID, Game.armyRecruit.toArmyKey))) {
 /*  210 */                     Game.menuManager.setVisibleInGame_RecruitArmy(false);
 /*      */                     
 /*  212 */                     if (Game.menuManager.getVisibleInGame_Armies()) {
@@ -227,15 +227,15 @@
 /*  227 */       else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_NEW_ARMY_CHOOSE_PROVINCE) {
 /*  228 */         actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */           {
-/*      */             public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */             public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /*  231 */               if (Game.iActiveProvince >= 0) {
-/*  232 */                 if (button == 0) {
+/*  232 */                 if (param1Int4 == 0) {
 /*  233 */                   if (Game.getProvince(Game.iActiveProvince).getCivID() == Game.player.iCivID || Game.getCiv(Game.getProvince(Game.iActiveProvince).getCivID()).getPuppetOfCivID() == Game.player.iCivID) {
 /*  234 */                     InGame_RecruitArmy_NewArmy.iProvinceID = Game.iActiveProvince;
 /*  235 */                     Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
 /*      */                   }
 /*      */                 
-/*  238 */                 } else if (button == 1) {
+/*  238 */                 } else if (param1Int4 == 1) {
 /*  239 */                   Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
 /*      */                 } 
 /*      */                 
@@ -247,9 +247,9 @@
 /*  247 */       } else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_NUKE_CHOOSE_PROVINCE) {
 /*  248 */         actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */           {
-/*      */             public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */             public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /*  251 */               if (Game.iActiveProvince >= 0) {
-/*  252 */                 if (button == 0) {
+/*  252 */                 if (param1Int4 == 0) {
 /*  253 */                   if (Game.getProvince(Game.iActiveProvince).getCivID() == Game.player.iCivID) {
 /*  254 */                     Game.menuManager.addToastInsufficient(Game.getProvince(Game.iActiveProvince).getProvinceName() + ": ", Game.getCiv(Game.getProvince(Game.iActiveProvince).getCivID()).getCivName(), Images.nuke);
 /*      */                   }
@@ -264,7 +264,7 @@
 /*      */                     }
 /*      */                   }
 /*      */                 
-/*  267 */                 } else if (button == 1) {
+/*  267 */                 } else if (param1Int4 == 1) {
 /*  268 */                   Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
 /*      */                 } 
 /*      */                 
@@ -276,19 +276,19 @@
 /*  276 */       } else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_SELL_PROVINCES) {
 /*  277 */         actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */           {
-/*      */             public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */             public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /*  280 */               if (Game.iActiveProvince >= 0) {
-/*  281 */                 if (button == 0) {
+/*  281 */                 if (param1Int4 == 0) {
 /*  282 */                   if (Game.getProvince(Game.iActiveProvince).getCivID() == Game.player.iCivID) {
 /*  283 */                     if (InGame_SellProvince.getSellProvince(Game.iActiveProvince)) {
-/*  284 */                       Game.menuManager.addToastGold(Game.getProvince(Game.iActiveProvince).getProvinceName() + " -> " + Game.getCiv(Game.getProvince(Game.iActiveProvince).getCivID()).getCivName(), Images.provinces);
+/*  284 */                       Game.menuManager.addToastGold(Game.getProvince(Game.iActiveProvince).getProvinceName() + " -> " + Game.getProvince(Game.iActiveProvince).getProvinceName(), Images.provinces);
 /*      */                     }
 /*      */                   }
 /*  287 */                   else if (Game.getProvince(Game.iActiveProvince).getCivID() > 0) {
 /*  288 */                     Game.menuManager.addToast_Error(Game.getCiv(Game.getProvince(Game.iActiveProvince).getCivID()).getCivName(), Images.council);
 /*      */                   }
 /*      */                 
-/*  291 */                 } else if (button == 1) {
+/*  291 */                 } else if (param1Int4 == 1) {
 /*  292 */                   Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
 /*      */                 } 
 /*      */                 
@@ -300,14 +300,14 @@
 /*  300 */       } else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_COLONIZE_CHOOSE_PROVINCE) {
 /*  301 */         actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */           {
-/*      */             public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */             public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /*  304 */               if (Game.iActiveProvince >= 0) {
-/*  305 */                 if (button == 0) {
+/*  305 */                 if (param1Int4 == 0) {
 /*  306 */                   if (Game.getProvince(Game.iActiveProvince).getCivID() > 0) {
 /*  307 */                     Game.menuManager.addToast_Error(Game.lang.get("ThisProvinceCanNotBeColonized"), Images.populationGrowth);
 /*      */                   }
 /*  309 */                   else if ((Game.getCiv(Game.player.iCivID)).fGold < GameValues.colonization.ALLOW_COLONIZATION_BY_SPENDING_GOLD_COST) {
-/*  310 */                     Game.menuManager.addToast_Error(Game.lang.get("InsufficientGold") + ": " + CFG.getPrecision2(GameValues.colonization.ALLOW_COLONIZATION_BY_SPENDING_GOLD_COST, 1), Images.gold);
+/*  310 */                     Game.menuManager.addToast_Error(Game.lang.get("InsufficientGold") + ": " + Game.lang.get("InsufficientGold"), Images.gold);
 /*      */                   } else {
 /*      */                     
 /*  313 */                     ColonizationManager.establishSettlement_Gold(Game.player.iCivID, Game.iActiveProvince);
@@ -318,7 +318,7 @@
 /*      */                     }
 /*      */                   }
 /*      */                 
-/*  321 */                 } else if (button == 1) {
+/*  321 */                 } else if (param1Int4 == 1) {
 /*  322 */                   Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
 /*      */                 } 
 /*      */                 
@@ -330,23 +330,23 @@
 /*  330 */       } else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_WARS) {
 /*  331 */         actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */           {
-/*      */             public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */             public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /*  334 */               if (Game.iActiveProvince >= 0) {
-/*  335 */                 if (button == 0) {
+/*  335 */                 if (param1Int4 == 0) {
 /*  336 */                   if (Game.getProvince(Game.iActiveProvince).getCivID() > 0) {
 /*  337 */                     if ((Game.getCiv(Game.getProvince(Game.iActiveProvince).getCivID())).diplomacy.isAtWar()) {
-/*  338 */                       Game.menuManager.addToastBonus(Game.getCiv(Game.getProvince(Game.iActiveProvince).getCivID()).getCivName() + ": ", "" + CFG.getNumberWithSpaces("" + (Game.getCiv(Game.getProvince(Game.iActiveProvince).getCivID())).diplomacy.iWarsSize), Images.war, Game.getProvince(Game.iActiveProvince).getCivID());
+/*  338 */                       Game.menuManager.addToastBonus(Game.getCiv(Game.getProvince(Game.iActiveProvince).getCivID()).getCivName() + ": ", CFG.getNumberWithSpaces("" + (Game.getCiv(Game.getProvince(Game.iActiveProvince).getCivID())).diplomacy.iWarsSize), Images.war, Game.getProvince(Game.iActiveProvince).getCivID());
 /*      */                       
 /*  340 */                       Game.clearActiveArmy();
 /*  341 */                       Game.menuManager.showInGame_Battle_HideMenus();
 /*      */                       
-/*  343 */                       String toWarKey = (Game.getCiv(Game.getProvince(Game.iActiveProvince).getCivID())).diplomacy.lWars.get(Game.oR.nextInt((Game.getCiv(Game.getProvince(Game.iActiveProvince).getCivID())).diplomacy.lWars.size()));
+/*  343 */                       String str = (Game.getCiv(Game.getProvince(Game.iActiveProvince).getCivID())).diplomacy.lWars.get(Game.oR.nextInt((Game.getCiv(Game.getProvince(Game.iActiveProvince).getCivID())).diplomacy.lWars.size()));
 /*      */                       
-/*  345 */                       if (Game.menuManager.getVisibleInGame_War() && InGame_War.key == toWarKey) {
+/*  345 */                       if (Game.menuManager.getVisibleInGame_War() && InGame_War.key == str) {
 /*  346 */                         Game.menuManager.setVisibleInGame_War(false);
 /*      */                       } else {
 /*      */                         
-/*  349 */                         InGame_War.key = toWarKey;
+/*  349 */                         InGame_War.key = str;
 /*  350 */                         Game.menuManager.rebuildInGame_War();
 /*      */                       } 
 /*      */                     } else {
@@ -355,7 +355,7 @@
 /*      */                     }
 /*      */                   
 /*      */                   }
-/*  358 */                 } else if (button == 1) {
+/*  358 */                 } else if (param1Int4 == 1) {
 /*  359 */                   Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
 /*      */                 } 
 /*      */                 
@@ -367,15 +367,15 @@
 /*  367 */       } else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_MERCENARIES_CHOOSE_PROVINCE) {
 /*  368 */         actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */           {
-/*      */             public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */             public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /*  371 */               if (Game.iActiveProvince >= 0) {
-/*  372 */                 if (button == 0) {
+/*  372 */                 if (param1Int4 == 0) {
 /*  373 */                   if (Game.getProvince(Game.iActiveProvince).getCivID() == Game.player.iCivID) {
 /*  374 */                     InGame_RecruitMercenaries.confirm(Game.iActiveProvince);
 /*  375 */                     Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
 /*      */                   }
 /*      */                 
-/*  378 */                 } else if (button == 1) {
+/*  378 */                 } else if (param1Int4 == 1) {
 /*  379 */                   Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
 /*      */                 } 
 /*      */                 
@@ -387,7 +387,7 @@
 /*  387 */       } else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_PEACE_VIEW) {
 /*  388 */         actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */           {
-/*      */             public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */             public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /*  391 */               if (Game.iActiveProvince >= 0) {
 /*  392 */                 ProvinceTouchExtraAction.actionPeaceView(Game.iActiveProvince, false);
 /*      */               }
@@ -397,7 +397,7 @@
 /*  397 */       else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_RELEASE_VASSAL) {
 /*  398 */         actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */           {
-/*      */             public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */             public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /*  401 */               if (Game.iActiveProvince >= 0) {
 /*  402 */                 ProvinceTouchExtraAction.actionReleaseVassal(Game.iActiveProvince, false);
 /*      */                 
@@ -409,12 +409,12 @@
 /*  409 */       } else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_BUILDING) {
 /*  410 */         actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */           {
-/*      */             public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */             public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /*  413 */               if (Game.iActiveProvince >= 0) {
-/*  414 */                 if (button == 0) {
+/*  414 */                 if (param1Int4 == 0) {
 /*  415 */                   ProvinceTouchExtraAction.actionBuilding(Game.iActiveProvince);
 /*      */                 }
-/*  417 */                 else if (button == 1) {
+/*  417 */                 else if (param1Int4 == 1) {
 /*  418 */                   Game.getProvince(Game.iActiveProvince).cancelBuildingConstruction(Game.getProvince(Game.iActiveProvince).getCivID(), InGame_Court_Buildings2.oBuildingID.getPosX(), InGame_Court_Buildings2.oBuildingID.getPosY());
 /*      */                 } 
 /*      */                 
@@ -426,9 +426,9 @@
 /*  426 */       } else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_CONVERT_RELIGION) {
 /*  427 */         actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */           {
-/*      */             public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */             public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /*  430 */               if (Game.iActiveProvince >= 0) {
-/*  431 */                 if (button == 0 && 
+/*  431 */                 if (param1Int4 == 0 && 
 /*  432 */                   Game.getProvince(Game.iActiveProvince).getCivID() == Game.player.iCivID && 
 /*  433 */                   Game.getProvince(Game.iActiveProvince).getReligion() != Game.getCiv(Game.getProvince(Game.iActiveProvince).getCivID()).getReligionID())
 /*      */                 {
@@ -447,9 +447,9 @@
 /*  447 */       } else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_CORE) {
 /*  448 */         actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */           {
-/*      */             public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */             public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /*  451 */               if (Game.iActiveProvince >= 0) {
-/*  452 */                 if (button == 0 && 
+/*  452 */                 if (param1Int4 == 0 && 
 /*  453 */                   Game.getProvince(Game.iActiveProvince).getCivID() == Game.player.iCivID && 
 /*  454 */                   !Game.getProvince(Game.iActiveProvince).haveACore(Game.player.iCivID) && (Game.getProvince(Game.iActiveProvince)).coreCreation == null)
 /*      */                 {
@@ -468,15 +468,15 @@
 /*  468 */       } else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_INVEST_IN_ECONOMY) {
 /*  469 */         actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */           {
-/*      */             public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */             public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /*  472 */               if (Game.iActiveProvince >= 0) {
-/*  473 */                 if (button == 0) {
+/*  473 */                 if (param1Int4 == 0) {
 /*  474 */                   if (AA_KeyManager.CTRL_HOLD || AA_KeyManager.SHIFT_HOLD) {
 /*  475 */                     if (Game.getProvince(Game.iActiveProvince).getCivID() == Game.player.iCivID) {
-/*  476 */                       for (int i = 0; i < 5; i++) {
+/*  476 */                       for (byte b = 0; b < 5; b++) {
 /*  477 */                         if (Game.canInvestInEconomy(Game.iActiveProvince)) {
 /*  478 */                           Game.menuManager.addToastGold(Game.lang.get("IncreasePopulationGrowthRate"), Images.populationUp);
-/*  479 */                           Game.menuManager.addToastInsufficient(Game.lang.get("MaximumEconomy") + ": ", CFG.getPrecision2(Game.getProvince(Game.iActiveProvince).getEconomyWithBonuses(), 10) + " / " + CFG.getPrecision2(Game.getMaxEconomy(Game.iActiveProvince), 10), Game_Calendar.IMG_ECONOMY);
+/*  479 */                           Game.menuManager.addToastInsufficient(Game.lang.get("MaximumEconomy") + ": ", CFG.getPrecision2(Game.getProvince(Game.iActiveProvince).getEconomyWithBonuses(), 10) + " / " + CFG.getPrecision2(Game.getProvince(Game.iActiveProvince).getEconomyWithBonuses(), 10), Game_Calendar.IMG_ECONOMY);
 /*      */                           break;
 /*      */                         } 
 /*  482 */                         if ((Game.getCiv(Game.player.iCivID)).fLegacy < Game.getInvestCost_Legacy(Game.iActiveProvince)) {
@@ -494,10 +494,10 @@
 /*      */                     
 /*      */                     }
 /*  496 */                   } else if (Game.getProvince(Game.iActiveProvince).getCivID() == Game.player.iCivID) {
-/*  497 */                     for (int u = 0; u < InGame_Court_InvestInEconomy.CLICK_X_TIMES; u++) {
+/*  497 */                     for (byte b = 0; b < InGame_Court_InvestInEconomy.CLICK_X_TIMES; b++) {
 /*  498 */                       if (Game.canInvestInEconomy(Game.iActiveProvince)) {
 /*  499 */                         Game.menuManager.addToastGold(Game.lang.get("IncreasePopulationGrowthRate"), Images.populationUp);
-/*  500 */                         Game.menuManager.addToastInsufficient(Game.lang.get("MaximumEconomy") + ": ", CFG.getPrecision2(Game.getProvince(Game.iActiveProvince).getEconomyWithBonuses(), 10) + " / " + CFG.getPrecision2(Game.getMaxEconomy(Game.iActiveProvince), 10), Game_Calendar.IMG_ECONOMY);
+/*  500 */                         Game.menuManager.addToastInsufficient(Game.lang.get("MaximumEconomy") + ": ", CFG.getPrecision2(Game.getProvince(Game.iActiveProvince).getEconomyWithBonuses(), 10) + " / " + CFG.getPrecision2(Game.getProvince(Game.iActiveProvince).getEconomyWithBonuses(), 10), Game_Calendar.IMG_ECONOMY);
 /*      */                         break;
 /*      */                       } 
 /*  503 */                       if ((Game.getCiv(Game.player.iCivID)).fLegacy < Game.getInvestCost_Legacy(Game.iActiveProvince)) {
@@ -514,7 +514,7 @@
 /*      */                     }
 /*      */                   
 /*      */                   } 
-/*  517 */                 } else if (button == 1) {
+/*  517 */                 } else if (param1Int4 == 1) {
 /*      */                 
 /*      */                 } 
 /*      */                 
@@ -526,16 +526,16 @@
 /*  526 */       } else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_DEVELOP_INFRASTRUCTURE) {
 /*  527 */         actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */           {
-/*      */             public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */             public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /*  530 */               if (Game.iActiveProvince >= 0) {
-/*  531 */                 if (button == 0) {
+/*  531 */                 if (param1Int4 == 0) {
 /*  532 */                   if (Game.getProvince(Game.iActiveProvince).getCivID() == Game.player.iCivID && 
 /*  533 */                     InGame_ProvinceInfo.addDevelopInfrastructureCost(Game.iActiveProvince)) {
 /*  534 */                     ProvinceDraw.addProvinceDot_Infrastructure(Game.iActiveProvince);
 /*      */                   
 /*      */                   }
 /*      */                 }
-/*  538 */                 else if (button == 1) {
+/*  538 */                 else if (param1Int4 == 1) {
 /*      */                 
 /*      */                 } 
 /*      */                 
@@ -547,12 +547,12 @@
 /*  547 */       } else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_INCREASE_TAX_EFFICIENCY) {
 /*  548 */         actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */           {
-/*      */             public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */             public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /*  551 */               if (Game.iActiveProvince >= 0) {
-/*  552 */                 if (button == 0) {
+/*  552 */                 if (param1Int4 == 0) {
 /*  553 */                   if (AA_KeyManager.CTRL_HOLD || AA_KeyManager.SHIFT_HOLD) {
 /*  554 */                     if (Game.getProvince(Game.iActiveProvince).getCivID() == Game.player.iCivID) {
-/*  555 */                       for (int i = 0; i < 5; i++) {
+/*  555 */                       for (byte b = 0; b < 5; b++) {
 /*  556 */                         if ((Game.getCiv(Game.player.iCivID)).fLegacy < Game.getIncreaseTaxEfficiencyCostLegacy(Game.iActiveProvince)) {
 /*  557 */                           Game.menuManager.addToastInsufficient(Game.lang.get("InsufficientLegacy") + ": ", CFG.getPrecision2(Game.getIncreaseTaxEfficiencyCostLegacy(Game.iActiveProvince), 100), Images.legacy);
 /*      */                           break;
@@ -569,7 +569,7 @@
 /*      */                     }
 /*      */                   }
 /*  571 */                   else if (Game.getProvince(Game.iActiveProvince).getCivID() == Game.player.iCivID) {
-/*  572 */                     for (int u = 0; u < InGame_Court_IncreaseTaxEfficiency.CLICK_X_TIMES; u++) {
+/*  572 */                     for (byte b = 0; b < InGame_Court_IncreaseTaxEfficiency.CLICK_X_TIMES; b++) {
 /*  573 */                       if ((Game.getCiv(Game.player.iCivID)).fLegacy < Game.getIncreaseTaxEfficiencyCostLegacy(Game.iActiveProvince)) {
 /*  574 */                         Game.menuManager.addToastInsufficient(Game.lang.get("InsufficientLegacy") + ": ", CFG.getPrecision2(Game.getIncreaseTaxEfficiencyCostLegacy(Game.iActiveProvince), 100), Images.legacy);
 /*      */                         break;
@@ -585,7 +585,7 @@
 /*      */                   }
 /*      */                 
 /*      */                 }
-/*  588 */                 else if (button == 1) {
+/*  588 */                 else if (param1Int4 == 1) {
 /*      */                 
 /*      */                 } 
 /*      */                 
@@ -597,9 +597,9 @@
 /*  597 */       } else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_MOVE_CAPITAL) {
 /*  598 */         actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */           {
-/*      */             public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */             public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /*  601 */               if (Game.iActiveProvince >= 0) {
-/*  602 */                 if (button == 0) {
+/*  602 */                 if (param1Int4 == 0) {
 /*  603 */                   if (Game.getProvince(Game.iActiveProvince).getCivID() == Game.player.iCivID) {
 /*  604 */                     if (Game.menuManager.getVisibleInGame_PopUp() && MenuManager.IN_GAME_POP_UP_MENU_ID == 7 && Game.iActiveProvince == InGame_MoveCapital_PopUp.toProvinceID) {
 /*  605 */                       Game.menuManager.setVisibleInGame_PopUp(false);
@@ -609,7 +609,7 @@
 /*      */                     }
 /*      */                   
 /*      */                   }
-/*  612 */                 } else if (button == 1) {
+/*  612 */                 } else if (param1Int4 == 1) {
 /*      */                 
 /*      */                 } 
 /*      */                 
@@ -621,12 +621,12 @@
 /*  621 */       } else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_INCREASE_MANPOWER) {
 /*  622 */         actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */           {
-/*      */             public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */             public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /*  625 */               if (Game.iActiveProvince >= 0) {
-/*  626 */                 if (button == 0) {
+/*  626 */                 if (param1Int4 == 0) {
 /*  627 */                   if (AA_KeyManager.CTRL_HOLD || AA_KeyManager.SHIFT_HOLD) {
 /*  628 */                     if (Game.getProvince(Game.iActiveProvince).getCivID() == Game.player.iCivID) {
-/*  629 */                       for (int i = 0; i < 5; i++) {
+/*  629 */                       for (byte b = 0; b < 5; b++) {
 /*  630 */                         if ((Game.getCiv(Game.player.iCivID)).fLegacy < Game.getIncreaseManpowerCostLegacy(Game.iActiveProvince)) {
 /*  631 */                           Game.menuManager.addToastInsufficient(Game.lang.get("InsufficientLegacy") + ": ", CFG.getPrecision2(Game.getIncreaseManpowerCostLegacy(Game.iActiveProvince), 100), Images.legacy);
 /*      */                           break;
@@ -643,7 +643,7 @@
 /*      */                     }
 /*      */                   }
 /*  645 */                   else if (Game.getProvince(Game.iActiveProvince).getCivID() == Game.player.iCivID) {
-/*  646 */                     for (int u = 0; u < InGame_Court_IncreaseManpower.CLICK_X_TIMES; u++) {
+/*  646 */                     for (byte b = 0; b < InGame_Court_IncreaseManpower.CLICK_X_TIMES; b++) {
 /*  647 */                       if ((Game.getCiv(Game.player.iCivID)).fLegacy < Game.getIncreaseManpowerCostLegacy(Game.iActiveProvince)) {
 /*  648 */                         Game.menuManager.addToastInsufficient(Game.lang.get("InsufficientLegacy") + ": ", CFG.getPrecision2(Game.getIncreaseManpowerCostLegacy(Game.iActiveProvince), 100), Images.legacy);
 /*      */                         break;
@@ -659,7 +659,7 @@
 /*      */                   }
 /*      */                 
 /*      */                 }
-/*  662 */                 else if (button == 1) {
+/*  662 */                 else if (param1Int4 == 1) {
 /*      */                 
 /*      */                 } 
 /*      */                 
@@ -671,12 +671,12 @@
 /*  671 */       } else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_INCREASE_GROWTH_RATE) {
 /*  672 */         actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */           {
-/*      */             public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */             public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /*  675 */               if (Game.iActiveProvince >= 0) {
-/*  676 */                 if (button == 0) {
+/*  676 */                 if (param1Int4 == 0) {
 /*  677 */                   if (AA_KeyManager.CTRL_HOLD || AA_KeyManager.SHIFT_HOLD) {
 /*  678 */                     if (Game.getProvince(Game.iActiveProvince).getCivID() == Game.player.iCivID) {
-/*  679 */                       for (int i = 0; i < 5; i++) {
+/*  679 */                       for (byte b = 0; b < 5; b++) {
 /*  680 */                         if (!Game.getProvince(Game.iActiveProvince).addIncreaseGrowthRateInProvince()) {
 /*  681 */                           Game.menuManager.addToastInsufficient(Game.lang.get("InsufficientGold") + ": ", CFG.getPrecision2(Game.getIncreaseGrowthRateCost(Game.iActiveProvince), 100), Images.gold);
 /*      */                           
@@ -689,7 +689,7 @@
 /*      */                     }
 /*      */                   }
 /*  691 */                   else if (Game.getProvince(Game.iActiveProvince).getCivID() == Game.player.iCivID) {
-/*  692 */                     for (int u = 0; u < InGame_Court_IncreaseGrowthRate.CLICK_X_TIMES; u++) {
+/*  692 */                     for (byte b = 0; b < InGame_Court_IncreaseGrowthRate.CLICK_X_TIMES; b++) {
 /*  693 */                       if (!Game.getProvince(Game.iActiveProvince).addIncreaseGrowthRateInProvince()) {
 /*  694 */                         Game.menuManager.addToastInsufficient(Game.lang.get("InsufficientGold") + ": ", CFG.getPrecision2(Game.getIncreaseGrowthRateCost(Game.iActiveProvince), 100), Images.gold);
 /*      */                         
@@ -702,7 +702,7 @@
 /*      */                   }
 /*      */                 
 /*      */                 }
-/*  705 */                 else if (button == 1) {
+/*  705 */                 else if (param1Int4 == 1) {
 /*      */                 
 /*      */                 } 
 /*      */                 
@@ -714,7 +714,7 @@
 /*  714 */       } else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_WONDERS) {
 /*  715 */         actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */           {
-/*      */             public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */             public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /*  718 */               if (Game.iActiveProvince >= 0 && 
 /*  719 */                 (Game.getProvince(Game.iActiveProvince)).wonderID >= 0) {
 /*  720 */                 if (Game.menuManager.getVisibleInGame_Wonder()) {
@@ -740,7 +740,7 @@
 /*      */         
 /*  741 */         actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */           {
-/*      */             public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */             public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /*  744 */               if (Game.iActiveProvince >= 0) {
 /*  745 */                 if (Game.menuManager.getColorPicker().getVisible() && Game.getProvince(Game.iActiveProvince).getCivID() > 0) {
 /*  746 */                   ColorPicker.ACTIVE_CIV_ID = Game.getProvince(Game.iActiveProvince).getCivID();
@@ -796,8 +796,8 @@
 /*  796 */                 } else if (Game.menuManager.getVisibleInGame_Civ() && !InGame_Civ.enabledByScaleOut) {
 /*  797 */                   if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_DIPLOMACY) {
 /*  798 */                     if (Game.iActiveProvince != Game.iOldActiveProvinceID) {
-/*  799 */                       if (Game.getProvince(Game.iActiveProvince).getCivID() > 0 && 
-/*  800 */                         InGame_Civ.iActiveCivID != Game.getProvince(Game.iActiveProvince).getCivID()) {
+/*  799 */                       if (Game.getProvince(Game.iActiveProvince).getCivID() > 0 && InGame_Civ.iActiveCivID != 
+/*  800 */                         Game.getProvince(Game.iActiveProvince).getCivID()) {
 /*  801 */                         Game.menuManager.rebuildInGame_Civ();
 /*  802 */                         InGame_Civ.lTime = 0L;
 /*      */                         
@@ -811,28 +811,28 @@
 /*      */                   
 /*  812 */                   } else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_DIPLOMACY_IMPROVE_RELATIONS) {
 /*  813 */                     if (Game.getProvince(Game.iActiveProvince).getCivID() != Game.player.iCivID) {
-/*  814 */                       int iActiveCivID = Game.getProvince(Game.iActiveProvince).getCivID();
+/*  814 */                       int i = Game.getProvince(Game.iActiveProvince).getCivID();
 /*      */                       
-/*  816 */                       if (DiplomacyManager.isAtWar(Game.player.iCivID, iActiveCivID)) {
+/*  816 */                       if (DiplomacyManager.isAtWar(Game.player.iCivID, i)) {
 /*  817 */                         Game.menuManager.addToastNegative("", Game.lang.get("WeAreAtWar"), Images.war);
 /*      */                       }
-/*  819 */                       else if ((Game.getCiv(Game.player.iCivID)).diplomacy.isRival(iActiveCivID) || (Game.getCiv(iActiveCivID)).diplomacy.isRival(Game.player.iCivID)) {
+/*  819 */                       else if ((Game.getCiv(Game.player.iCivID)).diplomacy.isRival(i) || (Game.getCiv(i)).diplomacy.isRival(Game.player.iCivID)) {
 /*  820 */                         Game.menuManager.addToastNegative("", Game.lang.get("WeAreRivals"), Images.rivals);
 /*      */                       }
-/*  822 */                       else if ((Game.getCiv(Game.player.iCivID)).diplomacy.isImprovingRelations(iActiveCivID)) {
-/*  823 */                         (Game.getCiv(Game.player.iCivID)).diplomacy.removeImproveRelations(iActiveCivID);
-/*  824 */                         Game.menuManager.addToastNegative(Game.lang.get("Removed") + ": ", "" + Game.getCiv(iActiveCivID).getCivName(), Images.relationsDown);
-/*  825 */                         ProvinceDraw.addDiplomacyLines(Game.getCiv(iActiveCivID).getCapitalProvinceID(), Game.getCiv(Game.player.iCivID).getCapitalProvinceID(), Colors.HOVER_POSITIVE);
+/*  822 */                       else if ((Game.getCiv(Game.player.iCivID)).diplomacy.isImprovingRelations(i)) {
+/*  823 */                         (Game.getCiv(Game.player.iCivID)).diplomacy.removeImproveRelations(i);
+/*  824 */                         Game.menuManager.addToastNegative(Game.lang.get("Removed") + ": ", Game.getCiv(i).getCivName(), Images.relationsDown);
+/*  825 */                         ProvinceDraw.addDiplomacyLines(Game.getCiv(i).getCapitalProvinceID(), Game.getCiv(Game.player.iCivID).getCapitalProvinceID(), Colors.HOVER_POSITIVE);
 /*      */                         
-/*  827 */                         M_ImproveRelationsRemove.serializeCommand(Game.player.iCivID, iActiveCivID);
+/*  827 */                         M_ImproveRelationsRemove.serializeCommand(Game.player.iCivID, i);
 /*      */                       }
-/*  829 */                       else if ((Game.getCiv(iActiveCivID)).diplomacy.getRelation(Game.player.iCivID) >= GameValues.diplomacy.DIPLOMACY_IMPROVE_RELATIONS_MAX) {
-/*  830 */                         Game.menuManager.addToastNegative(Game.lang.get("MaximumOpinion") + ": ", "" + CFG.getPrecision2(GameValues.diplomacy.DIPLOMACY_IMPROVE_RELATIONS_MAX, 1), Images.relations);
+/*  829 */                       else if ((Game.getCiv(i)).diplomacy.getRelation(Game.player.iCivID) >= GameValues.diplomacy.DIPLOMACY_IMPROVE_RELATIONS_MAX) {
+/*  830 */                         Game.menuManager.addToastNegative(Game.lang.get("MaximumOpinion") + ": ", CFG.getPrecision2(GameValues.diplomacy.DIPLOMACY_IMPROVE_RELATIONS_MAX, 1), Images.relations);
 /*      */                       } else {
-/*  832 */                         (Game.getCiv(Game.player.iCivID)).diplomacy.addImproveRelations(Game.player.iCivID, iActiveCivID);
-/*  833 */                         Game.menuManager.addToastPositive(Game.lang.get("ImprovingRelations") + ": ", "" + Game.getCiv(iActiveCivID).getCivName(), Images.relationsDown);
+/*  832 */                         (Game.getCiv(Game.player.iCivID)).diplomacy.addImproveRelations(Game.player.iCivID, i);
+/*  833 */                         Game.menuManager.addToastPositive(Game.lang.get("ImprovingRelations") + ": ", Game.getCiv(i).getCivName(), Images.relationsDown);
 /*      */                         
-/*  835 */                         ProvinceDraw.addDiplomacyLines(Game.getCiv(Game.player.iCivID).getCapitalProvinceID(), Game.getCiv(iActiveCivID).getCapitalProvinceID(), Colors.HOVER_POSITIVE);
+/*  835 */                         ProvinceDraw.addDiplomacyLines(Game.getCiv(Game.player.iCivID).getCapitalProvinceID(), Game.getCiv(i).getCapitalProvinceID(), Colors.HOVER_POSITIVE);
 /*      */                       } 
 /*      */ 
 /*      */                       
@@ -850,26 +850,26 @@
 /*      */                   
 /*  851 */                   } else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_DIPLOMACY_DAMAGE_RELATIONS) {
 /*  852 */                     if (Game.getProvince(Game.iActiveProvince).getCivID() != Game.player.iCivID) {
-/*  853 */                       int iActiveCivID = Game.getProvince(Game.iActiveProvince).getCivID();
+/*  853 */                       int i = Game.getProvince(Game.iActiveProvince).getCivID();
 /*      */                       
-/*  855 */                       if (DiplomacyManager.isAtWar(Game.player.iCivID, iActiveCivID)) {
+/*  855 */                       if (DiplomacyManager.isAtWar(Game.player.iCivID, i)) {
 /*  856 */                         Game.menuManager.addToastNegative("", Game.lang.get("WeAreAtWar"), Images.war);
 /*      */                       }
-/*  858 */                       else if ((Game.getCiv(Game.player.iCivID)).diplomacy.isDamagingRelations(iActiveCivID)) {
-/*  859 */                         (Game.getCiv(Game.player.iCivID)).diplomacy.removeDamageRelations(iActiveCivID);
-/*  860 */                         Game.menuManager.addToastNegative(Game.lang.get("Removed") + ": ", "" + Game.getCiv(iActiveCivID).getCivName(), Images.relationsDown);
-/*  861 */                         ProvinceDraw.addDiplomacyLines(Game.getCiv(iActiveCivID).getCapitalProvinceID(), Game.getCiv(Game.player.iCivID).getCapitalProvinceID(), Colors.HOVER_POSITIVE);
+/*  858 */                       else if ((Game.getCiv(Game.player.iCivID)).diplomacy.isDamagingRelations(i)) {
+/*  859 */                         (Game.getCiv(Game.player.iCivID)).diplomacy.removeDamageRelations(i);
+/*  860 */                         Game.menuManager.addToastNegative(Game.lang.get("Removed") + ": ", Game.getCiv(i).getCivName(), Images.relationsDown);
+/*  861 */                         ProvinceDraw.addDiplomacyLines(Game.getCiv(i).getCapitalProvinceID(), Game.getCiv(Game.player.iCivID).getCapitalProvinceID(), Colors.HOVER_POSITIVE);
 /*      */                         
-/*  863 */                         M_DamageRelationsRemove.serializeCommand(Game.player.iCivID, iActiveCivID);
+/*  863 */                         M_DamageRelationsRemove.serializeCommand(Game.player.iCivID, i);
 /*      */                       }
-/*  865 */                       else if ((Game.getCiv(iActiveCivID)).diplomacy.getRelation(Game.player.iCivID) <= GameValues.diplomacy.DIPLOMACY_DAMAGE_RELATIONS_MAX) {
-/*  866 */                         Game.menuManager.addToastInsufficient(Game.lang.get("MaximumOpinion") + ": ", "" + CFG.getPrecision2(GameValues.diplomacy.DIPLOMACY_DAMAGE_RELATIONS_MAX, 1), Images.relations);
+/*  865 */                       else if ((Game.getCiv(i)).diplomacy.getRelation(Game.player.iCivID) <= GameValues.diplomacy.DIPLOMACY_DAMAGE_RELATIONS_MAX) {
+/*  866 */                         Game.menuManager.addToastInsufficient(Game.lang.get("MaximumOpinion") + ": ", CFG.getPrecision2(GameValues.diplomacy.DIPLOMACY_DAMAGE_RELATIONS_MAX, 1), Images.relations);
 /*      */                       } else {
 /*      */                         
-/*  869 */                         (Game.getCiv(Game.player.iCivID)).diplomacy.addDamageRelations(Game.player.iCivID, iActiveCivID);
+/*  869 */                         (Game.getCiv(Game.player.iCivID)).diplomacy.addDamageRelations(Game.player.iCivID, i);
 /*      */                         
-/*  871 */                         ProvinceDraw.addDiplomacyLines(Game.getCiv(Game.player.iCivID).getCapitalProvinceID(), Game.getCiv(iActiveCivID).getCapitalProvinceID(), Colors.HOVER_NEGATIVE);
-/*  872 */                         Game.menuManager.addToastNegative(Game.lang.get("DamagingRelations") + ": ", "" + Game.getCiv(iActiveCivID).getCivName(), Images.relationsDown);
+/*  871 */                         ProvinceDraw.addDiplomacyLines(Game.getCiv(Game.player.iCivID).getCapitalProvinceID(), Game.getCiv(i).getCapitalProvinceID(), Colors.HOVER_NEGATIVE);
+/*  872 */                         Game.menuManager.addToastNegative(Game.lang.get("DamagingRelations") + ": ", Game.getCiv(i).getCivName(), Images.relationsDown);
 /*      */                       } 
 /*      */ 
 /*      */                       
@@ -1036,10 +1036,10 @@
 /* 1036 */     if (Game.menuManager.getInNewGame()) {
 /* 1037 */       actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */         {
-/*      */           public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */           public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /* 1040 */             if (Game.iActiveProvince >= 0 && 
-/* 1041 */               Game.getProvince(Game.iActiveProvince).getCivID() > 0 && 
-/* 1042 */               Game.player.iCivID != Game.getProvince(Game.iActiveProvince).getCivID()) {
+/* 1041 */               Game.getProvince(Game.iActiveProvince).getCivID() > 0 && Game.player.iCivID != 
+/* 1042 */               Game.getProvince(Game.iActiveProvince).getCivID()) {
 /* 1043 */               Game.player.iCivID = Game.getProvince(Game.iActiveProvince).getCivID();
 /*      */               
 /* 1045 */               Game.menuManager.rebuildNewGameCiv();
@@ -1053,19 +1053,19 @@
 /* 1053 */     if (Game.menuManager.getInMultiLobby()) {
 /* 1054 */       actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */         {
-/*      */           public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */           public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /* 1057 */             if (Game.iActiveProvince >= 0 && 
-/* 1058 */               Game.getProvince(Game.iActiveProvince).getCivID() > 0 && 
-/* 1059 */               Game.player.iCivID != Game.getProvince(Game.iActiveProvince).getCivID()) {
-/* 1060 */               int civID = Game.getProvince(Game.iActiveProvince).getCivID();
+/* 1058 */               Game.getProvince(Game.iActiveProvince).getCivID() > 0 && Game.player.iCivID != 
+/* 1059 */               Game.getProvince(Game.iActiveProvince).getCivID()) {
+/* 1060 */               int i = Game.getProvince(Game.iActiveProvince).getCivID();
 /*      */               
-/* 1062 */               for (int a = 0; a < M_Players.players.size(); a++) {
-/* 1063 */                 if (((M_Players.PlayerCiv)M_Players.players.get(a)).civID == civID) {
+/* 1062 */               for (byte b = 0; b < M_Players.players.size(); b++) {
+/* 1063 */                 if (((M_Players.PlayerCiv)M_Players.players.get(b)).civID == i) {
 /*      */                   return;
 /*      */                 }
 /*      */               } 
 /*      */               
-/* 1068 */               Game.player.iCivID = civID;
+/* 1068 */               Game.player.iCivID = i;
 /*      */               
 /* 1070 */               if (SteamMultiManager.isHost()) {
 /* 1071 */                 M_Players.updateHostCiv();
@@ -1086,7 +1086,7 @@
 /* 1086 */     if (Game.menuManager.getInMapEditorGrowthRate()) {
 /* 1087 */       actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */         {
-/*      */           public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */           public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /* 1090 */             if (Game.iActiveProvince >= 0 && 
 /* 1091 */               !Game.getProvince(Game.iActiveProvince).getSeaProvince()) {
 /* 1092 */               EditorMapGrowthRate.actionUpdateData(true);
@@ -1099,7 +1099,7 @@
 /* 1099 */     if (Game.menuManager.getInMapEditorEconomy()) {
 /* 1100 */       actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */         {
-/*      */           public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */           public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /* 1103 */             if (Game.iActiveProvince >= 0 && 
 /* 1104 */               !Game.getProvince(Game.iActiveProvince).getSeaProvince()) {
 /* 1105 */               EditorMapEconomy.actionUpdateData(true);
@@ -1112,7 +1112,7 @@
 /* 1112 */     if (Game.menuManager.getInMapEditorTerrain()) {
 /* 1113 */       actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */         {
-/*      */           public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */           public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /* 1116 */             if (Game.iActiveProvince >= 0 && 
 /* 1117 */               !Game.getProvince(Game.iActiveProvince).getSeaProvince()) {
 /* 1118 */               EditorMapTerrainType.actionUpdateData(true);
@@ -1125,7 +1125,7 @@
 /* 1125 */     if (Game.menuManager.getInScenarioEditorTechnologiesCivs()) {
 /* 1126 */       actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */         {
-/*      */           public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */           public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /* 1129 */             if (Game.iActiveProvince >= 0 && 
 /* 1130 */               !Game.getProvince(Game.iActiveProvince).getSeaProvince() && Game.getProvince(Game.iActiveProvince).getCivID() > 0) {
 /* 1131 */               (Game.getCiv(Game.getProvince(Game.iActiveProvince).getCivID())).scenarioEditorData.TechnologyID = ScenarioTechnologyCivs.iActiveTechnology;
@@ -1139,7 +1139,7 @@
 /* 1139 */     if (Game.menuManager.getInScenarioEditorArmies()) {
 /* 1140 */       actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */         {
-/*      */           public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */           public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /* 1143 */             if (Game.iActiveProvince >= 0 && 
 /* 1144 */               !Game.getProvince(Game.iActiveProvince).getSeaProvince() && Game.getProvince(Game.iActiveProvince).getCivID() > 0) {
 /* 1145 */               Game.menuManager.rebuildInGame_ScenarioEditorArmies();
@@ -1152,7 +1152,7 @@
 /* 1152 */     if (Game.menuManager.getInScenarioEditorGovernment()) {
 /* 1153 */       actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */         {
-/*      */           public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */           public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /* 1156 */             if (Game.iActiveProvince >= 0 && 
 /* 1157 */               !Game.getProvince(Game.iActiveProvince).getSeaProvince() && Game.getProvince(Game.iActiveProvince).getCivID() > 0) {
 /* 1158 */               Game.menuManager.rebuildInGame_ScenarioEditorGovernment();
@@ -1165,7 +1165,7 @@
 /* 1165 */     if (Game.menuManager.getInScenarioEditorRelations()) {
 /* 1166 */       actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */         {
-/*      */           public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */           public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /* 1169 */             if (Game.iActiveProvince >= 0 && 
 /* 1170 */               !Game.getProvince(Game.iActiveProvince).getSeaProvince() && Game.getProvince(Game.iActiveProvince).getCivID() > 0) {
 /* 1171 */               ScenarioRelationsList.activeCivID2 = Game.getProvince(Game.iActiveProvince).getCivID();
@@ -1179,7 +1179,7 @@
 /* 1179 */     if (Game.menuManager.getInMapEditorResource()) {
 /* 1180 */       actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */         {
-/*      */           public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */           public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /* 1183 */             if (Game.iActiveProvince >= 0 && 
 /* 1184 */               !Game.getProvince(Game.iActiveProvince).getSeaProvince()) {
 /* 1185 */               EditorMapResources.actionUpdateData(true);
@@ -1192,7 +1192,7 @@
 /* 1192 */     if (Game.menuManager.getInMapEditorContinents()) {
 /* 1193 */       actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */         {
-/*      */           public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */           public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /* 1196 */             if (Game.iActiveProvince >= 0 && 
 /* 1197 */               !Game.getProvince(Game.iActiveProvince).getSeaProvince()) {
 /* 1198 */               EditorMapContinents.actionUpdateData(true);
@@ -1205,7 +1205,7 @@
 /* 1205 */     if (Game.menuManager.getInEditorSelectProvinces()) {
 /* 1206 */       actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */         {
-/*      */           public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */           public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /* 1209 */             if (Game.iActiveProvince >= 0 && 
 /* 1210 */               !Game.getProvince(Game.iActiveProvince).getSeaProvince()) {
 /* 1211 */               if (CFG.selectMode) {
@@ -1222,7 +1222,7 @@
 /* 1222 */     if (Game.menuManager.getInScenarioCores()) {
 /* 1223 */       actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */         {
-/*      */           public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */           public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /* 1226 */             if (Game.iActiveProvince >= 0) {
 /* 1227 */               if (!Game.getProvince(Game.iActiveProvince).getSeaProvince()) {
 /* 1228 */                 if (CFG.brushTool) {
@@ -1247,7 +1247,7 @@
 /* 1247 */     if (Game.menuManager.getInScenarioReligion()) {
 /* 1248 */       actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */         {
-/*      */           public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */           public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /* 1251 */             if (Game.iActiveProvince >= 0 && 
 /* 1252 */               !Game.getProvince(Game.iActiveProvince).getSeaProvince()) {
 /* 1253 */               if (CFG.brushTool) {
@@ -1272,7 +1272,7 @@
 /* 1272 */     if (Game.menuManager.getInScenarioEditorBuildings()) {
 /* 1273 */       actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */         {
-/*      */           public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */           public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /* 1276 */             if (Game.iActiveProvince >= 0) {
 /* 1277 */               if (!Game.getProvince(Game.iActiveProvince).getSeaProvince() && Game.getProvince(Game.iActiveProvince).getCivID() > 0) {
 /* 1278 */                 Game.menuManager.rebuildInGame_ScenarioEditorBuildings();
@@ -1299,7 +1299,7 @@
 /* 1299 */     if (Game.menuManager.getInEditorFormableCiv()) {
 /* 1300 */       actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */         {
-/*      */           public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */           public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /* 1303 */             if (Game.iActiveProvince >= 0 && 
 /* 1304 */               !Game.getProvince(Game.iActiveProvince).getSeaProvince()) {
 /* 1305 */               if (CFG.selectMode) {
@@ -1316,7 +1316,7 @@
 /* 1316 */     if (Game.menuManager.getInMapEditorGeoRegions()) {
 /* 1317 */       actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */         {
-/*      */           public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */           public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /* 1320 */             if (Game.iActiveProvince >= 0 && 
 /* 1321 */               !Game.getProvince(Game.iActiveProvince).getSeaProvince()) {
 /* 1322 */               EditorMapGeoRegions.actionUpdateData(true);
@@ -1329,7 +1329,7 @@
 /* 1329 */     if (Game.menuManager.getInMapEditorOptimizationRegions()) {
 /* 1330 */       actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */         {
-/*      */           public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */           public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /* 1333 */             if (Game.iActiveProvince >= 0) {
 /* 1334 */               EditorMapOptimizationRegions.actionUpdateData(true);
 /*      */             }
@@ -1341,7 +1341,7 @@
 /* 1341 */     if (Game.menuManager.getInScenarioWasteland()) {
 /* 1342 */       actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */         {
-/*      */           public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */           public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /* 1345 */             if (Game.iActiveProvince >= 0) {
 /* 1346 */               ScenarioWasteland.actionUpdateData(true);
 /*      */             }
@@ -1353,7 +1353,7 @@
 /* 1353 */     if (Game.menuManager.getInScenarioAssign()) {
 /* 1354 */       actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */         {
-/*      */           public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */           public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /* 1357 */             if (Game.iActiveProvince >= 0) {
 /* 1358 */               if (AA_KeyManager.CTRL_HOLD) {
 /* 1359 */                 CFG.iCreateScenario_AssignProvinces_Civ = Game.getProvince(Game.iActiveProvince).getCivID();
@@ -1369,7 +1369,7 @@
 /* 1369 */     if (Game.menuManager.getInScenarioAssignInGame()) {
 /* 1370 */       actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */         {
-/*      */           public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */           public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /* 1373 */             if (Game.iActiveProvince >= 0) {
 /* 1374 */               if (AA_KeyManager.CTRL_HOLD) {
 /* 1375 */                 CFG.iCreateScenario_AssignProvinces_Civ = Game.getProvince(Game.iActiveProvince).getCivID();
@@ -1386,7 +1386,7 @@
 /* 1386 */     if (Game.menuManager.getInScenarioCivilizations()) {
 /* 1387 */       actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */         {
-/*      */           public void extraAction(int nPosX, int nPosY, int nPointer, int button) {
+/*      */           public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
 /* 1390 */             ScenarioCivilizations.actionUpdateData();
 /*      */           }
 /*      */         };
@@ -1396,7 +1396,7 @@
 /*      */     
 /* 1397 */     actionUp_SetActiveProvinceID_ExtraAction = new ExtraAction()
 /*      */       {
-/*      */         public void extraAction(int nPosX, int nPosY, int nPointer, int button) {}
+/*      */         public void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {}
 /*      */       };
 /*      */   }
 /*      */ 
@@ -1426,109 +1426,109 @@
 /*      */     }
 /*      */   }
 /*      */   
-/*      */   public static final void actionBuilding(int nProvinceID) {
+/*      */   public static final void actionBuilding(int paramInt) {
 /*      */     try {
-/* 1431 */       if (Game.getProvince(nProvinceID).getCivID() == Game.player.iCivID || Game.getCiv(Game.getProvince(nProvinceID).getCivID()).getPuppetOfCivID() == Game.player.iCivID) {
-/* 1432 */         if (Game.getProvince(nProvinceID).getUsedBuildingsSlots() >= (Game.getProvince(nProvinceID)).iBuildingsLimit) {
-/* 1433 */           List<MenuElement_HoverElement> nElements = new ArrayList<>();
-/* 1434 */           List<MenuElement_HoverElement_Type> nData = new ArrayList<>();
+/* 1431 */       if (Game.getProvince(paramInt).getCivID() == Game.player.iCivID || Game.getCiv(Game.getProvince(paramInt).getCivID()).getPuppetOfCivID() == Game.player.iCivID) {
+/* 1432 */         if (Game.getProvince(paramInt).getUsedBuildingsSlots() >= (Game.getProvince(paramInt)).iBuildingsLimit) {
+/* 1433 */           ArrayList<MenuElement_HoverElement> arrayList = new ArrayList();
+/* 1434 */           ArrayList<MenuElement_HoverElement_Type_Text> arrayList1 = new ArrayList();
 /*      */           
-/* 1436 */           nData.add(new MenuElement_HoverElement_Type_Text(Game.lang.get("BuildingSlots") + ": "));
-/* 1437 */           nData.add(new MenuElement_HoverElement_Type_Text(Game.getProvince(nProvinceID).getUsedBuildingsSlots() + " / " + (Game.getProvince(nProvinceID)).iBuildingsLimit, Colors.COLOR_TEXT_MODIFIER_NEGATIVE));
-/* 1438 */           nData.add(new MenuElement_HoverElement_Type_Image(Images.build, CFG.PADDING, 0));
-/* 1439 */           nElements.add(new MenuElement_HoverElement(nData));
-/* 1440 */           nData.clear();
+/* 1436 */           arrayList1.add(new MenuElement_HoverElement_Type_Text(Game.lang.get("BuildingSlots") + ": "));
+/* 1437 */           arrayList1.add(new MenuElement_HoverElement_Type_Text("" + Game.getProvince(paramInt).getUsedBuildingsSlots() + " / " + Game.getProvince(paramInt).getUsedBuildingsSlots(), Colors.COLOR_TEXT_MODIFIER_NEGATIVE));
+/* 1438 */           arrayList1.add(new MenuElement_HoverElement_Type_Image(Images.build, CFG.PADDING, 0));
+/* 1439 */           arrayList.add(new MenuElement_HoverElement(arrayList1));
+/* 1440 */           arrayList1.clear();
 /*      */           
-/* 1442 */           nData.add(new MenuElement_HoverElement_Type_Text(Game.lang.get("IncreaseEconomyInAProvinceToUnlockMoreBuildingSlots"), Colors.HOVER_GOLD));
-/* 1443 */           nData.add(new MenuElement_HoverElement_Type_Image(Game_Calendar.IMG_ECONOMY, CFG.PADDING, 0));
-/* 1444 */           nElements.add(new MenuElement_HoverElement(nData));
-/* 1445 */           nData.clear();
+/* 1442 */           arrayList1.add(new MenuElement_HoverElement_Type_Text(Game.lang.get("IncreaseEconomyInAProvinceToUnlockMoreBuildingSlots"), Colors.HOVER_GOLD));
+/* 1443 */           arrayList1.add(new MenuElement_HoverElement_Type_Image(Game_Calendar.IMG_ECONOMY, CFG.PADDING, 0));
+/* 1444 */           arrayList.add(new MenuElement_HoverElement(arrayList1));
+/* 1445 */           arrayList1.clear();
 /*      */           
-/* 1447 */           Game.menuManager.addToast(new Toast(nElements, 0, 6000));
+/* 1447 */           Game.menuManager.addToast(new Toast(arrayList, 0, 6000));
 /*      */         }
-/* 1449 */         else if (Game.getProvince(nProvinceID).isOccupied()) {
+/* 1449 */         else if (Game.getProvince(paramInt).isOccupied()) {
 /* 1450 */           Game.menuManager.addToast_Error(Game.lang.get("OccupiedProvince"), Images.war);
 /*      */         }
-/* 1452 */         else if (Game.getProvince(nProvinceID).buildingBuilt(InGame_Court_Buildings2.oBuildingID.getPosX(), InGame_Court_Buildings2.oBuildingID.getPosY())) {
+/* 1452 */         else if (Game.getProvince(paramInt).buildingBuilt(InGame_Court_Buildings2.oBuildingID.getPosX(), InGame_Court_Buildings2.oBuildingID.getPosY())) {
 /* 1453 */           Game.menuManager.addToastGold(Game.lang.get("BuildingConstructed"), Images.build);
 /*      */         }
-/* 1455 */         else if (Game.getProvince(nProvinceID).isUnderConstruction(InGame_Court_Buildings2.oBuildingID.getPosX(), InGame_Court_Buildings2.oBuildingID.getPosY())) {
+/* 1455 */         else if (Game.getProvince(paramInt).isUnderConstruction(InGame_Court_Buildings2.oBuildingID.getPosX(), InGame_Court_Buildings2.oBuildingID.getPosY())) {
 /* 1456 */           Game.menuManager.addToastGold(Game.lang.get("UnderConstruction"), Images.build);
 /*      */         }
-/* 1458 */         else if (((BuildingsManager.Buildings)BuildingsManager.buildings.get(InGame_Court_Buildings2.oBuildingID.getPosX())).SeaAccessRequired && Game.getProvince(nProvinceID).getLevelOfPort() < 0) {
+/* 1458 */         else if (((BuildingsManager.Buildings)BuildingsManager.buildings.get(InGame_Court_Buildings2.oBuildingID.getPosX())).SeaAccessRequired && Game.getProvince(paramInt).getLevelOfPort() < 0) {
 /* 1459 */           Game.menuManager.addToastGold(Game.lang.get("NoAccessToTheSea"), Images.ship);
 /*      */         }
-/* 1461 */         else if (((BuildingsManager.Buildings)BuildingsManager.buildings.get(InGame_Court_Buildings2.oBuildingID.getPosX())).RequiredGovernmentID >= 0 && ((BuildingsManager.Buildings)BuildingsManager.buildings.get(InGame_Court_Buildings2.oBuildingID.getPosX())).RequiredGovernmentID != Game.getCiv(Game.getProvince(nProvinceID).getCivID()).getIdeologyID()) {
-/* 1462 */           Game.menuManager.addToastGold(Game.lang.get("Government") + ": " + (Game.ideologiesManager.getIdeology(((BuildingsManager.Buildings)BuildingsManager.buildings.get(InGame_Court_Buildings2.oBuildingID.getPosX())).RequiredGovernmentID)).Name, Images.government);
+/* 1461 */         else if (((BuildingsManager.Buildings)BuildingsManager.buildings.get(InGame_Court_Buildings2.oBuildingID.getPosX())).RequiredGovernmentID >= 0 && ((BuildingsManager.Buildings)BuildingsManager.buildings.get(InGame_Court_Buildings2.oBuildingID.getPosX())).RequiredGovernmentID != Game.getCiv(Game.getProvince(paramInt).getCivID()).getIdeologyID()) {
+/* 1462 */           Game.menuManager.addToastGold(Game.lang.get("Government") + ": " + Game.lang.get("Government"), Images.government);
 /*      */         }
-/* 1464 */         else if (((BuildingsManager.Buildings)BuildingsManager.buildings.get(InGame_Court_Buildings2.oBuildingID.getPosX())).RequiredReligionID >= 0 && ((BuildingsManager.Buildings)BuildingsManager.buildings.get(InGame_Court_Buildings2.oBuildingID.getPosX())).RequiredReligionID != Game.getCiv(Game.getProvince(nProvinceID).getCivID()).getReligionID()) {
-/* 1465 */           Game.menuManager.addToastGold(Game.lang.get("Religion") + ": " + (Game.religionManager.getReligion(((BuildingsManager.Buildings)BuildingsManager.buildings.get(InGame_Court_Buildings2.oBuildingID.getPosX())).RequiredReligionID)).Name, Images.religion);
+/* 1464 */         else if (((BuildingsManager.Buildings)BuildingsManager.buildings.get(InGame_Court_Buildings2.oBuildingID.getPosX())).RequiredReligionID >= 0 && ((BuildingsManager.Buildings)BuildingsManager.buildings.get(InGame_Court_Buildings2.oBuildingID.getPosX())).RequiredReligionID != Game.getCiv(Game.getProvince(paramInt).getCivID()).getReligionID()) {
+/* 1465 */           Game.menuManager.addToastGold(Game.lang.get("Religion") + ": " + Game.lang.get("Religion"), Images.religion);
 /*      */         }
-/* 1467 */         else if (((BuildingsManager.Buildings)BuildingsManager.buildings.get(InGame_Court_Buildings2.oBuildingID.getPosX())).RequiredResource >= 0 && ((BuildingsManager.Buildings)BuildingsManager.buildings.get(InGame_Court_Buildings2.oBuildingID.getPosX())).RequiredResource != Game.getProvince(nProvinceID).getResourceID()) {
-/* 1468 */           List<MenuElement_HoverElement> nElements = new ArrayList<>();
-/* 1469 */           List<MenuElement_HoverElement_Type> nData = new ArrayList<>();
+/* 1467 */         else if (((BuildingsManager.Buildings)BuildingsManager.buildings.get(InGame_Court_Buildings2.oBuildingID.getPosX())).RequiredResource >= 0 && ((BuildingsManager.Buildings)BuildingsManager.buildings.get(InGame_Court_Buildings2.oBuildingID.getPosX())).RequiredResource != Game.getProvince(paramInt).getResourceID()) {
+/* 1468 */           ArrayList<MenuElement_HoverElement> arrayList = new ArrayList();
+/* 1469 */           ArrayList<MenuElement_HoverElement_Type_Text> arrayList1 = new ArrayList();
 /*      */           
-/* 1471 */           nData.add(new MenuElement_HoverElement_Type_Text(Game.lang.get("RequiredResource") + ": "));
-/* 1472 */           nData.add(new MenuElement_HoverElement_Type_Text(ResourcesManager.getResourceName(((BuildingsManager.Buildings)BuildingsManager.buildings.get(InGame_Court_Buildings2.oBuildingID.getPosX())).RequiredResource), Colors.HOVER_GOLD));
-/* 1473 */           nData.add(new MenuElement_HoverElement_Type_Image(Images.goods, CFG.PADDING, 0));
-/* 1474 */           nElements.add(new MenuElement_HoverElement(nData));
-/* 1475 */           nData.clear();
+/* 1471 */           arrayList1.add(new MenuElement_HoverElement_Type_Text(Game.lang.get("RequiredResource") + ": "));
+/* 1472 */           arrayList1.add(new MenuElement_HoverElement_Type_Text(ResourcesManager.getResourceName(((BuildingsManager.Buildings)BuildingsManager.buildings.get(InGame_Court_Buildings2.oBuildingID.getPosX())).RequiredResource), Colors.HOVER_GOLD));
+/* 1473 */           arrayList1.add(new MenuElement_HoverElement_Type_Image(Images.goods, CFG.PADDING, 0));
+/* 1474 */           arrayList.add(new MenuElement_HoverElement(arrayList1));
+/* 1475 */           arrayList1.clear();
 /*      */           
-/* 1477 */           Game.menuManager.addToast(new Toast(nElements, 0, 6000));
+/* 1477 */           Game.menuManager.addToast(new Toast(arrayList, 0, 6000));
 /*      */         
 /*      */         }
-/* 1480 */         else if (!Game.getProvince(nProvinceID).addBuildingConstruction(InGame_Court_Buildings2.oBuildingID.getPosX(), InGame_Court_Buildings2.oBuildingID.getPosY())) {
-/* 1481 */           Game.menuManager.addToastInsufficient(Game.lang.get("InsufficientGold") + ": ", CFG.getPrecision2(Game.getBuildingConstructionCost(Game.player.iCivID, nProvinceID, InGame_Court_Buildings2.oBuildingID.getPosX(), InGame_Court_Buildings2.oBuildingID.getPosY()), 100), Images.gold);
+/* 1480 */         else if (!Game.getProvince(paramInt).addBuildingConstruction(InGame_Court_Buildings2.oBuildingID.getPosX(), InGame_Court_Buildings2.oBuildingID.getPosY())) {
+/* 1481 */           Game.menuManager.addToastInsufficient(Game.lang.get("InsufficientGold") + ": ", CFG.getPrecision2(Game.getBuildingConstructionCost(Game.player.iCivID, paramInt, InGame_Court_Buildings2.oBuildingID.getPosX(), InGame_Court_Buildings2.oBuildingID.getPosY()), 100), Images.gold);
 /*      */         }
 /*      */       
 /*      */       }
-/* 1485 */     } catch (Exception ex) {
-/* 1486 */       CFG.exceptionStack(ex);
+/* 1485 */     } catch (Exception exception) {
+/* 1486 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
-/*      */   public static void actionPeaceView(int nProvinceID, boolean onlyTake) {
-/* 1491 */     if ((Game.getProvince(nProvinceID)).peaceTreatyIsToTake) {
-/* 1492 */       if (onlyTake) {
-/* 1493 */         if (!Game.player.peaceTreaty.isProvinceTaken(nProvinceID)) {
-/* 1494 */           Game.player.peaceTreaty.takeProvince(nProvinceID);
+/*      */   public static void actionPeaceView(int paramInt, boolean paramBoolean) {
+/* 1491 */     if ((Game.getProvince(paramInt)).peaceTreatyIsToTake) {
+/* 1492 */       if (paramBoolean) {
+/* 1493 */         if (!Game.player.peaceTreaty.isProvinceTaken(paramInt)) {
+/* 1494 */           Game.player.peaceTreaty.takeProvince(paramInt);
 /*      */         
 /*      */         }
 /*      */       }
 /* 1498 */       else if (CFG.brushTool) {
 /* 1499 */         if (InGame_Peace.brushModeDemand) {
-/* 1500 */           if (!Game.player.peaceTreaty.isProvinceTaken(nProvinceID)) {
-/* 1501 */             Game.player.peaceTreaty.takeProvince(nProvinceID);
+/* 1500 */           if (!Game.player.peaceTreaty.isProvinceTaken(paramInt)) {
+/* 1501 */             Game.player.peaceTreaty.takeProvince(paramInt);
 /*      */           
 /*      */           }
 /*      */         }
-/* 1505 */         else if (Game.player.peaceTreaty.isProvinceTaken(nProvinceID)) {
-/* 1506 */           Game.player.peaceTreaty.takeProvince(nProvinceID);
+/* 1505 */         else if (Game.player.peaceTreaty.isProvinceTaken(paramInt)) {
+/* 1506 */           Game.player.peaceTreaty.takeProvince(paramInt);
 /*      */         }
 /*      */       
 /*      */       } else {
 /*      */         
-/* 1511 */         Game.player.peaceTreaty.takeProvince(nProvinceID);
+/* 1511 */         Game.player.peaceTreaty.takeProvince(paramInt);
 /*      */       } 
 /*      */     }
 /*      */   }
 /*      */ 
 /*      */   
-/*      */   public static void actionReleaseVassal(int nProvinceID, boolean onlyAdd) {
-/* 1518 */     if (Game.getProvince(nProvinceID).getCivID() == Game.player.iCivID) {
-/* 1519 */       if (!onlyAdd && InGame_ReleaseAVassal.releaseVassalData.lProvinces.contains(Integer.valueOf(nProvinceID))) {
-/* 1520 */         InGame_ReleaseAVassal.removeProvince(nProvinceID);
-/* 1521 */         (Game.getProvince(nProvinceID)).peaceTreatyIsTaken = false;
+/*      */   public static void actionReleaseVassal(int paramInt, boolean paramBoolean) {
+/* 1518 */     if (Game.getProvince(paramInt).getCivID() == Game.player.iCivID) {
+/* 1519 */       if (!paramBoolean && InGame_ReleaseAVassal.releaseVassalData.lProvinces.contains(Integer.valueOf(paramInt))) {
+/* 1520 */         InGame_ReleaseAVassal.removeProvince(paramInt);
+/* 1521 */         (Game.getProvince(paramInt)).peaceTreatyIsTaken = false;
 /*      */       } else {
 /*      */         
-/* 1524 */         InGame_ReleaseAVassal.addProvince(nProvinceID);
-/* 1525 */         (Game.getProvince(nProvinceID)).peaceTreatyIsTaken = true;
+/* 1524 */         InGame_ReleaseAVassal.addProvince(paramInt);
+/* 1525 */         (Game.getProvince(paramInt)).peaceTreatyIsTaken = true;
 /*      */       } 
 /*      */     }
 /*      */   }
 /*      */   
 /*      */   public static void actionSetActiveProvinceID() {
-/* 1531 */     int tActiveProvinceID = Game.iActiveProvince;
+/* 1531 */     int i = Game.iActiveProvince;
 /*      */     
 /* 1533 */     Game.menuManager.hideCourtCiv();
 /*      */     
@@ -1563,7 +1563,7 @@
 /* 1563 */       Game.menuManager.setVisibleInGame_GoodsMarket(false);
 /*      */     }
 /*      */     
-/* 1566 */     Game.setActiveProvinceID(tActiveProvinceID);
+/* 1566 */     Game.setActiveProvinceID(i);
 /*      */     
 /* 1568 */     ProvinceBorderManager.action.setProvinceID(Game.iActiveProvince);
 /* 1569 */     Game.menuManager.rebuildInGame_ProvinceInfo(true);
@@ -1571,7 +1571,7 @@
 /*      */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi.jar!\aoc\kingdoms\lukasz\map\province\ProvinceTouchExtraAction.class
- * Java compiler version: 8 (52.0)
+/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\map\province\ProvinceTouchExtraAction.class
+ * Java compiler version: 23 (67.0)
  * JD-Core Version:       1.1.3
  */

@@ -3,7 +3,7 @@ package aoc.kingdoms.lukasz.jakowski.zOther;
 public class ReligionRegionsManager {}
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi.jar!\aoc\kingdoms\lukasz\jakowski\zOther\ReligionRegionsManager.class
+/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\jakowski\zOther\ReligionRegionsManager.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

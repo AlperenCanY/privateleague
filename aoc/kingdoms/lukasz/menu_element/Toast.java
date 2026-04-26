@@ -2,11 +2,12 @@
 /*     */ 
 /*     */ import aoc.kingdoms.lukasz.jakowski.CFG;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Renderer.Renderer;
+/*     */ import aoc.kingdoms.lukasz.league.LeagueAssets;
 /*     */ import aoc.kingdoms.lukasz.menu.Colors;
 /*     */ import aoc.kingdoms.lukasz.menu.Hover;
 /*     */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement;
-/*     */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type;
 /*     */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type_Text;
+/*     */ import aoc.kingdoms.lukasz.textures.ImageManager;
 /*     */ import aoc.kingdoms.lukasz.textures.Images;
 /*     */ import com.badlogic.gdx.graphics.Color;
 /*     */ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -18,12 +19,13 @@
 /*     */ 
 /*     */ 
 /*     */ 
+/*     */ 
 /*     */ public class Toast
 /*     */   implements Hover
 /*     */ {
 /*     */   public static final float TEXT_SCALE = 0.75F;
 /*     */   private List<MenuElement_HoverElement> lElements;
-/*  26 */   private int iElementsSize = 0;
+/*  28 */   private int iElementsSize = 0;
 /*     */   
 /*     */   public static final int TIME_INVIEW_VERY_SHORT = 1000;
 /*     */   
@@ -39,293 +41,312 @@
 /*     */   
 /*     */   private static final float TIME_START_OPACITY_PERCENTAGE = 0.4F;
 /*     */   public boolean inView = false;
-/*  42 */   private int iTimeInView = 2500;
-/*  43 */   private long lTime = 0L;
+/*  44 */   private int iTimeInView = 2500;
+/*  45 */   private long lTime = 0L;
 /*     */   
-/*  45 */   private float fAlpha = 1.0F;
+/*  47 */   private float fAlpha = 1.0F;
 /*     */ 
 /*     */ 
 /*     */   
-/*  49 */   public int iPosX = -1;
-/*  50 */   public int iPosY = -1;
+/*  51 */   public int iPosX = -1;
+/*  52 */   public int iPosY = -1;
 /*     */   
-/*  52 */   public int iFontID = 0;
+/*  54 */   public int iFontID = 0;
 /*     */   
-/*  54 */   public int iHeight = 0;
-/*  55 */   public int iWidth = 0;
-/*  56 */   public int iMaxWidth = 0;
+/*  56 */   public int iHeight = 0;
+/*  57 */   public int iWidth = 0;
+/*  58 */   public int iMaxWidth = 0;
 /*     */   
-/*  58 */   private int iWidthOver = 0;
-/*  59 */   private int iScrollPosX = 0;
+/*  60 */   private int iWidthOver = 0;
+/*  61 */   private int iScrollPosX = 0;
 /*     */   
 /*     */   private boolean backAnimation = true;
 /*     */ 
 /*     */   
-/*     */   public Toast(String sText) {
-/*  65 */     init(initText(sText), 2500, 0);
+/*     */   public Toast(String paramString) {
+/*  67 */     init(initText(paramString), 2500, 0);
 /*     */   }
 /*     */   
-/*     */   public Toast(String sText, int iFontID) {
-/*  69 */     init(initText(sText), 2500, iFontID);
+/*     */   public Toast(String paramString, int paramInt) {
+/*  71 */     init(initText(paramString), 2500, paramInt);
 /*     */   }
 /*     */   
-/*     */   public Toast(String sText, Color nColor) {
-/*  73 */     init(initText(sText, nColor), 2500, this.iFontID);
+/*     */   public Toast(String paramString, Color paramColor) {
+/*  75 */     init(initText(paramString, paramColor), 2500, this.iFontID);
 /*     */   }
 /*     */   
-/*     */   public Toast(String sText, int iFontID, int nTimeInView) {
-/*  77 */     init(initText(sText), nTimeInView, iFontID);
+/*     */   public Toast(String paramString, int paramInt1, int paramInt2) {
+/*  79 */     init(initText(paramString), paramInt2, paramInt1);
 /*     */   }
 /*     */   
-/*     */   public Toast(String sText, int iFontID, int nTimeInView, Color nColor) {
-/*  81 */     init(initText(sText, nColor), nTimeInView, iFontID);
+/*     */   public Toast(String paramString, int paramInt1, int paramInt2, Color paramColor) {
+/*  83 */     init(initText(paramString, paramColor), paramInt2, paramInt1);
 /*     */   }
 /*     */   
-/*     */   public Toast(String sText, int iFontID, int nTimeInView, Color nColor, int nPosX, int nPosY) {
-/*  85 */     this.iPosX = nPosX;
-/*  86 */     this.iPosY = nPosY;
-/*  87 */     init(initText(sText, nColor), nTimeInView, iFontID);
+/*     */   public Toast(String paramString, int paramInt1, int paramInt2, Color paramColor, int paramInt3, int paramInt4) {
+/*  87 */     this.iPosX = paramInt3;
+/*  88 */     this.iPosY = paramInt4;
+/*  89 */     init(initText(paramString, paramColor), paramInt2, paramInt1);
 /*     */   }
 /*     */   
-/*     */   public Toast(String sText, int iFontID, boolean visible) {
-/*  91 */     init(initText(sText), 2500, iFontID);
-/*  92 */     this.inView = visible;
+/*     */   public Toast(String paramString, int paramInt, boolean paramBoolean) {
+/*  93 */     init(initText(paramString), 2500, paramInt);
+/*  94 */     this.inView = paramBoolean;
 /*     */   }
 /*     */   
-/*     */   public Toast(List<MenuElement_HoverElement> nElements) {
-/*  96 */     init(nElements, 2500, 0);
+/*     */   public Toast(List<MenuElement_HoverElement> paramList) {
+/*  98 */     init(paramList, 2500, 0);
 /*     */   }
 /*     */   
-/*     */   public Toast(List<MenuElement_HoverElement> nElements, int iFontID) {
-/* 100 */     init(nElements, 2500, iFontID);
+/*     */   public Toast(List<MenuElement_HoverElement> paramList, int paramInt) {
+/* 102 */     init(paramList, 2500, paramInt);
 /*     */   }
 /*     */   
-/*     */   public Toast(List<MenuElement_HoverElement> nElements, int iFontID, int nTimeInView) {
-/* 104 */     init(nElements, nTimeInView, iFontID);
+/*     */   public Toast(List<MenuElement_HoverElement> paramList, int paramInt1, int paramInt2) {
+/* 106 */     init(paramList, paramInt2, paramInt1);
 /*     */   }
 /*     */   
-/*     */   public Toast(List<MenuElement_HoverElement> nElements, int iFontID, int nTimeInView, int nPosX, int nPosY) {
-/* 108 */     this.iPosX = nPosX;
-/* 109 */     this.iPosY = nPosY;
-/* 110 */     init(nElements, nTimeInView, iFontID);
+/*     */   public Toast(List<MenuElement_HoverElement> paramList, int paramInt1, int paramInt2, int paramInt3, int paramInt4) {
+/* 110 */     this.iPosX = paramInt3;
+/* 111 */     this.iPosY = paramInt4;
+/* 112 */     init(paramList, paramInt2, paramInt1);
 /*     */   }
 /*     */   
-/*     */   private final List<MenuElement_HoverElement> initText(String sText) {
-/* 114 */     List<MenuElement_HoverElement> nElements = new ArrayList<>();
-/* 115 */     List<MenuElement_HoverElement_Type> nData = new ArrayList<>();
+/*     */   private final List<MenuElement_HoverElement> initText(String paramString) {
+/* 116 */     ArrayList<MenuElement_HoverElement> arrayList = new ArrayList();
+/* 117 */     ArrayList<MenuElement_HoverElement_Type_Text> arrayList1 = new ArrayList();
 /*     */     
-/* 117 */     nData.add(new MenuElement_HoverElement_Type_Text(sText));
-/* 118 */     nElements.add(new MenuElement_HoverElement(nData));
-/* 119 */     nData.clear();
+/* 119 */     arrayList1.add(new MenuElement_HoverElement_Type_Text(paramString));
+/* 120 */     arrayList.add(new MenuElement_HoverElement(arrayList1));
+/* 121 */     arrayList1.clear();
 /*     */     
-/* 121 */     return nElements;
+/* 123 */     return arrayList;
 /*     */   }
 /*     */   
-/*     */   private final List<MenuElement_HoverElement> initText(String sText, Color nColor) {
-/* 125 */     List<MenuElement_HoverElement> nElements = new ArrayList<>();
-/* 126 */     List<MenuElement_HoverElement_Type> nData = new ArrayList<>();
+/*     */   private final List<MenuElement_HoverElement> initText(String paramString, Color paramColor) {
+/* 127 */     ArrayList<MenuElement_HoverElement> arrayList = new ArrayList();
+/* 128 */     ArrayList<MenuElement_HoverElement_Type_Text> arrayList1 = new ArrayList();
 /*     */     
-/* 128 */     nData.add(new MenuElement_HoverElement_Type_Text(sText, nColor));
-/* 129 */     nElements.add(new MenuElement_HoverElement(nData));
-/* 130 */     nData.clear();
+/* 130 */     arrayList1.add(new MenuElement_HoverElement_Type_Text(paramString, paramColor));
+/* 131 */     arrayList.add(new MenuElement_HoverElement(arrayList1));
+/* 132 */     arrayList1.clear();
 /*     */     
-/* 132 */     return nElements;
+/* 134 */     return arrayList;
 /*     */   }
 /*     */   
-/*     */   private final void init(List<MenuElement_HoverElement> nElements, int nTimeInView, int iFontID) {
-/* 136 */     this.lElements = nElements;
-/* 137 */     this.iElementsSize = this.lElements.size();
-/* 138 */     this.iWidth = 0;
-/* 139 */     this.iFontID = iFontID;
+/*     */   private final void init(List<MenuElement_HoverElement> paramList, int paramInt1, int paramInt2) {
+/* 138 */     this.lElements = paramList;
+/* 139 */     this.iElementsSize = this.lElements.size();
+/* 140 */     this.iWidth = 0;
+/* 141 */     this.iFontID = paramInt2;
 /*     */     
-/*     */     int i;
-/* 142 */     for (i = 0; i < this.iElementsSize; i++) {
-/* 143 */       if (((MenuElement_HoverElement)this.lElements.get(i)).getWidth() > CFG.GAME_WIDTH - CFG.PADDING * 2 && (
-/* 144 */         (MenuElement_HoverElement)this.lElements.get(i)).getWidth() - CFG.GAME_WIDTH - CFG.PADDING * 2 > this.iWidthOver) {
-/* 145 */         this.iWidthOver = ((MenuElement_HoverElement)this.lElements.get(i)).getWidth() - CFG.GAME_WIDTH - CFG.PADDING * 2;
+/*     */     byte b;
+/* 144 */     for (b = 0; b < this.iElementsSize; b++) {
+/* 145 */       if (((MenuElement_HoverElement)this.lElements.get(b)).getWidth() > CFG.GAME_WIDTH - CFG.PADDING * 2 && ((MenuElement_HoverElement)this.lElements
+/* 146 */         .get(b)).getWidth() - CFG.GAME_WIDTH - CFG.PADDING * 2 > this.iWidthOver) {
+/* 147 */         this.iWidthOver = ((MenuElement_HoverElement)this.lElements.get(b)).getWidth() - CFG.GAME_WIDTH - CFG.PADDING * 2;
 /*     */       }
 /*     */     } 
 /*     */     
-/* 149 */     if (this.iWidthOver > 0) {
-/* 150 */       this.iScrollPosX = this.iWidthOver + CFG.PADDING * 10;
-/* 151 */       this.lTime = CFG.currentTimeMillis;
+/* 151 */     if (this.iWidthOver > 0) {
+/* 152 */       this.iScrollPosX = this.iWidthOver + CFG.PADDING * 10;
+/* 153 */       this.lTime = CFG.currentTimeMillis;
 /*     */     } 
 /*     */     
-/* 154 */     for (i = 0; i < this.iElementsSize; i++) {
-/* 155 */       if (((MenuElement_HoverElement)this.lElements.get(i)).getWidth() > this.iWidth) {
-/* 156 */         this.iWidth = ((MenuElement_HoverElement)this.lElements.get(i)).getWidth();
-/* 157 */         this.iMaxWidth = ((MenuElement_HoverElement)this.lElements.get(i)).getWidth();
+/* 156 */     for (b = 0; b < this.iElementsSize; b++) {
+/* 157 */       if (((MenuElement_HoverElement)this.lElements.get(b)).getWidth() > this.iWidth) {
+/* 158 */         this.iWidth = ((MenuElement_HoverElement)this.lElements.get(b)).getWidth();
+/* 159 */         this.iMaxWidth = ((MenuElement_HoverElement)this.lElements.get(b)).getWidth();
 /*     */       } 
 /*     */     } 
 /*     */     
-/* 161 */     this.iWidth += CFG.PADDING * 6;
-/* 162 */     this.iHeight = CFG.TEXT_HEIGHT * this.iElementsSize + CFG.PADDING * (this.iElementsSize - 1) + CFG.PADDING * 4;
+/* 163 */     this.iWidth += CFG.PADDING * 6;
+/* 164 */     this.iHeight = CFG.TEXT_HEIGHT * this.iElementsSize + CFG.PADDING * (this.iElementsSize - 1) + CFG.PADDING * 4;
 /*     */     
-/* 164 */     this.inView = true;
-/* 165 */     this.fAlpha = 1.0F;
-/* 166 */     this.lTime = CFG.currentTimeMillis;
+/* 166 */     this.inView = true;
+/* 167 */     this.fAlpha = 1.0F;
+/* 168 */     this.lTime = CFG.currentTimeMillis;
 /*     */     
-/* 168 */     this.iTimeInView = nTimeInView;
+/* 170 */     this.iTimeInView = paramInt1;
+/* 171 */     if (LeagueAssets.isLeagueToast(this.iFontID)) {
+/*     */       try {
+/* 173 */         int i = LeagueAssets.getCallNotificationImage();
+/* 174 */         this.iWidth = Math.max(this.iWidth + CFG.PADDING * 2, ImageManager.getImage(i).getWidth());
+/* 175 */         this.iHeight = Math.max(this.iHeight + CFG.PADDING * 2, ImageManager.getImage(i).getHeight());
+/* 176 */       } catch (Exception exception) {}
+/*     */     }
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public final void draw(SpriteBatch oSB, int nPosX, int nPosY) {
-/* 175 */     draw_Hover(oSB, nPosX, nPosY);
+/*     */   public final void draw(SpriteBatch paramSpriteBatch, int paramInt1, int paramInt2) {
+/* 184 */     draw_Hover(paramSpriteBatch, paramInt1, paramInt2);
 /*     */   }
 /*     */ 
 /*     */   
-/*     */   public final void drawAlwaysOver(SpriteBatch oSB, int nPosX, int nPosY) {
-/* 180 */     draw_Hover(oSB, nPosX, nPosY);
+/*     */   public final void drawAlwaysOver(SpriteBatch paramSpriteBatch, int paramInt1, int paramInt2) {
+/* 189 */     draw_Hover(paramSpriteBatch, paramInt1, paramInt2);
 /*     */   }
 /*     */ 
 /*     */   
-/*     */   public final void drawAlwaysOver_Mobile(SpriteBatch oSB, int nPosX, int nPosY) {
-/* 185 */     draw_Hover(oSB, nPosX, nPosY);
+/*     */   public final void drawAlwaysOver_Mobile(SpriteBatch paramSpriteBatch, int paramInt1, int paramInt2) {
+/* 194 */     draw_Hover(paramSpriteBatch, paramInt1, paramInt2);
 /*     */   }
 /*     */ 
 /*     */   
-/*     */   public final void drawAlwaysBelow(SpriteBatch oSB, int nPosX, int nPosY) {
-/* 190 */     draw_Hover(oSB, nPosX, nPosY);
+/*     */   public final void drawAlwaysBelow(SpriteBatch paramSpriteBatch, int paramInt1, int paramInt2) {
+/* 199 */     draw_Hover(paramSpriteBatch, paramInt1, paramInt2);
 /*     */   }
 /*     */   
 /*     */   protected final int getScrollPosX() {
-/* 194 */     if (this.iWidthOver > 0) {
-/* 195 */       if (this.backAnimation) {
-/* 196 */         if (this.lTime + 1500L < CFG.currentTimeMillis && 
-/* 197 */           this.iScrollPosX-- < -CFG.PADDING) {
-/* 198 */           this.backAnimation = !this.backAnimation;
-/* 199 */           this.lTime = CFG.currentTimeMillis;
+/* 203 */     if (this.iWidthOver > 0) {
+/* 204 */       if (this.backAnimation) {
+/* 205 */         if (this.lTime + 1500L < CFG.currentTimeMillis && this.iScrollPosX-- < -CFG.PADDING)
+/*     */         {
+/* 207 */           this.backAnimation = !this.backAnimation;
+/* 208 */           this.lTime = CFG.currentTimeMillis;
 /*     */         
 /*     */         }
 /*     */       
 /*     */       }
-/* 204 */       else if (this.lTime + 1000L < CFG.currentTimeMillis && 
-/* 205 */         this.iScrollPosX++ > this.iWidthOver + CFG.PADDING * 10) {
-/* 206 */         this.backAnimation = !this.backAnimation;
-/* 207 */         this.lTime = CFG.currentTimeMillis;
+/* 213 */       else if (this.lTime + 1000L < CFG.currentTimeMillis && this.iScrollPosX++ > this.iWidthOver + CFG.PADDING * 10) {
+/*     */         
+/* 215 */         this.backAnimation = !this.backAnimation;
+/* 216 */         this.lTime = CFG.currentTimeMillis;
 /*     */       } 
 /*     */ 
 /*     */ 
 /*     */       
-/* 212 */       return this.iScrollPosX;
+/* 221 */       return this.iScrollPosX;
 /*     */     } 
 /*     */     
-/* 215 */     return 0;
+/* 224 */     return 0;
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public void drawProvinceInfo(SpriteBatch oSB, int nPosX, int nPosY) {}
+/*     */   public void drawProvinceInfo(SpriteBatch paramSpriteBatch, int paramInt1, int paramInt2) {}
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public final void draw_Hover(SpriteBatch oSB, int nPosX, int nPosY) {
-/* 225 */     int tempScrollX = getScrollPosX();
+/*     */   public final void draw_Hover(SpriteBatch paramSpriteBatch, int paramInt1, int paramInt2) {
+/* 234 */     int i = getScrollPosX();
 /*     */     
-/* 227 */     if (this.iPosX != -1) {
-/* 228 */       nPosX = this.iPosX;
-/* 229 */       nPosY = this.iPosY;
+/* 236 */     if (this.iPosX != -1) {
+/* 237 */       paramInt1 = this.iPosX;
+/* 238 */       paramInt2 = this.iPosY;
 /*     */       
-/* 231 */       if (this.iPosX + this.iWidth > CFG.GAME_WIDTH) {
-/* 232 */         this.iPosX = CFG.GAME_WIDTH - this.iWidth - CFG.PADDING * 2;
+/* 240 */       if (this.iPosX + this.iWidth > CFG.GAME_WIDTH) {
+/* 241 */         this.iPosX = CFG.GAME_WIDTH - this.iWidth - CFG.PADDING * 2;
 /*     */       }
 /*     */     }
 /*     */     else {
 /*     */       
-/* 237 */       nPosX = CFG.GAME_WIDTH / 2 - this.iWidth / 2;
-/* 238 */       nPosY = CFG.GAME_HEIGHT - CFG.PADDING * 2 - this.iHeight - nPosY;
+/* 246 */       paramInt1 = CFG.GAME_WIDTH / 2 - this.iWidth / 2;
+/* 247 */       paramInt2 = CFG.GAME_HEIGHT - CFG.PADDING * 2 - this.iHeight - paramInt2;
 /*     */     } 
 /*     */     
-/* 241 */     if (this.lTime + this.iTimeInView < CFG.currentTimeMillis) {
-/* 242 */       this.inView = false;
+/* 250 */     if (this.lTime + this.iTimeInView < CFG.currentTimeMillis) {
+/* 251 */       this.inView = false;
 /*     */     }
-/* 244 */     else if (this.lTime + (int)(this.iTimeInView * 0.4F) < CFG.currentTimeMillis) {
-/* 245 */       this.fAlpha = Renderer.getColorStep(255, 0, (int)(CFG.currentTimeMillis - this.lTime - (int)(this.iTimeInView * 0.4F)), this.iTimeInView - (int)(this.iTimeInView * 0.4F));
+/* 253 */     else if (this.lTime + (int)(this.iTimeInView * 0.4F) < CFG.currentTimeMillis) {
+/* 254 */       this.fAlpha = Renderer.getColorStep(255, 0, (int)(CFG.currentTimeMillis - this.lTime - (int)(this.iTimeInView * 0.4F)), this.iTimeInView - (int)(this.iTimeInView * 0.4F));
 /*     */       
-/* 247 */       if (this.fAlpha < 0.0F) {
-/* 248 */         this.fAlpha = 0.0F;
+/* 256 */       if (this.fAlpha < 0.0F) {
+/* 257 */         this.fAlpha = 0.0F;
 /*     */       }
 /*     */     } 
 /*     */ 
 /*     */ 
 /*     */ 
 /*     */     
-/* 255 */     oSB.setColor(new Color(1.0F, 1.0F, 1.0F, this.fAlpha));
-/* 256 */     Renderer.drawBox(oSB, Images.buttonGame, nPosX + tempScrollX, nPosY, this.iWidth, this.iHeight, this.fAlpha);
-/* 257 */     oSB.setColor(new Color(Colors.COLOR_GRADIENT.r, Colors.COLOR_GRADIENT.g, Colors.COLOR_GRADIENT.b, 0.75F * this.fAlpha));
-/* 258 */     Images.gradientXY.draw(oSB, nPosX + tempScrollX, nPosY + 2, this.iWidth, CFG.PADDING, false, true);
-/* 259 */     Images.gradientXY.draw(oSB, nPosX + tempScrollX, nPosY + this.iHeight - 2 - CFG.PADDING, this.iWidth, CFG.PADDING);
+/* 264 */     paramSpriteBatch.setColor(new Color(1.0F, 1.0F, 1.0F, this.fAlpha));
+/* 265 */     if (LeagueAssets.isLeagueToast(this.iFontID)) {
+/*     */       try {
+/* 267 */         ImageManager.getImage(LeagueAssets.getCallNotificationImage()).draw(paramSpriteBatch, paramInt1 + i, paramInt2, this.iWidth, this.iHeight);
+/* 268 */       } catch (Exception exception) {
+/* 269 */         Renderer.drawBox(paramSpriteBatch, Images.buttonGame, paramInt1 + i, paramInt2, this.iWidth, this.iHeight, this.fAlpha);
+/*     */       } 
+/*     */     } else {
+/* 272 */       Renderer.drawBox(paramSpriteBatch, Images.buttonGame, paramInt1 + i, paramInt2, this.iWidth, this.iHeight, this.fAlpha);
+/* 273 */       paramSpriteBatch.setColor(new Color(Colors.COLOR_GRADIENT.r, Colors.COLOR_GRADIENT.g, Colors.COLOR_GRADIENT.b, 0.75F * this.fAlpha));
+/* 274 */       Images.gradientXY.draw(paramSpriteBatch, paramInt1 + i, paramInt2 + 2, this.iWidth, CFG.PADDING, false, true);
+/* 275 */       Images.gradientXY.draw(paramSpriteBatch, paramInt1 + i, paramInt2 + this.iHeight - 2 - CFG.PADDING, this.iWidth, CFG.PADDING);
+/*     */     } 
 /*     */ 
 /*     */     
-/* 262 */     oSB.setColor(new Color(1.0F, 1.0F, 1.0F, this.fAlpha));
-/* 263 */     for (int i = 0; i < this.iElementsSize; i++) {
-/* 264 */       ((MenuElement_HoverElement)this.lElements.get(i)).draw(oSB, nPosX + tempScrollX + CFG.PADDING * 3, nPosY + CFG.PADDING - CFG.PADDING / 2 + CFG.TEXT_HEIGHT * i + CFG.PADDING * i, this.fAlpha, this.iMaxWidth);
+/* 279 */     paramSpriteBatch.setColor(new Color(1.0F, 1.0F, 1.0F, this.fAlpha));
+/* 280 */     int j = paramInt2 + CFG.PADDING - CFG.PADDING / 2;
+/* 281 */     if (LeagueAssets.isLeagueToast(this.iFontID)) {
+/* 282 */       j = paramInt2 + this.iHeight / 2 - (CFG.TEXT_HEIGHT * this.iElementsSize + CFG.PADDING * (this.iElementsSize - 1)) / 2;
 /*     */     }
-/* 266 */     oSB.setColor(Color.WHITE);
+/* 284 */     for (byte b = 0; b < this.iElementsSize; b++) {
+/* 285 */       ((MenuElement_HoverElement)this.lElements.get(b)).draw(paramSpriteBatch, paramInt1 + i + CFG.PADDING * 3, j + CFG.TEXT_HEIGHT * b + CFG.PADDING * b, this.fAlpha, this.iMaxWidth);
+/*     */     }
+/* 287 */     paramSpriteBatch.setColor(Color.WHITE);
 /*     */   }
 /*     */ 
 /*     */   
-/*     */   public final void draw_HoverWithoutAnimation(SpriteBatch oSB, int nPosX, int nPosY) {
-/* 271 */     int tempScrollX = getScrollPosX();
+/*     */   public final void draw_HoverWithoutAnimation(SpriteBatch paramSpriteBatch, int paramInt1, int paramInt2) {
+/* 292 */     int i = getScrollPosX();
 /*     */     
-/* 273 */     if (this.lTime + this.iTimeInView < CFG.currentTimeMillis) {
-/* 274 */       this.inView = false;
+/* 294 */     if (this.lTime + this.iTimeInView < CFG.currentTimeMillis) {
+/* 295 */       this.inView = false;
 /*     */     }
-/* 276 */     else if (this.lTime + (int)(this.iTimeInView * 0.4F) < CFG.currentTimeMillis) {
-/* 277 */       this.fAlpha = Renderer.getColorStep(255, 0, (int)(CFG.currentTimeMillis - this.lTime - (int)(this.iTimeInView * 0.4F)), this.iTimeInView - (int)(this.iTimeInView * 0.4F));
+/* 297 */     else if (this.lTime + (int)(this.iTimeInView * 0.4F) < CFG.currentTimeMillis) {
+/* 298 */       this.fAlpha = Renderer.getColorStep(255, 0, (int)(CFG.currentTimeMillis - this.lTime - (int)(this.iTimeInView * 0.4F)), this.iTimeInView - (int)(this.iTimeInView * 0.4F));
 /*     */       
-/* 279 */       if (this.fAlpha < 0.0F) {
-/* 280 */         this.fAlpha = 0.0F;
+/* 300 */       if (this.fAlpha < 0.0F) {
+/* 301 */         this.fAlpha = 0.0F;
 /*     */       }
 /*     */     } 
 /*     */     
-/* 284 */     if (nPosY + this.iHeight > CFG.GAME_HEIGHT - CFG.PADDING * 2) {
-/* 285 */       nPosY = CFG.GAME_HEIGHT - CFG.PADDING * 2 - this.iHeight;
+/* 305 */     if (paramInt2 + this.iHeight > CFG.GAME_HEIGHT - CFG.PADDING * 2) {
+/* 306 */       paramInt2 = CFG.GAME_HEIGHT - CFG.PADDING * 2 - this.iHeight;
 /*     */     }
 /*     */ 
 /*     */ 
 /*     */ 
 /*     */     
-/* 291 */     oSB.setColor(new Color(1.0F, 1.0F, 1.0F, this.fAlpha));
-/* 292 */     Renderer.drawBox(oSB, Images.buttonGame, nPosX + tempScrollX, nPosY, this.iWidth, this.iHeight, this.fAlpha);
-/* 293 */     oSB.setColor(new Color(Colors.COLOR_GRADIENT.r, Colors.COLOR_GRADIENT.g, Colors.COLOR_GRADIENT.b, 0.75F * this.fAlpha));
-/* 294 */     Images.gradientXY.draw(oSB, nPosX + tempScrollX, nPosY + 2, this.iWidth, CFG.PADDING, false, true);
-/* 295 */     Images.gradientXY.draw(oSB, nPosX + tempScrollX, nPosY + this.iHeight - 2 - CFG.PADDING, this.iWidth, CFG.PADDING);
+/* 312 */     paramSpriteBatch.setColor(new Color(1.0F, 1.0F, 1.0F, this.fAlpha));
+/* 313 */     Renderer.drawBox(paramSpriteBatch, Images.buttonGame, paramInt1 + i, paramInt2, this.iWidth, this.iHeight, this.fAlpha);
+/* 314 */     paramSpriteBatch.setColor(new Color(Colors.COLOR_GRADIENT.r, Colors.COLOR_GRADIENT.g, Colors.COLOR_GRADIENT.b, 0.75F * this.fAlpha));
+/* 315 */     Images.gradientXY.draw(paramSpriteBatch, paramInt1 + i, paramInt2 + 2, this.iWidth, CFG.PADDING, false, true);
+/* 316 */     Images.gradientXY.draw(paramSpriteBatch, paramInt1 + i, paramInt2 + this.iHeight - 2 - CFG.PADDING, this.iWidth, CFG.PADDING);
 /*     */     
-/* 297 */     oSB.setColor(new Color(1.0F, 1.0F, 1.0F, 1.0F));
-/* 298 */     Renderer.setFontScale(0.9F);
-/* 299 */     for (int i = 0; i < this.iElementsSize; i++) {
-/* 300 */       ((MenuElement_HoverElement)this.lElements.get(i)).draw(oSB, nPosX + tempScrollX + CFG.PADDING * 3, nPosY + CFG.PADDING + CFG.TEXT_HEIGHT * i + CFG.PADDING * i, this.fAlpha, this.iMaxWidth);
+/* 318 */     paramSpriteBatch.setColor(new Color(1.0F, 1.0F, 1.0F, 1.0F));
+/* 319 */     Renderer.setFontScale(0.9F);
+/* 320 */     for (byte b = 0; b < this.iElementsSize; b++) {
+/* 321 */       ((MenuElement_HoverElement)this.lElements.get(b)).draw(paramSpriteBatch, paramInt1 + i + CFG.PADDING * 3, paramInt2 + CFG.PADDING + CFG.TEXT_HEIGHT * b + CFG.PADDING * b, this.fAlpha, this.iMaxWidth);
 /*     */     }
-/* 302 */     Renderer.resetFontScale();
-/* 303 */     oSB.setColor(Color.WHITE);
+/* 323 */     Renderer.resetFontScale();
+/* 324 */     paramSpriteBatch.setColor(Color.WHITE);
 /*     */   }
 /*     */   
-/*     */   public final void setInView(boolean inView) {
-/* 307 */     this.inView = inView;
+/*     */   public final void setInView(boolean paramBoolean) {
+/* 328 */     this.inView = paramBoolean;
 /*     */   }
 /*     */   
-/*     */   public final void setInView(String sText) {
-/* 311 */     setInView(sText, 0);
+/*     */   public final void setInView(String paramString) {
+/* 332 */     setInView(paramString, 0);
 /*     */   }
 /*     */   
-/*     */   public final void setInView(String sText, int fontID) {
-/* 315 */     List<MenuElement_HoverElement> nElements = new ArrayList<>();
-/* 316 */     List<MenuElement_HoverElement_Type> nData = new ArrayList<>();
+/*     */   public final void setInView(String paramString, int paramInt) {
+/* 336 */     ArrayList<MenuElement_HoverElement> arrayList = new ArrayList();
+/* 337 */     ArrayList<MenuElement_HoverElement_Type_Text> arrayList1 = new ArrayList();
 /*     */     
-/* 318 */     nData.add(new MenuElement_HoverElement_Type_Text(sText));
-/* 319 */     nElements.add(new MenuElement_HoverElement(nData));
-/* 320 */     nData.clear();
+/* 339 */     arrayList1.add(new MenuElement_HoverElement_Type_Text(paramString));
+/* 340 */     arrayList.add(new MenuElement_HoverElement(arrayList1));
+/* 341 */     arrayList1.clear();
 /*     */     
-/* 322 */     init(nElements, 2500, fontID);
-/* 323 */     setInView(true);
+/* 343 */     init(arrayList, 2500, paramInt);
+/* 344 */     setInView(true);
 /*     */   }
 /*     */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi.jar!\aoc\kingdoms\lukasz\menu_element\Toast.class
- * Java compiler version: 8 (52.0)
+/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\menu_element\Toast.class
+ * Java compiler version: 23 (67.0)
  * JD-Core Version:       1.1.3
  */
