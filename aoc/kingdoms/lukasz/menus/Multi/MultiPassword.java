@@ -5,6 +5,7 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game_Calendar;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Keyboard;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Renderer.Renderer;
+/*     */ import aoc.kingdoms.lukasz.jakowski.SaveLoad.LoadSaveFlow;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
 /*     */ import aoc.kingdoms.lukasz.menu.Menu;
 /*     */ import aoc.kingdoms.lukasz.menu.View;
@@ -102,16 +103,17 @@
 /*     */             try {
 /* 103 */               if (((SteamMultiManager.Lobby_MultiData)SteamMultiManager.lobbiesList.get(MultiPassword.lobbyID)).password.equals(MultiPassword.password)) {
 /* 104 */                 int scenarioID = -1;
+/* 105 */                 String scenarioTag = ((SteamMultiManager.Lobby_MultiData)SteamMultiManager.lobbiesList.get(MultiPassword.lobbyID)).lobbyScenarioID;
 /*     */                 
 /* 106 */                 for (int i = 0; i < Game.mapScenarios.lScenarios_TagsList.size(); i++) {
-/* 107 */                   if (((String)Game.mapScenarios.lScenarios_TagsList.get(i)).equals(((SteamMultiManager.Lobby_MultiData)SteamMultiManager.lobbiesList.get(getCurrent())).lobbyScenarioID)) {
+/* 107 */                   if (((String)Game.mapScenarios.lScenarios_TagsList.get(i)).equals(scenarioTag)) {
 /* 108 */                     scenarioID = i;
 /*     */                     
 /*     */                     break;
 /*     */                   } 
 /*     */                 } 
 /* 113 */                 if (scenarioID >= 0) {
-/* 114 */                   if (Game.scenarioID != scenarioID || Game_Calendar.TURN_ID != 1 || Game.reloadScenario || MainMenu.canContinue) {
+/* 114 */                   if (LoadSaveFlow.needsScenarioReload(scenarioID, scenarioTag)) {
 /* 115 */                     Game.scenarioID = scenarioID;
 /* 116 */                     Game.reloadScenario = false;
 /*     */                     
@@ -119,8 +121,8 @@
 /* 119 */                     Menu_LoadScenario.goToMenu = View.MULTIPLAYER_LOBBY;
 /*     */ 
 /*     */                     
-/* 122 */                     if (SteamMultiManager.steamMatchmaking.getLobbyData(((SteamMultiManager.Lobby_MultiData)SteamMultiManager.lobbiesList.get(getCurrent())).lobbyID, "game_started").equals("0")) {
-/* 123 */                       SteamMultiManager.steamMatchmaking.joinLobby(((SteamMultiManager.Lobby_MultiData)SteamMultiManager.lobbiesList.get(getCurrent())).lobbyID);
+/* 122 */                     if (SteamMultiManager.steamMatchmaking.getLobbyData(((SteamMultiManager.Lobby_MultiData)SteamMultiManager.lobbiesList.get(MultiPassword.lobbyID)).lobbyID, "game_started").equals("0")) {
+/* 123 */                       SteamMultiManager.steamMatchmaking.joinLobby(((SteamMultiManager.Lobby_MultiData)SteamMultiManager.lobbiesList.get(MultiPassword.lobbyID)).lobbyID);
 /* 124 */                       SteamMultiManager.updateIsHost();
 /*     */                       
 /* 126 */                       Game.menuManager.setViewIDWithoutAnimation(View.LOAD_SCENARIO);
@@ -131,8 +133,8 @@
 /*     */                     }
 /*     */                   
 /*     */                   }
-/* 134 */                   else if (SteamMultiManager.steamMatchmaking.getLobbyData(((SteamMultiManager.Lobby_MultiData)SteamMultiManager.lobbiesList.get(getCurrent())).lobbyID, "game_started").equals("0")) {
-/* 135 */                     SteamMultiManager.steamMatchmaking.joinLobby(((SteamMultiManager.Lobby_MultiData)SteamMultiManager.lobbiesList.get(getCurrent())).lobbyID);
+/* 134 */                   else if (SteamMultiManager.steamMatchmaking.getLobbyData(((SteamMultiManager.Lobby_MultiData)SteamMultiManager.lobbiesList.get(MultiPassword.lobbyID)).lobbyID, "game_started").equals("0")) {
+/* 135 */                     SteamMultiManager.steamMatchmaking.joinLobby(((SteamMultiManager.Lobby_MultiData)SteamMultiManager.lobbiesList.get(MultiPassword.lobbyID)).lobbyID);
 /* 136 */                     Game.menuManager.setViewID(View.MULTIPLAYER_LOBBY);
 /*     */                     
 /* 138 */                     SteamMultiManager.updateIsHost();
@@ -174,7 +176,7 @@
 /*     */           public long getTime() {
 /* 175 */             return MultiPassword.lTime;
 /*     */           }
-/*     */         }CFG.GAME_WIDTH / 10, menuY, menuWidth, menuHeight, menuElements, true, false);
+/*     */         }, CFG.GAME_WIDTH / 10, menuY, menuWidth, menuHeight, menuElements, true, false);
 /*     */   }
 /*     */ 
 /*     */ 

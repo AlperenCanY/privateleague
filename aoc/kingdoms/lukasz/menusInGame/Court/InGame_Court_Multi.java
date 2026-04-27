@@ -124,11 +124,8 @@
 /*     */ 
 /*     */               
 /*     */               public void actionElement() {
-/* 127 */                 if (this.id >= 0 && this.id < SteamMultiManager.steamMatchmaking.getNumLobbyMembers(SteamMultiManager.lobbyData.lobbyID)) {
-/* 128 */                   SteamID targetPlayerID = SteamMultiManager.steamMatchmaking.getLobbyMemberByIndex(SteamMultiManager.lobbyData.lobbyID, this.id);
-/* 129 */                   if (!targetPlayerID.equals(SteamMultiManager.playerID) && !SteamMultiManager.steamMatchmaking.getLobbyOwner(SteamMultiManager.lobbyData.lobbyID).equals(targetPlayerID)) {
-/* 130 */                     SteamMultiManager.kickPlayerID(this.id);
-/*     */                   }
+/* 127 */                 if (((M_Players.PlayerCiv)M_Players.players.get(this.id)).civID != Game.player.iCivID) {
+/* 128 */                   SteamMultiManager.kickPlayerID(this.id);
 /*     */                 }
 /*     */               }
 /*     */ 

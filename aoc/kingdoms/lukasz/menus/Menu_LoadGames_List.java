@@ -5,6 +5,7 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game_Calendar;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Renderer.Renderer;
+/*     */ import aoc.kingdoms.lukasz.jakowski.SaveLoad.LoadSaveFlow;
 /*     */ import aoc.kingdoms.lukasz.jakowski.SaveLoad.LoadSavedGameManager;
 /*     */ import aoc.kingdoms.lukasz.jakowski.SaveLoad.SaveGameManager;
 /*     */ import aoc.kingdoms.lukasz.menu.Menu;
@@ -16,7 +17,7 @@
 /*     */ import aoc.kingdoms.lukasz.menu_element.Status;
 /*     */ import aoc.kingdoms.lukasz.menu_element.button.ButtonGame;
 /*     */ import aoc.kingdoms.lukasz.menu_element.button.Button_LoadGame;
-/*     */ import aoc.kingdoms.lukasz.menu_element.button.Button_LoadGameH;
+/*     */ import aoc.kingdoms.lukasz.menu_element.button.Button_LoadGameMode;
 /*     */ import aoc.kingdoms.lukasz.menu_element.button.Button_LoadGameX;
 /*     */ import aoc.kingdoms.lukasz.textures.Image;
 /*     */ import aoc.kingdoms.lukasz.textures.ImageManager;
@@ -117,6 +118,8 @@
 /*     */         
 /* 117 */         for (j = 0, k = savedGames.size(); j < k; j++)
 /*     */         {
+/* 119 */           int saveButtonWidth = menuWidth - paddingLeft * 2 - CFG.PADDING * 2 - CFG.BUTTON_WIDTH * 2;
+/* 120 */           int actionButtonX = paddingLeft + saveButtonWidth + CFG.PADDING;
 /*     */ 
 /*     */ 
 /*     */ 
@@ -124,34 +127,35 @@
 /*     */ 
 /*     */           
 /* 125 */           menuElements.add(new Button_LoadGame(Game.lang.getCiv(((SaveGameManager.SaveDetails)savedGames.get(j)).sCivTag), "" + ((SaveGameManager.SaveDetails)savedGames
-/* 126 */                 .get(j)).iDay + " " + Game_Calendar.getMonthName(((SaveGameManager.SaveDetails)savedGames.get(j)).iMonth) + " " + Game.gameAges.getYear(((SaveGameManager.SaveDetails)savedGames.get(j)).iYear), paddingLeft, buttonY, menuWidth - paddingLeft * 2 - CFG.PADDING * 2 - CFG.BUTTON_WIDTH * 2, j)
+/* 126 */                 .get(j)).iDay + " " + Game_Calendar.getMonthName(((SaveGameManager.SaveDetails)savedGames.get(j)).iMonth) + " " + Game.gameAges.getYear(((SaveGameManager.SaveDetails)savedGames.get(j)).iYear), paddingLeft, buttonY, saveButtonWidth, j)
 /*     */               {
 /*     */                 public void actionElement()
 /*     */                 {
-/* 130 */                   LoadSavedGameManager.prepareLoad_MultiJoin(Menu_LoadGames_List.savedGamesKey.get(getCurrent()));
+/* 130 */                   LoadSaveFlow.beginMultiplayerJoin(Menu_LoadGames_List.savedGamesKey.get(getCurrent()));
 /*     */                   
 /* 132 */                   Game.menuManager.setViewIDWithoutAnimation(View.LOAD_SAVED_GAME);
 /*     */                 }
 /*     */               });
 /*     */           
-/* 136 */           menuElements.add(new Button_LoadGameH("H", menuWidth - paddingLeft - CFG.BUTTON_WIDTH * 2 - CFG.PADDING, buttonY, CFG.BUTTON_WIDTH, ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight(), j)
+/* 136 */           menuElements.add(new Button_LoadGameMode("H", actionButtonX, buttonY, CFG.BUTTON_WIDTH, ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight(), j, new Color(0.34117648F, 0.84313726F, 0.45490196F, 1.0F), Game.lang.get("CreateLobby"), Images.world)
 /*     */               {
 /*     */                 public void actionElement() {
-/* 139 */                   LoadSavedGameManager.prepareLoad_MultiHost(Menu_LoadGames_List.savedGamesKey.get(getCurrent()));
-/* 140 */                   Game.menuManager.setViewIDWithoutAnimation(View.LOAD_SAVED_GAME);
-/*     */                 }
-/*     */               });
-/*     */           
-/* 144 */           menuElements.add(new Button_LoadGameX("X", menuWidth - paddingLeft - CFG.BUTTON_WIDTH, buttonY, CFG.BUTTON_WIDTH, ((MenuElement)menuElements.get(menuElements.size() - 2)).getHeight(), j)
-/*     */               {
-/*     */                 public void actionElement() {
-/* 147 */                   SaveGameManager.deleteSavedGameKey = Menu_LoadGames_List.savedGamesKey.get(getCurrent());
+/* 139 */                   LoadSaveFlow.beginMultiplayerHost(Menu_LoadGames_List.savedGamesKey.get(getCurrent()));
 /*     */                   
-/* 149 */                   Dialog.setDialogType(Dialog.DialogType.DELETE_SAVE);
+/* 141 */                   Game.menuManager.setViewIDWithoutAnimation(View.LOAD_SAVED_GAME);
 /*     */                 }
 /*     */               });
 /*     */           
-/* 153 */           buttonY += ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight() + CFG.PADDING;
+/* 145 */           menuElements.add(new Button_LoadGameX("X", actionButtonX + CFG.BUTTON_WIDTH + CFG.PADDING, buttonY, CFG.BUTTON_WIDTH, ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight(), j)
+/*     */               {
+/*     */                 public void actionElement() {
+/* 148 */                   SaveGameManager.deleteSavedGameKey = Menu_LoadGames_List.savedGamesKey.get(getCurrent());
+/*     */                   
+/* 150 */                   Dialog.setDialogType(Dialog.DialogType.DELETE_SAVE);
+/*     */                 }
+/*     */               });
+/*     */           
+/* 154 */           buttonY += ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight() + CFG.PADDING;
 /*     */         }
 /*     */       
 /*     */       } 
