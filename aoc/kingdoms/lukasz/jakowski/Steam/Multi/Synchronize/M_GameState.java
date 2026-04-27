@@ -5,10 +5,8 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game_Calendar;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_Helper;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_MessageType;
-/*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_Players;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_ReadPacket;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
-/*     */ import com.codedisaster.steamworks.SteamID;
 /*     */ import java.nio.ByteBuffer;
 /*     */ import java.util.ArrayList;
 /*     */ import java.util.List;
@@ -105,31 +103,11 @@
 /*     */       
 /* 104 */       int turnID = buffer.getInt();
 /*     */       
-/* 106 */       buffer.getInt();
-/* 107 */       buffer.getInt();
-/* 108 */       buffer.getInt();
-/*     */       
-/* 110 */       Game_Calendar.TURN_ID_HOST = turnID;
-/* 111 */       syncHostPlayerTurnID(turnID);
-/* 112 */     } catch (Exception ex) {
-/* 113 */       CFG.exceptionStack(ex);
-/*     */     } 
-/*     */   }
-/*     */   
-/*     */   public static void syncHostPlayerTurnID(int turnID) {
-/*     */     try {
-/* 118 */       if (SteamMultiManager.lobbyData == null || SteamMultiManager.lobbyData.lobbyID == null) {
-/*     */         return;
-/*     */       }
-/* 121 */       SteamID hostID = SteamMultiManager.steamMatchmaking.getLobbyOwner(SteamMultiManager.lobbyData.lobbyID);
-/* 122 */       for (int i = 0; i < M_Players.players.size(); i++) {
-/* 123 */         if (((M_Players.PlayerCiv)M_Players.players.get(i)).playerID.equals(hostID)) {
-/* 124 */           ((M_Players.PlayerCiv)M_Players.players.get(i)).inTurnID = turnID;
-/*     */           return;
-/*     */         } 
-/*     */       } 
-/* 128 */     } catch (Exception ex) {
-/* 129 */       CFG.exceptionStack(ex);
+/* 106 */       int currentDay = buffer.getInt();
+/* 107 */       int currentMonth = buffer.getInt();
+/* 108 */       int i = buffer.getInt();
+/* 109 */     } catch (Exception ex) {
+/* 110 */       CFG.exceptionStack(ex);
 /*     */     } 
 /*     */   }
 /*     */   

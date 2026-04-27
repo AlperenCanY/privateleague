@@ -6,6 +6,7 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.GameValues;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game_Calendar;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Renderer.Renderer;
+/*     */ import aoc.kingdoms.lukasz.jakowski.SaveLoad.LoadSaveFlow;
 /*     */ import aoc.kingdoms.lukasz.jakowski.SaveLoad.SaveGameManager;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.SteamManager;
@@ -287,12 +288,13 @@
 /* 287 */     menuElements.add(new ButtonGame2Sparks(Game.lang.get("LoadGame"), 1, -1, this.iXPos + paddingLeft, buttonY, this.iWidth - paddingLeft * 2, true)
 /*     */         {
 /*     */           public void actionElement() {
-/* 290 */             Game.menuManager.setViewID(View.LOAD_GAMES_LIST);
+/* 290 */             LoadSaveFlow.clear();
+/* 291 */             Game.menuManager.setViewID(View.LOAD_GAMES_LIST);
 /*     */           }
 /*     */         });
-/* 293 */     buttonY += ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight() + CFG.PADDING * 2;
+/* 294 */     buttonY += ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight() + CFG.PADDING * 2;
 /*     */     
-/* 295 */     int statsW = CFG.BUTTON_WIDTH;
+/* 296 */     int statsW = CFG.BUTTON_WIDTH;
 /*     */ 
 /*     */ 
 /*     */ 
@@ -691,13 +693,15 @@
 /*     */   }
 /*     */   
 /*     */   public static void actionMultiplayer() {
-/* 686 */     SteamMultiManager.updatePlayerID();
+/* 686 */     LoadSaveFlow.clear();
 /*     */     
-/* 688 */     SteamMultiManager.steamMatchmaking.requestLobbyList();
+/* 688 */     SteamMultiManager.updatePlayerID();
 /*     */     
-/* 690 */     MultiGames.sSearch = "";
+/* 690 */     SteamMultiManager.steamMatchmaking.requestLobbyList();
 /*     */     
-/* 692 */     Game.menuManager.setViewID(View.MULTIPLAYER);
+/* 692 */     MultiGames.sSearch = "";
+/*     */     
+/* 694 */     Game.menuManager.setViewID(View.MULTIPLAYER);
 /*     */   }
 /*     */ }
 

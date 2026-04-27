@@ -4,8 +4,8 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.CFG;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Renderer.Renderer;
+/*     */ import aoc.kingdoms.lukasz.jakowski.SaveLoad.LoadSaveFlow;
 /*     */ import aoc.kingdoms.lukasz.jakowski.SaveLoad.LoadSavedGameManager;
-/*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
 /*     */ import aoc.kingdoms.lukasz.map.ResourcesManager;
 /*     */ import aoc.kingdoms.lukasz.map.SiegeManager;
 /*     */ import aoc.kingdoms.lukasz.map.civilization.CivilizationRanking;
@@ -18,8 +18,6 @@
 /*     */ import aoc.kingdoms.lukasz.menu_element.MenuElement;
 /*     */ import aoc.kingdoms.lukasz.menu_element.Status;
 /*     */ import aoc.kingdoms.lukasz.menus.InitGame;
-/*     */ import aoc.kingdoms.lukasz.menus.Multi.MultiGames;
-/*     */ import aoc.kingdoms.lukasz.menus.Multi.MultiLobbyCreate;
 /*     */ import aoc.kingdoms.lukasz.menus.NewGame.NewGame;
 /*     */ import aoc.kingdoms.lukasz.textures.ImageManager;
 /*     */ import aoc.kingdoms.lukasz.textures.Images;
@@ -700,42 +698,7 @@
 /*     */ 
 /*     */         
 /*     */         case 250:
-/* 700 */           Game.mapScale.definedScale = MapScale.defScales.definedScale_Default;
-/* 701 */           Game.mapScale.setCurrentScale(1.0F);
-/*     */           
-/* 703 */           Game.mapBG.requestToDisposeMinimap = true;
-/*     */           
-/* 705 */           if (LoadSavedGameManager.loadMode == 1) {
-/* 706 */             MultiLobbyCreate.sName = LoadSavedGameManager.loadModeLobbyName;
-/* 707 */             SteamMultiManager.prepareLoadedSaveHost(LoadSavedGameManager.key);
-/* 708 */             Game.menuManager.rebuildMultiCreateLobby();
-/* 709 */             Game.menuManager.setViewIDWithoutAnimation(View.MULTIPLAYER_CREATE_LOBBY);
-/* 710 */             LoadSavedGameManager.clearLoadMode();
-/*     */             break;
-/* 712 */           }  if (LoadSavedGameManager.loadMode == 2) {
-/* 713 */             MultiGames.sSearch = LoadSavedGameManager.loadModeLobbyName;
-/* 714 */             SteamMultiManager.prepareLoadedSaveJoin(LoadSavedGameManager.key, LoadSavedGameManager.loadModeLobbyName);
-/* 715 */             Game.menuManager.setViewIDWithoutAnimation(View.MULTIPLAYER);
-/* 716 */             SteamMultiManager.steamMatchmaking.requestLobbyList();
-/* 717 */             LoadSavedGameManager.clearLoadMode();
-/*     */             break;
-/*     */           } 
-/* 720 */           Game.menuManager.setViewIDWithoutAnimation(View.IN_GAME);
-/*     */ 
-/*     */           
-/* 723 */           Game.addSimpleTask(new Game.SimpleTask("LoadGame_RebuildMenus")
-/*     */               {
-/*     */                 public void update() {
-/* 726 */                   Game.menuManager.rebuildInGame_Messages();
-/* 727 */                   Game.menuManager.rebuildInGame_Wars();
-/*     */                   
-/* 729 */                   Game.menuManager.rebuildInGame_Right();
-/*     */                   
-/* 731 */                   Game.menuManager.setOrderOfMenu_InGame();
-/*     */                   
-/* 733 */                   ProvinceDraw.updateDrawExtraDetails();
-/*     */                 }
-/*     */               });
+/* 700 */           LoadSaveFlow.finishLoad();
 /*     */           break;
 /*     */       } 
 /*     */ 

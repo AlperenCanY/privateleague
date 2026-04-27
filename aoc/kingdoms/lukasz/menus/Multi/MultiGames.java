@@ -5,6 +5,7 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game_Calendar;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Keyboard;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Renderer.Renderer;
+/*     */ import aoc.kingdoms.lukasz.jakowski.SaveLoad.LoadSaveFlow;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
 /*     */ import aoc.kingdoms.lukasz.menu.Menu;
 /*     */ import aoc.kingdoms.lukasz.menu.View;
@@ -77,7 +78,9 @@
 /*  77 */     menuElements.add(new ButtonGame(Game.lang.get("CreateLobby"), CFG.FONT_REGULAR, -1, paddingLeft, buttonY, menuWidth - paddingLeft * 2, true)
 /*     */         {
 /*     */           public void actionElement() {
-/*  80 */             if (Game_Calendar.TURN_ID != 1 || Game.reloadScenario || MainMenu.canContinue) {
+/*  80 */             if (LoadSaveFlow.hasLoadedMultiplayerState()) {
+/*  81 */               Game.menuManager.setViewID(View.MULTIPLAYER_CREATE_LOBBY);
+/*  82 */             } else if (Game_Calendar.TURN_ID != 1 || Game.reloadScenario || MainMenu.canContinue) {
 /*  81 */               Game.reloadScenario = false;
 /*     */               
 /*  83 */               Menu_LoadScenario.editorMode = false;
@@ -144,9 +147,10 @@
 /* 144 */                         SteamMultiManager.lobbyChat.clear();
 /*     */                         
 /* 146 */                         int scenarioID = -1;
+/* 147 */                         String scenarioTag = ((SteamMultiManager.Lobby_MultiData)SteamMultiManager.lobbiesList.get(getCurrent())).lobbyScenarioID;
 /*     */                         
 /* 148 */                         for (int i = 0; i < Game.mapScenarios.lScenarios_TagsList.size(); i++) {
-/* 149 */                           if (((String)Game.mapScenarios.lScenarios_TagsList.get(i)).equals(((SteamMultiManager.Lobby_MultiData)SteamMultiManager.lobbiesList.get(getCurrent())).lobbyScenarioID)) {
+/* 149 */                           if (((String)Game.mapScenarios.lScenarios_TagsList.get(i)).equals(scenarioTag)) {
 /* 150 */                             scenarioID = i;
 /*     */                             
 /*     */                             break;
@@ -160,7 +164,7 @@
 /*     */                             
 /*     */                             return;
 /*     */                           } 
-/* 163 */                           if (Game.scenarioID != scenarioID || Game_Calendar.TURN_ID != 1 || Game.reloadScenario || MainMenu.canContinue) {
+/* 163 */                           if (LoadSaveFlow.needsScenarioReload(scenarioID, scenarioTag)) {
 /* 164 */                             Game.scenarioID = scenarioID;
 /* 165 */                             Game.reloadScenario = false;
 /*     */                             
@@ -307,7 +311,7 @@
 /*     */           public long getTime() {
 /* 308 */             return MultiGames.lTime;
 /*     */           }
-/*     */         }CFG.GAME_WIDTH / 10, menuY, menuWidth, menuHeight, menuElements, true, false);
+/*     */         }, CFG.GAME_WIDTH / 10, menuY, menuWidth, menuHeight, menuElements, true, false);
 /*     */   }
 /*     */ 
 /*     */ 
