@@ -24,8 +24,9 @@
 /* 24 */     if (data.e != -1) json.writeValue("e", Integer.valueOf(data.e)); 
 /* 25 */     if (data.d != 0) json.writeValue("d", Integer.valueOf(data.d)); 
 /* 26 */     if (data.v != 0) json.writeValue("v", Integer.valueOf(data.v));
+/* 27 */     if (data.o != 0) json.writeValue("o", Integer.valueOf(data.o));
 /*    */     
-/* 28 */     json.writeObjectEnd();
+/* 29 */     json.writeObjectEnd();
 /*    */   }
 /*    */ 
 /*    */   

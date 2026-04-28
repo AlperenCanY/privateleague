@@ -39,6 +39,9 @@
 /* 39 */   public int d = 0;
 /*    */ 
 /*    */   
+/* 42 */   public int o = 0;
+/*    */ 
+/*    */   
 /* 42 */   public int v = 0;
 /*    */ }
 

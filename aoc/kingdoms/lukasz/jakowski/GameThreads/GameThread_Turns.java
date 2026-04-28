@@ -5,6 +5,8 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game;
 /*     */ import aoc.kingdoms.lukasz.jakowski.GameValues;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game_Calendar;
+/*     */ import aoc.kingdoms.lukasz.league.oil.LeagueOilHudInjector;
+/*     */ import aoc.kingdoms.lukasz.league.oil.LeagueOilManager;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Player.MessageTypes.PMessage;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Player.MessageTypes.PMessageGoldenAgeMilitary;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Player.MessageTypes.PMessageGoldenAgeProsperity;
@@ -29,18 +31,20 @@
 /*     */   public long timeSleep;
 /*     */   
 /*  31 */   public int THREAD_TURN_ID = 0;
+/*  32 */   private int lastOilMonth = -1;
+/*  33 */   private int lastOilYear = -1;
 /*     */   
-/*  33 */   public ConcurrentLinkedDeque<Integer> civsUpdateMaxManpower = new ConcurrentLinkedDeque<>();
-/*  34 */   public ConcurrentLinkedDeque<Integer> provincesWonderConstruction = new ConcurrentLinkedDeque<>();
-/*  35 */   public ConcurrentLinkedDeque<Integer> provincesCoreCreation = new ConcurrentLinkedDeque<>();
-/*  36 */   public ConcurrentLinkedDeque<Integer> provincesConvertReligion = new ConcurrentLinkedDeque<>();
-/*  37 */   public ConcurrentLinkedDeque<Integer> provincesIncreaseManpower = new ConcurrentLinkedDeque<>();
-/*  38 */   public ConcurrentLinkedDeque<Integer> provincesDevelopInfrastructure = new ConcurrentLinkedDeque<>();
-/*  39 */   public ConcurrentLinkedDeque<Integer> provincesIncreaseGrowthRate = new ConcurrentLinkedDeque<>();
-/*  40 */   public ConcurrentLinkedDeque<Integer> provincesIncreaseTaxEfficiency = new ConcurrentLinkedDeque<>();
-/*  41 */   public ConcurrentLinkedDeque<Integer> provincesInvest = new ConcurrentLinkedDeque<>();
-/*  42 */   public ConcurrentLinkedDeque<Integer> provincesBuildingsUnderConstruction = new ConcurrentLinkedDeque<>();
-/*  43 */   public ConcurrentLinkedDeque<Integer> civsNukes = new ConcurrentLinkedDeque<>();
+/*  35 */   public ConcurrentLinkedDeque<Integer> civsUpdateMaxManpower = new ConcurrentLinkedDeque<>();
+/*  36 */   public ConcurrentLinkedDeque<Integer> provincesWonderConstruction = new ConcurrentLinkedDeque<>();
+/*  37 */   public ConcurrentLinkedDeque<Integer> provincesCoreCreation = new ConcurrentLinkedDeque<>();
+/*  38 */   public ConcurrentLinkedDeque<Integer> provincesConvertReligion = new ConcurrentLinkedDeque<>();
+/*  39 */   public ConcurrentLinkedDeque<Integer> provincesIncreaseManpower = new ConcurrentLinkedDeque<>();
+/*  40 */   public ConcurrentLinkedDeque<Integer> provincesDevelopInfrastructure = new ConcurrentLinkedDeque<>();
+/*  41 */   public ConcurrentLinkedDeque<Integer> provincesIncreaseGrowthRate = new ConcurrentLinkedDeque<>();
+/*  42 */   public ConcurrentLinkedDeque<Integer> provincesIncreaseTaxEfficiency = new ConcurrentLinkedDeque<>();
+/*  43 */   public ConcurrentLinkedDeque<Integer> provincesInvest = new ConcurrentLinkedDeque<>();
+/*  44 */   public ConcurrentLinkedDeque<Integer> provincesBuildingsUnderConstruction = new ConcurrentLinkedDeque<>();
+/*  45 */   public ConcurrentLinkedDeque<Integer> civsNukes = new ConcurrentLinkedDeque<>();
 /*     */ 
 /*     */ 
 /*     */   
@@ -59,6 +63,8 @@
 /*     */     
 /*  60 */     this.iLastUpdateTurnID = 0;
 /*  61 */     this.THREAD_TURN_ID = 0;
+/*  62 */     this.lastOilMonth = -1;
+/*  63 */     this.lastOilYear = -1;
 /*     */   }
 /*     */ 
 /*     */ 
@@ -68,11 +74,12 @@
 /*     */       try {
 /*     */         try {
 /*  70 */           this.timeSleep = System.currentTimeMillis();
+/*  71 */           LeagueOilHudInjector.ensureHud();
 /*     */           
-/*  72 */           if ((Game.menuManager.getInGame() || Game.menuManager.getInGameLegacies()) && Game_Calendar.TURN_ID != this.iLastUpdateTurnID)
+/*  73 */           if ((Game.menuManager.getInGame() || Game.menuManager.getInGameLegacies()) && Game_Calendar.TURN_ID != this.iLastUpdateTurnID)
 /*     */           {
-/*  74 */             int i = Math.max(1, Game_Calendar.TURN_ID - this.iLastUpdateTurnID);
-/*  75 */             this.THREAD_TURN_ID++;
+/*  75 */             int i = Math.max(1, Game_Calendar.TURN_ID - this.iLastUpdateTurnID);
+/*  76 */             this.THREAD_TURN_ID++;
 /*     */             
 /*  77 */             updateBuildingsUnderConstruction(i);
 /*     */             
@@ -123,7 +130,8 @@
 /*     */             
 /* 124 */             updateCivsNukes(i);
 /*     */             
-/* 126 */             this.iLastUpdateTurnID = Game_Calendar.TURN_ID;
+/* 127 */             updateLeagueOilMonth();
+/* 128 */             this.iLastUpdateTurnID = Game_Calendar.TURN_ID;
 /*     */           }
 /*     */         
 /*     */         }
@@ -139,6 +147,23 @@
 /* 139 */       catch (Exception exception) {
 /* 140 */         CFG.exceptionStack(exception);
 /*     */       } 
+/*     */     } 
+/*     */   }
+/*     */   
+/*     */   private void updateLeagueOilMonth() {
+/*     */     try {
+/* 146 */       if (this.lastOilMonth < 0 || this.lastOilYear < 0) {
+/* 147 */         this.lastOilMonth = Game_Calendar.currentMonth;
+/* 148 */         this.lastOilYear = Game_Calendar.currentYear;
+/*     */         return;
+/*     */       } 
+/* 151 */       if (this.lastOilMonth != Game_Calendar.currentMonth || this.lastOilYear != Game_Calendar.currentYear) {
+/* 152 */         this.lastOilMonth = Game_Calendar.currentMonth;
+/* 153 */         this.lastOilYear = Game_Calendar.currentYear;
+/* 154 */         LeagueOilManager.applyMonthlyProduction();
+/*     */       } 
+/* 156 */     } catch (Exception exception) {
+/* 157 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
