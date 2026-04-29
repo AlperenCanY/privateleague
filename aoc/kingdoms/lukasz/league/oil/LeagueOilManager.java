@@ -8,7 +8,7 @@ import aoc.kingdoms.lukasz.map.province.Province;
 import aoc.kingdoms.lukasz.map.province.ProvinceConstructedBuilding;
 
 public final class LeagueOilManager {
-  public static final int PETROL_REFINERY_MONTHLY_LITRES = 2;
+  public static final int OIL_RIG_MONTHLY_LITRES = 2;
   public static final int OIL_REFINERY_MONTHLY_LITRES = 3;
 
   private LeagueOilManager() {}
@@ -48,7 +48,7 @@ public final class LeagueOilManager {
 
   public static int getMonthlyOilFromBuildings(int civID) {
     try {
-      if (civID <= 0 || civID >= Game.getCivsSize()) {
+      if (civID < 0 || civID >= Game.getCivsSize()) {
         return 0;
       }
       
@@ -83,7 +83,7 @@ public final class LeagueOilManager {
 
   public static void applyMonthlyProduction() {
     try {
-      for (int civID = 1; civID < Game.getCivsSize(); civID++) {
+      for (int civID = 0; civID < Game.getCivsSize(); civID++) {
         if (Game.getCiv(civID).getNumOfProvinces() <= 0) {
           continue;
         }
@@ -111,10 +111,10 @@ public final class LeagueOilManager {
       }
       
       String buildingName = normalize(building.Name[buildingID]);
-      if (isPetrolRefinery(buildingName)) {
-        return PETROL_REFINERY_MONTHLY_LITRES;
+      if (isOilRig(building, buildingID, buildingName)) {
+        return OIL_RIG_MONTHLY_LITRES;
       }
-      if (isOilRefinery(buildingName)) {
+      if (isOilRefinery(building, buildingID, buildingName)) {
         return OIL_REFINERY_MONTHLY_LITRES;
       }
       
@@ -125,12 +125,18 @@ public final class LeagueOilManager {
     } 
   }
 
-  private static boolean isPetrolRefinery(String buildingName) {
-    return (buildingName.contains("petrol") && (buildingName.contains("rafineri") || buildingName.contains("rafinerisi")));
+  private static boolean isOilRig(BuildingsManager.Buildings building, int buildingID, String buildingName) {
+    if (building.RequiredResource == 26 && building.ImageID != null && buildingID >= 0 && buildingID < building.ImageID.length && building.ImageID[buildingID] == 45) {
+      return true;
+    }
+    return ("oilrig".equals(buildingName) || "oil rig".equals(buildingName) || buildingName.contains("sondaj"));
   }
 
-  private static boolean isOilRefinery(String buildingName) {
-    return (buildingName.contains("oil") && buildingName.contains("refinery"));
+  private static boolean isOilRefinery(BuildingsManager.Buildings building, int buildingID, String buildingName) {
+    if (building.RequiredResource == 26 && building.ImageID != null && buildingID >= 0 && buildingID < building.ImageID.length && building.ImageID[buildingID] == 163) {
+      return true;
+    }
+    return ("oilrefinery".equals(buildingName) || "oil refinery".equals(buildingName) || buildingName.contains("refinery"));
   }
 
   private static String normalize(String value) {
