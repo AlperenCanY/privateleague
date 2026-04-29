@@ -11,6 +11,7 @@
 /*     */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type_Flag;
 /*     */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type_Text;
 /*     */ import aoc.kingdoms.lukasz.textures.ImageManager;
+/*     */ import aoc.kingdoms.lukasz.textures.Images;
 /*     */ import com.badlogic.gdx.Gdx;
 /*     */ import com.badlogic.gdx.audio.Sound;
 /*     */ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -21,7 +22,8 @@
 /*     */   public static final int TOAST_FONT_ID = 7777;
 /*  22 */   private static int meetingButtonImage = -1;
 /*  23 */   private static int callNotificationImage = -1;
-/*  24 */   private static Sound meetingSound = null;
+/*  24 */   private static int oilBarImage = -1;
+/*  25 */   private static Sound meetingSound = null;
 /*     */   
 /*  26 */   private static final String[] MEETING_MESSAGES = new String[] { "Mühim meseleleri müzakere etmek üzere sizi başkentimize bekliyoruz.", "Size reddedemeyeceğiniz bir teklif sunmak için görüşmeyi şart görüyorum.", "Aramızdaki meseleleri çözüme kavuşturmak maksadıyla görüşme talep ediyorum.", "İttifakımızın kaderini belirleyecek kararlar için yüz yüze gelmemiz elzemdir.", "Ortak tehditler kapıdayken, iki liderin buluşması bir zorunluluktur.", "Bu mesajı yanıtsız bırakmanızın sonuçlarını kimse istemez.", "Dört duvar arasında kalması gereken konular için özel bir görüşme talep ediyorum." };
 /*     */ 
@@ -64,6 +66,17 @@
 /*  64 */       callNotificationImage = ImageManager.addImage("ui/league/cagirma.png");
 /*     */     }
 /*  66 */     return callNotificationImage;
+/*     */   }
+/*     */   
+/*     */   public static int getOilBarImage() {
+/*  70 */     if (oilBarImage < 0) {
+/*     */       try {
+/*  72 */         oilBarImage = ImageManager.addImage("ui/league/oil_bar.png");
+/*  73 */       } catch (Exception exception) {
+/*  74 */         oilBarImage = Images.goods;
+/*     */       } 
+/*     */     }
+/*  77 */     return oilBarImage;
 /*     */   }
 /*     */   
 /*     */   public static void playMeetingSound() {
