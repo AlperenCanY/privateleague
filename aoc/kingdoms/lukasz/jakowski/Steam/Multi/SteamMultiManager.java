@@ -4,6 +4,7 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game_Calendar;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Player.Notification.Notification;
+/*     */ import aoc.kingdoms.lukasz.league.resources.LeagueResourceMarketManager;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Army.M_Army_Merge;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.ArmyRecruit.M_ArmyRecruit;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.ArmyRecruit.M_CreateNewArmy_AI;
@@ -148,6 +149,7 @@
 /* 141 */     M_AdvantageUnlock.unlockData.clear();
 /*     */     
 /* 143 */     M_General_Recruit_AI.generalRecruitList.clear();
+/* 144 */     LeagueResourceMarketManager.clearData();
 /*     */   }
 /*     */ 
 /*     */ 
@@ -695,23 +697,29 @@
 /*     */ 
 /*     */   public static boolean handleHiddenLobbyCommand(String paramString) {
 /*     */     try {
-/*     */       if (paramString == null || !paramString.startsWith(MULTI_GIFT_PREFIX)) {
+/*     */       if (paramString == null) {
 /*     */         return false;
 /*     */       }
-/*     */       String[] data = paramString.substring(MULTI_GIFT_PREFIX.length()).split(";");
-/*     */       if (data.length >= 3) {
-/*     */         int fromCivID = Integer.parseInt(data[0].trim());
-/*     */         int toCivID = Integer.parseInt(data[1].trim());
-/*     */         int clicks = Integer.parseInt(data[2].trim());
-/*     */         if (fromCivID != Game.player.iCivID) {
-/*     */           DiplomacyManager.giftGold(fromCivID, toCivID, clicks);
+/*     */       if (paramString.startsWith(MULTI_GIFT_PREFIX)) {
+/*     */         String[] data = paramString.substring(MULTI_GIFT_PREFIX.length()).split(";");
+/*     */         if (data.length >= 3) {
+/*     */           int fromCivID = Integer.parseInt(data[0].trim());
+/*     */           int toCivID = Integer.parseInt(data[1].trim());
+/*     */           int clicks = Integer.parseInt(data[2].trim());
+/*     */           if (fromCivID != Game.player.iCivID) {
+/*     */             DiplomacyManager.giftGold(fromCivID, toCivID, clicks);
+/*     */           }
 /*     */         }
+/*     */         return true;
+/*     */       } 
+/*     */       if (LeagueResourceMarketManager.handleHiddenCommand(paramString)) {
+/*     */         return true;
 /*     */       }
 /*     */     } catch (Exception exception) {
 /*     */       CFG.exceptionStack(exception);
 /*     */     }
 /*     */     
-/*     */     return true;
+/*     */     return false;
 /*     */   }
 /*     */ 
 /*     */ 

@@ -17,12 +17,14 @@
 /*      */ import aoc.kingdoms.lukasz.map.ResourcesManager;
 /*      */ import aoc.kingdoms.lukasz.map.army.ArmyManager;
 /*      */ import aoc.kingdoms.lukasz.map.army.ArmyRecruit;
+/*      */ import aoc.kingdoms.lukasz.map.navy.NavalArmyManager;
 /*      */ import aoc.kingdoms.lukasz.map.diplomacy.DiplomacyManager;
 /*      */ import aoc.kingdoms.lukasz.menu.ColorPicker;
 /*      */ import aoc.kingdoms.lukasz.menu.Colors;
 /*      */ import aoc.kingdoms.lukasz.menu.MenuManager;
 /*      */ import aoc.kingdoms.lukasz.menu_element.Toast;
 /*      */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement;
+/*      */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type;
 /*      */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type_Image;
 /*      */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type_Text;
 /*      */ import aoc.kingdoms.lukasz.menusInGame.Buildings.InGame_BuildingsGroup;
@@ -44,7 +46,9 @@
 /*      */ import aoc.kingdoms.lukasz.menusInGame.Province.InGame_ProvinceArmy;
 /*      */ import aoc.kingdoms.lukasz.menusInGame.Province.InGame_ProvinceBonuses;
 /*      */ import aoc.kingdoms.lukasz.menusInGame.Province.InGame_ProvinceInfo;
+/*      */ import aoc.kingdoms.lukasz.menusInGame.RecruitArmy.InGame_RecruitNavy;
 /*      */ import aoc.kingdoms.lukasz.menusInGame.RecruitArmy.InGame_RecruitArmy_NewArmy;
+/*      */ import aoc.kingdoms.lukasz.menusInGame.RecruitArmy.InGame_RecruitNavy_NewArmy;
 /*      */ import aoc.kingdoms.lukasz.menusInGame.RecruitArmy.InGame_RecruitMercenaries;
 /*      */ import aoc.kingdoms.lukasz.menusMapEditor.EditorMapContinents;
 /*      */ import aoc.kingdoms.lukasz.menusMapEditor.EditorMapEconomy;
@@ -121,6 +125,42 @@
 /*      */     void extraAction(int param1Int1, int param1Int2, int param1Int3, int param1Int4);
 /*      */   }
 /*      */ 
+/*      */   private static boolean isNavalRecruitSelection() {
+/*  125 */     if (Game.armyRecruit != null && NavalArmyManager.isMappedNavalUnitType(Game.armyRecruit.unitID)) {
+/*  126 */       return true;
+/*      */     }
+/*      */     try {
+/*  129 */       return (Game.menuManager.getVisibleInGame_RecruitArmy() && !Game.menuManager.inCreateNewArmy && Game.menuManager.getActiveMenu().get(Game.menuManager.IN_GAME_RECRUIT_ARMY) instanceof InGame_RecruitNavy && Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_RECRUIT_ARMY);
+/*      */     }
+/*  131 */     catch (Exception ex) {
+/*  132 */       CFG.exceptionStack(ex);
+/*  133 */       return false;
+/*      */     } 
+/*      */   }
+/*      */ 
+/*      */   private static boolean canRecruitSelectedUnitInProvince(int provinceID) {
+/*  137 */     return (!isNavalRecruitSelection() || NavalArmyManager.isCoastalOrSeaProvince(provinceID));
+/*      */   }
+/*      */ 
+/*      */   private static boolean rejectInvalidNavalRecruitProvince(int provinceID) {
+/*  133 */     if (canRecruitSelectedUnitInProvince(provinceID)) {
+/*  134 */       return false;
+/*      */     }
+/*  136 */     Game.menuManager.addToast_Error(Game.lang.get("ChooseAProvince") + ": " + Game.lang.get("PortCity"), Images.provinces);
+/*  137 */     Game.soundsManager.playSound(SoundsManager.SOUND_PROVINCE, SoundsManager.PERC_VOLUME_SELECT_PROVINCE);
+/*  138 */     return true;
+/*      */   }
+/*      */   
+/*      */   private static boolean isNavalNewArmySelection() {
+/*  141 */     try {
+/*  142 */       return (Game.menuManager.inCreateNewArmy && Game.menuManager.getVisibleInGame_RecruitArmy() && Game.menuManager.getActiveMenu().get(Game.menuManager.IN_GAME_RECRUIT_ARMY) instanceof InGame_RecruitNavy_NewArmy);
+/*      */     }
+/*  144 */     catch (Exception ex) {
+/*  145 */       CFG.exceptionStack(ex);
+/*  146 */       return false;
+/*      */     } 
+/*      */   }
+/*      */ 
 /*      */   
 /*      */   private static final void updateActionUp_ExtraAction() {
 /*  126 */     actionUp_ExtraAction = new ExtraAction()
@@ -143,62 +183,66 @@
 /*  143 */               if (Game.iActiveProvince >= 0 && (
 /*  144 */                 Game.getProvince(Game.iActiveProvince).getCivID() == Game.player.iCivID || Game.getCiv(Game.getProvince(Game.iActiveProvince).getCivID()).getPuppetOfCivID() == Game.player.iCivID)) {
 /*  145 */                 if (param1Int4 == 0) {
-/*  146 */                   if (AA_KeyManager.CTRL_HOLD) {
-/*  147 */                     if ((Game.getCiv(Game.player.iCivID)).fGold < ArmyManager.getRecruitmentCost(Game.player.iCivID, Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID)) {
-/*  148 */                       Game.menuManager.addToastInsufficient(Game.lang.get("InsufficientGold") + ": ", CFG.getPrecision2(ArmyManager.getRecruitmentCost(Game.player.iCivID, Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID), 10), Images.gold);
-/*  149 */                       Game.soundsManager.playSound(SoundsManager.SOUND_PROVINCE, SoundsManager.PERC_VOLUME_SELECT_PROVINCE);
+/*  146 */                   if (ProvinceTouchExtraAction.rejectInvalidNavalRecruitProvince(Game.iActiveProvince)) {
+/*      */                     return;
+/*      */                   }
+/*  149 */                   if (AA_KeyManager.CTRL_HOLD) {
+/*  150 */                     if ((Game.getCiv(Game.player.iCivID)).fGold < ArmyManager.getRecruitmentCost(Game.player.iCivID, Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID)) {
+/*  151 */                       Game.menuManager.addToastInsufficient(Game.lang.get("InsufficientGold") + ": ", CFG.getPrecision2(ArmyManager.getRecruitmentCost(Game.player.iCivID, Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID), 10), Images.gold);
+/*  152 */                       Game.soundsManager.playSound(SoundsManager.SOUND_PROVINCE, SoundsManager.PERC_VOLUME_SELECT_PROVINCE);
 /*      */                     }
-/*  151 */                     else if ((Game.getCiv(Game.player.iCivID)).fManpower < ((Game_Ages.Data_Ages)Game.gameAges.lAges.get(Game_Calendar.CURRENT_AGEID)).REGIMENT_SIZE) {
-/*  152 */                       Game.menuManager.addToastInsufficient(Game.lang.get("Manpower") + ": ", CFG.getPrecision2((Game.getCiv(Game.player.iCivID)).fManpower, 1) + " / " + CFG.getPrecision2((Game.getCiv(Game.player.iCivID)).fManpower, 1), Game_Calendar.IMG_MANPOWER);
-/*  153 */                       Game.soundsManager.playSound(SoundsManager.SOUND_PROVINCE, SoundsManager.PERC_VOLUME_SELECT_PROVINCE);
+/*  154 */                     else if ((Game.getCiv(Game.player.iCivID)).fManpower < ((Game_Ages.Data_Ages)Game.gameAges.lAges.get(Game_Calendar.CURRENT_AGEID)).REGIMENT_SIZE) {
+/*  155 */                       Game.menuManager.addToastInsufficient(Game.lang.get("Manpower") + ": ", CFG.getPrecision2((Game.getCiv(Game.player.iCivID)).fManpower, 1) + " / " + CFG.getPrecision2((Game.getCiv(Game.player.iCivID)).fManpower, 1), Game_Calendar.IMG_MANPOWER);
+/*  156 */                       Game.soundsManager.playSound(SoundsManager.SOUND_PROVINCE, SoundsManager.PERC_VOLUME_SELECT_PROVINCE);
 /*      */                     } else {
 /*      */                       
-/*  156 */                       for (byte b = 0; b < 5; b++) {
-/*  157 */                         Game.getCiv(Game.player.iCivID).recruitArmy(new ArmyRecruit(Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID, Game.armyRecruit.toArmyKey));
+/*  159 */                       for (byte b = 0; b < 5; b++) {
+/*  160 */                         Game.getCiv(Game.player.iCivID).recruitArmy(new ArmyRecruit(Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID, Game.armyRecruit.toArmyKey));
 /*      */                       }
-/*  159 */                       Game.soundsManager.playRecruitArmy();
+/*  162 */                       Game.soundsManager.playRecruitArmy();
 /*      */                     }
 /*      */                   
-/*  162 */                   } else if (AA_KeyManager.SHIFT_HOLD) {
-/*  163 */                     if ((Game.getCiv(Game.player.iCivID)).fGold < ArmyManager.getRecruitmentCost(Game.player.iCivID, Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID)) {
-/*  164 */                       Game.menuManager.addToastInsufficient(Game.lang.get("InsufficientGold") + ": ", CFG.getPrecision2(ArmyManager.getRecruitmentCost(Game.player.iCivID, Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID), 10), Images.gold);
-/*  165 */                       Game.soundsManager.playSound(SoundsManager.SOUND_PROVINCE, SoundsManager.PERC_VOLUME_SELECT_PROVINCE);
+/*  165 */                   } else if (AA_KeyManager.SHIFT_HOLD) {
+/*  166 */                     if ((Game.getCiv(Game.player.iCivID)).fGold < ArmyManager.getRecruitmentCost(Game.player.iCivID, Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID)) {
+/*  167 */                       Game.menuManager.addToastInsufficient(Game.lang.get("InsufficientGold") + ": ", CFG.getPrecision2(ArmyManager.getRecruitmentCost(Game.player.iCivID, Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID), 10), Images.gold);
+/*  168 */                       Game.soundsManager.playSound(SoundsManager.SOUND_PROVINCE, SoundsManager.PERC_VOLUME_SELECT_PROVINCE);
 /*      */                     }
-/*  167 */                     else if ((Game.getCiv(Game.player.iCivID)).fManpower < ((Game_Ages.Data_Ages)Game.gameAges.lAges.get(Game_Calendar.CURRENT_AGEID)).REGIMENT_SIZE) {
-/*  168 */                       Game.menuManager.addToastInsufficient(Game.lang.get("Manpower") + ": ", CFG.getPrecision2((Game.getCiv(Game.player.iCivID)).fManpower, 1) + " / " + CFG.getPrecision2((Game.getCiv(Game.player.iCivID)).fManpower, 1), Game_Calendar.IMG_MANPOWER);
-/*  169 */                       Game.soundsManager.playSound(SoundsManager.SOUND_PROVINCE, SoundsManager.PERC_VOLUME_SELECT_PROVINCE);
+/*  170 */                     else if ((Game.getCiv(Game.player.iCivID)).fManpower < ((Game_Ages.Data_Ages)Game.gameAges.lAges.get(Game_Calendar.CURRENT_AGEID)).REGIMENT_SIZE) {
+/*  171 */                       Game.menuManager.addToastInsufficient(Game.lang.get("Manpower") + ": ", CFG.getPrecision2((Game.getCiv(Game.player.iCivID)).fManpower, 1) + " / " + CFG.getPrecision2((Game.getCiv(Game.player.iCivID)).fManpower, 1), Game_Calendar.IMG_MANPOWER);
+/*  172 */                       Game.soundsManager.playSound(SoundsManager.SOUND_PROVINCE, SoundsManager.PERC_VOLUME_SELECT_PROVINCE);
 /*      */                     } else {
 /*      */                       
-/*  172 */                       byte b1 = 1;
+/*  175 */                       byte b1 = 1;
 /*      */                       
-/*  174 */                       Game.getCiv(Game.player.iCivID).recruitArmy(new ArmyRecruit(Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID, Game.armyRecruit.toArmyKey));
+/*  177 */                       Game.getCiv(Game.player.iCivID).recruitArmy(new ArmyRecruit(Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID, Game.armyRecruit.toArmyKey));
 /*      */                       byte b2;
-/*  176 */                       for (b2 = 0; b2 < Game.getProvince(Game.iActiveProvince).getNeighboringProvincesSize() && b1 < 5; b2++) {
-/*  177 */                         if (Game.getProvince(Game.getProvince(Game.iActiveProvince).getNeighboringProvinces(b2)).getCivID() == Game.player.iCivID || Game.getCiv(Game.getProvince(Game.getProvince(Game.iActiveProvince).getNeighboringProvinces(b2)).getCivID()).getPuppetOfCivID() == Game.player.iCivID) {
-/*  178 */                           Game.getCiv(Game.player.iCivID).recruitArmy(new ArmyRecruit(Game.getProvince(Game.iActiveProvince).getNeighboringProvinces(b2), Game.armyRecruit.unitID, Game.armyRecruit.armyID, Game.armyRecruit.toArmyKey));
-/*  179 */                           b1++;
+/*  179 */                       for (b2 = 0; b2 < Game.getProvince(Game.iActiveProvince).getNeighboringProvincesSize() && b1 < 5; b2++) {
+/*  180 */                         int neighboringProvinceID = Game.getProvince(Game.iActiveProvince).getNeighboringProvinces(b2);
+/*  181 */                         if ((Game.getProvince(neighboringProvinceID).getCivID() == Game.player.iCivID || Game.getCiv(Game.getProvince(neighboringProvinceID).getCivID()).getPuppetOfCivID() == Game.player.iCivID) && ProvinceTouchExtraAction.canRecruitSelectedUnitInProvince(neighboringProvinceID)) {
+/*  182 */                           Game.getCiv(Game.player.iCivID).recruitArmy(new ArmyRecruit(neighboringProvinceID, Game.armyRecruit.unitID, Game.armyRecruit.armyID, Game.armyRecruit.toArmyKey));
+/*  183 */                           b1++;
 /*      */                         } 
 /*      */                       } 
 /*      */                       
-/*  183 */                       for (b2 = b1; b2 < 5; b2++) {
-/*  184 */                         Game.getCiv(Game.player.iCivID).recruitArmy(new ArmyRecruit(Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID, Game.armyRecruit.toArmyKey));
+/*  187 */                       for (b2 = b1; b2 < 5; b2++) {
+/*  188 */                         Game.getCiv(Game.player.iCivID).recruitArmy(new ArmyRecruit(Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID, Game.armyRecruit.toArmyKey));
 /*      */                       }
 /*      */                       
-/*  187 */                       Game.soundsManager.playRecruitArmy();
+/*  191 */                       Game.soundsManager.playRecruitArmy();
 /*      */                     }
 /*      */                   
 /*      */                   }
-/*  191 */                   else if ((Game.getCiv(Game.player.iCivID)).fGold < ArmyManager.getRecruitmentCost(Game.player.iCivID, Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID)) {
-/*  192 */                     Game.menuManager.addToastInsufficient(Game.lang.get("InsufficientGold") + ": ", CFG.getPrecision2(ArmyManager.getRecruitmentCost(Game.player.iCivID, Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID), 10), Images.gold);
-/*  193 */                     Game.soundsManager.playSound(SoundsManager.SOUND_PROVINCE, SoundsManager.PERC_VOLUME_SELECT_PROVINCE);
-/*      */                   }
-/*  195 */                   else if ((Game.getCiv(Game.player.iCivID)).fManpower < ((Game_Ages.Data_Ages)Game.gameAges.lAges.get(Game_Calendar.CURRENT_AGEID)).REGIMENT_SIZE) {
-/*  196 */                     Game.menuManager.addToastInsufficient(Game.lang.get("Manpower") + ": ", CFG.getPrecision2((Game.getCiv(Game.player.iCivID)).fManpower, 1) + " / " + CFG.getPrecision2((Game.getCiv(Game.player.iCivID)).fManpower, 1), Game_Calendar.IMG_MANPOWER);
+/*  195 */                   else if ((Game.getCiv(Game.player.iCivID)).fGold < ArmyManager.getRecruitmentCost(Game.player.iCivID, Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID)) {
+/*  196 */                     Game.menuManager.addToastInsufficient(Game.lang.get("InsufficientGold") + ": ", CFG.getPrecision2(ArmyManager.getRecruitmentCost(Game.player.iCivID, Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID), 10), Images.gold);
 /*  197 */                     Game.soundsManager.playSound(SoundsManager.SOUND_PROVINCE, SoundsManager.PERC_VOLUME_SELECT_PROVINCE);
+/*      */                   }
+/*  199 */                   else if ((Game.getCiv(Game.player.iCivID)).fManpower < ((Game_Ages.Data_Ages)Game.gameAges.lAges.get(Game_Calendar.CURRENT_AGEID)).REGIMENT_SIZE) {
+/*  200 */                     Game.menuManager.addToastInsufficient(Game.lang.get("Manpower") + ": ", CFG.getPrecision2((Game.getCiv(Game.player.iCivID)).fManpower, 1) + " / " + CFG.getPrecision2((Game.getCiv(Game.player.iCivID)).fManpower, 1), Game_Calendar.IMG_MANPOWER);
+/*  201 */                     Game.soundsManager.playSound(SoundsManager.SOUND_PROVINCE, SoundsManager.PERC_VOLUME_SELECT_PROVINCE);
 /*      */                   
 /*      */                   }
-/*  200 */                   else if (Game.getCiv(Game.player.iCivID).recruitArmy(new ArmyRecruit(Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID, Game.armyRecruit.toArmyKey))) {
-/*  201 */                     Game.soundsManager.playRecruitArmy();
+/*  204 */                   else if (Game.getCiv(Game.player.iCivID).recruitArmy(new ArmyRecruit(Game.iActiveProvince, Game.armyRecruit.unitID, Game.armyRecruit.armyID, Game.armyRecruit.toArmyKey))) {
+/*  205 */                     Game.soundsManager.playRecruitArmy();
 /*      */                   }
 /*      */                 
 /*      */                 }
@@ -231,8 +275,17 @@
 /*  231 */               if (Game.iActiveProvince >= 0) {
 /*  232 */                 if (param1Int4 == 0) {
 /*  233 */                   if (Game.getProvince(Game.iActiveProvince).getCivID() == Game.player.iCivID || Game.getCiv(Game.getProvince(Game.iActiveProvince).getCivID()).getPuppetOfCivID() == Game.player.iCivID) {
-/*  234 */                     InGame_RecruitArmy_NewArmy.iProvinceID = Game.iActiveProvince;
-/*  235 */                     Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
+/*  234 */                     if (ProvinceTouchExtraAction.isNavalNewArmySelection()) {
+/*  235 */                       if (NavalArmyManager.isCoastalOrSeaProvince(Game.iActiveProvince)) {
+/*  236 */                         InGame_RecruitNavy_NewArmy.iProvinceID = Game.iActiveProvince;
+/*  237 */                         Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
+/*      */                       } else {
+/*  239 */                         Game.menuManager.addToast_Error(Game.lang.get("ChooseAProvince") + ": " + Game.lang.get("PortCity"), Images.provinces);
+/*      */                       } 
+/*      */                     } else {
+/*  242 */                       InGame_RecruitArmy_NewArmy.iProvinceID = Game.iActiveProvince;
+/*  243 */                       Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
+/*      */                     } 
 /*      */                   }
 /*      */                 
 /*  238 */                 } else if (param1Int4 == 1) {
@@ -1431,7 +1484,7 @@
 /* 1431 */       if (Game.getProvince(paramInt).getCivID() == Game.player.iCivID || Game.getCiv(Game.getProvince(paramInt).getCivID()).getPuppetOfCivID() == Game.player.iCivID) {
 /* 1432 */         if (Game.getProvince(paramInt).getUsedBuildingsSlots() >= (Game.getProvince(paramInt)).iBuildingsLimit) {
 /* 1433 */           ArrayList<MenuElement_HoverElement> arrayList = new ArrayList();
-/* 1434 */           ArrayList<MenuElement_HoverElement_Type_Text> arrayList1 = new ArrayList();
+/* 1434 */           ArrayList<MenuElement_HoverElement_Type> arrayList1 = new ArrayList();
 /*      */           
 /* 1436 */           arrayList1.add(new MenuElement_HoverElement_Type_Text(Game.lang.get("BuildingSlots") + ": "));
 /* 1437 */           arrayList1.add(new MenuElement_HoverElement_Type_Text("" + Game.getProvince(paramInt).getUsedBuildingsSlots() + " / " + Game.getProvince(paramInt).getUsedBuildingsSlots(), Colors.COLOR_TEXT_MODIFIER_NEGATIVE));
@@ -1466,7 +1519,7 @@
 /*      */         }
 /* 1467 */         else if (((BuildingsManager.Buildings)BuildingsManager.buildings.get(InGame_Court_Buildings2.oBuildingID.getPosX())).RequiredResource >= 0 && ((BuildingsManager.Buildings)BuildingsManager.buildings.get(InGame_Court_Buildings2.oBuildingID.getPosX())).RequiredResource != Game.getProvince(paramInt).getResourceID()) {
 /* 1468 */           ArrayList<MenuElement_HoverElement> arrayList = new ArrayList();
-/* 1469 */           ArrayList<MenuElement_HoverElement_Type_Text> arrayList1 = new ArrayList();
+/* 1469 */           ArrayList<MenuElement_HoverElement_Type> arrayList1 = new ArrayList();
 /*      */           
 /* 1471 */           arrayList1.add(new MenuElement_HoverElement_Type_Text(Game.lang.get("RequiredResource") + ": "));
 /* 1472 */           arrayList1.add(new MenuElement_HoverElement_Type_Text(ResourcesManager.getResourceName(((BuildingsManager.Buildings)BuildingsManager.buildings.get(InGame_Court_Buildings2.oBuildingID.getPosX())).RequiredResource), Colors.HOVER_GOLD));

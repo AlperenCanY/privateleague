@@ -77,8 +77,12 @@
 /*      */   
 /*   78 */   public static String key = "";
 /*      */   
+/*      */   private static String getRecruitTargetKey() {
+/*   81 */     return (key != null && key.length() > 0) ? key : null;
+/*      */   }
+/*      */   
 /*      */   public InGame_RecruitNavy() { NavalArmyManager.ensureLoaded();
-/*   81 */     List<MenuElement> menuElements = new ArrayList<>();
+/*   85 */     List<MenuElement> menuElements = new ArrayList<>();
 /*      */     
 /*   83 */     int paddingLeft = CFG.PADDING + Images.boxTitleBORDERWIDTH;
 /*   84 */     int titleHeight = ImageManager.getImage(Images.title2).getHeight();
@@ -1525,7 +1529,7 @@
 /* 1525 */                     Game.setActiveProvinceID(-1);
 /* 1526 */                     Game.menuManager.setVisibleInGame_ProvinceInfo(false);
 /*      */                     
-/* 1528 */                     Game.armyRecruit = new ArmyRecruit(0, NavalArmyManager.getArmyManagerUnitTypeID(getValue1()), getValue2(), InGame_RecruitNavy.key);
+/* 1528 */                     Game.armyRecruit = new ArmyRecruit(0, NavalArmyManager.getArmyManagerUnitTypeID(getValue1()), getValue2(), getRecruitTargetKey());
 /* 1529 */                     Game.armyRecruit.cost = NavalArmyManager.getRecruitmentCost(Game.player.iCivID, -1, getValue1(), getValue2());
 /* 1530 */                     Game.mapModes.setActiveViewID(Game.mapModes.MODE_RECRUIT_ARMY);
 /*      */                   
@@ -1538,7 +1542,7 @@
 /* 1538 */                     Game.setActiveProvinceID(-1);
 /* 1539 */                     Game.menuManager.setVisibleInGame_ProvinceInfo(false);
 /*      */                     
-/* 1541 */                     Game.armyRecruit = new ArmyRecruit(0, NavalArmyManager.getArmyManagerUnitTypeID(getValue1()), getValue2(), InGame_RecruitNavy.key);
+/* 1541 */                     Game.armyRecruit = new ArmyRecruit(0, NavalArmyManager.getArmyManagerUnitTypeID(getValue1()), getValue2(), getRecruitTargetKey());
 /* 1542 */                     Game.armyRecruit.cost = NavalArmyManager.getRecruitmentCost(Game.player.iCivID, -1, getValue1(), getValue2());
 /*      */                   } 
 /*      */                 }
@@ -1576,7 +1580,7 @@
 /* 1576 */                     Game.setActiveProvinceID(-1);
 /* 1577 */                     Game.menuManager.setVisibleInGame_ProvinceInfo(false);
 /*      */                     
-/* 1579 */                     Game.armyRecruit = new ArmyRecruit(0, NavalArmyManager.getArmyManagerUnitTypeID(getValue1()), getValue2(), InGame_RecruitNavy.key);
+/* 1579 */                     Game.armyRecruit = new ArmyRecruit(0, NavalArmyManager.getArmyManagerUnitTypeID(getValue1()), getValue2(), getRecruitTargetKey());
 /* 1580 */                     Game.armyRecruit.cost = NavalArmyManager.getRecruitmentCost(Game.player.iCivID, -1, getValue1(), getValue2());
 /* 1581 */                     Game.mapModes.setActiveViewID(Game.mapModes.MODE_RECRUIT_ARMY);
 /*      */                   
@@ -1589,7 +1593,7 @@
 /* 1589 */                     Game.setActiveProvinceID(-1);
 /* 1590 */                     Game.menuManager.setVisibleInGame_ProvinceInfo(false);
 /*      */                     
-/* 1592 */                     Game.armyRecruit = new ArmyRecruit(0, NavalArmyManager.getArmyManagerUnitTypeID(getValue1()), getValue2(), InGame_RecruitNavy.key);
+/* 1592 */                     Game.armyRecruit = new ArmyRecruit(0, NavalArmyManager.getArmyManagerUnitTypeID(getValue1()), getValue2(), getRecruitTargetKey());
 /* 1593 */                     Game.armyRecruit.cost = NavalArmyManager.getRecruitmentCost(Game.player.iCivID, -1, getValue1(), getValue2());
 /*      */                   } 
 /*      */                 }
@@ -1627,7 +1631,7 @@
 /* 1627 */                     Game.setActiveProvinceID(-1);
 /* 1628 */                     Game.menuManager.setVisibleInGame_ProvinceInfo(false);
 /*      */                     
-/* 1630 */                     Game.armyRecruit = new ArmyRecruit(0, NavalArmyManager.getArmyManagerUnitTypeID(getValue1()), getValue2(), InGame_RecruitNavy.key);
+/* 1630 */                     Game.armyRecruit = new ArmyRecruit(0, NavalArmyManager.getArmyManagerUnitTypeID(getValue1()), getValue2(), getRecruitTargetKey());
 /* 1631 */                     Game.armyRecruit.cost = NavalArmyManager.getRecruitmentCost(Game.player.iCivID, -1, getValue1(), getValue2());
 /* 1632 */                     Game.mapModes.setActiveViewID(Game.mapModes.MODE_RECRUIT_ARMY);
 /*      */                   
@@ -1640,7 +1644,7 @@
 /* 1640 */                     Game.setActiveProvinceID(-1);
 /* 1641 */                     Game.menuManager.setVisibleInGame_ProvinceInfo(false);
 /*      */                     
-/* 1643 */                     Game.armyRecruit = new ArmyRecruit(0, NavalArmyManager.getArmyManagerUnitTypeID(getValue1()), getValue2(), InGame_RecruitNavy.key);
+/* 1643 */                     Game.armyRecruit = new ArmyRecruit(0, NavalArmyManager.getArmyManagerUnitTypeID(getValue1()), getValue2(), getRecruitTargetKey());
 /* 1644 */                     Game.armyRecruit.cost = NavalArmyManager.getRecruitmentCost(Game.player.iCivID, -1, getValue1(), getValue2());
 /*      */                   } 
 /*      */                 }
@@ -1699,7 +1703,7 @@
 /* 1699 */                     Game.setActiveProvinceID(-1);
 /* 1700 */                     Game.menuManager.setVisibleInGame_ProvinceInfo(false);
 /*      */                     
-/* 1702 */                     Game.armyRecruit = new ArmyRecruit(0, NavalArmyManager.getArmyManagerUnitTypeID(getValue1()), getValue2(), InGame_RecruitNavy.key);
+/* 1702 */                     Game.armyRecruit = new ArmyRecruit(0, NavalArmyManager.getArmyManagerUnitTypeID(getValue1()), getValue2(), getRecruitTargetKey());
 /* 1703 */                     Game.armyRecruit.cost = NavalArmyManager.getRecruitmentCost(Game.player.iCivID, -1, getValue1(), getValue2());
 /* 1704 */                     Game.mapModes.setActiveViewID(Game.mapModes.MODE_RECRUIT_ARMY);
 /*      */                   
@@ -1712,7 +1716,7 @@
 /* 1712 */                     Game.setActiveProvinceID(-1);
 /* 1713 */                     Game.menuManager.setVisibleInGame_ProvinceInfo(false);
 /*      */                     
-/* 1715 */                     Game.armyRecruit = new ArmyRecruit(0, NavalArmyManager.getArmyManagerUnitTypeID(getValue1()), getValue2(), InGame_RecruitNavy.key);
+/* 1715 */                     Game.armyRecruit = new ArmyRecruit(0, NavalArmyManager.getArmyManagerUnitTypeID(getValue1()), getValue2(), getRecruitTargetKey());
 /* 1716 */                     Game.armyRecruit.cost = NavalArmyManager.getRecruitmentCost(Game.player.iCivID, -1, getValue1(), getValue2());
 /*      */                   } 
 /*      */                 }
@@ -1801,7 +1805,7 @@
 /* 1801 */                           Game.setActiveProvinceID(-1);
 /* 1802 */                           Game.menuManager.setVisibleInGame_ProvinceInfo(false);
 /*      */                           
-/* 1804 */                           Game.armyRecruit = new ArmyRecruit(0, NavalArmyManager.getArmyManagerUnitTypeID(getValue1()), getValue2(), InGame_RecruitNavy.key);
+/* 1804 */                           Game.armyRecruit = new ArmyRecruit(0, NavalArmyManager.getArmyManagerUnitTypeID(getValue1()), getValue2(), getRecruitTargetKey());
 /* 1805 */                           Game.armyRecruit.cost = NavalArmyManager.getRecruitmentCost(Game.player.iCivID, -1, getValue1(), getValue2());
 /* 1806 */                           Game.mapModes.setActiveViewID(Game.mapModes.MODE_RECRUIT_ARMY);
 /*      */                         
@@ -1814,7 +1818,7 @@
 /* 1814 */                           Game.setActiveProvinceID(-1);
 /* 1815 */                           Game.menuManager.setVisibleInGame_ProvinceInfo(false);
 /*      */                           
-/* 1817 */                           Game.armyRecruit = new ArmyRecruit(0, NavalArmyManager.getArmyManagerUnitTypeID(getValue1()), getValue2(), InGame_RecruitNavy.key);
+/* 1817 */                           Game.armyRecruit = new ArmyRecruit(0, NavalArmyManager.getArmyManagerUnitTypeID(getValue1()), getValue2(), getRecruitTargetKey());
 /* 1818 */                           Game.armyRecruit.cost = NavalArmyManager.getRecruitmentCost(Game.player.iCivID, -1, getValue1(), getValue2());
 /*      */                         } 
 /*      */                       }
@@ -1887,4 +1891,3 @@
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */
-

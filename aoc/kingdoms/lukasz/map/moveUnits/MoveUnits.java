@@ -6,7 +6,10 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game_Calendar;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Renderer.Renderer;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.MoveUnits.M_MoveUnits_Command_2;
+/*     */ import aoc.kingdoms.lukasz.league.oil.LeagueOilAssets;
+/*     */ import aoc.kingdoms.lukasz.league.oil.LeagueOilManager;
 /*     */ import aoc.kingdoms.lukasz.map.diplomacy.DiplomacyManager;
+/*     */ import aoc.kingdoms.lukasz.map.navy.NavalArmyManager;
 /*     */ import aoc.kingdoms.lukasz.map.province.Province;
 /*     */ import aoc.kingdoms.lukasz.map.province.ProvinceDrawArmy;
 /*     */ import aoc.kingdoms.lukasz.menu.Colors;
@@ -31,6 +34,7 @@
 /*     */ 
 /*     */ public class MoveUnits
 /*     */ {
+/*     */   private static final int NAVAL_MOVE_OIL_COST = 20;
 /*     */   public String key;
 /*     */   public int turnID;
 /*  36 */   public List<Integer> lRoute = new ArrayList<>();
@@ -88,14 +92,18 @@
 /*     */     
 /*  89 */     buildRoute2(nCivID, iFromProvinceID, iToProvinceID, landOnly);
 /*     */     
-/*  91 */     if (this.iRouteSize > 1) {
-/*  92 */       buildMoveUnitsLine(true, nCivID);
+/*  91 */     if (this.iRouteSize > 1 && !trySpendNavalOil(nCivID, iFromProvinceID)) {
+/*  92 */       stopMovementAtProvince(iFromProvinceID);
+/*     */       return;
+/*     */     }
+/*  95 */     if (this.iRouteSize > 1) {
+/*  96 */       buildMoveUnitsLine(true, nCivID);
 /*     */       
-/*  94 */       int armyID = Game.getProvince(iFromProvinceID).getArmyKeyID(key);
+/*  98 */       int armyID = Game.getProvince(iFromProvinceID).getArmyKeyID(key);
 /*     */       
-/*  96 */       if (armyID >= 0) {
-/*  97 */         (Game.getProvince(iFromProvinceID).getArmy(armyID)).iShiftX = Game.getProvince(iFromProvinceID).getArmy(armyID).defaultShiftX();
-/*  98 */         (Game.getProvince(iFromProvinceID).getArmy(armyID)).iShiftY = Game.getProvince(iFromProvinceID).getArmy(armyID).defaultShiftY();
+/* 100 */       if (armyID >= 0) {
+/* 101 */         (Game.getProvince(iFromProvinceID).getArmy(armyID)).iShiftX = Game.getProvince(iFromProvinceID).getArmy(armyID).defaultShiftX();
+/* 102 */         (Game.getProvince(iFromProvinceID).getArmy(armyID)).iShiftY = Game.getProvince(iFromProvinceID).getArmy(armyID).defaultShiftY();
 /*     */       } 
 /*     */     } 
 /*     */   }
@@ -126,7 +134,11 @@
 /*     */       }
 /* 127 */       this.iRouteSize = this.lRoute.size();
 /*     */       
-/* 129 */       buildMoveUnitsLine_FromToTheSameProvince(true, nCivID);
+/* 129 */       if (!trySpendNavalOil(nCivID, iFromProvinceIDExtra)) {
+/* 130 */         stopMovementAtProvince(iFromProvinceIDExtra);
+/*     */         return;
+/*     */       }
+/* 133 */       buildMoveUnitsLine_FromToTheSameProvince(true, nCivID);
 /*     */     } 
 /*     */   }
 /*     */   
@@ -226,9 +238,12 @@
 /* 226 */     if (fromProvinceID < 0 || toProvinceID < 0 || Game.getProvince(toProvinceID).getWasteland() >= 0) {
 /* 227 */       return false;
 /*     */     }
+/* 229 */     if (!canTravelToProvince(nCivID, toProvinceID, fromProvinceID)) {
+/* 230 */       return false;
+/*     */     }
 /*     */     
-/* 230 */     PriorityQueue<Node> openSet = new PriorityQueue<>(Comparator.comparingDouble(Node::getFCost));
-/* 231 */     Map<Integer, Node> closedSet = new HashMap<>();
+/* 233 */     PriorityQueue<Node> openSet = new PriorityQueue<>(Comparator.comparingDouble(Node::getFCost));
+/* 234 */     Map<Integer, Node> closedSet = new HashMap<>();
 /*     */     
 /* 233 */     Node startNode = new Node(fromProvinceID, null, 0.0F, 0.0F);
 /* 234 */     openSet.add(startNode);
@@ -244,7 +259,7 @@
 /*     */       Iterator<Integer> iterator;
 /* 245 */       for (iterator = (Game.getProvince(currentNode.provinceID)).lNeighboringProvinces.iterator(); iterator.hasNext(); ) { int neighbor = ((Integer)iterator.next()).intValue();
 /* 246 */         if (!closedSet.containsKey(Integer.valueOf(neighbor))) {
-/* 247 */           if (canBeUsedInPath(nCivID, Game.getProvince(neighbor).getProvinceID(), this.inRetreat, fromProvinceID)) {
+/* 247 */           if (canTravelToProvince(nCivID, Game.getProvince(neighbor).getProvinceID(), fromProvinceID) && canBeUsedInPath(nCivID, Game.getProvince(neighbor).getProvinceID(), this.inRetreat, fromProvinceID)) {
 /* 248 */             float gCost = currentNode.gCost + Game.getManhattanDistance(currentNode.provinceID, neighbor);
 /* 249 */             float hCost = Game.getManhattanDistance(neighbor, toProvinceID);
 /* 250 */             float fCost = gCost + hCost;
@@ -265,7 +280,7 @@
 /*     */ 
 /*     */ 
 /*     */       
-/* 268 */       if (!landOnly) {
+/* 268 */       if (!landOnly && canUseSeaRoute(fromProvinceID)) {
 /* 269 */         for (iterator = (Game.getProvince(currentNode.provinceID)).lNeighboringSeaProvinces.iterator(); iterator.hasNext(); ) { int neighbor = ((Integer)iterator.next()).intValue();
 /* 270 */           if (!closedSet.containsKey(Integer.valueOf(neighbor))) {
 /* 271 */             float gCost = currentNode.gCost + Game.getDistanceFromProvinceToProvince(currentNode.provinceID, neighbor);
@@ -315,8 +330,11 @@
 /* 315 */     if (fromProvinceID < 0 || toProvinceID < 0 || Game.getProvince(toProvinceID).getWasteland() >= 0) {
 /* 316 */       return false;
 /*     */     }
+/* 318 */     if (!canTravelToProvince(nCivID, toProvinceID, fromProvinceID)) {
+/* 319 */       return false;
+/*     */     }
 /*     */     
-/* 319 */     List<Integer> was = new ArrayList<>();
+/* 322 */     List<Integer> was = new ArrayList<>();
 /* 320 */     was.add(Integer.valueOf(fromProvinceID));
 /* 321 */     for (int i = 0; i < Game.getProvincesSize(); i++) {
 /* 322 */       setWas(i, false);
@@ -329,7 +347,7 @@
 /* 329 */     Province provinceA = Game.getProvince(fromProvinceID);
 /*     */     int j;
 /* 331 */     for (j = 0; j < provinceA.getNeighboringProvincesSize(); j++) {
-/* 332 */       if (canBeUsedInPath(nCivID, provinceA.getNeighboringProvinces(j), this.inRetreat, fromProvinceID)) {
+/* 332 */       if (canTravelToProvince(nCivID, provinceA.getNeighboringProvinces(j), fromProvinceID) && canBeUsedInPath(nCivID, provinceA.getNeighboringProvinces(j), this.inRetreat, fromProvinceID)) {
 /* 333 */         in.add(Integer.valueOf(Game.getProvince(provinceA.getNeighboringProvinces(j)).getProvinceID()));
 /*     */         
 /* 335 */         List<Integer> tP = new ArrayList<>();
@@ -342,7 +360,7 @@
 /*     */     } 
 /*     */ 
 /*     */     
-/* 345 */     if (!landOnly && !provinceA.getSeaProvince()) {
+/* 345 */     if (!landOnly && canUseSeaRoute(fromProvinceID) && !provinceA.getSeaProvince()) {
 /* 346 */       for (j = 0; j < provinceA.getNeighboringSeaProvincesSize(); j++) {
 /* 347 */         in.add(Integer.valueOf(Game.getProvince(provinceA.getNeighboringSeaProvinces(j)).getProvinceID()));
 /*     */         
@@ -376,7 +394,8 @@
 /* 376 */       for (int i = 0; i < in.size(); i++) {
 /* 377 */         int j; for (j = 0; j < Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringProvincesSize(); j++) {
 /* 378 */           if (!getWas(Game.getProvince(Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringProvinces(j)).getProvinceID()) && 
-/* 379 */             canBeUsedInPath(civID, Game.getProvince(Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringProvinces(j)).getProvinceID(), this.inRetreat, from)) {
+/* 379 */             canTravelToProvince(civID, Game.getProvince(Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringProvinces(j)).getProvinceID(), from) &&
+/* 380 */             canBeUsedInPath(civID, Game.getProvince(Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringProvinces(j)).getProvinceID(), this.inRetreat, from)) {
 /*     */             
 /* 381 */             if (Game.getProvince(Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringProvinces(j)).getProvinceID() == lookingFor) {
 /* 382 */               setPath(from, lookingFor, inPath.get(i), lookingFor, from);
@@ -397,7 +416,7 @@
 /*     */ 
 /*     */ 
 /*     */         
-/* 400 */         if (!landOnly && !Game.getProvince(((Integer)in.get(i)).intValue()).getSeaProvince()) {
+/* 400 */         if (!landOnly && canUseSeaRoute(from) && !Game.getProvince(((Integer)in.get(i)).intValue()).getSeaProvince()) {
 /* 401 */           for (j = 0; j < Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringSeaProvincesSize(); j++) {
 /* 402 */             if (!getWas(Game.getProvince(Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringSeaProvinces(j)).getProvinceID())) {
 /* 403 */               if (Game.getProvince(Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringSeaProvinces(j)).getProvinceID() == lookingFor) {
@@ -426,7 +445,8 @@
 /* 426 */       for (int i = 0; i < in.size(); i++) {
 /* 427 */         int j; for (j = Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringProvincesSize() - 1; j >= 0; j--) {
 /* 428 */           if (!getWas(Game.getProvince(Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringProvinces(j)).getProvinceID()) && 
-/* 429 */             canBeUsedInPath(civID, Game.getProvince(Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringProvinces(j)).getProvinceID(), this.inRetreat, from)) {
+/* 429 */             canTravelToProvince(civID, Game.getProvince(Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringProvinces(j)).getProvinceID(), from) &&
+/* 430 */             canBeUsedInPath(civID, Game.getProvince(Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringProvinces(j)).getProvinceID(), this.inRetreat, from)) {
 /* 430 */             if (Game.getProvince(Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringProvinces(j)).getProvinceID() == lookingFor) {
 /* 431 */               setPath(from, lookingFor, inPath.get(i), lookingFor, from);
 /* 432 */               clearWas(was);
@@ -446,7 +466,7 @@
 /*     */ 
 /*     */ 
 /*     */         
-/* 449 */         if (!landOnly && !Game.getProvince(((Integer)in.get(i)).intValue()).getSeaProvince()) {
+/* 449 */         if (!landOnly && canUseSeaRoute(from) && !Game.getProvince(((Integer)in.get(i)).intValue()).getSeaProvince()) {
 /* 450 */           for (j = Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringSeaProvincesSize() - 1; j >= 0; j--) {
 /* 451 */             if (!getWas(Game.getProvince(Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringSeaProvinces(j)).getProvinceID())) {
 /* 452 */               if (Game.getProvince(Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringSeaProvinces(j)).getProvinceID() == lookingFor) {
@@ -527,6 +547,63 @@
 /*     */     }
 /*     */     
 /* 529 */     return (inRetreat || isFriendlyProvince_OrAtWAr(nCivID, nProvinceID) || Game.getProvince(nProvinceID).getCivID() == Game.getProvince(fromProvince).getCivID());
+/*     */   }
+/*     */   
+/*     */   private boolean canTravelToProvince(int nCivID, int targetProvinceID, int fromProvinceID) {
+/* 533 */     if (isNavalMovement(fromProvinceID)) {
+/* 534 */       return NavalArmyManager.isCoastalOrSeaProvince(targetProvinceID);
+/*     */     }
+/* 536 */     return !Game.getProvince(targetProvinceID).getSeaProvince();
+/*     */   }
+/*     */   
+/*     */   private boolean canUseSeaRoute(int fromProvinceID) {
+/* 540 */     return isNavalMovement(fromProvinceID);
+/*     */   }
+/*     */   
+/*     */   private boolean isNavalMovement(int fromProvinceID) {
+/* 544 */     return NavalArmyManager.isNavalArmyDivision(fromProvinceID, this.key);
+/*     */   }
+/*     */   
+/*     */   private boolean requiresNavalOil(int fromProvinceID) {
+/* 548 */     return isNavalMovement(fromProvinceID);
+/*     */   }
+/*     */   
+/*     */   private boolean trySpendNavalOil(int civID, int fromProvinceID) {
+/* 552 */     if (!requiresNavalOil(fromProvinceID)) {
+/* 553 */       return true;
+/*     */     }
+/* 555 */     if (LeagueOilManager.getOil(civID) < NAVAL_MOVE_OIL_COST) {
+/* 556 */       showInsufficientOilToast(civID);
+/* 557 */       return false;
+/*     */     }
+/* 559 */     LeagueOilManager.addOil(civID, -NAVAL_MOVE_OIL_COST);
+/* 560 */     return true;
+/*     */   }
+/*     */   
+/*     */   private void showInsufficientOilToast(int civID) {
+/* 564 */     if (civID == Game.player.iCivID) {
+/* 565 */       Game.menuManager.addToastInsufficient("Petrol: ", NAVAL_MOVE_OIL_COST + "L", LeagueOilAssets.getOilBarImage());
+/*     */     }
+/*     */   }
+/*     */   
+/*     */   private void stopMovementAtProvince(int provinceID) {
+/* 570 */     this.lRoute.clear();
+/* 571 */     this.lRoute.add(Integer.valueOf(provinceID));
+/* 572 */     this.iRouteSize = this.lRoute.size();
+/* 573 */     this.iWidth.clear();
+/* 574 */     this.doneMovementProgressWidth = 0.0F;
+/* 575 */     this.currentMovementProgressWidth = 0.0F;
+/* 576 */     this.movementProgressOverWidth = 0.0F;
+/* 577 */     this.fMovingPercentage = 0.0F;
+/* 578 */     this.fCurrentMovingPercentage = 0.0F;
+/* 579 */     this.littleAnimationMainLine = new LittleAnimation()
+/*     */       {
+/*     */         public void update() {}
+/*     */       };
+/* 583 */     this.littleAnimationMovingArmy = new LittleAnimation()
+/*     */       {
+/*     */         public void update() {}
+/*     */       };
 /*     */   }
 /*     */ 
 /*     */ 
@@ -714,7 +791,11 @@
 /* 714 */     this.lRoute.remove(0);
 /* 715 */     this.iRouteSize = this.lRoute.size();
 /*     */     
-/* 717 */     buildMoveUnitsLine(false, civID);
+/* 717 */     if (this.iRouteSize > 1 && !trySpendNavalOil(civID, ((Integer)this.lRoute.get(0)).intValue())) {
+/* 718 */       stopMovementAtProvince(((Integer)this.lRoute.get(0)).intValue());
+/*     */       return;
+/*     */     }
+/* 721 */     buildMoveUnitsLine(false, civID);
 /*     */   }
 /*     */   
 /*     */   public final void buildMoveUnitsLine(boolean updateAnimation, int civID) {
@@ -798,7 +879,7 @@
 /*     */       
 /* 799 */       for (int j = 0; j < this.iPrecision; j++) {
 /* 800 */         this.vPoints[j] = new Vector2();
-/* 801 */         oCatmull.valueAt((Vector)this.vPoints[j], j / (this.iPrecision - 1.0F));
+/* 801 */         oCatmull.valueAt(this.vPoints[j], j / (this.iPrecision - 1.0F));
 /*     */       } 
 /*     */       
 /* 804 */       dataSet = null;

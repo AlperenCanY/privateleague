@@ -1,0 +1,157 @@
+package aoc.kingdoms.lukasz.menusInGame.Goods;
+
+import aoc.kingdoms.lukasz.jakowski.CFG;
+import aoc.kingdoms.lukasz.jakowski.Game;
+import aoc.kingdoms.lukasz.jakowski.Renderer.Renderer;
+import aoc.kingdoms.lukasz.league.resources.LeagueResourceMarketAssets;
+import aoc.kingdoms.lukasz.league.resources.LeagueResourceMarketManager;
+import aoc.kingdoms.lukasz.menu.Colors;
+import aoc.kingdoms.lukasz.menu.Menu;
+import aoc.kingdoms.lukasz.menu.menuTitle.MenuTitle;
+import aoc.kingdoms.lukasz.menu.menuTitle.MenuTitleIMG;
+import aoc.kingdoms.lukasz.menu_element.Empty;
+import aoc.kingdoms.lukasz.menu_element.MenuElement;
+import aoc.kingdoms.lukasz.menu_element.Status;
+import aoc.kingdoms.lukasz.menu_element.button.ButtonGame;
+import aoc.kingdoms.lukasz.menu_element.button.ButtonStatsRectIMG_Bonuses;
+import aoc.kingdoms.lukasz.menu_element.button.ButtonStatsRect_Active;
+import aoc.kingdoms.lukasz.menu_element.textStatic.Text_StaticBG;
+import aoc.kingdoms.lukasz.textures.ImageManager;
+import aoc.kingdoms.lukasz.textures.Images;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import java.util.ArrayList;
+import java.util.List;
+
+public class InGame_LeagueResourceMarket extends Menu {
+  public static long lTime = 0L;
+  public static int draftOil = 1;
+  public static int draftGold = 5;
+
+  public InGame_LeagueResourceMarket() {
+    List<MenuElement> menuElements = new ArrayList<>();
+    int paddingLeft = CFG.PADDING + Images.boxTitleBORDERWIDTH;
+    int titleHeight = ImageManager.getImage(Images.title600).getHeight();
+    int menuWidth = ImageManager.getImage(Images.insideTop600).getWidth();
+    int menuY = ImageManager.getImage(Images.flagBG).getHeight() + Renderer.boxBGExtraY + CFG.PADDING + titleHeight;
+    int buttonX = paddingLeft;
+    int buttonY = CFG.PADDING;
+    int rowH = CFG.isDesktop() ? CFG.BUTTON_HEIGHT3 : CFG.BUTTON_HEIGHT2;
+    int smallW = Math.max(CFG.BUTTON_WIDTH, CFG.BUTTON_HEIGHT * 2);
+    int valueW = menuWidth - paddingLeft * 2 - smallW * 2 - CFG.PADDING * 2;
+    int iconW = ImageManager.getImage(LeagueResourceMarketAssets.getMarketButtonImage()).getWidth() + CFG.PADDING * 3;
+
+    LeagueResourceMarketManager.Offer currentOffer = LeagueResourceMarketManager.getOffer(Game.player.iCivID);
+    if (currentOffer != null) {
+      draftOil = currentOffer.oilPerMonth;
+      draftGold = currentOffer.goldPerMonth;
+    }
+
+    menuElements.add(new Text_StaticBG("Aylik Kaynak Teklifi", CFG.FONT_BOLD, buttonX, buttonY, menuWidth - paddingLeft * 2, rowH));
+    buttonY += rowH + CFG.PADDING;
+
+    menuElements.add(new ButtonStatsRectIMG_Bonuses("Petrol / Ay: ", "+" + draftOil, LeagueResourceMarketAssets.getMarketButtonImage(), buttonX, buttonY, valueW, rowH, iconW) {
+          public String getTextToDraw() {
+            setText2("+" + InGame_LeagueResourceMarket.draftOil);
+            return this.sText;
+          }
+        });
+    menuElements.add(new ButtonStatsRect_Active("-", buttonX + valueW + CFG.PADDING, buttonY, smallW, rowH, CFG.FONT_BOLD) {
+          public void actionElement() {
+            InGame_LeagueResourceMarket.draftOil = Math.max(1, InGame_LeagueResourceMarket.draftOil - 1);
+            Game.menuManager.rebuildInGame_LeagueResourceMarket();
+          }
+        });
+    menuElements.add(new ButtonStatsRect_Active("+", buttonX + valueW + CFG.PADDING + smallW + CFG.PADDING, buttonY, smallW, rowH, CFG.FONT_BOLD) {
+          public void actionElement() {
+            InGame_LeagueResourceMarket.draftOil++;
+            Game.menuManager.rebuildInGame_LeagueResourceMarket();
+          }
+        });
+    buttonY += rowH + CFG.PADDING;
+
+    menuElements.add(new ButtonStatsRectIMG_Bonuses("Gelir / Ay: ", "+" + draftGold, Images.gold, buttonX, buttonY, valueW, rowH, ImageManager.getImage(Images.gold).getWidth() + CFG.PADDING * 3) {
+          public String getTextToDraw() {
+            setText2("+" + InGame_LeagueResourceMarket.draftGold);
+            return this.sText;
+          }
+        });
+    menuElements.add(new ButtonStatsRect_Active("-", buttonX + valueW + CFG.PADDING, buttonY, smallW, rowH, CFG.FONT_BOLD) {
+          public void actionElement() {
+            InGame_LeagueResourceMarket.draftGold = Math.max(5, InGame_LeagueResourceMarket.draftGold - 5);
+            Game.menuManager.rebuildInGame_LeagueResourceMarket();
+          }
+        });
+    menuElements.add(new ButtonStatsRect_Active("+", buttonX + valueW + CFG.PADDING + smallW + CFG.PADDING, buttonY, smallW, rowH, CFG.FONT_BOLD) {
+          public void actionElement() {
+            InGame_LeagueResourceMarket.draftGold += 5;
+            Game.menuManager.rebuildInGame_LeagueResourceMarket();
+          }
+        });
+    buttonY += rowH + CFG.PADDING;
+
+    int actionW = (menuWidth - paddingLeft * 2 - CFG.PADDING) / 2;
+    menuElements.add(new ButtonGame("Teklifi Guncelle", CFG.FONT_BOLD, -1, buttonX, buttonY, actionW, CFG.BUTTON_HEIGHT2, true) {
+          public void actionElement() {
+            LeagueResourceMarketManager.publishOfferLocal(Game.player.iCivID, InGame_LeagueResourceMarket.draftOil, InGame_LeagueResourceMarket.draftGold);
+            Game.menuManager.rebuildInGame_LeagueResourceMarket();
+          }
+        });
+    menuElements.add(new ButtonGame("Teklifi Kaldir", CFG.FONT_BOLD, -1, buttonX + actionW + CFG.PADDING, buttonY, actionW, CFG.BUTTON_HEIGHT2, true) {
+          public void actionElement() {
+            LeagueResourceMarketManager.publishOfferLocal(Game.player.iCivID, 0, 0);
+            InGame_LeagueResourceMarket.draftOil = 1;
+            InGame_LeagueResourceMarket.draftGold = 5;
+            Game.menuManager.rebuildInGame_LeagueResourceMarket();
+          }
+        });
+    buttonY += CFG.BUTTON_HEIGHT2 + CFG.PADDING * 2;
+
+    menuElements.add(new Text_StaticBG("Diger Oyuncu Teklifleri", CFG.FONT_BOLD, buttonX, buttonY, menuWidth - paddingLeft * 2, rowH));
+    buttonY += rowH + CFG.PADDING;
+
+    List<LeagueResourceMarketManager.Offer> offers = LeagueResourceMarketManager.getOffers();
+    boolean hasAnyOffer = false;
+    for (int i = 0; i < offers.size(); i++) {
+      final LeagueResourceMarketManager.Offer offer = (LeagueResourceMarketManager.Offer)offers.get(i);
+      if (offer.sellerCivID == Game.player.iCivID) {
+        continue;
+      }
+      hasAnyOffer = true;
+      int buyW = CFG.BUTTON_WIDTH + CFG.PADDING * 2;
+      int offerW = menuWidth - paddingLeft * 2 - CFG.PADDING - buyW;
+      menuElements.add(new ButtonStatsRectIMG_Bonuses(Game.getCiv(offer.sellerCivID).getCivName() + ": ", "+" + offer.oilPerMonth + " petrol / +" + offer.goldPerMonth + " gelir", LeagueResourceMarketAssets.getMarketButtonImage(), buttonX, buttonY, offerW, rowH, iconW));
+      menuElements.add(new ButtonGame("Al", CFG.FONT_BOLD, -1, buttonX + offerW + CFG.PADDING, buttonY, buyW, rowH, true) {
+            public void actionElement() {
+              if (LeagueResourceMarketManager.buyOfferLocal(Game.player.iCivID, offer.sellerCivID)) {
+                Game.menuManager.rebuildInGame_LeagueResourceMarket();
+              }
+            }
+          });
+      buttonY += rowH + CFG.PADDING;
+    } 
+
+    if (!hasAnyOffer) {
+      menuElements.add(new Text_StaticBG("Aktif teklif yok", CFG.FONT_REGULAR, buttonX, buttonY, menuWidth - paddingLeft * 2, rowH));
+      buttonY += rowH + CFG.PADDING;
+    }
+
+    int menuHeight = Math.min(buttonY + CFG.PADDING, CFG.GAME_HEIGHT - titleHeight - menuY);
+    menuElements.add(new Empty(0, 0, menuWidth, Math.max(buttonY, menuHeight)));
+    initMenu((MenuTitle)new MenuTitleIMG("Kaynak Pazari", true, false, Images.title600) {
+          public long getTime() {
+            return InGame_LeagueResourceMarket.lTime;
+          }
+        }, CFG.GAME_WIDTH / 2 - menuWidth / 2, Math.min((int)(CFG.GAME_HEIGHT * 0.2F), CFG.GAME_HEIGHT / 2 - (menuHeight + titleHeight) / 2), menuWidth, menuHeight, menuElements, false, true);
+  }
+
+  public void draw(SpriteBatch oSB, int iTranslateX, int iTranslateY, boolean menuIsActive, Status titleStatus) {
+    Renderer.drawBoxCorner(oSB, getPosX() + iTranslateX, getPosY() - getTitle().getHeight() + iTranslateY, getWidth(), getHeight() + getTitle().getHeight() + CFG.PADDING);
+    Renderer.drawMenusBox(oSB, getPosX() + iTranslateX, getPosY() + iTranslateY, getWidth(), getHeight() + CFG.PADDING, false, Images.insideTop600, Images.insideBot600);
+    super.draw(oSB, iTranslateX, iTranslateY, menuIsActive, titleStatus);
+  }
+
+  public void setVisible(boolean visible) {
+    super.setVisible(visible);
+    lTime = CFG.currentTimeMillis;
+  }
+}

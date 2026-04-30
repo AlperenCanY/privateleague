@@ -19,7 +19,7 @@ public class TextTop_Oil extends TextTop {
       this.lastValue = litres;
     } 
     
-    int litresPerMonth = LeagueOilManager.getMonthlyOilFromBuildings(activeCivID);
+    int litresPerMonth = LeagueOilManager.getMonthlyOilTotal(activeCivID);
     if (this.lastValuePerMonth != litresPerMonth) {
       setText2(((litresPerMonth > 0) ? "+" : "") + litresPerMonth + "L");
       this.lastValuePerMonth = litresPerMonth;

@@ -4,6 +4,8 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game;
 /*     */ import aoc.kingdoms.lukasz.jakowski.GameValues;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game_Calendar;
+/*     */ import aoc.kingdoms.lukasz.league.navy.LeagueNavalTransportManager;
+/*     */ import aoc.kingdoms.lukasz.league.oil.LeagueOilAssets;
 /*     */ import aoc.kingdoms.lukasz.map.diplomacy.DiplomacyManager;
 /*     */ import aoc.kingdoms.lukasz.map.province.ProvinceTouchExtraAction;
 /*     */ import aoc.kingdoms.lukasz.menu.Colors;
@@ -53,10 +55,62 @@
 /*     */     
 /*  54 */     int tDivID = Game.getProvince(((Game.HoveredArmy)Game.activeArmy.get(InGame_ProvinceArmy.iActiveID)).iProvinceID).getArmyKeyID(((Game.HoveredArmy)Game.activeArmy.get(InGame_ProvinceArmy.iActiveID)).key);
 /*     */     
-/*  56 */     menuElements.add(new ButtonArmyIcon(Images.center, buttonX, buttonY)
+/*  56 */     if (ImageManager.getImage(LeagueOilAssets.getOilBarImage()).getWidth() > ButtonArmyIcon.maxWidth) {
+/*  57 */       ButtonArmyIcon.maxWidth = ImageManager.getImage(LeagueOilAssets.getOilBarImage()).getWidth();
+/*     */     }
+/*  59 */     menuElements.add(new ButtonArmyIcon(LeagueOilAssets.getOilBarImage(), buttonX, buttonY)
 /*     */         {
 /*     */           public int getImageID() {
-/*  59 */             return Images.center;
+/*  62 */             return LeagueOilAssets.getOilBarImage();
+/*     */           }
+/*     */ 
+/*     */           
+/*     */           public void actionElement() {
+/*  67 */             int provinceID = ((Game.HoveredArmy)Game.activeArmy.get(InGame_ProvinceArmy.iActiveID)).iProvinceID;
+/*  68 */             String transportKey = null;
+/*  69 */             if (LeagueNavalTransportManager.isTransportMerged(provinceID, InGame_ProvinceArmy.key)) {
+/*  70 */               transportKey = LeagueNavalTransportManager.detachTransport(provinceID, InGame_ProvinceArmy.key);
+/*     */             } else {
+/*  72 */               String[] pair = LeagueNavalTransportManager.findSelectedTransportPair(provinceID, Game.player.iCivID);
+/*  73 */               if (pair != null) {
+/*  74 */                 transportKey = LeagueNavalTransportManager.attachTransport(provinceID, pair[0], pair[1]);
+/*     */               }
+/*     */             } 
+/*  77 */             if (transportKey != null) {
+/*  78 */               Game.setActiveArmy(provinceID, transportKey);
+/*  79 */               InGame_ProvinceArmy.iActiveID = 0;
+/*  80 */               InGame_ProvinceArmy.sActiveKEY = ((Game.HoveredArmy)Game.activeArmy.get(InGame_ProvinceArmy.iActiveID)).key;
+/*  81 */               Game.menuManager.rebuildInGame_ProvinceArmy();
+/*     */             }
+/*     */           }
+/*     */ 
+/*     */           
+/*     */           public void buildElementHover() {
+/*  87 */             List<MenuElement_HoverElement> nElements = new ArrayList<>();
+/*  88 */             List<MenuElement_HoverElement_Type> nData = new ArrayList<>();
+/*  89 */             boolean merged = LeagueNavalTransportManager.isTransportMerged(((Game.HoveredArmy)Game.activeArmy.get(InGame_ProvinceArmy.iActiveID)).iProvinceID, InGame_ProvinceArmy.key);
+/*  90 */             nData.add(new MenuElement_HoverElement_Type_TextTitle_BG(merged ? "Gemiden İndir" : "Gemiye Bindir", CFG.FONT_BOLD, Colors.HOVER_GOLD));
+/*  91 */             nData.add(new MenuElement_HoverElement_Type_ImageTitle_BG(LeagueOilAssets.getOilBarImage(), CFG.PADDING, 0));
+/*  92 */             nElements.add(new MenuElement_HoverElement(nData));
+/*  93 */             nData.clear();
+/*  94 */             nData.add(new MenuElement_HoverElement_Type_Text_Desc(merged ? "Bagli kara ordusunu tekrar ayir." : "Secili kara ordusunu gemi ordusuna bagla.", CFG.FONT_REGULAR_SMALL));
+/*  95 */             nElements.add(new MenuElement_HoverElement(nData));
+/*  96 */             nData.clear();
+/*  97 */             this.menuElementHover = new MenuElement_Hover(nElements, true);
+/*     */           }
+/*     */ 
+/*     */           
+/*     */           public boolean getClickable() {
+/* 102 */             int provinceID = ((Game.HoveredArmy)Game.activeArmy.get(InGame_ProvinceArmy.iActiveID)).iProvinceID;
+/* 103 */             return (LeagueNavalTransportManager.isTransportMerged(provinceID, InGame_ProvinceArmy.key) || LeagueNavalTransportManager.findSelectedTransportPair(provinceID, Game.player.iCivID) != null);
+/*     */           }
+/*     */         });
+/* 106 */     buttonX += ((MenuElement)menuElements.get(menuElements.size() - 1)).getWidth() + CFG.PADDING;
+/*     */     
+/* 108 */     menuElements.add(new ButtonArmyIcon(Images.center, buttonX, buttonY)
+/*     */         {
+/*     */           public int getImageID() {
+/* 111 */             return Images.center;
 /*     */           }
 /*     */ 
 /*     */           
@@ -77,7 +131,7 @@
 /*  77 */             this.menuElementHover = new MenuElement_Hover(nElements, true);
 /*     */           }
 /*     */         });
-/*  80 */     buttonX += ((MenuElement)menuElements.get(menuElements.size() - 1)).getWidth() + CFG.PADDING;
+/* 132 */     buttonX += ((MenuElement)menuElements.get(menuElements.size() - 1)).getWidth() + CFG.PADDING;
 /*     */     
 /*  82 */     if (tDivID >= 0) {
 /*  83 */       if ((Game.getProvince(((Game.HoveredArmy)Game.activeArmy.get(InGame_ProvinceArmy.iActiveID)).iProvinceID).getArmy(tDivID)).civID == Game.player.iCivID) {
@@ -379,7 +433,7 @@
 /* 379 */                 this.menuElementHover = new MenuElement_Hover(nElements, true);
 /*     */               }
 /*     */             });
-/* 382 */         ((MenuElement)menuElements.get(menuElements.size() - 1)).setClickable(((Game.getProvince(((Game.HoveredArmy)Game.activeArmy.get(InGame_ProvinceArmy.iActiveID)).iProvinceID).getArmy(tDivID)).iArmyRegimentSize > 1));
+/* 382 */         ((MenuElement)menuElements.get(menuElements.size() - 1)).setClickable(((Game.getProvince(((Game.HoveredArmy)Game.activeArmy.get(InGame_ProvinceArmy.iActiveID)).iProvinceID).getArmy(tDivID)).iArmyRegimentSize > 1 && !LeagueNavalTransportManager.isTransportMerged(((Game.HoveredArmy)Game.activeArmy.get(InGame_ProvinceArmy.iActiveID)).iProvinceID, InGame_ProvinceArmy.key)));
 /* 383 */         buttonX += ((MenuElement)menuElements.get(menuElements.size() - 1)).getWidth() + CFG.PADDING;
 /*     */         
 /* 385 */         menuElements.add(new ButtonArmyIcon(Images.mergeArmy, buttonX, buttonY)
@@ -451,12 +505,12 @@
 /*     */ 
 /*     */               
 /*     */               public boolean getClickable() {
-/* 454 */                 return (super.getClickable() && Game.activeArmySize > 1);
+/* 454 */                 return (super.getClickable() && Game.activeArmySize > 1 && !LeagueNavalTransportManager.hasSelectedTransportArmy(((Game.HoveredArmy)Game.activeArmy.get(InGame_ProvinceArmy.iActiveID)).iProvinceID) && LeagueNavalTransportManager.findSelectedTransportPair(((Game.HoveredArmy)Game.activeArmy.get(InGame_ProvinceArmy.iActiveID)).iProvinceID, Game.player.iCivID) == null);
 /*     */               }
 /*     */             });
 /* 457 */         buttonX += ((MenuElement)menuElements.get(menuElements.size() - 1)).getWidth() + CFG.PADDING;
 /*     */         
-/* 459 */         menuElements.add(new ButtonArmyIcon(Images.disbandArmy, buttonX, buttonY)
+/* 511 */         menuElements.add(new ButtonArmyIcon(Images.disbandArmy, buttonX, buttonY)
 /*     */             {
 /*     */               public int getImageID() {
 /* 462 */                 return Game_Calendar.IMG_MANPOWER_DISBAND;
