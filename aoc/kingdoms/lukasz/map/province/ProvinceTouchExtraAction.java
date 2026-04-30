@@ -310,7 +310,11 @@
 /*  257 */                     Game.menuManager.addToast_Error(Game.lang.get("AtPeace"), Images.peace);
 /*      */                   } else {
 /*      */                     
-/*  260 */                     Game.dropAtomicBomb(Game.player.iCivID, Game.iActiveProvince);
+/*  260 */                     if (aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager.lobbyData.gameStarted) {
+/*  261 */                       aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Capital.M_DropAtomicBomb.requestCommand(Game.player.iCivID, Game.iActiveProvince);
+/*      */                     } else {
+/*  263 */                       Game.dropAtomicBomb(Game.player.iCivID, Game.iActiveProvince);
+/*      */                     }
 /*      */                     
 /*  262 */                     if (Game.getCiv(Game.player.iCivID).getNukes() <= 0) {
 /*  263 */                       Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);

@@ -1447,7 +1447,7 @@
 /*      */               
 /*      */               public int getFlagID() {
 /* 1449 */                 if ((Game.getProvince(getCurrent())).peaceTreatyIsTaken) {
-/* 1450 */                   return Game.player.iCivID;
+/* 1450 */                   return Math.max(1, (Game.getProvince(getCurrent())).aiPeaceCivID);
 /*      */                 }
 /*      */                 
 /* 1453 */                 return super.getFlagID();
@@ -1511,7 +1511,7 @@
 /*      */           public long getTime() {
 /* 1512 */             return InGame_Peace.lTime;
 /*      */           }
-/*      */         }menuX, menuY, menuWidth, menuHeight, menuElements, false, true);
+/*      */         }, menuX, menuY, menuWidth, menuHeight, menuElements, false, true);
 /*      */   }
 /*      */ 
 /*      */   
