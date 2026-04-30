@@ -23,7 +23,14 @@ public final class LeagueNavalTransportManager {
     if (provinceID < 0 || armyKey == null || armyKey.length() == 0) {
       return false;
     }
-    return transportStates.containsKey(getTransportId(provinceID, armyKey));
+    TransportState state = getTransportState(armyKey);
+    if (state == null) {
+      return false;
+    }
+    if (Game.getProvince(provinceID).getArmy(armyKey) != null) {
+      state.provinceID = provinceID;
+    }
+    return true;
   }
 
   public static boolean hasSelectedTransportArmy(int provinceID) {
@@ -104,7 +111,8 @@ public final class LeagueNavalTransportManager {
       }
 
       Game.getProvince(provinceID).removeArmy(landKey);
-      transportStates.put(getTransportId(provinceID, navalArmy.key), state);
+      transportStates.remove(landKey);
+      transportStates.put(navalArmy.key, state);
       return navalArmy.key;
     } catch (Exception ex) {
       CFG.exceptionStack(ex);
@@ -114,18 +122,24 @@ public final class LeagueNavalTransportManager {
 
   public static String detachTransport(int provinceID, String mergedArmyKey) {
     try {
-      TransportState state = transportStates.get(getTransportId(provinceID, mergedArmyKey));
+      TransportState state = getTransportState(mergedArmyKey);
       if (state == null) {
         return null;
       }
-      if (Game.getProvince(provinceID).getSeaProvince()) {
+      int resolvedProvinceID = provinceID;
+      if (Game.getProvince(resolvedProvinceID).getArmy(mergedArmyKey) == null && state.provinceID >= 0 && state.provinceID < Game.getProvincesSize()) {
+        resolvedProvinceID = state.provinceID;
+      } else {
+        state.provinceID = resolvedProvinceID;
+      }
+      if (Game.getProvince(resolvedProvinceID).getSeaProvince()) {
         Game.menuManager.addToast_Error(Game.lang.get("ChooseAProvince") + ": " + Game.lang.get("PortCity"), Images.provinces);
         return null;
       }
 
-      ArmyDivision mergedArmy = Game.getProvince(provinceID).getArmy(mergedArmyKey);
+      ArmyDivision mergedArmy = Game.getProvince(resolvedProvinceID).getArmy(mergedArmyKey);
       if (mergedArmy == null) {
-        transportStates.remove(getTransportId(provinceID, mergedArmyKey));
+        transportStates.remove(mergedArmyKey);
         return null;
       }
 
@@ -144,19 +158,19 @@ public final class LeagueNavalTransportManager {
         }
       }
 
-      int mergedArmyID = Game.getProvince(provinceID).getArmyKeyID(mergedArmyKey);
+      int mergedArmyID = Game.getProvince(resolvedProvinceID).getArmyKeyID(mergedArmyKey);
       if (mergedArmyID < 0 || navalRegiments.isEmpty()) {
         return null;
       }
 
-      Game.getProvince(provinceID).updateRegiment(mergedArmyID, navalRegiments, true);
-      ArmyDivision restoredNavalArmy = Game.getProvince(provinceID).getArmy(mergedArmyKey);
+      Game.getProvince(resolvedProvinceID).updateRegiment(mergedArmyID, navalRegiments, true);
+      ArmyDivision restoredNavalArmy = Game.getProvince(resolvedProvinceID).getArmy(mergedArmyKey);
       if (restoredNavalArmy != null) {
         restoredNavalArmy.setArmyGeneral(state.navalGeneral);
       }
 
       if (!landRegiments.isEmpty()) {
-        ArmyDivision restoredLandArmy = new ArmyDivision(state.civID, provinceID, landRegiments);
+        ArmyDivision restoredLandArmy = new ArmyDivision(state.civID, resolvedProvinceID, landRegiments);
         String generatedKey = restoredLandArmy.key;
         restoredLandArmy.key = state.landArmyKey;
         if (state.landGeneral != null) {
@@ -166,10 +180,10 @@ public final class LeagueNavalTransportManager {
           Game.getCiv(state.civID).armiesWithoutGenerals.removeArmyKey(generatedKey);
           Game.getCiv(state.civID).armiesWithoutGenerals.addArmyKey(restoredLandArmy.key);
         }
-        Game.getProvince(provinceID).addArmy(restoredLandArmy);
+        Game.getProvince(resolvedProvinceID).addArmy(restoredLandArmy);
       }
 
-      transportStates.remove(getTransportId(provinceID, mergedArmyKey));
+      transportStates.remove(mergedArmyKey);
       return mergedArmyKey;
     } catch (Exception ex) {
       CFG.exceptionStack(ex);
@@ -177,8 +191,22 @@ public final class LeagueNavalTransportManager {
     }
   }
 
-  private static String getTransportId(int provinceID, String armyKey) {
-    return provinceID + ":" + armyKey;
+  private static TransportState getTransportState(String armyKey) {
+    TransportState state = transportStates.get(armyKey);
+    if (state == null) {
+      return null;
+    }
+    if (state.provinceID >= 0 && state.provinceID < Game.getProvincesSize() && Game.getProvince(state.provinceID).getArmy(armyKey) != null) {
+      return state;
+    }
+    for (int i = 0; i < Game.getProvincesSize(); i++) {
+      if (Game.getProvince(i).getArmy(armyKey) != null) {
+        state.provinceID = i;
+        return state;
+      }
+    }
+    transportStates.remove(armyKey);
+    return null;
   }
 
   private static final class TransportState {

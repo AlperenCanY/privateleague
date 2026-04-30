@@ -19,6 +19,7 @@
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Budget.M_BudgetMilitary;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Budget.M_BudgetResearch;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Budget.M_BudgetTaxation;
+/*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Capital.M_DropAtomicBomb;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Capital.M_MoveCapital;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Capital.M_UpgradeCapitalCity;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Capital.M_UpgradeMilitaryAcademy;
@@ -995,6 +996,14 @@
 /*      */           
 /*      */           case KICK_PLAYER:
 /*  997 */             M_PlayersKick.readCommand(byteBuffer);
+/*      */             break;
+/*      */           
+/*      */           case DROP_ATOMIC_BOMB_REQUEST:
+/* 1001 */             M_DropAtomicBomb.readRequestHost(byteBuffer);
+/*      */             break;
+/*      */           
+/*      */           case DROP_ATOMIC_BOMB_COMMAND:
+/* 1005 */             M_DropAtomicBomb.readCommand(byteBuffer);
 /*      */             break;
 /*      */         } 
 /*      */ 

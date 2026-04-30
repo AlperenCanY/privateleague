@@ -2126,7 +2126,7 @@
 /*      */           
 /*      */           }
 /* 2128 */           else if ((Game.getProvince(Game.getProvinceInViewID(i))).peaceTreatyIsTaken) {
-/* 2129 */             oSB.setColor(Game.getCiv(Game.player.iCivID).getColor(fProvinceAlpha));
+/* 2129 */             oSB.setColor(Game.getCiv(Math.max(1, (Game.getProvince(Game.getProvinceInViewID(i))).aiPeaceCivID)).getColor(fProvinceAlpha));
 /*      */           } else {
 /*      */             
 /* 2132 */             oSB.setColor(Game.getCiv(Game.getProvince(Game.getProvinceInViewID(i)).getCivID()).getColor(fProvinceAlpha));
@@ -2149,7 +2149,7 @@
 /*      */           
 /*      */           }
 /* 2151 */           else if ((Game.getProvince(Game.getExtraProvinceInViewID(i))).peaceTreatyIsTaken) {
-/* 2152 */             oSB.setColor(Game.getCiv(Game.player.iCivID).getColor(fProvinceAlpha));
+/* 2152 */             oSB.setColor(Game.getCiv(Math.max(1, (Game.getProvince(Game.getExtraProvinceInViewID(i))).aiPeaceCivID)).getColor(fProvinceAlpha));
 /*      */           } else {
 /*      */             
 /* 2155 */             oSB.setColor(Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID()).getColor(fProvinceAlpha));

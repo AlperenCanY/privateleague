@@ -193,10 +193,12 @@
 /*  193 */     if (isProvinceTaken(iProvinceID)) {
 /*  194 */       removeProvince(iProvinceID);
 /*  195 */       (Game.getProvince(iProvinceID)).peaceTreatyIsTaken = false;
+/*  196 */       (Game.getProvince(iProvinceID)).aiPeaceCivID = Game.getProvince(iProvinceID).getCivID();
 /*      */     
 /*      */     }
 /*  198 */     else if (addProvince(iProvinceID)) {
 /*  199 */       (Game.getProvince(iProvinceID)).peaceTreatyIsTaken = true;
+/*  200 */       (Game.getProvince(iProvinceID)).aiPeaceCivID = this.iCivID;
 /*      */     } 
 /*      */ 
 /*      */     
@@ -240,6 +242,7 @@
 /*  240 */     for (int i = this.lProvinces.size() - 1; i >= 0; i--) {
 /*  241 */       if (((Integer)this.lProvinces.get(i)).intValue() == iProvinceID) {
 /*  242 */         (Game.getProvince(iProvinceID)).peaceTreatyIsTaken = false;
+/*  243 */         (Game.getProvince(iProvinceID)).aiPeaceCivID = Game.getProvince(iProvinceID).getCivID();
 /*  243 */         this.lProvinces.remove(i);
 /*  244 */         this.fScore += (Game.getProvince(iProvinceID)).fProvinceValue;
 /*      */         return;
@@ -253,6 +256,7 @@
 /*  253 */     for (int i = this.lProvinces.size() - 1; i >= 0; i--) {
 /*  254 */       this.fScore += (Game.getProvince(((Integer)this.lProvinces.get(i)).intValue())).fProvinceValue;
 /*  255 */       (Game.getProvince(((Integer)this.lProvinces.get(i)).intValue())).peaceTreatyIsTaken = false;
+/*  256 */       (Game.getProvince(((Integer)this.lProvinces.get(i)).intValue())).aiPeaceCivID = Game.getProvince(((Integer)this.lProvinces.get(i)).intValue()).getCivID();
 /*  256 */       this.lProvinces.remove(i);
 /*      */     } 
 /*      */     

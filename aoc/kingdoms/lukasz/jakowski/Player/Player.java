@@ -362,6 +362,7 @@
 /* 362 */     for (int i = 0; i < Game.getProvincesSize(); i++) {
 /* 363 */       (Game.getProvince(i)).peaceTreatyIsToTake = false;
 /* 364 */       (Game.getProvince(i)).peaceTreatyIsTaken = false;
+/* 365 */       (Game.getProvince(i)).aiPeaceCivID = Game.getProvince(i).getCivID();
 /*     */     } 
 /*     */     
 /* 367 */     this.peaceTreaty = new PeaceTreaty(this.iCivID, nWarKey, true);

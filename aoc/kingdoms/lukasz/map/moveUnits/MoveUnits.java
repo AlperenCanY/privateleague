@@ -565,7 +565,7 @@
 /*     */   }
 /*     */   
 /*     */   private boolean requiresNavalOil(int fromProvinceID) {
-/* 548 */     return isNavalMovement(fromProvinceID);
+/* 548 */     return (isNavalMovement(fromProvinceID) && !Game.getProvince(fromProvinceID).getSeaProvince());
 /*     */   }
 /*     */   
 /*     */   private boolean trySpendNavalOil(int civID, int fromProvinceID) {
@@ -957,15 +957,27 @@
 /*     */ 
 /*     */   
 /*     */   public int getFromProvinceID() {
-/* 879 */     return ((Integer)this.lRoute.get(0)).intValue();
+/* 879 */     if (this.lRoute.isEmpty()) {
+/* 880 */       return -1;
+/*     */     }
+/* 882 */     return ((Integer)this.lRoute.get(0)).intValue();
 /*     */   }
 /*     */   
 /*     */   public int getToProvinceID() {
-/* 883 */     return ((Integer)this.lRoute.get(1)).intValue();
+/* 886 */     if (this.lRoute.isEmpty()) {
+/* 887 */       return -1;
+/*     */     }
+/* 889 */     if (this.lRoute.size() == 1) {
+/* 890 */       return ((Integer)this.lRoute.get(0)).intValue();
+/*     */     }
+/* 892 */     return ((Integer)this.lRoute.get(1)).intValue();
 /*     */   }
 /*     */   
 /*     */   public int getToProvinceLastID() {
-/* 887 */     return ((Integer)this.lRoute.get(this.iRouteSize - 1)).intValue();
+/* 896 */     if (this.lRoute.isEmpty()) {
+/* 897 */       return -1;
+/*     */     }
+/* 899 */     return ((Integer)this.lRoute.get(this.lRoute.size() - 1)).intValue();
 /*     */   }
 /*     */ 
 /*     */ 
