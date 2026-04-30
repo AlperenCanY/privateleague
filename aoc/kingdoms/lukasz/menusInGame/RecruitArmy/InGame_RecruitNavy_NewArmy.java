@@ -864,33 +864,39 @@
 /*     */     
 /* 865 */     if (createNewArmy.size() > 0) {
 /* 866 */       if (iProvinceID >= 0) {
-/* 867 */         if (Game.getCiv(Game.player.iCivID).getNumOfProvinces() > 0) {
-/* 868 */           String sKey = CFG.extraRandomTag();
+/* 867 */         if (!NavalArmyManager.isCoastalOrSeaProvince(iProvinceID)) {
+/* 868 */           Game.menuManager.addToast_Error(Game.lang.get("ChooseAProvince") + ": " + Game.lang.get("PortCity"), Images.provinces);
+/* 869 */           return false;
+/*     */         }
+/*     */         
+/* 872 */         if (Game.getCiv(Game.player.iCivID).getNumOfProvinces() > 0) {
+/* 873 */           String sKey = CFG.extraRandomTag();
 /*     */           
-/* 870 */           (Game.getCiv(Game.player.iCivID)).lCreateNewArmy.put(sKey, Integer.valueOf(iProvinceID));
+/* 875 */           (Game.getCiv(Game.player.iCivID)).lCreateNewArmy.put(sKey, Integer.valueOf(iProvinceID));
 /*     */           
-/* 872 */           M_CreateNewArmy.serializeCommand(Game.player.iCivID, iProvinceID, sKey);
+/* 877 */           M_CreateNewArmy.serializeCommand(Game.player.iCivID, iProvinceID, sKey);
 /*     */           
-/* 874 */           List<Integer> tProvinces = new ArrayList<>();
-/* 875 */           for (int i = 0; i < Game.getCiv(Game.player.iCivID).getNumOfProvinces(); i++) {
-/* 876 */             if (!Game.getProvince(Game.getCiv(Game.player.iCivID).getProvinceID(i)).isOccupied()) {
-/* 877 */               tProvinces.add(Integer.valueOf(Game.getCiv(Game.player.iCivID).getProvinceID(i)));
+/* 879 */           List<Integer> tProvinces = new ArrayList<>();
+/* 880 */           for (int i = 0; i < Game.getCiv(Game.player.iCivID).getNumOfProvinces(); i++) {
+/* 881 */             int provinceID = Game.getCiv(Game.player.iCivID).getProvinceID(i);
+/* 882 */             if (!Game.getProvince(provinceID).isOccupied() && NavalArmyManager.isCoastalOrSeaProvince(provinceID)) {
+/* 883 */               tProvinces.add(Integer.valueOf(provinceID));
 /*     */             }
 /*     */           } 
-/* 880 */           int tProvincesSize = tProvinces.size();
+/* 886 */           int tProvincesSize = tProvinces.size();
 /*     */           
-/* 882 */           if (tProvincesSize > 0) {
-/* 883 */             for (int j = 0, iSize = createNewArmy.size(); j < iSize; j++) {
-/* 884 */               for (int k = 0; k < ((CreateNewArmy)createNewArmy.get(j)).numOfRegiments; k++) {
-/* 885 */                 Game.getCiv(Game.player.iCivID).recruitArmy(new ArmyRecruit(((Integer)tProvinces.get(Game.oR.nextInt(tProvincesSize))).intValue(), NavalArmyManager.getArmyManagerUnitTypeID(((CreateNewArmy)createNewArmy.get(j)).iUnitID), ((CreateNewArmy)createNewArmy.get(j)).iArmyID, sKey));
+/* 888 */           if (tProvincesSize > 0) {
+/* 889 */             for (int j = 0, iSize = createNewArmy.size(); j < iSize; j++) {
+/* 890 */               for (int k = 0; k < ((CreateNewArmy)createNewArmy.get(j)).numOfRegiments; k++) {
+/* 891 */                 Game.getCiv(Game.player.iCivID).recruitArmy(new ArmyRecruit(((Integer)tProvinces.get(Game.oR.nextInt(tProvincesSize))).intValue(), NavalArmyManager.getArmyManagerUnitTypeID(((CreateNewArmy)createNewArmy.get(j)).iUnitID), ((CreateNewArmy)createNewArmy.get(j)).iArmyID, sKey));
 /*     */               }
 /*     */             } 
 /*     */             
-/* 889 */             Game.menuManager.addToastGold(Game.lang.get("Done"), Game_Calendar.IMG_MANPOWER);
-/* 890 */             out = true;
+/* 895 */             Game.menuManager.addToastGold(Game.lang.get("Done"), Game_Calendar.IMG_MANPOWER);
+/* 896 */             out = true;
 /*     */           } else {
 /*     */             
-/* 893 */             Game.menuManager.addToast_Error(Game.lang.get("NumberOfProvinces") + ": " + tProvincesSize, Images.provinces);
+/* 899 */             Game.menuManager.addToast_Error(Game.lang.get("ChooseAProvince") + ": " + Game.lang.get("PortCity"), Images.provinces);
 /*     */           } 
 /*     */         } 
 /*     */       } else {
@@ -911,4 +917,3 @@
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */
-

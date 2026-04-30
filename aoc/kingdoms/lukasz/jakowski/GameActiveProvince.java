@@ -1,6 +1,7 @@
 /*     */ package aoc.kingdoms.lukasz.jakowski;
 /*     */ 
 /*     */ import aoc.kingdoms.lukasz.map.map.MapMode;
+/*     */ import aoc.kingdoms.lukasz.map.navy.NavalArmyManager;
 /*     */ import aoc.kingdoms.lukasz.map.province.ProvinceBorderManager;
 /*     */ import aoc.kingdoms.lukasz.map.province.ProvinceTouchExtraAction;
 /*     */ import aoc.kingdoms.lukasz.menusInGame.Province.InGame_ProvinceArmy;
@@ -161,6 +162,12 @@
 /*     */   public final void moveActiveArmiesToProvinceID(int toProvinceID) {
 /* 162 */     for (int i = 0, extraArmyY = 0; i < Game.activeArmySize; i++) {
 /* 163 */       if (toProvinceID != ((Game.HoveredArmy)Game.activeArmy.get(i)).iProvinceID) {
+/* 164 */         if (NavalArmyManager.isNavalArmyDivision(((Game.HoveredArmy)Game.activeArmy.get(i)).iProvinceID, ((Game.HoveredArmy)Game.activeArmy.get(i)).key) && !NavalArmyManager.isCoastalOrSeaProvince(toProvinceID)) {
+/* 165 */           if (((Game.HoveredArmy)Game.activeArmy.get(i)).iCivID == Game.player.iCivID) {
+/* 166 */             Game.menuManager.addToast_Error(Game.lang.get("ChooseAProvince") + ": " + Game.lang.get("PortCity"), aoc.kingdoms.lukasz.textures.Images.provinces);
+/*     */           }
+/*     */           continue;
+/*     */         } 
 /* 164 */         extraArmyY = 0;
 /*     */         
 /* 166 */         for (int j = 0; j < i; j++) {

@@ -2,6 +2,7 @@ package aoc.kingdoms.lukasz.league.oil;
 
 import aoc.kingdoms.lukasz.jakowski.CFG;
 import aoc.kingdoms.lukasz.jakowski.Game;
+import aoc.kingdoms.lukasz.league.resources.LeagueResourceMarketManager;
 import aoc.kingdoms.lukasz.map.BuildingsManager;
 import aoc.kingdoms.lukasz.map.civilization.Civilization;
 import aoc.kingdoms.lukasz.map.province.Province;
@@ -81,6 +82,10 @@ public final class LeagueOilManager {
     } 
   }
 
+  public static int getMonthlyOilTotal(int civID) {
+    return getMonthlyOilFromBuildings(civID) + LeagueResourceMarketManager.getMonthlyOilDelta(civID);
+  }
+
   public static void applyMonthlyProduction() {
     try {
       for (int civID = 0; civID < Game.getCivsSize(); civID++) {
@@ -88,8 +93,8 @@ public final class LeagueOilManager {
           continue;
         }
         
-        int monthlyLitres = getMonthlyOilFromBuildings(civID);
-        if (monthlyLitres > 0) {
+        int monthlyLitres = getMonthlyOilTotal(civID);
+        if (monthlyLitres != 0) {
           addOil(civID, monthlyLitres);
         }
       } 

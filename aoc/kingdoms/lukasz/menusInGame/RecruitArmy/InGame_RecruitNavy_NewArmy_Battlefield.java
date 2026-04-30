@@ -587,7 +587,19 @@
 /*     */   }
 /*     */   
 /*     */   public static void rebuildMenuArmy() {
-/* 590 */     armyDivision = new ArmyDivision(Game.player.iCivID, (java.util.List)InGame_RecruitNavy_NewArmy.createNewArmy);
+/* 590 */     armyDivision = new ArmyDivision();
+/* 591 */     armyDivision.civID = Game.player.iCivID;
+/* 592 */     armyDivision.provinceID = (InGame_RecruitNavy_NewArmy.iProvinceID >= 0) ? InGame_RecruitNavy_NewArmy.iProvinceID : Game.getCiv(Game.player.iCivID).getCapitalProvinceID();
+/* 593 */     armyDivision.iArmyOfProvinceID = armyDivision.provinceID;
+/* 594 */     armyDivision.key = CFG.extraRandomTag();
+/* 595 */     armyDivision.lArmyRegiment.clear();
+/* 596 */     for (int i = 0, iSize = InGame_RecruitNavy_NewArmy.createNewArmy.size(); i < iSize; i++) {
+/* 597 */       InGame_RecruitNavy_NewArmy.CreateNewArmy regiment = (InGame_RecruitNavy_NewArmy.CreateNewArmy)InGame_RecruitNavy_NewArmy.createNewArmy.get(i);
+/* 598 */       for (int j = 0; j < regiment.numOfRegiments; j++) {
+/* 599 */         armyDivision.lArmyRegiment.add(new ArmyRegiment(regiment.iUnitID, regiment.iArmyID));
+/*     */       }
+/*     */     }
+/* 602 */     armyDivision.iArmyRegimentSize = armyDivision.lArmyRegiment.size();
 /*     */   }
 /*     */   
 /*     */   public static void rebuildMenuIfVisible() {
@@ -618,4 +630,3 @@
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */
-

@@ -178,6 +178,7 @@
 /*      */ import aoc.kingdoms.lukasz.menusInGame.Goods.InGame_GoodsEmpty;
 /*      */ import aoc.kingdoms.lukasz.menusInGame.Goods.InGame_GoodsMarket;
 /*      */ import aoc.kingdoms.lukasz.menusInGame.Goods.InGame_GoodsMarket_Resource;
+/*      */ import aoc.kingdoms.lukasz.menusInGame.Goods.InGame_LeagueResourceMarket;
 /*      */ import aoc.kingdoms.lukasz.menusInGame.Goods.InGame_Goods_LargestProducers;
 /*      */ import aoc.kingdoms.lukasz.menusInGame.Goods.InGame_Goods_Provinces;
 /*      */ import aoc.kingdoms.lukasz.menusInGame.Graph.InGame_GraphPopulation;
@@ -5891,8 +5892,18 @@
 /* 5889 */     setOrderOfMenu(this.IN_GAME_GOODS_CIV);
 /*      */   }
 /*      */   
+/*      */   public final void rebuildInGame_LeagueResourceMarket() {
+/* 5893 */     setVisibleInGame_CivBonuses(false);
+/* 5894 */     setVisibleInGame_Court(false);
+/* 5895 */     setVisibleInGame_Budget(false);
+/* 5896 */     hideCivCourt_Menus();
+/* 5897 */     ((List<InGame_LeagueResourceMarket>)this.menus.get(this.IN_GAME)).set(this.IN_GAME_GOODS_CIV, new InGame_LeagueResourceMarket());
+/* 5898 */     ((Menu)((List<Menu>)this.menus.get(this.IN_GAME)).get(this.IN_GAME_GOODS_CIV)).setVisible(true);
+/* 5899 */     setOrderOfMenu(this.IN_GAME_GOODS_CIV);
+/*      */   }
+/*      */   
 /*      */   public final void rebuildInGame_Goods() {
-/* 5893 */     rebuildInGame_Goods(false);
+/* 5903 */     rebuildInGame_Goods(false);
 /*      */   }
 /*      */   
 /*      */   public final void rebuildInGame_Goods(boolean saveMenuPos) {

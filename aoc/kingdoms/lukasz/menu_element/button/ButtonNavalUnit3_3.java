@@ -261,6 +261,8 @@
 /*     */     
 /* 262 */     oSB.setColor(Color.WHITE);
 /*     */     
+/* 264 */     NavalArmyManager.ensureImagesLoaded();
+/*     */     
 /* 264 */     ((Image)NavalArmyManager.armyImages.get(((NavalArmyManager.Data_Army)((ArrayList)NavalArmyManager.lArmy.get(this.unitTypeID)).get(this.armyID)).ImageID)).draw(oSB, getPosX() + iTranslateX, iY + getPaddingIMG(), ImageManager.getImage(Images.unitsFrame).getWidth(), ImageManager.getImage(Images.unitsFrame).getHeight());
 /*     */     
 /* 266 */     ImageManager.getImage(Images.unitsFrame).draw(oSB, getPosX() + iTranslateX, iY + getPaddingIMG());
