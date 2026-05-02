@@ -102,6 +102,7 @@
 /*     */   
 /*     */   public static void clearData() {
 /*  96 */     lobbyChat.clear();
+/*  97 */     M_Players.players.clear();
 /*     */     
 /*  98 */     M_BattleStart.battleStartedList.clear();
 /*  99 */     M_BattleStart.battleCommands_Buffer.clear();

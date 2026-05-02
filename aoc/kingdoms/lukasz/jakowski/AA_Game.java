@@ -78,7 +78,9 @@
 /*  78 */     if (CFG.isDesktop()) {
 /*  79 */       SteamManager.init();
 /*  80 */       SteamManager.loadSubscribedItems();
-/*  81 */       SteamManager.userStats.requestCurrentStats();
+/*  81 */       if (SteamManager.userStats != null && false) {
+/*  82 */         SteamManager.userStats.requestCurrentStats();
+/*     */       }
 /*     */     } 
 /*     */     
 /*  84 */     Game.loadLanguage();
