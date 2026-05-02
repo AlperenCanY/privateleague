@@ -50,6 +50,7 @@
 /*    */   public static void readGameState(ByteBuffer buffer) {
 /*    */     try {
 /* 48 */       Game_Calendar.TURN_ID_HOST = buffer.getInt();
+/* 49 */       M_Players.syncHostShadowTurn(Game_Calendar.TURN_ID_HOST);
 /* 49 */     } catch (Exception ex) {
 /* 50 */       CFG.exceptionStack(ex);
 /*    */     } 
@@ -59,6 +60,7 @@
 /*    */   
 /*    */   public static void updateToHost_InTurnID() {
 /*    */     try {
+/* 58 */       M_Players.syncLocalTurnRecord();
 /* 58 */       ByteBuffer buffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE);
 /*    */       
 /* 60 */       buffer.putInt(M_MessageType.SYNC_GAME_STATE_TURN_TO_HOST.ordinal());
@@ -93,12 +95,10 @@
 /*    */ 
 /*    */ 
 /*    */       
-/* 92 */       for (int i = 0; i < M_Players.players.size(); i++) {
-/* 93 */         if (sPlayerID.equals(((M_Players.PlayerCiv)M_Players.players.get(i)).playerID.toString())) {
-/* 94 */           ((M_Players.PlayerCiv)M_Players.players.get(i)).inTurnID = turnID;
-/*    */           return;
-/*    */         } 
-/*    */       } 
+/* 92 */       M_Players.updatePlayerTurn(sPlayerID, turnID);
+/* 93 */       if (civID == Game.player.iCivID) {
+/* 94 */         M_Players.syncLocalTurnRecord();
+/*    */       }
 /* 98 */     } catch (Exception ex) {
 /* 99 */       CFG.exceptionStack(ex);
 /*    */     } 

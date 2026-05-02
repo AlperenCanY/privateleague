@@ -15,6 +15,10 @@
 /*     */ {
 /*  16 */   public static List<PlayerCiv> players = new ArrayList<>();
 /*     */   
+/*     */   public static int getTurnSeed() {
+/*  19 */     return Math.max(Game_Calendar.TURN_ID, Game_Calendar.TURN_ID_HOST);
+/*     */   }
+/*     */   
 /*     */   public static class PlayerCiv
 /*     */   {
 /*     */     public int civID;
@@ -27,8 +31,64 @@
 /*  27 */       this.civID = civID;
 /*  28 */       this.playerID = playerID;
 /*     */       
-/*  30 */       this.inTurnID = Game_Calendar.TURN_ID;
+/*  30 */       this.inTurnID = M_Players.getTurnSeed();
 /*     */     }
+/*     */   }
+/*     */   
+/*     */   public static PlayerCiv getPlayerBySteamID(SteamID playerID) {
+/*  35 */     for (int i = 0; i < players.size(); i++) {
+/*  36 */       if (((PlayerCiv)players.get(i)).playerID.equals(playerID)) {
+/*  37 */         return players.get(i);
+/*     */       }
+/*     */     } 
+/*  40 */     return null;
+/*     */   }
+/*     */   
+/*     */   public static PlayerCiv getPlayerBySteamIDString(String playerID) {
+/*  44 */     for (int i = 0; i < players.size(); i++) {
+/*  45 */       if (playerID.equals(((PlayerCiv)players.get(i)).playerID.toString())) {
+/*  46 */         return players.get(i);
+/*     */       }
+/*     */     } 
+/*  49 */     return null;
+/*     */   }
+/*     */   
+/*     */   public static void updatePlayerTurn(SteamID playerID, int turnID) {
+/*  53 */     PlayerCiv player = getPlayerBySteamID(playerID);
+/*  54 */     if (player != null) {
+/*  55 */       player.inTurnID = turnID;
+/*     */     }
+/*     */   }
+/*     */   
+/*     */   public static void updatePlayerTurn(String playerID, int turnID) {
+/*  60 */     PlayerCiv player = getPlayerBySteamIDString(playerID);
+/*  61 */     if (player != null) {
+/*  62 */       player.inTurnID = turnID;
+/*     */     }
+/*     */   }
+/*     */   
+/*     */   public static void syncLocalTurnRecord() {
+/*  67 */     updatePlayerTurn(SteamMultiManager.playerID, getTurnSeed());
+/*     */   }
+/*     */   
+/*     */   public static void syncHostShadowTurn(int turnID) {
+/*  71 */     if (SteamMultiManager.lobbyData == null || SteamMultiManager.lobbyData.lobbyID == null || SteamMultiManager.steamMatchmaking == null) {
+/*     */       return;
+/*     */     }
+/*  74 */     try {
+/*  75 */       SteamID hostID = SteamMultiManager.steamMatchmaking.getLobbyOwner(SteamMultiManager.lobbyData.lobbyID);
+/*  76 */       updatePlayerTurn(hostID, turnID);
+/*  77 */     } catch (Exception ex) {
+/*  78 */       CFG.exceptionStack(ex);
+/*     */     } 
+/*     */   }
+/*     */   
+/*     */   public static void seedAllPlayerTurns(int turnID) {
+/*  83 */     for (int i = 0; i < players.size(); i++) {
+/*  84 */       if (((PlayerCiv)players.get(i)).inTurnID <= 0) {
+/*  85 */         ((PlayerCiv)players.get(i)).inTurnID = turnID;
+/*     */       }
+/*     */     } 
 /*     */   }
 /*     */   
 /*     */   public static String playerDate(int civID) {
@@ -83,6 +143,7 @@
 /*  68 */       for (int a = 0; a < players.size(); a++) {
 /*  69 */         if (((PlayerCiv)players.get(a)).playerID.equals(SteamMultiManager.playerID)) {
 /*  70 */           ((PlayerCiv)players.get(a)).civID = Game.player.iCivID;
+/*  71 */           ((PlayerCiv)players.get(a)).inTurnID = getTurnSeed();
 /*  71 */           updateCivToAll();
 /*     */           
 /*     */           return;
@@ -186,6 +247,7 @@
 /* 171 */           for (int a = 0; a < players.size(); a++) {
 /* 172 */             if (((PlayerCiv)players.get(a)).playerID.equals(playerID)) {
 /* 173 */               ((PlayerCiv)players.get(a)).civID = civID;
+/* 174 */               ((PlayerCiv)players.get(a)).inTurnID = getTurnSeed();
 /* 174 */               updateCivToAll();
 /*     */               
 /*     */               return;
@@ -268,11 +330,14 @@
 /* 253 */             for (int a = 0; a < players.size(); a++) {
 /* 254 */               if (((PlayerCiv)players.get(a)).playerID.equals(playerID)) {
 /* 255 */                 ((PlayerCiv)players.get(a)).civID = civID;
-/*     */                 
-/* 257 */                 if (playerID.equals(SteamMultiManager.playerID)) {
-/* 258 */                   updatePlayerCivID(civID);
+/* 256 */                 if (((PlayerCiv)players.get(a)).inTurnID <= 0) {
+/* 257 */                   ((PlayerCiv)players.get(a)).inTurnID = getTurnSeed();
 /*     */                 }
-/* 260 */                 updated = true;
+/*     */                 
+/* 260 */                 if (playerID.equals(SteamMultiManager.playerID)) {
+/* 261 */                   updatePlayerCivID(civID);
+/*     */                 }
+/* 263 */                 updated = true;
 /*     */                 
 /*     */                 break;
 /*     */               } 
