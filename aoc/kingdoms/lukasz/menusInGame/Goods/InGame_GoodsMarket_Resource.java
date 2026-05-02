@@ -2,6 +2,7 @@ package aoc.kingdoms.lukasz.menusInGame.Goods;
 
 import aoc.kingdoms.lukasz.jakowski.CFG;
 import aoc.kingdoms.lukasz.jakowski.Game;
+import aoc.kingdoms.lukasz.jakowski.AA_KeyManager;
 import aoc.kingdoms.lukasz.jakowski.Renderer.Renderer;
 import aoc.kingdoms.lukasz.league.resources.LeagueResourceMarketAssets;
 import aoc.kingdoms.lukasz.league.resources.LeagueResourceMarketManager;
@@ -27,6 +28,7 @@ public class InGame_GoodsMarket_Resource extends Menu {
   public static long lTime2 = 0L;
   public static int iActiveCivID = -1;
   public static int iResourceID = -1;
+  public static int draftQuantity = 1;
   public static int draftOil = 1;
   public static int draftGold = 5;
 
@@ -53,6 +55,7 @@ public class InGame_GoodsMarket_Resource extends Menu {
     LeagueResourceMarketManager.Offer currentOffer =
         LeagueResourceMarketManager.getOffer(Game.player.iCivID);
     if (currentOffer != null) {
+      draftQuantity = currentOffer.quantity;
       draftOil = currentOffer.oilPerMonth;
       draftGold = currentOffer.goldPerMonth;
     }
@@ -65,6 +68,45 @@ public class InGame_GoodsMarket_Resource extends Menu {
             buttonY,
             menuWidth - paddingLeft * 2,
             rowH));
+    buttonY += rowH + CFG.PADDING;
+
+    menuElements.add(
+        new ButtonStatsRectIMG_Bonuses(
+            "Satis Adedi: ",
+            "x" + draftQuantity,
+            LeagueResourceMarketAssets.getMarketButtonImage(),
+            buttonX,
+            buttonY,
+            valueW,
+            rowH,
+            iconW) {
+          public String getTextToDraw() {
+            setText2("x" + InGame_GoodsMarket_Resource.draftQuantity);
+            return this.sText;
+          }
+        });
+    menuElements.add(
+        new ButtonStatsRect_Active(
+            "-", buttonX + valueW + CFG.PADDING, buttonY, smallW, rowH, CFG.FONT_BOLD) {
+          public void actionElement() {
+            InGame_GoodsMarket_Resource.draftQuantity =
+                Math.max(1, InGame_GoodsMarket_Resource.draftQuantity - InGame_GoodsMarket_Resource.getStep(1));
+            Game.menuManager.rebuildInGame_GoodsMarketResource();
+          }
+        });
+    menuElements.add(
+        new ButtonStatsRect_Active(
+            "+",
+            buttonX + valueW + CFG.PADDING + smallW + CFG.PADDING,
+            buttonY,
+            smallW,
+            rowH,
+            CFG.FONT_BOLD) {
+          public void actionElement() {
+            InGame_GoodsMarket_Resource.draftQuantity += InGame_GoodsMarket_Resource.getStep(1);
+            Game.menuManager.rebuildInGame_GoodsMarketResource();
+          }
+        });
     buttonY += rowH + CFG.PADDING;
 
     menuElements.add(
@@ -87,7 +129,7 @@ public class InGame_GoodsMarket_Resource extends Menu {
             "-", buttonX + valueW + CFG.PADDING, buttonY, smallW, rowH, CFG.FONT_BOLD) {
           public void actionElement() {
             InGame_GoodsMarket_Resource.draftOil =
-                Math.max(1, InGame_GoodsMarket_Resource.draftOil - 1);
+                Math.max(1, InGame_GoodsMarket_Resource.draftOil - InGame_GoodsMarket_Resource.getStep(1));
             Game.menuManager.rebuildInGame_GoodsMarketResource();
           }
         });
@@ -100,7 +142,7 @@ public class InGame_GoodsMarket_Resource extends Menu {
             rowH,
             CFG.FONT_BOLD) {
           public void actionElement() {
-            InGame_GoodsMarket_Resource.draftOil++;
+            InGame_GoodsMarket_Resource.draftOil += InGame_GoodsMarket_Resource.getStep(1);
             Game.menuManager.rebuildInGame_GoodsMarketResource();
           }
         });
@@ -126,7 +168,7 @@ public class InGame_GoodsMarket_Resource extends Menu {
             "-", buttonX + valueW + CFG.PADDING, buttonY, smallW, rowH, CFG.FONT_BOLD) {
           public void actionElement() {
             InGame_GoodsMarket_Resource.draftGold =
-                Math.max(5, InGame_GoodsMarket_Resource.draftGold - 5);
+                Math.max(5, InGame_GoodsMarket_Resource.draftGold - InGame_GoodsMarket_Resource.getStep(5));
             Game.menuManager.rebuildInGame_GoodsMarketResource();
           }
         });
@@ -139,7 +181,7 @@ public class InGame_GoodsMarket_Resource extends Menu {
             rowH,
             CFG.FONT_BOLD) {
           public void actionElement() {
-            InGame_GoodsMarket_Resource.draftGold += 5;
+            InGame_GoodsMarket_Resource.draftGold += InGame_GoodsMarket_Resource.getStep(5);
             Game.menuManager.rebuildInGame_GoodsMarketResource();
           }
         });
@@ -157,11 +199,17 @@ public class InGame_GoodsMarket_Resource extends Menu {
             CFG.BUTTON_HEIGHT2,
             true) {
           public void actionElement() {
-            LeagueResourceMarketManager.publishOfferLocal(
+            if (LeagueResourceMarketManager.publishOfferLocal(
                 Game.player.iCivID,
+                InGame_GoodsMarket_Resource.draftQuantity,
                 InGame_GoodsMarket_Resource.draftOil,
-                InGame_GoodsMarket_Resource.draftGold);
-            Game.menuManager.rebuildInGame_GoodsMarketResource();
+                InGame_GoodsMarket_Resource.draftGold)) {
+              Game.menuManager.rebuildInGame_GoodsMarketResource();
+            } else {
+              Game.menuManager.addToast_Error(
+                  "Aylik petrol geliri bu teklifi karsilamiyor",
+                  LeagueResourceMarketAssets.getMarketButtonImage());
+            }
           }
         });
     menuElements.add(
@@ -175,7 +223,8 @@ public class InGame_GoodsMarket_Resource extends Menu {
             CFG.BUTTON_HEIGHT2,
             true) {
           public void actionElement() {
-            LeagueResourceMarketManager.publishOfferLocal(Game.player.iCivID, 0, 0);
+            LeagueResourceMarketManager.withdrawOfferLocal(Game.player.iCivID);
+            InGame_GoodsMarket_Resource.draftQuantity = 1;
             InGame_GoodsMarket_Resource.draftOil = 1;
             InGame_GoodsMarket_Resource.draftGold = 5;
             Game.menuManager.rebuildInGame_GoodsMarketResource();
@@ -207,7 +256,7 @@ public class InGame_GoodsMarket_Resource extends Menu {
       menuElements.add(
           new ButtonStatsRectIMG_Bonuses(
               sellerName + ": ",
-              "+" + offer.oilPerMonth + " petrol / +" + offer.goldPerMonth + " gelir",
+              "x" + offer.quantity + " / +" + offer.oilPerMonth + " petrol / +" + offer.goldPerMonth + " gelir",
               LeagueResourceMarketAssets.getMarketButtonImage(),
               buttonX,
               buttonY,
@@ -230,11 +279,69 @@ public class InGame_GoodsMarket_Resource extends Menu {
                 Game.menuManager.rebuildInGame_GoodsMarketResource();
               } else {
                 Game.menuManager.addToast_Error(
-                    "Teklif alinamadi", LeagueResourceMarketAssets.getMarketButtonImage());
+                    "Aylik gelir satin alimi karsilamiyor", LeagueResourceMarketAssets.getMarketButtonImage());
               }
             }
           });
       buttonY += rowH + CFG.PADDING;
+    }
+
+    menuElements.add(
+        new Text_StaticBG(
+            "Aktif Satin Alimlar",
+            CFG.FONT_BOLD,
+            buttonX,
+            buttonY,
+            menuWidth - paddingLeft * 2,
+            rowH));
+    buttonY += rowH + CFG.PADDING;
+
+    List<LeagueResourceMarketManager.Contract> myContracts =
+        LeagueResourceMarketManager.getContractsForBuyer(Game.player.iCivID);
+    if (myContracts.isEmpty()) {
+      menuElements.add(
+          new Text_StaticBG(
+              "Aktif satin alim yok",
+              CFG.FONT_REGULAR,
+              buttonX,
+              buttonY,
+              menuWidth - paddingLeft * 2,
+              rowH));
+      buttonY += rowH + CFG.PADDING;
+    } else {
+      for (int i = 0; i < myContracts.size(); i++) {
+        final LeagueResourceMarketManager.Contract contract = myContracts.get(i);
+        int stopW = CFG.BUTTON_WIDTH + CFG.PADDING * 2;
+        int contractW = menuWidth - paddingLeft * 2 - CFG.PADDING - stopW;
+        menuElements.add(
+            new ButtonStatsRectIMG_Bonuses(
+                Game.getCiv(contract.sellerCivID).getCivName() + ": ",
+                "+" + contract.oilPerMonth + " petrol / -" + contract.goldPerMonth + " gelir",
+                LeagueResourceMarketAssets.getMarketButtonImage(),
+                buttonX,
+                buttonY,
+                contractW,
+                rowH,
+                iconW));
+        menuElements.add(
+            new ButtonGame(
+                "Durdur",
+                CFG.FONT_BOLD,
+                -1,
+                buttonX + contractW + CFG.PADDING,
+                buttonY,
+                stopW,
+                rowH,
+                true) {
+              public void actionElement() {
+                if (LeagueResourceMarketManager.stopPurchaseLocal(
+                    Game.player.iCivID, contract.sellerCivID)) {
+                  Game.menuManager.rebuildInGame_GoodsMarketResource();
+                }
+              }
+            });
+        buttonY += rowH + CFG.PADDING;
+      }
     }
 
     if (!hasAnyOffer) {
@@ -292,5 +399,9 @@ public class InGame_GoodsMarket_Resource extends Menu {
     super.setVisible(visible);
     lTime = CFG.currentTimeMillis;
     lTime2 = lTime;
+  }
+
+  private static int getStep(int baseStep) {
+    return AA_KeyManager.SHIFT_HOLD ? (baseStep * 10) : baseStep;
   }
 }

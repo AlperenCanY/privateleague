@@ -5166,17 +5166,12 @@
 /*      */           } 
 /*      */         } else {
 /*      */           
-/* 5169 */           int aggressor = ((WarCivilization)((War)WarManager.lWars.get(nKey)).lAggressors.get(0)).iCivID;
-/* 5170 */           int defender = ((WarCivilization)((War)WarManager.lWars.get(nKey)).lDefenders.get(0)).iCivID;
-/*      */           
 /* 5172 */           for (int j = 0; j < Game.getProvincesSize(); j++) {
 /* 5173 */             if (Game.getProvince(j).getCivID() > 0 && 
 /* 5174 */               (Game.getCiv(Game.getProvince(j).getCivID())).warView_ParticipatesInWar && 
 /* 5175 */               !(Game.getCiv(Game.getProvince(j).getCivID())).warView_IsAggressor)
 /*      */             {
-/* 5177 */               if (Game.getProvince(j).getCivID() == aggressor || Game.getProvince(j).getCivID() == defender) {
-/* 5178 */                 (Game.getProvince(j)).peaceTreatyIsToTake = true;
-/*      */               }
+/* 5178 */               (Game.getProvince(j)).peaceTreatyIsToTake = true;
 /*      */             }
 /*      */           } 
 /*      */         } 

@@ -65,6 +65,21 @@
 /* 65 */     return false;
 /*    */   }
 /*    */   
+/*    */   public final boolean transferInvasion(String fromArmyKey, String toArmyKey) {
+/* 69 */     if (fromArmyKey == null || toArmyKey == null || fromArmyKey.equals(toArmyKey)) {
+/* 70 */       return false;
+/*    */     }
+/*    */     
+/* 73 */     for (int i = 0; i < this.invasionsSize; i++) {
+/* 74 */       if (((ArmyInvasion)this.invasions.get(i)).armyKey.equals(fromArmyKey)) {
+/* 75 */         ((ArmyInvasion)this.invasions.get(i)).armyKey = toArmyKey;
+/* 76 */         return true;
+/*    */       } 
+/*    */     } 
+/*    */     
+/* 80 */     return false;
+/*    */   }
+/*    */   
 /*    */   public final int getInvasionPlan_NumOfProvinces(String armyKey) {
 /* 69 */     for (int i = 0; i < this.invasionsSize; i++) {
 /* 70 */       if (((ArmyInvasion)this.invasions.get(i)).armyKey.equals(armyKey)) {

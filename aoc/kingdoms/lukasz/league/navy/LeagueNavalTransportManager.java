@@ -169,6 +169,7 @@ public final class LeagueNavalTransportManager {
         restoredNavalArmy.setArmyGeneral(state.navalGeneral);
       }
 
+      String activeArmyKey = mergedArmyKey;
       if (!landRegiments.isEmpty()) {
         ArmyDivision restoredLandArmy = new ArmyDivision(state.civID, resolvedProvinceID, landRegiments);
         String generatedKey = restoredLandArmy.key;
@@ -181,10 +182,16 @@ public final class LeagueNavalTransportManager {
           Game.getCiv(state.civID).armiesWithoutGenerals.addArmyKey(restoredLandArmy.key);
         }
         Game.getProvince(resolvedProvinceID).addArmy(restoredLandArmy);
+        activeArmyKey = restoredLandArmy.key;
+        if (state.civID == Game.player.iCivID && Game.player != null && Game.player.playerData != null && Game.player.playerData.invasion != null) {
+          if (!Game.player.playerData.invasion.transferInvasion(mergedArmyKey, restoredLandArmy.key)) {
+            Game.player.playerData.invasion.removeInvasion(mergedArmyKey);
+          }
+        }
       }
 
       transportStates.remove(mergedArmyKey);
-      return mergedArmyKey;
+      return activeArmyKey;
     } catch (Exception ex) {
       CFG.exceptionStack(ex);
       return null;
