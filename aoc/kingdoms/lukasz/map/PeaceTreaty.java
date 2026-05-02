@@ -305,17 +305,6 @@
 /*  270 */     return null;
 /*      */   }
 /*      */   
-/*      */   private PeaceTreaty_DemandData getDemandDataByTarget(int targetCivID) {
-/*  274 */     for (int i = 0; i < this.lCivDemands.size(); i++) {
-/*  275 */       PeaceTreaty_DemandData demandData = this.lCivDemands.get(i);
-/*  276 */       if (demandData.iCivID2 == targetCivID) {
-/*  277 */         return demandData;
-/*      */       }
-/*      */     } 
-/*      */     
-/*  281 */     return null;
-/*      */   }
-/*      */   
 /*      */   public void refreshSelectableProvinces() {
 /*  274 */     syncCurrentDemandData();
 /*  275 */     refreshProvinceTakenFlags();
@@ -338,6 +327,36 @@
 /*  292 */         (Game.getProvince(provinceID)).aiPeaceCivID = provinceRecipient;
 /*      */       } 
 /*      */     } 
+/*      */   }
+/*      */   
+/*      */   private void rebuildAllDemandedProvinceLists() {
+/*  296 */     List<Integer> allDemandedProvinces = new ArrayList<>();
+/*  297 */     List<Integer> allProvinceRecipients = new ArrayList<>();
+/*      */     
+/*  299 */     for (int i = 0; i < this.lCivDemands.size(); i++) {
+/*  300 */       PeaceTreaty_DemandData demandData = this.lCivDemands.get(i);
+/*  301 */       int fallbackRecipient = (demandData.iRecipientCivID > 0) ? demandData.iRecipientCivID : this.iCivID;
+/*      */       
+/*  303 */       for (int j = 0; j < demandData.lProvinces.size(); j++) {
+/*  304 */         int provinceID = ((Integer)demandData.lProvinces.get(j)).intValue();
+/*  305 */         int provinceRecipient = fallbackRecipient;
+/*  306 */         if (j < demandData.lProvinceRecipients.size() && ((Integer)demandData.lProvinceRecipients.get(j)).intValue() > 0) {
+/*  307 */           provinceRecipient = ((Integer)demandData.lProvinceRecipients.get(j)).intValue();
+/*      */         }
+/*  309 */         int existingIndex = allDemandedProvinces.indexOf(Integer.valueOf(provinceID));
+/*  310 */         if (existingIndex >= 0) {
+/*  311 */           allProvinceRecipients.set(existingIndex, Integer.valueOf(provinceRecipient));
+/*      */         } else {
+/*  313 */           allDemandedProvinces.add(Integer.valueOf(provinceID));
+/*  314 */           allProvinceRecipients.add(Integer.valueOf(provinceRecipient));
+/*      */         } 
+/*      */       } 
+/*      */     } 
+/*      */     
+/*  319 */     this.lProvinces.clear();
+/*  320 */     this.lProvinces.addAll(allDemandedProvinces);
+/*  321 */     this.lProvinceRecipients.clear();
+/*  322 */     this.lProvinceRecipients.addAll(allProvinceRecipients);
 /*      */   }
 /*      */   
 /*      */   public float getBaseScore() {
@@ -482,14 +501,11 @@
 /*  331 */     if (targetCivID <= 0) {
 /*  332 */       targetCivID = this.iCivID2;
 /*      */     }
+/*  334 */     if (this.currentDemandRecipientCivID <= 0) {
+/*  335 */       this.currentDemandRecipientCivID = this.iCivID;
+/*      */     }
 /*      */     
 /*  335 */     PeaceTreaty_DemandData demandData = getDemandData(targetCivID, this.currentDemandRecipientCivID);
-/*  336 */     if (demandData == null) {
-/*  337 */       demandData = getDemandData(targetCivID, -1);
-/*      */     }
-/*  339 */     if (demandData == null) {
-/*  340 */       demandData = getDemandDataByTarget(targetCivID);
-/*      */     }
 /*  342 */     if (demandData == null) {
 /*  343 */       resetProvinces();
 /*  344 */       this.lProvinces_Liberate.clear();
@@ -577,22 +593,8 @@
 /*  397 */     int targetCivID = (this.currentDemandTargetCivID > 0) ? this.currentDemandTargetCivID : this.iCivID2;
 /*  398 */     syncCurrentDemandData();
 /*  399 */     this.currentDemandRecipientCivID = recipientCivID;
-/*  400 */     PeaceTreaty_DemandData demandData = getDemandData(targetCivID, recipientCivID);
-/*  401 */     if (demandData != null) {
-/*  402 */       loadDemandData(targetCivID);
-/*      */       return;
-/*      */     } 
-/*  405 */     this.lProvinceRecipients.clear();
-/*  406 */     for (int i = 0; i < this.lProvinces.size(); i++) {
-/*  407 */       int provinceID = ((Integer)this.lProvinces.get(i)).intValue();
-/*  408 */       (Game.getProvince(provinceID)).aiPeaceCivID = recipientCivID;
-/*  409 */       this.lProvinceRecipients.add(Integer.valueOf(recipientCivID));
-/*      */     } 
-/*  411 */     this.lSubjectTransferRecipients.clear();
-/*  412 */     for (int i = 0; i < this.lSubjectTransfer.size(); i++) {
-/*  413 */       this.lSubjectTransferRecipients.add(Integer.valueOf(recipientCivID));
-/*      */     } 
-/*  415 */     refreshProvinceTakenFlags();
+/*  400 */     loadDemandData(targetCivID);
+/*  401 */     buildAggressiveExpansion();
 /*      */   }
 /*      */   
 /*      */   public int getDemandRecipientCivID() {
@@ -931,14 +933,16 @@
 /*      */     
 /*  525 */     Civilization civ = Game.getCiv(this.iCivID);
 /*  526 */     Civilization civ2 = Game.getCiv(this.iCivID2);
+/*  527 */     syncCurrentDemandData();
+/*  528 */     rebuildAllDemandedProvinceLists();
 /*      */     
-/*  528 */     if (!fromMulti) {
-/*  529 */       if (SteamMultiManager.isHost()) {
-/*  530 */         M_PeaceTreaty.serializeCommand(this, byPlayer, false);
+/*  530 */     if (!fromMulti) {
+/*  531 */       if (SteamMultiManager.isHost()) {
+/*  532 */         M_PeaceTreaty.serializeCommand(this, byPlayer, false);
 /*      */       } else {
 /*      */         
-/*  533 */         M_PeaceTreaty.serializeCommand(this, byPlayer, true);
-/*  534 */         return true;
+/*  535 */         M_PeaceTreaty.serializeCommand(this, byPlayer, true);
+/*  536 */         return true;
 /*      */       } 
 /*      */     }
 /*      */     
