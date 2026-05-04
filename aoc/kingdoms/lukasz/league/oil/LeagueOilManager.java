@@ -12,6 +12,20 @@ public final class LeagueOilManager {
   public static final int OIL_RIG_MONTHLY_LITRES = 2;
   public static final int OIL_REFINERY_MONTHLY_LITRES = 3;
 
+  public static final class OilBuildingData {
+    public final int building;
+    public final int buildingID;
+    public final int imageID;
+    public final String name;
+
+    public OilBuildingData(int building, int buildingID, int imageID, String name) {
+      this.building = building;
+      this.buildingID = buildingID;
+      this.imageID = imageID;
+      this.name = name;
+    }
+  }
+
   private LeagueOilManager() {}
 
   public static int getOil(int civID) {
@@ -95,12 +109,54 @@ public final class LeagueOilManager {
         
         int monthlyLitres = getMonthlyOilTotal(civID);
         if (monthlyLitres != 0) {
-          addOil(civID, monthlyLitres);
+          addOil(resolveOilOwnerCivID(civID), monthlyLitres);
         }
       } 
     } catch (Exception ex) {
       CFG.exceptionStack(ex);
     } 
+  }
+
+  public static int resolveOilOwnerCivID(int civID) {
+    try {
+      if (civID < 0 || civID >= Game.getCivsSize()) {
+        return civID;
+      }
+      
+      Civilization civ = Game.getCiv(civID);
+      if (civ == null) {
+        return civID;
+      }
+      
+      int lordCivID = civ.getPuppetOfCivID();
+      if (lordCivID < 0 || lordCivID >= Game.getCivsSize() || lordCivID == civID) {
+        return civID;
+      }
+      
+      if (Game.getCiv(lordCivID).diplomacy.getVassal_TransferOil(civID)) {
+        return lordCivID;
+      }
+    } catch (Exception ex) {
+      CFG.exceptionStack(ex);
+    } 
+    
+    return civID;
+  }
+
+  public static OilBuildingData findOilRigBuilding() {
+    return findOilBuilding(false);
+  }
+
+  public static OilBuildingData findOilRefineryBuilding() {
+    return findOilBuilding(true);
+  }
+
+  public static boolean isOilRigBuilding(BuildingsManager.Buildings building, int buildingID) {
+    return isOilRig(building, buildingID, getNormalizedBuildingName(building, buildingID));
+  }
+
+  public static boolean isOilRefineryBuilding(BuildingsManager.Buildings building, int buildingID) {
+    return isOilRefinery(building, buildingID, getNormalizedBuildingName(building, buildingID));
   }
 
   private static int getBuildingOilOutput(ProvinceConstructedBuilding constructedBuilding) {
@@ -142,6 +198,45 @@ public final class LeagueOilManager {
       return true;
     }
     return ("oilrefinery".equals(buildingName) || "oil refinery".equals(buildingName) || buildingName.contains("refinery"));
+  }
+
+  private static OilBuildingData findOilBuilding(boolean refinery) {
+    try {
+      for (int building = 0; building < BuildingsManager.buildings.size(); building++) {
+        BuildingsManager.Buildings data = BuildingsManager.buildings.get(building);
+        if (data == null || data.Name == null || data.Name.length == 0) {
+          continue;
+        }
+
+        for (int buildingID = 0; buildingID < data.Name.length; buildingID++) {
+          String buildingName = normalize(data.Name[buildingID]);
+          boolean matches = refinery ? isOilRefinery(data, buildingID, buildingName) : isOilRig(data, buildingID, buildingName);
+          if (!matches) {
+            continue;
+          }
+
+          int imageID = (data.ImageID != null && buildingID >= 0 && buildingID < data.ImageID.length) ? data.ImageID[buildingID] : -1;
+          return new OilBuildingData(building, buildingID, imageID, data.Name[buildingID]);
+        }
+      }
+    } catch (Exception ex) {
+      CFG.exceptionStack(ex);
+    }
+
+    return null;
+  }
+
+  private static String getNormalizedBuildingName(BuildingsManager.Buildings building, int buildingID) {
+    try {
+      if (building == null || building.Name == null || buildingID < 0 || buildingID >= building.Name.length) {
+        return "";
+      }
+
+      return normalize(building.Name[buildingID]);
+    } catch (Exception ex) {
+      CFG.exceptionStack(ex);
+      return "";
+    }
   }
 
   private static String normalize(String value) {

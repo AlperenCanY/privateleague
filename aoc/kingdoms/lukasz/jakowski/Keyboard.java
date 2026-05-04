@@ -3,6 +3,7 @@
 /*      */ import aoc.kingdoms.lukasz.jakowski.FBO.FBOProvinceNames;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Renderer.Renderer;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
+/*      */ import aoc.kingdoms.lukasz.league.puppet.sale.DiplomacyOfferManager;
 /*      */ import aoc.kingdoms.lukasz.map.civilization.CivilizationRegionsManager;
 /*      */ import aoc.kingdoms.lukasz.map.map.MapScenarios;
 /*      */ import aoc.kingdoms.lukasz.map.province.ProvinceNamesManager;
@@ -145,8 +146,9 @@
 /*  145 */     MULTI_JOIN_LOBBY_PASSWORD,
 /*      */     
 /*  147 */     IN_GAME_MESSAGE,
+/*  148 */     LEAGUE_VASSAL_SALE_PRICE,
 /*      */     
-/*  149 */     COLORPICKER;
+/*  150 */     COLORPICKER;
 /*      */   }
 /*      */   
 /*      */   public final void showKeyboard(KeyboardActionType actionType, String nMessage) {
@@ -2222,6 +2224,38 @@
 /*      */             public void save() {
 /* 2223 */               ScenarioSettings.sTag = Keyboard.keyboardMessage;
 /* 2224 */               Keyboard.this.hideKeyboard();
+/*      */             }
+/*      */           };
+/*      */         return;
+/*      */       
+/*      */       case LEAGUE_VASSAL_SALE_PRICE:
+/* 2230 */         keyboardAction = new Keyboard_Action()
+/*      */           {
+/*      */             public void actionType(String nChar) {
+/*      */               try {
+/* 2234 */                 if (nChar.charAt(0) >= '0' && nChar.charAt(0) <= '9') {
+/* 2235 */                   if ("0".equals(Keyboard.keyboardMessage)) {
+/* 2236 */                     Keyboard.keyboardMessage = nChar;
+/*      */                   } else {
+/* 2238 */                     Keyboard.keyboardMessage += nChar;
+/*      */                   } 
+/* 2240 */                   DiplomacyOfferManager.setEnteredPrice(DiplomacyOfferManager.parsePrice(Keyboard.keyboardMessage));
+/*      */                 } 
+/* 2242 */               } catch (Exception exception) {}
+/*      */             }
+/*      */ 
+/*      */             public void delete() {
+/* 2246 */               if (Keyboard.keyboardMessage.length() > 1) {
+/* 2247 */                 Keyboard.keyboardMessage = Keyboard.keyboardMessage.substring(0, Keyboard.keyboardMessage.length() - 1);
+/*      */               } else {
+/* 2249 */                 Keyboard.keyboardMessage = "0";
+/*      */               } 
+/* 2251 */               DiplomacyOfferManager.setEnteredPrice(DiplomacyOfferManager.parsePrice(Keyboard.keyboardMessage));
+/*      */             }
+/*      */ 
+/*      */             public void save() {
+/* 2255 */               DiplomacyOfferManager.setEnteredPrice(DiplomacyOfferManager.parsePrice(Keyboard.keyboardMessage));
+/* 2256 */               DiplomacyOfferManager.reopenCurrentOffer();
 /*      */             }
 /*      */           };
 /*      */         return;

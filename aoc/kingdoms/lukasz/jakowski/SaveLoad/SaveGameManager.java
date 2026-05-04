@@ -9,6 +9,8 @@
 /*      */ import aoc.kingdoms.lukasz.jakowski.Game;
 /*      */ import aoc.kingdoms.lukasz.jakowski.GameValues;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Game_Calendar;
+/*      */ import aoc.kingdoms.lukasz.league.canals.StrategicCanalManager;
+/*      */ import aoc.kingdoms.lukasz.league.canals.StrategicCanalSaveData;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Player.More.PlayerData;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Player.More.PlayerStats;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Player.More.PlayerStats2;
@@ -425,6 +427,14 @@
 /*      */     
 /*  426 */     tSaveDetails.clear();
 /*  427 */     tSaveDetails = null;
+/*      */   }
+/*      */ 
+/*      */   
+/*      */   public static final void Save_StrategicCanals() {
+/*  431 */     Json json = SaveManager.getJson();
+/*  432 */     json.setElementType(LoadManager.ConfigJson.class, "Data", StrategicCanalSaveData.class);
+/*  433 */     FileHandle file = FileManager.getSaveType("saves/" + Game.map.getFile_ActiveMap_Path() + saveKey + "/" + "StrategicCanals.json");
+/*  434 */     file.writeString(json.toJson(StrategicCanalManager.buildSaveData()), false);
 /*      */   }
 /*      */ 
 /*      */ 
@@ -2588,8 +2598,9 @@
 /* 2588 */       deleteFile("saves/" + Game.map.getFile_ActiveMap_Path() + deleteKey + "/" + "RelationsImprove.json");
 /* 2589 */       deleteFile("saves/" + Game.map.getFile_ActiveMap_Path() + deleteKey + "/" + "RelationsDamage.json");
 /* 2590 */       deleteFile("saves/" + Game.map.getFile_ActiveMap_Path() + deleteKey + "/" + "Vassals.json");
+/* 2591 */       deleteFile("saves/" + Game.map.getFile_ActiveMap_Path() + deleteKey + "/" + "StrategicCanals.json");
 /*      */       
-/* 2592 */       deleteFile("saves/" + Game.map.getFile_ActiveMap_Path() + deleteKey + "/" + "Wars.json");
+/* 2593 */       deleteFile("saves/" + Game.map.getFile_ActiveMap_Path() + deleteKey + "/" + "Wars.json");
 /*      */       
 /* 2594 */       deleteFile("saves/" + Game.map.getFile_ActiveMap_Path() + deleteKey + "/" + "AI_Merge.json");
 /* 2595 */       deleteFile("saves/" + Game.map.getFile_ActiveMap_Path() + deleteKey + "/" + "AI_CreateNewArmy.json");

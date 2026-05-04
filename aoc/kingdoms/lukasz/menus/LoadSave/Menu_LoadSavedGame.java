@@ -35,7 +35,7 @@
 /*     */   extends Menu
 /*     */ {
 /*  36 */   public int iStepID = 0;
-/*  37 */   public int iNumOfSteps = 250;
+/*  37 */   public int iNumOfSteps = 252;
 /*     */ 
 /*     */ 
 /*     */ 
@@ -511,8 +511,12 @@
 /*     */           break;
 /*     */ 
 /*     */         
+/*     */         case 136:
+/* 514 */           LoadSavedGameManager.loadSave_StrategicCanals();
+/*     */           break;
+/*     */         
 /*     */         case 140:
-/* 514 */           LoadSavedGameManager.loadSave_UpdatePlayersCivID();
+/* 518 */           LoadSavedGameManager.loadSave_UpdatePlayersCivID();
 /*     */           break;
 /*     */         
 /*     */         case 141:

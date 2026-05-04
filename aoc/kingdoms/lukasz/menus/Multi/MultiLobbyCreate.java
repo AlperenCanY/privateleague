@@ -198,7 +198,7 @@
 /*     */             } else {
 /*     */               
 /* 200 */               SteamMultiManager.createLobby();
-/* 201 */               Game.menuManager.setViewID(View.MULTIPLAYER_LOBBY);
+/* 201 */               Game.menuManager.addToastGold(Game.lang.get("CreateLobby"), Images.settings);
 /*     */             } 
 /*     */           }
 /*     */         });
@@ -223,7 +223,7 @@
 /*     */           public long getTime() {
 /* 224 */             return MultiLobbyCreate.lTime;
 /*     */           }
-/*     */         }CFG.GAME_WIDTH / 10, menuY, menuWidth, menuHeight, menuElements, true, false);
+/*     */         }, CFG.GAME_WIDTH / 10, menuY, menuWidth, menuHeight, menuElements, true, false);
 /*     */   }
 /*     */ 
 /*     */ 

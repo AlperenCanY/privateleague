@@ -258,6 +258,7 @@
 /*      */                     }
 /*      */                     
 /*  216 */                     Game.menuManager.rebuildInGame_ProvinceInfo(true);
+/*  217 */                     aoc.kingdoms.lukasz.league.canals.StrategicCanalPopup.maybeOpenForProvince(InGame_ProvinceInfo.iProvinceID);
 /*      */                   } 
 /*      */                 } 
 /*      */                 
@@ -819,6 +820,7 @@
 /*  762 */                     Game.menuManager.hideCourtCiv();
 /*      */                     
 /*  764 */                     Game.menuManager.rebuildInGame_ProvinceInfo(true);
+/*  765 */                     aoc.kingdoms.lukasz.league.canals.StrategicCanalPopup.maybeOpenForProvince(InGame_ProvinceInfo.iProvinceID);
 /*  765 */                     Game.menuManager.setVisibleInGame_Buildings(false, false);
 /*      */                     
 /*  767 */                     if (Game.menuManager.getVisibleInGame_TechnologyChoose()) {
@@ -952,7 +954,8 @@
 /*      */                 }
 /*  896 */                 else if (!Game.menuManager.getVisibleInGame_ProvinceInfo()) {
 /*  897 */                   Game.menuManager.rebuildInGame_ProvinceInfo(true);
-/*  898 */                   Game.menuManager.setVisibleInGame_Buildings(false, false);
+/*  898 */                   aoc.kingdoms.lukasz.league.canals.StrategicCanalPopup.maybeOpenForProvince(InGame_ProvinceInfo.iProvinceID);
+/*  899 */                   Game.menuManager.setVisibleInGame_Buildings(false, false);
 /*      */                   
 /*  900 */                   Game.menuManager.hideCourtCiv();
 /*      */                   
@@ -984,6 +987,7 @@
 /*      */                 }
 /*  928 */                 else if (InGame_ProvinceInfo.iProvinceID != Game.iActiveProvince) {
 /*  929 */                   Game.menuManager.rebuildInGame_ProvinceInfo(true);
+/*  930 */                   aoc.kingdoms.lukasz.league.canals.StrategicCanalPopup.maybeOpenForProvince(InGame_ProvinceInfo.iProvinceID);
 /*      */                   
 /*  931 */                   if (Game.menuManager.getVisibleInGame_ProvinceBonuses()) {
 /*  932 */                     InGame_ProvinceBonuses.iProvinceID = InGame_ProvinceInfo.iProvinceID;
@@ -1624,6 +1628,7 @@
 /*      */     
 /* 1568 */     ProvinceBorderManager.action.setProvinceID(Game.iActiveProvince);
 /* 1569 */     Game.menuManager.rebuildInGame_ProvinceInfo(true);
+/* 1570 */     aoc.kingdoms.lukasz.league.canals.StrategicCanalPopup.maybeOpenForProvince(InGame_ProvinceInfo.iProvinceID);
 /*      */   }
 /*      */ }
 

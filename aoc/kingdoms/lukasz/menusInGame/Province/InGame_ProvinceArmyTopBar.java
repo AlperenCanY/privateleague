@@ -43,6 +43,14 @@
 /*  41 */   public static int mPosY = 0;
 /*  42 */   public static int mWidth = 0;
 /*     */   
+/*     */   private static boolean hasActiveArmySelection() {
+/*     */     return (Game.activeArmy != null && InGame_ProvinceArmy.iActiveID >= 0 && InGame_ProvinceArmy.iActiveID < Game.activeArmy.size());
+/*     */   }
+/*     */ 
+/*     */   private static Game.HoveredArmy getActiveArmySafe() {
+/*     */     return hasActiveArmySelection() ? (Game.HoveredArmy)Game.activeArmy.get(InGame_ProvinceArmy.iActiveID) : null;
+/*     */   }
+/*     */   
 /*     */   public InGame_ProvinceArmyTopBar() {
 /*  45 */     List<MenuElement> menuElements = new ArrayList<>();
 /*     */     
@@ -53,7 +61,12 @@
 /*  51 */     int defaultXArmyPos = ImageManager.getImage(Images.generalFrame).getWidth() + generalPadding * 2;
 /*     */ 
 /*     */     
-/*  54 */     int tDivID = Game.getProvince(((Game.HoveredArmy)Game.activeArmy.get(InGame_ProvinceArmy.iActiveID)).iProvinceID).getArmyKeyID(((Game.HoveredArmy)Game.activeArmy.get(InGame_ProvinceArmy.iActiveID)).key);
+/*     */     if (!hasActiveArmySelection()) {
+/*     */       initMenu(null, mPosX, mPosY, mWidth, CFG.PADDING, menuElements, false);
+/*     */       this.drawScrollPositionAlways = false;
+/*     */       return;
+/*     */     }
+/*  54 */     int tDivID = Game.getProvince(getActiveArmySafe().iProvinceID).getArmyKeyID(getActiveArmySafe().key);
 /*     */     
 /*  56 */     if (ImageManager.getImage(LeagueOilAssets.getOilBarImage()).getWidth() > ButtonArmyIcon.maxWidth) {
 /*  57 */       ButtonArmyIcon.maxWidth = ImageManager.getImage(LeagueOilAssets.getOilBarImage()).getWidth();
@@ -66,7 +79,11 @@
 /*     */ 
 /*     */           
 /*     */           public void actionElement() {
-/*  67 */             int provinceID = ((Game.HoveredArmy)Game.activeArmy.get(InGame_ProvinceArmy.iActiveID)).iProvinceID;
+/*     */             Game.HoveredArmy active = InGame_ProvinceArmyTopBar.getActiveArmySafe();
+/*     */             if (active == null) {
+/*     */               return;
+/*     */             }
+/*  67 */             int provinceID = active.iProvinceID;
 /*  68 */             String transportKey = null;
 /*  69 */             if (LeagueNavalTransportManager.isTransportMerged(provinceID, InGame_ProvinceArmy.key)) {
 /*  70 */               transportKey = LeagueNavalTransportManager.detachTransport(provinceID, InGame_ProvinceArmy.key);
@@ -88,7 +105,8 @@
 /*     */           public void buildElementHover() {
 /*  87 */             List<MenuElement_HoverElement> nElements = new ArrayList<>();
 /*  88 */             List<MenuElement_HoverElement_Type> nData = new ArrayList<>();
-/*  89 */             boolean merged = LeagueNavalTransportManager.isTransportMerged(((Game.HoveredArmy)Game.activeArmy.get(InGame_ProvinceArmy.iActiveID)).iProvinceID, InGame_ProvinceArmy.key);
+/*     */             Game.HoveredArmy active = InGame_ProvinceArmyTopBar.getActiveArmySafe();
+/*  89 */             boolean merged = (active != null && LeagueNavalTransportManager.isTransportMerged(active.iProvinceID, InGame_ProvinceArmy.key));
 /*  90 */             nData.add(new MenuElement_HoverElement_Type_TextTitle_BG(merged ? "Gemiden İndir" : "Gemiye Bindir", CFG.FONT_BOLD, Colors.HOVER_GOLD));
 /*  91 */             nData.add(new MenuElement_HoverElement_Type_ImageTitle_BG(LeagueOilAssets.getOilBarImage(), CFG.PADDING, 0));
 /*  92 */             nElements.add(new MenuElement_HoverElement(nData));
@@ -101,7 +119,11 @@
 /*     */ 
 /*     */           
 /*     */           public boolean getClickable() {
-/* 102 */             int provinceID = ((Game.HoveredArmy)Game.activeArmy.get(InGame_ProvinceArmy.iActiveID)).iProvinceID;
+/*     */             Game.HoveredArmy active = InGame_ProvinceArmyTopBar.getActiveArmySafe();
+/*     */             if (active == null) {
+/*     */               return false;
+/*     */             }
+/* 102 */             int provinceID = active.iProvinceID;
 /* 103 */             return (LeagueNavalTransportManager.isTransportMerged(provinceID, InGame_ProvinceArmy.key) || LeagueNavalTransportManager.findSelectedTransportPair(provinceID, Game.player.iCivID) != null);
 /*     */           }
 /*     */         });

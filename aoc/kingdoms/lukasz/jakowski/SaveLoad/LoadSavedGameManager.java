@@ -9,6 +9,8 @@
 /*      */ import aoc.kingdoms.lukasz.jakowski.Game;
 /*      */ import aoc.kingdoms.lukasz.jakowski.GameThreads.GameThread_Events;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Game_Calendar;
+/*      */ import aoc.kingdoms.lukasz.league.canals.StrategicCanalManager;
+/*      */ import aoc.kingdoms.lukasz.league.canals.StrategicCanalSaveData;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Player.More.PlayerData;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Player.More.PlayerStats;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Player.More.PlayerStats2;
@@ -240,7 +242,7 @@
 /*  240 */         for (JsonValue jValue : tempArrayData) {
 /*  241 */           Vassal tempData = (Vassal)json.readValue(Vassal.class, jValue);
 /*      */           
-/*  243 */           (Game.getCiv(Game.getCiv(tempData.c).getPuppetOfCivID())).diplomacy.setVassal_LoadData(tempData.c, tempData.tL, tempData.mL, tempData.cW, tempData.lD);
+/*  243 */           (Game.getCiv(Game.getCiv(tempData.c).getPuppetOfCivID())).diplomacy.setVassal_LoadData(tempData.c, tempData.tL, tempData.mL, tempData.cW, tempData.tO, tempData.lD);
 /*      */         } 
 /*      */         
 /*  246 */         tempArrayData.clear();
@@ -255,6 +257,35 @@
 /*      */ 
 /*      */       
 /*  257 */       return false;
+/*      */     } 
+/*      */   }
+/*      */ 
+/*      */   
+/*      */   public static final boolean loadSave_StrategicCanals() {
+/*      */     try {
+/*  262 */       StrategicCanalManager.ensureLoaded();
+/*  263 */       if (FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "StrategicCanals.json").exists()) {
+/*  264 */         FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "StrategicCanals.json");
+/*  265 */         Json json = new Json();
+/*  266 */         ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/*  267 */         ArrayList<StrategicCanalSaveData> canals = new ArrayList<StrategicCanalSaveData>();
+/*  268 */         for (JsonValue jValue : tempArrayData) {
+/*  269 */           StrategicCanalSaveData tempData = (StrategicCanalSaveData)json.readValue(StrategicCanalSaveData.class, jValue);
+/*  270 */           if (tempData != null) {
+/*  271 */             canals.add(tempData);
+/*      */           }
+/*      */         } 
+/*  274 */         StrategicCanalManager.restoreSaveData(canals);
+/*  275 */         tempArrayData.clear();
+/*  276 */         canals.clear();
+/*  277 */         return true;
+/*      */       } 
+/*  279 */       StrategicCanalManager.UpdateCanalControllers();
+/*  280 */       return false;
+/*      */     }
+/*  282 */     catch (Exception ex) {
+/*  283 */       CFG.exceptionStack(ex);
+/*  284 */       return false;
 /*      */     } 
 /*      */   }
 /*      */ 

@@ -22,6 +22,7 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.Relations.M_DamageRelations;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.Relations.M_ImproveRelations;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.General.M_General_Recruit_AI;
+/*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.HotJoin.HotJoinManager;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.MoveUnits.M_MoveUnits_Command_2;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.MoveUnits.M_MoveUnits_Moved;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Province.M_BuildBuilding;
@@ -140,6 +141,7 @@
 /* 131 */     M_NonAggressionPact.data.clear();
 /* 132 */     M_Guarantee.data.clear();
 /* 133 */     M_OfferMilitaryAccess.data.clear();
+/* 134 */     HotJoinManager.cancelHotJoin("Multiplayer state cleared", false);
 /*     */     
 /* 135 */     M_ImproveRelations.diplomacyData.clear();
 /* 136 */     M_DamageRelations.diplomacyData.clear();
@@ -151,6 +153,8 @@
 /*     */     
 /* 143 */     M_General_Recruit_AI.generalRecruitList.clear();
 /* 144 */     LeagueResourceMarketManager.clearData();
+/* 145 */     ReconnectManager.clearReservations();
+/* 146 */     DesyncDetector.clear();
 /*     */   }
 /*     */ 
 /*     */ 
@@ -358,6 +362,8 @@
 /*     */             } 
 /*     */             
 /*     */             if (param1ChatMemberStateChange.equals(SteamMatchmaking.ChatMemberStateChange.Left) || param1ChatMemberStateChange.equals(SteamMatchmaking.ChatMemberStateChange.Disconnected) || param1ChatMemberStateChange.equals(SteamMatchmaking.ChatMemberStateChange.Kicked) || param1ChatMemberStateChange.equals(SteamMatchmaking.ChatMemberStateChange.Banned)) {
+/*     */               ReconnectManager.handleLobbyMemberLeft(param1SteamID2, param1ChatMemberStateChange.equals(SteamMatchmaking.ChatMemberStateChange.Left) || param1ChatMemberStateChange.equals(SteamMatchmaking.ChatMemberStateChange.Disconnected));
+/*     */               HotJoinManager.handleLobbyMemberLeft(param1SteamID2);
 /*     */               SteamMultiManager.handleLobbyMemberLeft(param1SteamID2);
 /*     */             }
 /*     */             
@@ -371,6 +377,8 @@
 /* 356 */               byteBuffer.flip();
 /*     */               
 /* 358 */               SteamMultiManager.sendDataToPlayers_Command(byteBuffer);
+/* 359 */               ReconnectManager.handleLobbyMemberEntered(param1SteamID2);
+/* 359 */               HotJoinManager.handleLobbyMemberEntered(param1SteamID2);
 /*     */             } 
 /*     */ 
 /*     */             
@@ -426,12 +434,7 @@
 /*     */                       return;
 /*     */                     }
 /* 410 */                     if (Game.menuManager.getInMultiLobby() && str.indexOf(M_StartGame.START_GAME) >= 0) {
-/* 411 */                       M_StartGame.startGameAll();
-/*     */                       
-/* 413 */                       SteamMultiManager.lobbyData.password = CFG.extraRandomTag();
-/* 414 */                       SteamMultiManager.lobbyData.gameStarted = true;
-/* 415 */                       SteamMultiManager.steamMatchmaking.setLobbyData(param1SteamID1, "game_started", "1");
-/* 416 */                       SteamMultiManager.steamMatchmaking.setLobbyData(param1SteamID1, "password", SteamMultiManager.lobbyData.password);
+/* 411 */                       M_StartGame.startGameAllFromLobby(param1SteamID1);
 /*     */ 
 /*     */ 
 /*     */ 
@@ -572,7 +575,10 @@
 /* 543 */               M_Players.players.clear();
 /* 544 */               M_Players.players.add(new M_Players.PlayerCiv(Game.player.iCivID, SteamMultiManager.playerID));
 /*     */               
+/*     */               SteamMultiManager.updateIsHost();
+/*     */               Game.menuManager.setViewID(View.MULTIPLAYER_LOBBY);
 /* 546 */               M_Players.updateCivToAll();
+/*     */               Game.menuManager.rebuildMultiLobby();
 /*     */             } else {
 /*     */               
 /* 549 */               Game.menuManager.addToast_Error(Game.lang.get("CreateLobby") + ": " + Game.lang.get("CreateLobby") + ": " + Game.lang.get("Result"), Images.x);
@@ -646,22 +652,28 @@
 /*     */       }
 /* 617 */       for (int i = 0; i < lobbiesList.size(); i++) {
 /* 618 */         Lobby_MultiData lobby = lobbiesList.get(i);
-/* 619 */         if (!lobby.gameStarted && pendingJoinSaveKey.equals(lobby.saveKey)) {
-/* 620 */           if (lobby.password != null && lobby.password.length() > 0) {
+/* 619 */         if (pendingJoinSaveKey.equals(lobby.saveKey) && (pendingJoinLobbyName == null || pendingJoinLobbyName.length() == 0 || pendingJoinLobbyName.equals(lobby.lobbyName))) {
+/* 620 */           if (!lobby.gameStarted && lobby.password != null && lobby.password.length() > 0) {
 /* 621 */             return false;
 /*     */           }
 /* 623 */           steamMatchmaking.joinLobby(lobby.lobbyID);
-/* 624 */           Game.menuManager.setViewID(View.MULTIPLAYER_LOBBY);
-/* 625 */           updateIsHost();
-/* 626 */           pendingJoinSaveKey = "";
-/* 627 */           pendingJoinLobbyName = "";
-/* 628 */           return true;
+/* 624 */           if (lobby.gameStarted) {
+/* 625 */             lobbyData.gameStarted = true;
+/* 626 */             Game.menuManager.setViewIDWithoutAnimation(View.IN_GAME);
+/* 627 */             Game.menuManager.setOrderOfMenu_InGame();
+/*     */           } else {
+/* 629 */             Game.menuManager.setViewID(View.MULTIPLAYER_LOBBY);
+/*     */           } 
+/* 631 */           updateIsHost();
+/* 632 */           pendingJoinSaveKey = "";
+/* 633 */           pendingJoinLobbyName = "";
+/* 634 */           return true;
 /*     */         } 
 /*     */       } 
-/* 631 */     } catch (Exception exception) {
-/* 632 */       CFG.exceptionStack(exception);
+/* 637 */     } catch (Exception exception) {
+/* 638 */       CFG.exceptionStack(exception);
 /*     */     } 
-/* 634 */     return false;
+/* 640 */     return false;
 /*     */   }
 /*     */   
 /*     */   public static void sendLobbyMessage(SteamID paramSteamID, String paramString) {
@@ -733,13 +745,32 @@
 /*     */   }
 /*     */   
 /*     */   public static boolean isPlayer(SteamID paramSteamID) {
-/* 640 */     return paramSteamID.equals(playerID);
+/* 640 */     return paramSteamID != null && playerID != null && paramSteamID.equals(playerID);
 /*     */   }
 /*     */   
 /*     */   public static void updateIsHost() {
 /*     */     try {
-/* 645 */       isHost = steamMatchmaking.getLobbyOwner(lobbyData.lobbyID).equals(steamUser.getSteamID());
-/* 646 */     } catch (Exception exception) {}
+/* 645 */       if (steamMatchmaking == null || steamUser == null || lobbyData == null || lobbyData.lobbyID == null) {
+/*     */         isHost = false;
+/*     */         return;
+/*     */       }
+/*     */       SteamID owner = steamMatchmaking.getLobbyOwner(lobbyData.lobbyID);
+/*     */       SteamID self = steamUser.getSteamID();
+/*     */       isHost = owner != null && self != null && owner.equals(self);
+/* 646 */     } catch (Exception exception) {
+/*     */       isHost = false;
+/*     */     }
+/*     */   }
+/*     */   
+/*     */   public static boolean hasActiveLobby() {
+/*     */     return steamMatchmaking != null && lobbyData != null && lobbyData.lobbyID != null;
+/*     */   }
+/*     */   
+/*     */   public static boolean isLobbyOwner(SteamID paramSteamID) {
+/*     */     try {
+/*     */       return paramSteamID != null && hasActiveLobby() && steamMatchmaking.getLobbyOwner(lobbyData.lobbyID).equals(paramSteamID);
+/*     */     } catch (Exception exception) {}
+/*     */     return false;
 /*     */   }
 /*     */ 
 /*     */   public static boolean isLobbyMember(SteamID paramSteamID) {
@@ -762,7 +793,9 @@
 /*     */       boolean removed = M_Players.removePlayer(paramSteamID);
 /*     */       updateIsHost();
 /*     */       if (removed && isHost()) {
-/*     */         Game.gameThread.play = true;
+/*     */         if (!HotJoinManager.isInProgress()) {
+/*     */           Game.gameThread.play = true;
+/*     */         }
 /*     */         M_Players.updateCivToAll();
 /*     */         aoc.kingdoms.lukasz.jakowski.Steam.Multi.Synchronize.M_GameState.updateGameState();
 /*     */       }
@@ -774,6 +807,10 @@
 /*     */ 
 /*     */   
 /*     */   public static boolean isHost() {
+/*     */     if (!hasActiveLobby()) {
+/*     */       isHost = false;
+/*     */       return false;
+/*     */     }
 /*     */     updateIsHost();
 /* 652 */     return isHost;
 /*     */   }
@@ -978,7 +1015,10 @@
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public static void updateLobbyData() {}
+/*     */   public static void updateLobbyData() {
+/*     */     ReconnectManager.update();
+/*     */     DesyncDetector.update();
+/*     */   }
 /*     */ 
 /*     */ 
 /*     */ 
@@ -1019,6 +1059,10 @@
 /*     */   }
 /*     */   
 /*     */   public static void kickPlayerID(int paramInt) {
+/*     */     if (paramInt < 0 || paramInt >= M_Players.players.size()) {
+/*     */       CFG.LOG("[Multiplayer] Kick ignored, invalid player index: " + paramInt + "/" + M_Players.players.size());
+/*     */       return;
+/*     */     }
 /* 896 */     kickPlayer(((M_Players.PlayerCiv)M_Players.players.get(paramInt)).playerID);
 /*     */   }
 /*     */ }

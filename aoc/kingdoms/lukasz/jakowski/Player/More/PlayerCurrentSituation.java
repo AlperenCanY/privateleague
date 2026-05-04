@@ -251,7 +251,13 @@
 /*     */     try {
 /* 252 */       this.availableCivilizationLegacy = false;
 /*     */       
+/*     */       if (this.playerLegaciesLVL.size() < LegacyManager.iLegaciesSize) {
+/*     */         buildPlayerLegaciesLVL(iCivID);
+/*     */       }
 /* 254 */       for (int i = 0; i < LegacyManager.iLegaciesSize; i++) {
+/*     */         if (i >= this.playerLegaciesLVL.size()) {
+/*     */           break;
+/*     */         }
 /* 255 */         if (((Integer)this.playerLegaciesLVL.get(i)).intValue() >= 0 && 
 /* 256 */           (Game.getCiv(iCivID)).fLegacy >= ((LegacyManager.Legacy)LegacyManager.legacies.get(i)).CostLegacy[((Integer)this.playerLegaciesLVL.get(i)).intValue()]) {
 /* 257 */           this.availableCivilizationLegacy = true;

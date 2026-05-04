@@ -5026,6 +5026,17 @@
 /*      */     }
 /*      */   }
 /*      */   
+/*      */   public final void rebuildInGame_Civ_PuppetControls() {
+/* 5026 */     ((List)this.menus.get(this.IN_GAME)).set(this.IN_GAME_CIV, new aoc.kingdoms.lukasz.menusInGame.Civ.InGame_Civ_PuppetControls());
+/* 5027 */     setVisibleInGame_Civ(true);
+/*      */     
+/* 5029 */     InGame_Civ.enabledByScaleOut = false;
+/*      */     
+/* 5031 */     if (getVisibleInGame_CivBonuses()) {
+/* 5032 */       setVisibleInGame_CivBonuses(false);
+/*      */     }
+/*      */   }
+/*      */   
 /*      */   public final void rebuildInGame_Civ_Compare() {
 /* 5027 */     ((List<InGame_Civ_Compare>)this.menus.get(this.IN_GAME)).set(this.IN_GAME_CIV, new InGame_Civ_Compare());
 /* 5028 */     setVisibleInGame_Civ(true);

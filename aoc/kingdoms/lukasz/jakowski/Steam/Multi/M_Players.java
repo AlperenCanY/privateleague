@@ -3,6 +3,7 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.CFG;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game_Calendar;
+/*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.HotJoin.HotJoinManager;
 /*     */ import com.codedisaster.steamworks.SteamID;
 /*     */ import com.codedisaster.steamworks.SteamNetworking;
 /*     */ import java.nio.ByteBuffer;
@@ -105,6 +106,31 @@
 /*  45 */     return "---";
 /*     */   }
 /*     */   
+/*     */   private static void safeRebuildMultiLobby() {
+/*     */     try {
+/*     */       if (Game.menuManager.getInMultiLobby()) {
+/*     */         Game.menuManager.rebuildMultiLobby();
+/*     */       }
+/*     */     } catch (Exception ex) {
+/*     */       CFG.exceptionStack(ex);
+/*     */     }
+/*     */   }
+/*     */   
+/*     */   private static void safeRebuildNewGameCiv_MultiLobby() {
+/*     */     try {
+/*     */       if (Game.menuManager.getInMultiLobby()) {
+/*     */         Game.addSimpleTask(new Game.SimpleTask("rebuildNewGameCiv_MultiLobby")
+/*     */             {
+/*     */               public void update() {
+/*     */                 Game.menuManager.rebuildNewGameCiv_MultiLobby();
+/*     */               }
+/*     */             });
+/*     */       }
+/*     */     } catch (Exception ex) {
+/*     */       CFG.exceptionStack(ex);
+/*     */     }
+/*     */   }
+/*     */   
 /*     */   public static boolean isPlayer(int civID) {
 /*  49 */     for (int a = 0; a < players.size(); a++) {
 /*  50 */       if (((PlayerCiv)players.get(a)).civID == civID) {
@@ -183,6 +209,16 @@
 /*     */   }
 /*     */   
 /*     */   public static void readCivToHost(ByteBuffer buffer) {
+/*     */     if (HotJoinManager.isInProgress()) {
+/*     */       try {
+/*     */         int civID = buffer.getInt();
+/*     */         String sPlayerID = M_Helper.readStringFromBuffer(buffer);
+/*     */         HotJoinManager.handleLobbyCountrySelectionRequest(civID, sPlayerID);
+/*     */       } catch (Exception ex) {
+/*     */         CFG.exceptionStack(ex);
+/*     */       } 
+/*     */       return;
+/*     */     }
 /*     */     try {
 /* 111 */       if (SteamMultiManager.lobbyData.gameStarted) {
 /*     */         return;
@@ -262,14 +298,9 @@
 /* 185 */       CFG.exceptionStack(ex);
 /*     */     } 
 /*     */     
-/* 188 */     Game.menuManager.rebuildMultiLobby();
+/* 188 */     safeRebuildMultiLobby();
 /*     */     
-/* 190 */     Game.addSimpleTask(new Game.SimpleTask("rebuildNewGameCiv_MultiLobby")
-/*     */         {
-/*     */           public void update() {
-/* 193 */             Game.menuManager.rebuildNewGameCiv_MultiLobby();
-/*     */           }
-/*     */         });
+/* 190 */     safeRebuildNewGameCiv_MultiLobby();
 /*     */   }
 /*     */   
 /*     */   public static void updateCivToAll() {
@@ -299,16 +330,9 @@
 /* 222 */       CFG.exceptionStack(ex);
 /*     */     } 
 /*     */     
-/* 225 */     Game.menuManager.rebuildMultiLobby();
+/* 225 */     safeRebuildMultiLobby();
 /*     */     
-/* 227 */     if (Game.menuManager.getInMultiLobby()) {
-/* 228 */       Game.addSimpleTask(new Game.SimpleTask("rebuildNewGameCiv_MultiLobby")
-/*     */           {
-/*     */             public void update() {
-/* 231 */               Game.menuManager.rebuildNewGameCiv_MultiLobby();
-/*     */             }
-/*     */           });
-/*     */     }
+/* 227 */     safeRebuildNewGameCiv_MultiLobby();
 /*     */   }
 /*     */   
 /*     */   public static void readCivToAll(ByteBuffer buffer) {
@@ -351,20 +375,15 @@
 /*     */           } 
 /*     */         } 
 /*     */         
-/* 274 */         Game.menuManager.rebuildMultiLobby();
+/* 274 */         safeRebuildMultiLobby();
 /*     */       } 
 /* 276 */     } catch (Exception ex) {
 /* 277 */       CFG.exceptionStack(ex);
 /*     */     } 
 /*     */     
-/* 280 */     Game.menuManager.rebuildMultiLobby();
+/* 280 */     safeRebuildMultiLobby();
 /*     */     
-/* 282 */     Game.addSimpleTask(new Game.SimpleTask("rebuildNewGameCiv_MultiLobby")
-/*     */         {
-/*     */           public void update() {
-/* 285 */             Game.menuManager.rebuildNewGameCiv_MultiLobby();
-/*     */           }
-/*     */         });
+/* 282 */     safeRebuildNewGameCiv_MultiLobby();
 /*     */   }
 /*     */   
 /*     */   public static void updatePlayerCivID(int civID) {
@@ -376,14 +395,9 @@
 /* 296 */       Game.mapCoords.centerToProvinceID(Game.getCiv(Game.player.iCivID).getCapitalProvinceID());
 /*     */     }
 /*     */     
-/* 299 */     Game.menuManager.rebuildMultiLobby();
+/* 299 */     safeRebuildMultiLobby();
 /*     */     
-/* 301 */     Game.addSimpleTask(new Game.SimpleTask("rebuildNewGameCiv_MultiLobby")
-/*     */         {
-/*     */           public void update() {
-/* 304 */             Game.menuManager.rebuildNewGameCiv_MultiLobby();
-/*     */           }
-/*     */         });
+/* 301 */     safeRebuildNewGameCiv_MultiLobby();
 /*     */   }
 /*     */ }
 

@@ -6,6 +6,9 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Renderer.Renderer;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_Players;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_StartGame;
+/*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.DesyncDetector;
+/*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.HotJoin.HotJoinManager;
+/*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.ReconnectManager;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
 /*     */ import aoc.kingdoms.lukasz.menu.Colors;
 /*     */ import aoc.kingdoms.lukasz.menu.Menu;
@@ -50,6 +53,7 @@
 /*     */   extends Menu
 /*     */ {
 /*  52 */   public static String sendMessage = "";
+/*     */   public static boolean showHostAdminPanel = false;
 /*     */   
 /*     */   public MultiLobby() {
 /*  55 */     List<MenuElement> menuElements = new ArrayList<>();
@@ -66,9 +70,11 @@
 /*  66 */     int maxIconW = ImageManager.getImage(Images.settings).getWidth() + CFG.PADDING * 2;
 /*  67 */     int textPosX = CFG.PADDING * 4;
 /*     */     
-/*  69 */     int topButtonW = (menuWidth - paddingLeft * 2 - CFG.PADDING) / 2;
+/*     */     boolean lobbyReady = SteamMultiManager.hasActiveLobby();
+/*     */     boolean isHost = lobbyReady && SteamMultiManager.isHost();
+/*  69 */     int topButtonW = isHost ? ((menuWidth - paddingLeft * 2 - CFG.PADDING * 2) / 3) : ((menuWidth - paddingLeft * 2 - CFG.PADDING) / 2);
 /*     */     
-/*  71 */     if (SteamMultiManager.isHost()) {
+/*  71 */     if (isHost) {
 /*  72 */       menuElements.add(new ButtonGame(Game.lang.get("Back"), CFG.FONT_REGULAR, -1, paddingLeft, buttonY, topButtonW, true)
 /*     */           {
 /*     */             public void actionElement() {
@@ -81,8 +87,17 @@
 /*     */           {
 /*     */             public void actionElement() {
 /*  83 */               SteamMultiManager.updateIsHost();
-/*     */               
+/*     */               if (HotJoinManager.tryStartFromLobby()) {
+/*     */                 return;
+/*     */               }
 /*  85 */               M_StartGame.startGame(SteamMultiManager.lobbyData.lobbyID);
+/*     */             }
+/*     */           });
+/*     */       menuElements.add(new ButtonGame_ImageSparks("Admin", CFG.FONT_REGULAR, -1, paddingLeft + CFG.PADDING * 2 + topButtonW * 2, buttonY, topButtonW, true, Images.settings)
+/*     */           {
+/*     */             public void actionElement() {
+/*     */               MultiLobby.showHostAdminPanel = !MultiLobby.showHostAdminPanel;
+/*     */               Game.menuManager.rebuildMultiLobby();
 /*     */             }
 /*     */           });
 /*     */     } else {
@@ -167,6 +182,9 @@
 /*     */           }
 /*     */         });
 /* 169 */     buttonY += ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight() + CFG.PADDING;
+/*     */     if (isHost) {
+/*     */       buttonY = addHostAdminPanel(menuElements, paddingLeft, buttonY, menuWidth);
+/*     */     }
 /*     */ 
 /*     */ 
 /*     */ 
@@ -176,12 +194,12 @@
 /*     */     try {
 /* 177 */       int j = CFG.BUTTON_HEIGHT3;
 /*     */       
-/* 179 */       int numPlayers = SteamMultiManager.steamMatchmaking.getNumLobbyMembers(SteamMultiManager.lobbyData.lobbyID);
+/* 179 */       int numPlayers = lobbyReady ? SteamMultiManager.steamMatchmaking.getNumLobbyMembers(SteamMultiManager.lobbyData.lobbyID) : 0;
 /*     */       
 /* 181 */       int btnW = menuWidth - paddingLeft * 2;
 /* 182 */       int btnW2 = CFG.BUTTON_WIDTH;
 /*     */       
-/* 184 */       if (SteamMultiManager.isHost()) {
+/* 184 */       if (isHost) {
 /* 185 */         btnW = menuWidth - paddingLeft * 2 - CFG.PADDING - CFG.BUTTON_WIDTH;
 /* 186 */         btnW2 = CFG.BUTTON_WIDTH;
 /*     */       } 
@@ -193,7 +211,7 @@
 /* 193 */         int playerCivID = getPlayerCivID(playerID);
 /*     */         
 /* 195 */         menuElements.add(new Text_StaticBG_ID_FlagCiv_Religion((
-/* 196 */               SteamMultiManager.steamMatchmaking.getLobbyOwner(SteamMultiManager.lobbyData.lobbyID).equals(playerID) ? (Game.lang.get("Host") + ": ") : "") + SteamMultiManager.steamFriends.getFriendPersonaName(playerID) + ": " + Game.getCiv(playerCivID).getCivName(), CFG.FONT_REGULAR_SMALL, CFG.PADDING * 2, paddingLeft, buttonY, btnW, j, playerCivID)
+/* 196 */               SteamMultiManager.isLobbyOwner(playerID) ? (Game.lang.get("Host") + ": ") : "") + SteamMultiManager.steamFriends.getFriendPersonaName(playerID) + ": " + Game.getCiv(playerCivID).getCivName() + HotJoinManager.getLobbyPlayerStatusSuffix(playerID.toString()), CFG.FONT_REGULAR_SMALL, CFG.PADDING * 2, paddingLeft, buttonY, btnW, j, playerCivID)
 /*     */             {
 /*     */               
 /*     */               public void actionElement()
@@ -206,14 +224,15 @@
 /*     */               }
 /*     */             });
 /*     */         
-/* 209 */         if (SteamMultiManager.isHost()) {
-/* 210 */           menuElements.add(new ButtonGame2(Game.lang.get("Kick"), CFG.FONT_REGULAR_SMALL, -1, paddingLeft + CFG.PADDING + btnW, buttonY, btnW2, !SteamMultiManager.steamMatchmaking.getLobbyOwner(SteamMultiManager.lobbyData.lobbyID).equals(playerID), j) {
+/* 209 */         if (isHost) {
+/*     */           final SteamID kickTargetID = playerID;
+/* 210 */           menuElements.add(new ButtonGame2(Game.lang.get("Kick"), CFG.FONT_REGULAR_SMALL, -1, paddingLeft + CFG.PADDING + btnW, buttonY, btnW2, !SteamMultiManager.isPlayer(playerID), j) {
 /* 211 */                 int id = 0;
 /*     */ 
 /*     */                 
 /*     */                 public void actionElement() {
-/* 215 */                   if (this.id != Game.player.iCivID) {
-/* 216 */                     SteamMultiManager.kickPlayerID(this.id);
+/* 215 */                   if (kickTargetID != null && !SteamMultiManager.isPlayer(kickTargetID)) {
+/* 216 */                     SteamMultiManager.kickPlayer(kickTargetID);
 /*     */                   }
 /*     */                 }
 /*     */ 
@@ -275,6 +294,121 @@
 /* 275 */     initMenu((MenuTitle)new MenuTitleIMG(Game.lang.get("Multiplayer") + " - " + Game.lang.get("Lobby"), true, false, Images.title500), menuX, menuY, menuWidth, menuHeight, menuElements, true, false);
 /*     */   }
 /*     */   
+/*     */   private static int addHostAdminPanel(List<MenuElement> menuElements, int paddingLeft, int buttonY, int menuWidth) {
+/*     */     if (!showHostAdminPanel) {
+/*     */       return buttonY;
+/*     */     }
+/*     */     int fullW = menuWidth - paddingLeft * 2;
+/*     */     int halfW = (fullW - CFG.PADDING) / 2;
+/*     */     int thirdW = (fullW - CFG.PADDING * 2) / 3;
+/*     */     int rowH = CFG.BUTTON_HEIGHT3;
+/*     */     menuElements.add(new Text_Title_v2_TextLR("Host Admin", CFG.BUTTON_WIDTH / 4, Images.boxTitleBORDERWIDTH, buttonY, menuWidth - Images.boxTitleBORDERWIDTH * 2, CFG.TEXT_HEIGHT + CFG.PADDING * 4, "Host only"));
+/*     */     buttonY += ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight() + CFG.PADDING;
+/*     */     buttonY = addAdminInfo(menuElements, paddingLeft, buttonY, fullW, HotJoinManager.getAdminSummary());
+/*     */     buttonY = addAdminInfo(menuElements, paddingLeft, buttonY, fullW, HotJoinManager.getAdminTransferSummary());
+/*     */     buttonY = addAdminInfo(menuElements, paddingLeft, buttonY, fullW, HotJoinManager.getAdminCountrySummary());
+/*     */     buttonY = addAdminInfo(menuElements, paddingLeft, buttonY, fullW, ReconnectManager.getAdminSummary());
+/*     */     buttonY = addAdminInfo(menuElements, paddingLeft, buttonY, fullW, ReconnectManager.getReservationsSummary());
+/*     */     buttonY = addAdminInfo(menuElements, paddingLeft, buttonY, fullW, DesyncDetector.getAdminSummary());
+/*     */     menuElements.add(new ButtonGame2("HotJoin: " + onOff(HotJoinManager.allowHotJoin), CFG.FONT_REGULAR_SMALL, -1, paddingLeft, buttonY, halfW, true, rowH) {
+/*     */           public void actionElement() {
+/*     */             HotJoinManager.toggleAllowHotJoin();
+/*     */             toastAndRebuild("HotJoin " + onOff(HotJoinManager.allowHotJoin), true);
+/*     */           }
+/*     */         });
+/*     */     menuElements.add(new ButtonGame2("Reconnect: " + onOff(ReconnectManager.enabled), CFG.FONT_REGULAR_SMALL, -1, paddingLeft + CFG.PADDING + halfW, buttonY, halfW, true, rowH) {
+/*     */           public void actionElement() {
+/*     */             ReconnectManager.toggleEnabled();
+/*     */             toastAndRebuild("Reconnect " + onOff(ReconnectManager.enabled), true);
+/*     */           }
+/*     */         });
+/*     */     buttonY += rowH + CFG.PADDING;
+/*     */     menuElements.add(new ButtonGame2("Reconnect Lock: " + ReconnectManager.getGraceLabel(), CFG.FONT_REGULAR_SMALL, -1, paddingLeft, buttonY, halfW, true, rowH) {
+/*     */           public void actionElement() {
+/*     */             ReconnectManager.cycleReconnectGraceMs();
+/*     */             toastAndRebuild("Reconnect lock: " + ReconnectManager.getGraceLabel(), true);
+/*     */           }
+/*     */         });
+/*     */     menuElements.add(new ButtonGame2("Clear Reconnect Locks", CFG.FONT_REGULAR_SMALL, -1, paddingLeft + CFG.PADDING + halfW, buttonY, halfW, true, rowH) {
+/*     */           public void actionElement() {
+/*     */             ReconnectManager.clearReservations();
+/*     */             toastAndRebuild("Reconnect locks cleared", true);
+/*     */           }
+/*     */         });
+/*     */     buttonY += rowH + CFG.PADDING;
+/*     */     menuElements.add(new ButtonGame2("Desync: " + onOff(DesyncDetector.enabled), CFG.FONT_REGULAR_SMALL, -1, paddingLeft, buttonY, thirdW, true, rowH) {
+/*     */           public void actionElement() {
+/*     */             DesyncDetector.toggleEnabled();
+/*     */             toastAndRebuild("Desync " + onOff(DesyncDetector.enabled), true);
+/*     */           }
+/*     */         });
+/*     */     menuElements.add(new ButtonGame2("AutoFix: " + onOff(DesyncDetector.autoRecoverWithHotJoinSave), CFG.FONT_REGULAR_SMALL, -1, paddingLeft + CFG.PADDING + thirdW, buttonY, thirdW, true, rowH) {
+/*     */           public void actionElement() {
+/*     */             DesyncDetector.toggleAutoRecovery();
+/*     */             toastAndRebuild("Desync AutoFix " + onOff(DesyncDetector.autoRecoverWithHotJoinSave), true);
+/*     */           }
+/*     */         });
+/*     */     menuElements.add(new ButtonGame2("Check: " + DesyncDetector.getIntervalLabel(), CFG.FONT_REGULAR_SMALL, -1, paddingLeft + CFG.PADDING * 2 + thirdW * 2, buttonY, thirdW, true, rowH) {
+/*     */           public void actionElement() {
+/*     */             DesyncDetector.cycleCheckIntervalMs();
+/*     */             toastAndRebuild("Desync check: " + DesyncDetector.getIntervalLabel(), true);
+/*     */           }
+/*     */         });
+/*     */     buttonY += rowH + CFG.PADDING;
+/*     */     boolean canRunCheck = (SteamMultiManager.lobbyData != null && SteamMultiManager.lobbyData.gameStarted && DesyncDetector.enabled && !HotJoinManager.isInProgress());
+/*     */     boolean canRecover = (SteamMultiManager.lobbyData != null && SteamMultiManager.lobbyData.gameStarted && !HotJoinManager.isInProgress());
+/*     */     menuElements.add(new ButtonGame2("Run Check Now", CFG.FONT_REGULAR_SMALL, -1, paddingLeft, buttonY, thirdW, canRunCheck, rowH) {
+/*     */           public void actionElement() {
+/*     */             if (DesyncDetector.forceCheckNow()) {
+/*     */               toastAndRebuild("Desync check sent", true);
+/*     */             } else {
+/*     */               toastAndRebuild("Desync check cannot run now", false);
+/*     */             }
+/*     */           }
+/*     */         });
+/*     */     menuElements.add(new ButtonGame2("Sync Recovery", CFG.FONT_REGULAR_SMALL, -1, paddingLeft + CFG.PADDING + thirdW, buttonY, thirdW, canRecover, rowH) {
+/*     */           public void actionElement() {
+/*     */             if (HotJoinManager.startDesyncRecovery("Host Admin manual recovery")) {
+/*     */               toastAndRebuild("Sync recovery started", true);
+/*     */             } else {
+/*     */               toastAndRebuild("Sync recovery cannot start now", false);
+/*     */             }
+/*     */           }
+/*     */         });
+/*     */     menuElements.add(new ButtonGame2("Cancel Flow", CFG.FONT_REGULAR_SMALL, -1, paddingLeft + CFG.PADDING * 2 + thirdW * 2, buttonY, thirdW, HotJoinManager.isInProgress(), rowH) {
+/*     */           public void actionElement() {
+/*     */             HotJoinManager.cancelHotJoin("Host admin cancelled active flow", true);
+/*     */             toastAndRebuild("Active flow cancelled", true);
+/*     */           }
+/*     */         });
+/*     */     buttonY += rowH + CFG.PADDING;
+/*     */     menuElements.add(new ButtonGame2("Refresh Admin Panel", CFG.FONT_REGULAR_SMALL, -1, paddingLeft, buttonY, fullW, true, rowH) {
+/*     */           public void actionElement() {
+/*     */             Game.menuManager.rebuildMultiLobby();
+/*     */           }
+/*     */         });
+/*     */     buttonY += rowH + CFG.PADDING;
+/*     */     return buttonY;
+/*     */   }
+/*     */ 
+/*     */   private static int addAdminInfo(List<MenuElement> menuElements, int paddingLeft, int buttonY, int width, String text) {
+/*     */     menuElements.add(new Text_StaticBG(text, CFG.FONT_REGULAR_SMALL, CFG.PADDING * 2, paddingLeft, buttonY, width, CFG.TEXT_HEIGHT + CFG.PADDING * 3));
+/*     */     return buttonY + ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight() + CFG.PADDING;
+/*     */   }
+/*     */ 
+/*     */   private static String onOff(boolean value) {
+/*     */     return value ? "ON" : "OFF";
+/*     */   }
+/*     */ 
+/*     */   private static void toastAndRebuild(String message, boolean success) {
+/*     */     if (success) {
+/*     */       Game.menuManager.addToastGold(message, Images.v, 3500);
+/*     */     } else {
+/*     */       Game.menuManager.addToast_Error(message, Images.x);
+/*     */     }
+/*     */     Game.menuManager.rebuildMultiLobby();
+/*     */   }
+/*     */ 
 /*     */   public static int getPlayerCivID(SteamID playerID) {
 /*     */     try {
 /* 280 */       for (int i = 0; i < M_Players.players.size(); i++) {
@@ -321,6 +455,7 @@
 /*     */ 
 /*     */   
 /*     */   public void draw(SpriteBatch oSB, int iTranslateX, int iTranslateY, boolean menuIsActive, Status titleStatus) {
+/* 324 */     HotJoinManager.update();
 /* 324 */     oSB.setColor(new Color(0.0F, 0.0F, 0.0F, 0.5F));
 /* 325 */     ImageManager.getImage(Images.gradientVertical).draw(oSB, getPosX() + iTranslateX, getPosY() + iTranslateY, getWidth(), CFG.BUTTON_HEIGHT / 2);
 /* 326 */     oSB.setColor(Color.WHITE);

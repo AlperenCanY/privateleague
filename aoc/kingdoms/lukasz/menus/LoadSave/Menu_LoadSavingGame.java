@@ -24,7 +24,7 @@
 /*     */   extends Menu
 /*     */ {
 /*  26 */   public int iStepID = 0;
-/*  27 */   public int iNumOfSteps = 200;
+/*  27 */   public int iNumOfSteps = 226;
 /*     */   
 /*  29 */   public static int SAVE_FILE_ID = 0;
 /*     */   
@@ -454,7 +454,11 @@
 /*     */ 
 /*     */         
 /*     */         case 223:
-/* 457 */           Game.menuManager.setViewIDWithoutAnimation(goToMenu);
+/* 457 */           SaveGameManager.Save_StrategicCanals();
+/*     */           break;
+/*     */         
+/*     */         case 225:
+/* 461 */           Game.menuManager.setViewIDWithoutAnimation(goToMenu);
 /*     */           break;
 /*     */       } 
 /*     */ 

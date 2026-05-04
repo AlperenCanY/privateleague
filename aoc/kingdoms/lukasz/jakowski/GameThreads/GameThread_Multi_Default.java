@@ -3,6 +3,7 @@
 /*    */ import aoc.kingdoms.lukasz.jakowski.CFG;
 /*    */ import aoc.kingdoms.lukasz.jakowski.Game;
 /*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_ReadPacket;
+/*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.HotJoin.HotJoinManager;
 /*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
 /*    */ 
 /*    */ public class GameThread_Multi_Default
@@ -16,6 +17,7 @@
 /* 16 */         calculationsTime = System.currentTimeMillis();
 /*    */         
 /* 18 */         if (Game.menuManager.getInGame() || Game.menuManager.getInMultiLobby() || Game.menuManager.getInGameLegacies()) {
+/* 19 */           HotJoinManager.update();
 /*    */           try {
 /* 20 */             SteamMultiManager.updateLobbyData();
 /* 21 */           } catch (Exception exception) {

@@ -39,8 +39,14 @@
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.M_Research;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.M_Ruler;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Vassals.M_Vassal_DeclareWar;
+/*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Vassals.M_Vassal_Annex;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Vassals.M_Vassal_Manpower;
+/*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Vassals.M_Vassal_OilTransfer;
+/*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Vassals.M_Vassal_Sell;
+/*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Vassals.M_Vassal_Sell_PlayerOffer;
+/*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Vassals.M_Vassal_Sell_PlayerResponse;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Vassals.M_Vassal_Tribute;
+/*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Canals.M_StrategicCanal;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.Alliance.M_Alliance;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.Alliance.M_AllianceAccept_Player;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.Alliance.M_AllianceOffer_Player;
@@ -73,6 +79,7 @@
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.General.M_GeneralDied_NotAssigned;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.General.M_General_Recruit_AI;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.General.M_General_Recruit_Player;
+/*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.HotJoin.HotJoinManager;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.MoveUnits.M_MoveUnits_Cancel;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.MoveUnits.M_MoveUnits_Command_2;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.MoveUnits.M_MoveUnits_Moved;
@@ -91,6 +98,7 @@
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Province.M_IncreaseManpower;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Province.M_Infrastructure;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Province.M_Invest;
+/*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Province.M_PuppetBuildBuilding;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Province.M_TaxEfficiency;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Province.M_Wonder;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Rebels.M_RebelsStart;
@@ -194,6 +202,11 @@
 /*  193 */         int j = byteBuffer.getInt();
 /*      */         
 /*  195 */         M_MessageType m_MessageType = M_MessageType.values()[j];
+/*  196 */         HotJoinManager.update();
+/*  197 */         if (HotJoinManager.shouldBlockIncomingMessage(m_MessageType, steamID)) {
+/*  198 */           byteBuffer.clear();
+/*      */           continue;
+/*      */         }
 /*      */ 
 /*      */ 
 /*      */ 
@@ -933,9 +946,53 @@
 /*  932 */             M_Vassal_DeclareWar.readCommand(byteBuffer);
 /*      */             break;
 /*      */ 
+/*      */           case VASSAL_OIL_TRANSFER_COMMAND:
+/*  936 */             M_Vassal_OilTransfer.readCommand(byteBuffer);
+/*      */             break;
+/*      */ 
+/*      */           case VASSAL_ANNEX_REQUEST:
+/*  938 */             M_Vassal_Annex.readRequestHost(byteBuffer);
+/*      */             break;
+/*      */ 
+/*      */           case VASSAL_ANNEX_COMMAND:
+/*  941 */             M_Vassal_Annex.readCommand(byteBuffer);
+/*      */             break;
+/*      */ 
+/*      */           case VASSAL_SELL_REQUEST:
+/*  944 */             M_Vassal_Sell.readRequestHost(byteBuffer);
+/*      */             break;
+/*      */ 
+/*      */           case VASSAL_SELL_COMMAND:
+/*  947 */             M_Vassal_Sell.readCommand(byteBuffer);
+/*      */             break;
+/*      */ 
+/*      */           case VASSAL_SELL_PLAYER_OFFER:
+/*  950 */             M_Vassal_Sell_PlayerOffer.readCommand(byteBuffer);
+/*      */             break;
+/*      */ 
+/*      */           case VASSAL_SELL_PLAYER_RESPONSE:
+/*  953 */             M_Vassal_Sell_PlayerResponse.readRequestHost(byteBuffer);
+/*      */             break;
+/*      */ 
+/*      */           case STRATEGIC_CANAL_REQUEST:
+/*  955 */             M_StrategicCanal.readRequestHost(byteBuffer);
+/*      */             break;
+/*      */ 
+/*      */           case STRATEGIC_CANAL_COMMAND:
+/*  958 */             M_StrategicCanal.readCommand(byteBuffer);
+/*      */             break;
+/*      */ 
+/*      */           case PROVINCE_PUPPET_BUILD_BUILDING_REQUEST:
+/*  961 */             M_PuppetBuildBuilding.readRequestHost(byteBuffer);
+/*      */             break;
+/*      */ 
+/*      */           case PROVINCE_PUPPET_BUILD_BUILDING_COMMANDS:
+/*  964 */             M_PuppetBuildBuilding.readCommand(byteBuffer);
+/*      */             break;
+/*      */ 
 /*      */           
 /*      */           case CIV_LAW_REQUEST:
-/*  937 */             M_Laws.readRequestHost(byteBuffer);
+/*  945 */             M_Laws.readRequestHost(byteBuffer);
 /*      */             break;
 /*      */           
 /*      */           case CIV_LAW_COMMAND:
@@ -1004,6 +1061,84 @@
 /*      */           
 /*      */           case DROP_ATOMIC_BOMB_COMMAND:
 /* 1005 */             M_DropAtomicBomb.readCommand(byteBuffer);
+/*      */             break;
+/*      */           
+/*      */           case HOT_JOIN_ACCEPTED:
+/* 1007 */             HotJoinManager.readAccepted(byteBuffer);
+/*      */             break;
+/*      */           
+/*      */           case HOT_JOIN_REQUEST:
+/* 1009 */             HotJoinManager.readRequest(byteBuffer, steamID);
+/*      */             break;
+/*      */           
+/*      */           case HOT_JOIN_REJECTED:
+/* 1011 */             HotJoinManager.readRejected(byteBuffer);
+/*      */             break;
+/*      */           
+/*      */           case HOT_JOIN_STARTED:
+/* 1015 */             HotJoinManager.readStarted(byteBuffer);
+/*      */             break;
+/*      */           
+/*      */           case HOT_JOIN_SNAPSHOT_BEGIN:
+/* 1019 */             HotJoinManager.readSnapshotBegin(byteBuffer);
+/*      */             break;
+/*      */           
+/*      */           case HOT_JOIN_SNAPSHOT_CHUNK:
+/* 1023 */             HotJoinManager.readSnapshotChunk(byteBuffer);
+/*      */             break;
+/*      */           case HOT_JOIN_SNAPSHOT_ACK:
+/* 1025 */             HotJoinManager.readSnapshotAck(byteBuffer, steamID);
+/*      */             break;
+/*      */           
+/*      */           case HOT_JOIN_SNAPSHOT_END:
+/* 1027 */             HotJoinManager.readSnapshotEnd(byteBuffer);
+/*      */             break;
+/*      */           
+/*      */           case HOT_JOIN_SNAPSHOT_READY:
+/* 1030 */             HotJoinManager.readSnapshotReady(byteBuffer, steamID);
+/*      */             break;
+/*      */           
+/*      */           case HOT_JOIN_AVAILABLE_COUNTRIES:
+/* 1034 */             HotJoinManager.readAvailableCountries(byteBuffer);
+/*      */             break;
+/*      */           
+/*      */           case HOT_JOIN_SELECT_COUNTRY:
+/* 1035 */             HotJoinManager.readSelectCountry(byteBuffer, steamID);
+/*      */             break;
+/*      */           
+/*      */           case HOT_JOIN_COUNTRY_SELECTION_RESULT:
+/* 1039 */             HotJoinManager.readCountrySelectionResult(byteBuffer);
+/*      */             break;
+/*      */           case HOT_JOIN_PROGRESS:
+/* 1041 */             HotJoinManager.readProgress(byteBuffer, steamID);
+/*      */             break;
+/*      */           
+/*      */           case HOT_JOIN_READY:
+/* 1043 */             HotJoinManager.readReady(byteBuffer, steamID);
+/*      */             break;
+/*      */           
+/*      */           case HOT_JOIN_COMPLETED:
+/* 1047 */             HotJoinManager.readCompleted(byteBuffer);
+/*      */             break;
+/*      */           
+/*      */           case HOT_JOIN_CANCELLED:
+/* 1051 */             HotJoinManager.readCancelled(byteBuffer);
+/*      */             break;
+/*      */           
+/*      */           case HOT_JOIN_RESUME_GAME:
+/* 1055 */             HotJoinManager.readResume(byteBuffer);
+/*      */             break;
+/*      */           
+/*      */           case DESYNC_CHECK_REQUEST:
+/* 1056 */             DesyncDetector.readCheckRequest(byteBuffer);
+/*      */             break;
+/*      */           
+/*      */           case DESYNC_CHECK_RESPONSE:
+/* 1057 */             DesyncDetector.readCheckResponse(byteBuffer, steamID);
+/*      */             break;
+/*      */           
+/*      */           case DESYNC_WARNING:
+/* 1058 */             DesyncDetector.readWarning(byteBuffer);
 /*      */             break;
 /*      */         } 
 /*      */ 
