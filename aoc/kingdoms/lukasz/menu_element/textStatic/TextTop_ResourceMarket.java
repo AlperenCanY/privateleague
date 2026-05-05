@@ -5,6 +5,7 @@ import aoc.kingdoms.lukasz.jakowski.Game;
 import aoc.kingdoms.lukasz.jakowski.SoundsManager;
 import aoc.kingdoms.lukasz.league.resources.LeagueResourceMarketAssets;
 import aoc.kingdoms.lukasz.menu.Colors;
+import aoc.kingdoms.lukasz.menu_element.MenuElement;
 import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_Hover;
 import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement;
 import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type;
@@ -28,9 +29,15 @@ public class TextTop_ResourceMarket extends TextTop {
   }
 
   public int getPosX() {
-    return Game.menuManager.getMenuElement(0, 1).getPosX()
-        + Game.menuManager.getMenuElement(0, 1).getWidth()
-        + InGame.topStatsPadding;
+    try {
+      MenuElement goldElement = Game.menuManager.getMenuElement(0, 1);
+      if (goldElement != null) {
+        return goldElement.getPosX() + goldElement.getWidth() + InGame.topStatsPadding;
+      }
+    } catch (Exception ignored) {
+      // During hot-join/load resume the in-game menu can still be empty while top-bar elements initialize.
+    }
+    return super.getPosX();
   }
 
   public int getSFX() {

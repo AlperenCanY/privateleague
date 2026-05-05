@@ -5,6 +5,7 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game;
 /*     */ import aoc.kingdoms.lukasz.jakowski.GameValues;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game_Calendar;
+/*     */ import aoc.kingdoms.lukasz.league.canals.StrategicCanalManager;
 /*     */ import aoc.kingdoms.lukasz.league.oil.LeagueOilHudInjector;
 /*     */ import aoc.kingdoms.lukasz.league.oil.LeagueOilManager;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Player.MessageTypes.PMessage;
@@ -161,9 +162,10 @@
 /* 152 */         this.lastOilMonth = Game_Calendar.currentMonth;
 /* 153 */         this.lastOilYear = Game_Calendar.currentYear;
 /* 154 */         LeagueOilManager.applyMonthlyProduction();
+/* 155 */         StrategicCanalManager.MonthlyTick();
 /*     */       } 
-/* 156 */     } catch (Exception exception) {
-/* 157 */       CFG.exceptionStack(exception);
+/* 157 */     } catch (Exception exception) {
+/* 158 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 

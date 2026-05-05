@@ -213,44 +213,90 @@
 /*     */   }
 /*     */ 
 /*     */ 
+/*     */   private static boolean isValidPlayableCiv(int civID) {
+/*     */     try {
+/*     */       return civID > 0 && civID < Game.getCivsSize() && Game.getCiv(civID).getNumOfProvinces() > 0 && Game.getCiv(civID).getCapitalProvinceID() >= 0;
+/*     */     } catch (Throwable ex) {}
+/*     */     return false;
+/*     */   }
+/*     */   
+/*     */   private static void ensurePlayableCivForStart() {
+/*     */     if (isValidPlayableCiv(Game.player.iCivID)) {
+/*     */       return;
+/*     */     }
+/*     */     for (int i = 0; i < M_Players.players.size(); i++) {
+/*     */       try {
+/*     */         M_Players.PlayerCiv player = M_Players.players.get(i);
+/*     */         if (player != null && player.playerID != null && player.playerID.equals(SteamMultiManager.playerID) && isValidPlayableCiv(player.civID)) {
+/*     */           Game.player.iCivID = player.civID;
+/*     */           CFG.LOG("[NewGame.play] Civ restored from multiplayer player list: " + Game.player.iCivID);
+/*     */           return;
+/*     */         }
+/*     */       } catch (Throwable ex) {
+/*     */         CFG.exceptionStack(ex);
+/*     */       }
+/*     */     }
+/*     */     for (int i = 1; i < Game.getCivsSize(); i++) {
+/*     */       if (isValidPlayableCiv(i) && !M_Players.isPlayer(i)) {
+/*     */         Game.player.iCivID = i;
+/*     */         CFG.LOG("[NewGame.play] Civ fallback selected: " + Game.player.iCivID);
+/*     */         return;
+/*     */       }
+/*     */     }
+/*     */   }
+/*     */   
+/*     */   private static void logStartStep(String step) {
+/*     */     CFG.LOG("[NewGame.play] " + step + " | civ=" + Game.player.iCivID + ", spectator=" + Game.SPECTATOR_MODE);
+/*     */   }
+/*     */   
+/*     */   private static void safeClearProvinceBorderForStart() {
+/*     */     try {
+/*     */       ProvinceBorderManager.lProvinces.clear();
+/*     */       ProvinceBorderManager.lProvincesLandBySea.clear();
+/*     */       ProvinceBorderManager.lProvincesSeaBySea.clear();
+/*     */       CFG.LOG("[NewGame.play] province border lists cleared safely.");
+/*     */     } catch (Throwable ex) {
+/*     */       CFG.LOG("[NewGame.play] province border safe clear failed.");
+/*     */       CFG.exceptionStack(ex);
+/*     */     }
+/*     */   }
+/*     */ 
 /*     */   
 /*     */   public static final void initNewGame() {
-/* 218 */     Game.setActiveProvinceID(-1);
-/* 219 */     Game.gameThread.play = false;
-/*     */     
-/* 221 */     ProvinceBorderManager.clearProvinceBorder();
-/*     */     
-/* 223 */     Game.initDifficulty();
-/*     */     
-/* 225 */     Game.player.currSituation.buildPlayerLegaciesLVL();
-/* 226 */     Game.player.currSituation.updateCurrentSituation();
-/*     */     
-/* 228 */     ProvinceDrawArmy.updateArmyImgID();
-/*     */     
-/* 230 */     Game.menuManager.rebuildInGame();
-/*     */     
-/* 232 */     hideMenus();
-/*     */     
-/* 234 */     for (int i = 1; i < Game.getCivsSize(); i++) {
-/* 235 */       Game.getCiv(i).updateArmyRegimentSize();
+/* 218 */     logStartStep("initNewGame begin");
+/*     */     try { CFG.LOG("[NewGame.play] setActiveProvinceID begin"); Game.setActiveProvinceID(-1); CFG.LOG("[NewGame.play] setActiveProvinceID ok"); } catch (Throwable ex) { CFG.exceptionStack(ex); }
+/*     */     try { CFG.LOG("[NewGame.play] pause game thread begin"); Game.gameThread.play = false; CFG.LOG("[NewGame.play] pause game thread ok"); } catch (Throwable ex) { CFG.exceptionStack(ex); }
+/*     */     CFG.LOG("[NewGame.play] safe province border clear begin");
+/*     */     safeClearProvinceBorderForStart();
+/*     */     CFG.LOG("[NewGame.play] safe province border clear ok");
+/*     */     try { CFG.LOG("[NewGame.play] initDifficulty begin"); Game.initDifficulty(); CFG.LOG("[NewGame.play] initDifficulty ok"); } catch (Throwable ex) { CFG.exceptionStack(ex); }
+/*     */     try { CFG.LOG("[NewGame.play] buildPlayerLegaciesLVL begin"); Game.player.currSituation.buildPlayerLegaciesLVL(); CFG.LOG("[NewGame.play] buildPlayerLegaciesLVL ok"); } catch (Throwable ex) { CFG.LOG("[NewGame.play] buildPlayerLegaciesLVL failed, continuing."); CFG.exceptionStack(ex); }
+/*     */     try { CFG.LOG("[NewGame.play] updateCurrentSituation skipped during multiplayer start"); Game.player.currSituation.currentSituationNum = 0; } catch (Throwable ex) { CFG.LOG("[NewGame.play] updateCurrentSituation reset failed, continuing."); CFG.exceptionStack(ex); }
+/*     */     try { CFG.LOG("[NewGame.play] updateArmyImgID begin"); ProvinceDrawArmy.updateArmyImgID(); CFG.LOG("[NewGame.play] updateArmyImgID ok"); } catch (Throwable ex) { CFG.exceptionStack(ex); }
+/*     */     try { CFG.LOG("[NewGame.play] rebuildInGame begin"); Game.menuManager.rebuildInGame(); CFG.LOG("[NewGame.play] rebuildInGame ok"); } catch (Throwable ex) { CFG.LOG("[NewGame.play] rebuildInGame failed, continuing to View.IN_GAME."); CFG.exceptionStack(ex); }
+/*     */     try { hideMenus(); } catch (Throwable ex) { CFG.exceptionStack(ex); }
+/*     */     for (int i = 1; i < Game.getCivsSize(); i++) {
+/*     */       try { Game.getCiv(i).updateArmyRegimentSize(); } catch (Throwable ex) { CFG.exceptionStack(ex); }
 /*     */     }
-/*     */     
-/* 238 */     Game.player.loadFormableCivs();
+/*     */     try { Game.player.loadFormableCivs(); } catch (Throwable ex) { CFG.exceptionStack(ex); }
 /* 239 */     InGame_Court_Government.reloadFlags = true;
-/*     */     
-/* 241 */     if (Game.SPECTATOR_MODE) {
-/* 242 */       Game.FOG_OF_WAR = false;
+/*     */     if (Game.SPECTATOR_MODE) {
+/*     */       Game.FOG_OF_WAR = false;
 /*     */     }
-/*     */     
-/* 245 */     AI_Colonization.initData();
-/*     */     
-/* 247 */     Game.player.fog.buildFogOfWar(Game.player.iCivID);
-/*     */     
-/* 249 */     InGame_Court_Government.reloadFlags = true;
-/*     */     
-/* 251 */     Game.mapCoords.centerToProvinceID(Game.getCiv(Game.player.iCivID).getCapitalProvinceID());
-/*     */     
-/* 253 */     Game.soundsManager.updateSoundsRandomTime();
+/*     */     try { AI_Colonization.initData(); } catch (Throwable ex) { CFG.exceptionStack(ex); }
+/*     */     try { Game.player.fog.buildFogOfWar(Game.player.iCivID); } catch (Throwable ex) { CFG.LOG("[NewGame.play] buildFogOfWar failed, continuing."); CFG.exceptionStack(ex); }
+/*     */     InGame_Court_Government.reloadFlags = true;
+/*     */     try {
+/*     */       int capitalProvinceID = isValidPlayableCiv(Game.player.iCivID) ? Game.getCiv(Game.player.iCivID).getCapitalProvinceID() : -1;
+/*     */       if (capitalProvinceID >= 0) {
+/*     */         Game.mapCoords.centerToProvinceID(capitalProvinceID);
+/*     */       } else {
+/*     */         CFG.LOG("[NewGame.play] center skipped, invalid player civ/capital: " + Game.player.iCivID);
+/*     */       }
+/*     */     } catch (Throwable ex) {
+/*     */       CFG.exceptionStack(ex);
+/*     */     }
+/*     */     try { Game.soundsManager.updateSoundsRandomTime(); } catch (Throwable ex) { CFG.exceptionStack(ex); }
 /*     */     
 /* 255 */     if (SteamMultiManager.isHost()) {
 /* 256 */       Game.addSimpleTask(new Game.SimpleTask("takeAdvantages_AI")
@@ -369,37 +415,60 @@
 /*     */ 
 /*     */   
 /*     */   public static void play() {
-/* 372 */     Game.FOG_OF_WAR = SteamMultiManager.lobbyData.FOG_OF_WAR;
-/* 373 */     Game.difficultyID = SteamMultiManager.lobbyData.difficulty;
-/*     */     
-/* 375 */     if (Game.menuManager.getColorPicker().getVisible()) {
-/* 376 */       Game.menuManager.getColorPicker().hideColorPicker();
+/* 372 */     logStartStep("begin");
+/*     */     if (SteamMultiManager.lobbyData != null) {
+/*     */       Game.FOG_OF_WAR = SteamMultiManager.lobbyData.FOG_OF_WAR;
+/*     */       Game.difficultyID = SteamMultiManager.lobbyData.difficulty;
 /*     */     }
-/*     */     
-/* 379 */     clearPlayerData();
-/* 380 */     GameThread_Events.THREAD_TURN_ID = Game_Calendar.TURN_ID;
-/*     */     
-/* 382 */     if (Game.SPECTATOR_MODE) {
-/* 383 */       Game.player.iCivID = 0;
+/*     */     try {
+/*     */       if (Game.menuManager.getColorPicker().getVisible()) {
+/*     */         Game.menuManager.getColorPicker().hideColorPicker();
+/*     */       }
+/*     */     } catch (Throwable ex) {
+/*     */       CFG.exceptionStack(ex);
 /*     */     }
-/*     */     
-/* 386 */     Game.player.playerStats.initStartingData();
-/* 387 */     Game.stats.loadStats(Game.getCiv(Game.player.iCivID).getCivTag(), true);
-/* 388 */     initNewGame();
-/*     */     
-/* 390 */     Game.player.addMessage((PMessage)new PMessage_ChooseRivals(Game.player.iCivID, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS));
-/*     */     
-/* 392 */     Game.menuManager.setViewID(View.IN_GAME);
-/*     */     
-/* 394 */     Game.menuManager.rebuildInGame_Messages();
-/* 395 */     Game.menuManager.rebuildInGame_Wars();
-/* 396 */     Game.menuManager.setOrderOfMenu_InGame();
-/*     */     
-/* 398 */     if (Game.mapModes.iActiveMapModeID != Game.mapModes.MODE_DEFAULT) {
-/* 399 */       Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
+/*     */     logStartStep("clear player data");
+/*     */     try { clearPlayerData(); } catch (Throwable ex) { CFG.LOG("[NewGame.play] clearPlayerData failed, continuing."); CFG.exceptionStack(ex); }
+/*     */     GameThread_Events.THREAD_TURN_ID = Game_Calendar.TURN_ID;
+/*     */     ensurePlayableCivForStart();
+/*     */     if (Game.SPECTATOR_MODE && isValidPlayableCiv(Game.player.iCivID)) {
+/*     */       Game.SPECTATOR_MODE = false;
+/*     */       CFG.LOG("[NewGame.play] Spectator mode disabled for selected multiplayer civ: " + Game.player.iCivID);
 /*     */     }
-/*     */     
-/* 402 */     ProvinceDraw.updateDrawExtraDetails();
+/*     */     if (Game.SPECTATOR_MODE) {
+/*     */       Game.player.iCivID = 0;
+/*     */     } else {
+/*     */       ensurePlayableCivForStart();
+/*     */     }
+/*     */     if (!Game.SPECTATOR_MODE && !isValidPlayableCiv(Game.player.iCivID)) {
+/*     */       throw new IllegalStateException("Invalid player civilization for game start: " + Game.player.iCivID);
+/*     */     }
+/*     */     logStartStep("stats init");
+/*     */     try { Game.player.playerStats.initStartingData(); } catch (Throwable ex) { CFG.exceptionStack(ex); }
+/*     */     try { Game.stats.loadStats(Game.getCiv(Game.player.iCivID).getCivTag(), true); } catch (Throwable ex) { CFG.LOG("[NewGame.play] stats load failed, continuing."); CFG.exceptionStack(ex); }
+/*     */     initNewGame();
+/*     */     try { Game.player.addMessage((PMessage)new PMessage_ChooseRivals(Game.player.iCivID, Game_Calendar.TURN_ID + GameValues.diplomacy.DIPLOMACY_MESSAGE_DAYS)); } catch (Throwable ex) { CFG.exceptionStack(ex); }
+/*     */     try {
+/*     */       CFG.LOG("[NewGame.play] setViewID IN_GAME begin");
+/*     */       Game.menuManager.setViewID(View.IN_GAME);
+/*     */       CFG.LOG("[NewGame.play] setViewID IN_GAME ok");
+/*     */     } catch (Throwable ex) {
+/*     */       CFG.LOG("[NewGame.play] setViewID failed, trying setViewIDWithoutAnimation.");
+/*     */       CFG.exceptionStack(ex);
+/*     */       Game.menuManager.setViewIDWithoutAnimation(View.IN_GAME);
+/*     */     }
+/*     */     try { Game.menuManager.rebuildInGame_Messages(); } catch (Throwable ex) { CFG.exceptionStack(ex); }
+/*     */     try { Game.menuManager.rebuildInGame_Wars(); } catch (Throwable ex) { CFG.exceptionStack(ex); }
+/*     */     try { Game.menuManager.setOrderOfMenu_InGame(); } catch (Throwable ex) { CFG.exceptionStack(ex); }
+/*     */     try {
+/*     */       if (Game.mapModes.iActiveMapModeID != Game.mapModes.MODE_DEFAULT) {
+/*     */         Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
+/*     */       }
+/*     */     } catch (Throwable ex) {
+/*     */       CFG.exceptionStack(ex);
+/*     */     }
+/*     */     try { ProvinceDraw.updateDrawExtraDetails(); } catch (Throwable ex) { CFG.exceptionStack(ex); }
+/*     */     logStartStep("completed");
 /*     */   }
 /*     */ }
 

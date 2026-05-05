@@ -6,6 +6,7 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Keyboard;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Renderer.Renderer;
 /*     */ import aoc.kingdoms.lukasz.jakowski.SaveLoad.LoadSaveFlow;
+/*     */ import aoc.kingdoms.lukasz.jakowski.SaveLoad.LoadSavedGameManager;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
 /*     */ import aoc.kingdoms.lukasz.menu.Menu;
 /*     */ import aoc.kingdoms.lukasz.menu.View;
@@ -240,7 +241,44 @@
 /* 236 */                       .get(k)).lobbyPlayers + " / " + ((SteamMultiManager.Lobby_MultiData)SteamMultiManager.lobbiesList.get(k)).lobbyPlayersMax, k, ((SteamMultiManager.Lobby_MultiData)SteamMultiManager.lobbiesList
 /* 237 */                       .get(k)).gameStarted)
 /*     */                     {
-/*     */                       public void actionElement() {}
+/*     */                       public void actionElement() {
+/* 240 */                         SteamMultiManager.Lobby_MultiData lobby = SteamMultiManager.lobbiesList.get(getCurrent());
+/* 241 */                         if (lobby == null) {
+/* 242 */                           Game.menuManager.addToast_Error(Game.lang.get("FailedToJoinLobby"), Images.x);
+/*     */                           
+/*     */                           return;
+/*     */                         } 
+/* 246 */                         SteamMultiManager.lobbyChat.clear();
+/* 247 */                         int scenarioID = -1;
+/* 248 */                         String scenarioTag = lobby.lobbyScenarioID;
+/*     */                         
+/* 250 */                         for (int i = 0; i < Game.mapScenarios.lScenarios_TagsList.size(); i++) {
+/* 251 */                           if (((String)Game.mapScenarios.lScenarios_TagsList.get(i)).equals(scenarioTag)) {
+/* 252 */                             scenarioID = i;
+/*     */                             
+/*     */                             break;
+/*     */                           } 
+/*     */                         } 
+/* 257 */                         if (scenarioID < 0) {
+/* 258 */                           Game.menuManager.addToast_Error(Game.lang.get("Scenario") + ": " + Game.lang.get("NotFound"), Images.x);
+/*     */                           
+/*     */                           return;
+/*     */                         } 
+/* 262 */                         if (LoadSaveFlow.needsScenarioReload(scenarioID, scenarioTag)) {
+/* 263 */                           Game.scenarioID = scenarioID;
+/* 264 */                           Game.reloadScenario = false;
+/* 265 */                           Menu_LoadScenario.editorMode = false;
+/* 266 */                           Menu_LoadScenario.goToMenu = View.MULTIPLAYER_LOBBY;
+/* 267 */                           SteamMultiManager.steamMatchmaking.joinLobby(lobby.lobbyID);
+/* 268 */                           SteamMultiManager.updateIsHost();
+/* 269 */                           Game.menuManager.setViewIDWithoutAnimation(View.LOAD_SCENARIO);
+/*     */                           
+/*     */                           return;
+/*     */                         } 
+/* 273 */                         SteamMultiManager.steamMatchmaking.joinLobby(lobby.lobbyID);
+/* 274 */                         SteamMultiManager.updateIsHost();
+/* 275 */                         Game.menuManager.setViewID(View.MULTIPLAYER_LOBBY);
+/*     */                       }
 /*     */                     });
 /*     */ 
 /*     */ 

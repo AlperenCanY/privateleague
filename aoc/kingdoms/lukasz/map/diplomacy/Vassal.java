@@ -18,6 +18,7 @@
 /*    */   public int tL;
 /*    */   public int mL;
 /*    */   public boolean cW;
+/*    */   public boolean tO;
 /* 21 */   public float lD = 0.0F;
 /*    */   
 /*    */   public Vassal() {}

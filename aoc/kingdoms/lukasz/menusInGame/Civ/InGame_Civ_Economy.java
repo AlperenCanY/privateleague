@@ -4,6 +4,10 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game_Calendar;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Renderer.Renderer;
+/*     */ import aoc.kingdoms.lukasz.league.canals.StrategicCanalManager;
+/*     */ import aoc.kingdoms.lukasz.league.canals.StrategicCanalPopup;
+/*     */ import aoc.kingdoms.lukasz.league.oil.LeagueOilAssets;
+/*     */ import aoc.kingdoms.lukasz.league.puppet.LeaguePuppetControlsMenu;
 /*     */ import aoc.kingdoms.lukasz.map.ResourcesManager;
 /*     */ import aoc.kingdoms.lukasz.map.province.ProvinceBorderManager;
 /*     */ import aoc.kingdoms.lukasz.menu.Colors;
@@ -22,6 +26,7 @@
 /*     */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type_Button_TextBonus;
 /*     */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type_Button_TextBonusResource;
 /*     */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type_ImageTitle_BG;
+/*     */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type_Text;
 /*     */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type_TextTitle;
 /*     */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type_TextTitle_BG;
 /*     */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type_TextTitle_BG_Clear;
@@ -87,6 +92,63 @@
 /*  87 */     int r1W = (int)((menuWidth - Images.boxTitleBORDERWIDTH * 2) * 0.2F);
 /*     */     
 /*  89 */     int c0W = (int)((menuWidth - Images.boxTitleBORDERWIDTH * 2 - CFG.PADDING * 4) / 3.0F);
+/*  90 */     boolean hasPuppetControls = (InGame_Civ.iActiveCivID > 0 && InGame_Civ.iActiveCivID != Game.player.iCivID && Game.getCiv(InGame_Civ.iActiveCivID).getPuppetOfCivID() == Game.player.iCivID);
+/*  91 */     boolean hasStrategicCanals = (InGame_Civ.iActiveCivID == Game.player.iCivID);
+/*     */     
+/*  92 */     if (hasPuppetControls) {
+/*  93 */       final int oilImage = LeagueOilAssets.getOilBarImage();
+/*  94 */       menuElements.add(new ButtonStatsRectIMG_Active_Click("Puppet Kontrolleri", oilImage, buttonX, buttonY, menuWidth - buttonX * 2, buttonH, ImageManager.getImage(oilImage).getWidth(), 0)
+/*     */           {
+/*     */             public void actionElement() {
+/*  97 */               LeaguePuppetControlsMenu.open();
+/*     */             }
+/*     */ 
+/*     */             
+/*     */             public void buildElementHover() {
+/* 102 */               List<MenuElement_HoverElement> nElements = new ArrayList<>();
+/* 103 */               List<MenuElement_HoverElement_Type> nData = new ArrayList<>();
+/*     */               
+/* 105 */               nData.add(new MenuElement_HoverElement_Type_TextTitle_BG("Puppet Kontrolleri", Colors.HOVER_GOLD));
+/* 106 */               nData.add(new MenuElement_HoverElement_Type_ImageTitle_BG(oilImage, CFG.PADDING, 0));
+/* 107 */               nElements.add(new MenuElement_HoverElement(nData));
+/* 108 */               nData.clear();
+/*     */               
+/* 110 */               nData.add(new MenuElement_HoverElement_Type_Text("Puppet olan ulkenin petrolunu kendi ulkene yonlendir.", CFG.FONT_REGULAR_SMALL));
+/* 111 */               nElements.add(new MenuElement_HoverElement(nData, false));
+/* 112 */               nData.clear();
+/*     */               
+/* 114 */               this.menuElementHover = new MenuElement_Hover(nElements, true);
+/*     */             }
+/*     */           });
+/* 117 */       buttonY += ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight() + CFG.PADDING;
+/*     */     }
+/*     */     
+/* 120 */     if (hasStrategicCanals) {
+/* 121 */       menuElements.add(new ButtonStatsRectIMG_Active_Click("Stratejik Kanallar", Images.diplomacy, buttonX, buttonY, menuWidth - buttonX * 2, buttonH, ImageManager.getImage(Images.diplomacy).getWidth(), 0)
+/*     */           {
+/*     */             public void actionElement() {
+/* 124 */               StrategicCanalPopup.open(new aoc.kingdoms.lukasz.menusInGame.Diplomacy.InGame_StrategicCanals());
+/*     */             }
+/*     */ 
+/*     */             
+/*     */             public void buildElementHover() {
+/* 129 */               List<MenuElement_HoverElement> nElements = new ArrayList<>();
+/* 130 */               List<MenuElement_HoverElement_Type> nData = new ArrayList<>();
+/*     */               
+/* 132 */               nData.add(new MenuElement_HoverElement_Type_TextTitle_BG("Stratejik Kanallar", Colors.HOVER_GOLD));
+/* 133 */               nData.add(new MenuElement_HoverElement_Type_ImageTitle_BG(Images.diplomacy, CFG.PADDING, 0));
+/* 134 */               nElements.add(new MenuElement_HoverElement(nData));
+/* 135 */               nData.clear();
+/*     */               
+/* 137 */               nData.add(new MenuElement_HoverElement_Type_Text("Suveys ve Panama gibi stratejik kanallarin durumlarini, gelirlerini ve kararlarini yonet.", CFG.FONT_REGULAR_SMALL));
+/* 138 */               nElements.add(new MenuElement_HoverElement(nData, false));
+/* 139 */               nData.clear();
+/*     */               
+/* 141 */               this.menuElementHover = new MenuElement_Hover(nElements, true);
+/*     */             }
+/*     */           });
+/* 144 */       buttonY += ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight() + CFG.PADDING;
+/*     */     }
 /*     */ 
 /*     */ 
 /*     */ 
@@ -661,7 +723,7 @@
 /*     */           public long getTime() {
 /* 662 */             return InGame_Civ_Economy.lTime2;
 /*     */           }
-/*     */         }menuX, menuY, menuWidth, menuHeight, menuElements, false, true);
+/*     */         }, menuX, menuY, menuWidth, menuHeight, menuElements, false, true);
 /*     */   }
 /*     */ 
 /*     */   

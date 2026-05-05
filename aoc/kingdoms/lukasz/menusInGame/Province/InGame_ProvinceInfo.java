@@ -2035,7 +2035,8 @@
 /*      */       
 /*      */       return;
 /*      */     } 
-/* 2038 */     if (lTime + 60L >= CFG.currentTimeMillis) {
+/* 2038 */     aoc.kingdoms.lukasz.league.canals.StrategicCanalPopup.maybeOpenForProvince(iProvinceID);
+/* 2039 */     if (lTime + 60L >= CFG.currentTimeMillis) {
 /* 2039 */       iTranslateX = iTranslateX - CFG.BUTTON_WIDTH + (int)(CFG.BUTTON_WIDTH * (float)(CFG.currentTimeMillis - lTime) / 60.0F);
 /* 2040 */       iTranslateY += (int)(CFG.BUTTON_HEIGHT / 2.0F - (CFG.BUTTON_HEIGHT / 2) * (float)(CFG.currentTimeMillis - lTime) / 60.0F);
 /*      */     } 

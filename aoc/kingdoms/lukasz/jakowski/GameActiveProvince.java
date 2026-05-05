@@ -240,39 +240,42 @@
 /* 233 */       Game.iOldActiveProvinceID = Game.iActiveProvince;
 /*     */       
 /* 235 */       Game.setActiveProvinceID(nActiveProvinceID);
-/* 236 */       Game.activeProvince_Animation_Data.resetAnimationData();
+/* 236 */       if (nActiveProvinceID >= 0) {
+/* 237 */         aoc.kingdoms.lukasz.league.canals.StrategicCanalPopup.maybeOpenForProvince(nActiveProvinceID);
+/*      */       }
+/* 239 */       Game.activeProvince_Animation_Data.resetAnimationData();
 /*     */       
-/* 238 */       Game.clearActiveArmy();
+/* 241 */       Game.clearActiveArmy();
 /*     */ 
 /*     */       
-/* 241 */       if (nActiveProvinceID >= 0 && 
-/* 242 */         Game.getProvince(nActiveProvinceID).getSeaProvince()) {
+/* 244 */       if (nActiveProvinceID >= 0 && 
+/* 245 */         Game.getProvince(nActiveProvinceID).getSeaProvince()) {
 /*     */ 
 /*     */         
-/* 245 */         for (int i = 0; i < Game.getProvince(nActiveProvinceID).getArmySize(); i++) {
-/* 246 */           if ((Game.getProvince(nActiveProvinceID).getArmy(i)).civID == Game.player.iCivID) {
+/* 248 */         for (int i = 0; i < Game.getProvince(nActiveProvinceID).getArmySize(); i++) {
+/* 249 */           if ((Game.getProvince(nActiveProvinceID).getArmy(i)).civID == Game.player.iCivID) {
 /* 247 */             Game.HoveredArmy nHA = new Game.HoveredArmy();
 /*     */             
-/* 249 */             nHA.iProvinceID = nActiveProvinceID;
-/* 250 */             nHA.key = (Game.getProvince(nActiveProvinceID).getArmy(i)).key;
-/* 251 */             nHA.iArmyID = i;
-/* 252 */             nHA.iCivID = (Game.getProvince(nActiveProvinceID).getArmy(i)).civID;
+/* 252 */             nHA.iProvinceID = nActiveProvinceID;
+/* 253 */             nHA.key = (Game.getProvince(nActiveProvinceID).getArmy(i)).key;
+/* 254 */             nHA.iArmyID = i;
+/* 255 */             nHA.iCivID = (Game.getProvince(nActiveProvinceID).getArmy(i)).civID;
 /*     */             
-/* 254 */             Game.addActiveArmy(nHA);
+/* 257 */             Game.addActiveArmy(nHA);
 /*     */           } 
 /*     */         } 
 /*     */ 
 /*     */         
-/* 259 */         if (Game.activeArmySize > 0) {
-/* 260 */           Game.setActiveProvinceID(-1);
+/* 262 */         if (Game.activeArmySize > 0) {
+/* 263 */           Game.setActiveProvinceID(-1);
 /*     */           
-/* 262 */           Game.menuManager.rebuildInGame_ProvinceArmy();
+/* 265 */           Game.menuManager.rebuildInGame_ProvinceArmy();
 /*     */           
 /*     */           return;
 /*     */         } 
 /*     */       } 
 /*     */       
-/* 268 */       ProvinceBorderManager.action.setProvinceID(Game.iActiveProvince);
+/* 271 */       ProvinceBorderManager.action.setProvinceID(Game.iActiveProvince);
 /*     */     }
 /* 270 */     catch (NullPointerException ex) {
 /* 271 */       CFG.exceptionStack(ex);

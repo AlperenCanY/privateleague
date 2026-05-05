@@ -457,17 +457,20 @@
 /*      */   
 /*      */   public static void setActiveProvinceID(int nActiveProvince) {
 /*  459 */     iActiveProvince = nActiveProvince;
+/*  460 */     if (nActiveProvince >= 0) {
+/*  461 */       aoc.kingdoms.lukasz.league.canals.StrategicCanalPopup.maybeOpenForProvince(nActiveProvince);
+/*      */     }
 /*      */     
-/*  461 */     if (iHoveredProvinceID == iActiveProvince) {
-/*  462 */       if (MapCities.lTIME_HOVERED_CITIES > CFG.currentTimeMillis - 2000L) {
-/*  463 */         MapCities.lTIME_ACTIVE_CITIES = CFG.currentTimeMillis - (long)(550.0F * (float)(CFG.currentTimeMillis - MapCities.lTIME_HOVERED_CITIES) / 2000.0F);
+/*  463 */     if (iHoveredProvinceID == iActiveProvince) {
+/*  464 */       if (MapCities.lTIME_HOVERED_CITIES > CFG.currentTimeMillis - 2000L) {
+/*  465 */         MapCities.lTIME_ACTIVE_CITIES = CFG.currentTimeMillis - (long)(550.0F * (float)(CFG.currentTimeMillis - MapCities.lTIME_HOVERED_CITIES) / 2000.0F);
 /*      */       } else {
 /*      */         
-/*  466 */         MapCities.lTIME_ACTIVE_CITIES = 0L;
+/*  468 */         MapCities.lTIME_ACTIVE_CITIES = 0L;
 /*      */       } 
 /*      */     } else {
 /*      */       
-/*  470 */       MapCities.lTIME_ACTIVE_CITIES = CFG.currentTimeMillis;
+/*  472 */       MapCities.lTIME_ACTIVE_CITIES = CFG.currentTimeMillis;
 /*      */     } 
 /*      */   }
 /*      */   

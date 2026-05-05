@@ -2,6 +2,7 @@ package aoc.kingdoms.lukasz.jakowski.SaveLoad;
 
 import aoc.kingdoms.lukasz.jakowski.Game;
 import aoc.kingdoms.lukasz.jakowski.Game_Calendar;
+import aoc.kingdoms.lukasz.jakowski.Steam.Multi.HotJoin.HotJoinManager;
 import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
 import aoc.kingdoms.lukasz.map.map.MapScale;
 import aoc.kingdoms.lukasz.map.province.ProvinceDraw;
@@ -14,7 +15,8 @@ public class LoadSaveFlow {
     NONE,
     LOCAL,
     MULTI_HOST,
-    MULTI_JOIN
+    MULTI_JOIN,
+    MULTI_RESUME
   }
 
   private static RouteMode routeMode = RouteMode.NONE;
@@ -53,10 +55,23 @@ public class LoadSaveFlow {
   }
 
   public static void beginMultiplayerJoin(String selectedSaveKey) {
+    beginMultiplayerJoin(selectedSaveKey, selectedSaveKey);
+  }
+
+  public static void beginMultiplayerJoin(String selectedSaveKey, String selectedLobbyName) {
     routeMode = RouteMode.MULTI_JOIN;
     saveKey = normalize(selectedSaveKey);
-    lobbyNameHint = saveKey;
+    lobbyNameHint = normalize(selectedLobbyName);
     loadedMultiplayerState = false;
+    LoadSavedGameManager.key = saveKey;
+    SteamMultiManager.resetLoadedSaveLinkState();
+  }
+
+  public static void beginMultiplayerResume(String selectedSaveKey) {
+    routeMode = RouteMode.MULTI_RESUME;
+    saveKey = normalize(selectedSaveKey);
+    lobbyNameHint = "";
+    loadedMultiplayerState = true;
     LoadSavedGameManager.key = saveKey;
     SteamMultiManager.resetLoadedSaveLinkState();
   }
@@ -119,6 +134,13 @@ public class LoadSaveFlow {
       SteamMultiManager.updatePlayerID();
       SteamMultiManager.steamMatchmaking.requestLobbyList();
       Game.menuManager.setViewIDWithoutAnimation(View.MULTIPLAYER);
+    } else if (routeMode == RouteMode.MULTI_RESUME) {
+      loadedMultiplayerState = true;
+      SteamMultiManager.lobbyData.gameStarted = true;
+      SteamMultiManager.lobbyData.saveKey = saveKey;
+      Game.menuManager.setViewIDWithoutAnimation(View.IN_GAME);
+      Game.menuManager.setOrderOfMenu_InGame();
+      HotJoinManager.completeLocalResume(saveKey);
     } else {
       loadedMultiplayerState = false;
       Game.menuManager.setViewIDWithoutAnimation(View.IN_GAME);

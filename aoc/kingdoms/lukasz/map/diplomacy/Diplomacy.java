@@ -20,6 +20,7 @@
 /*      */ import aoc.kingdoms.lukasz.jakowski.Player.Notification.Notification;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Vassals.M_Vassal_DeclareWar;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Vassals.M_Vassal_Manpower;
+/*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Vassals.M_Vassal_OilTransfer;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Vassals.M_Vassal_Tribute;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_DiplomacyData;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_DiplomacyData2;
@@ -188,46 +189,82 @@
 /*  188 */     return true;
 /*      */   }
 /*      */   
-/*      */   public float getVassal_LibertyDesire(int iVassalCivID) {
+/*      */   public boolean getVassal_TransferOil(int iVassalCivID) {
 /*      */     try {
-/*  193 */       for (int i = this.iVassalsSize - 1; i >= 0; i--) {
-/*  194 */         if (((Vassal)this.lVassals.get(i)).c == iVassalCivID) {
-/*  195 */           return ((Vassal)this.lVassals.get(i)).lD;
+/*  192 */       for (int i = this.iVassalsSize - 1; i >= 0; i--) {
+/*  193 */         if (((Vassal)this.lVassals.get(i)).c == iVassalCivID) {
+/*  194 */           return ((Vassal)this.lVassals.get(i)).tO;
 /*      */         }
 /*      */       } 
-/*  198 */     } catch (Exception ex) {
-/*  199 */       CFG.exceptionStack(ex);
+/*  197 */     } catch (Exception ex) {
+/*  198 */       CFG.exceptionStack(ex);
 /*      */     } 
 /*      */     
-/*  202 */     return 0.0F;
+/*  201 */     return false;
+/*      */   }
+/*      */   
+/*      */   public void setVassal_TransferOil(int iVassalCivID, boolean transferOil, int civID) {
+/*  205 */     setVassal_TransferOil(iVassalCivID, transferOil, civID, false);
+/*      */   }
+/*      */   
+/*      */   public void setVassal_TransferOil(int iVassalCivID, boolean transferOil, int civID, boolean fromMulti) {
+/*      */     try {
+/*  210 */       for (int i = this.iVassalsSize - 1; i >= 0; i--) {
+/*  211 */         if (((Vassal)this.lVassals.get(i)).c == iVassalCivID) {
+/*  212 */           if (!fromMulti) {
+/*  213 */             M_Vassal_OilTransfer.serializeCommand(iVassalCivID, transferOil, civID);
+/*      */           }
+/*      */           
+/*  216 */           ((Vassal)this.lVassals.get(i)).tO = transferOil;
+/*      */           return;
+/*      */         } 
+/*      */       } 
+/*  220 */     } catch (Exception ex) {
+/*  221 */       CFG.exceptionStack(ex);
+/*      */     } 
+/*      */   }
+/*      */   
+/*      */   public float getVassal_LibertyDesire(int iVassalCivID) {
+/*      */     try {
+/*  226 */       for (int i = this.iVassalsSize - 1; i >= 0; i--) {
+/*  227 */         if (((Vassal)this.lVassals.get(i)).c == iVassalCivID) {
+/*  228 */           return ((Vassal)this.lVassals.get(i)).lD;
+/*      */         }
+/*      */       } 
+/*  231 */     } catch (Exception ex) {
+/*  232 */       CFG.exceptionStack(ex);
+/*      */     } 
+/*      */     
+/*  235 */     return 0.0F;
 /*      */   }
 /*      */   
 /*      */   public void setLibertyDesire_Change(int iVassalCivID, float value) {
 /*      */     try {
-/*  207 */       for (int i = this.iVassalsSize - 1; i >= 0; i--) {
-/*  208 */         if (((Vassal)this.lVassals.get(i)).c == iVassalCivID) {
-/*  209 */           ((Vassal)this.lVassals.get(i)).setLibertyDesire_Change(value);
+/*  240 */       for (int i = this.iVassalsSize - 1; i >= 0; i--) {
+/*  241 */         if (((Vassal)this.lVassals.get(i)).c == iVassalCivID) {
+/*  242 */           ((Vassal)this.lVassals.get(i)).setLibertyDesire_Change(value);
 /*      */           return;
 /*      */         } 
 /*      */       } 
-/*  213 */     } catch (Exception ex) {
-/*  214 */       CFG.exceptionStack(ex);
+/*  246 */     } catch (Exception ex) {
+/*  247 */       CFG.exceptionStack(ex);
 /*      */     } 
 /*      */   }
 /*      */   
-/*      */   public void setVassal_LoadData(int iVassalCivID, int tL, int mL, boolean cW, float lD) {
+/*      */   public void setVassal_LoadData(int iVassalCivID, int tL, int mL, boolean cW, boolean tO, float lD) {
 /*      */     try {
-/*  220 */       for (int i = this.iVassalsSize - 1; i >= 0; i--) {
-/*  221 */         if (((Vassal)this.lVassals.get(i)).c == iVassalCivID) {
-/*  222 */           ((Vassal)this.lVassals.get(i)).tL = tL;
-/*  223 */           ((Vassal)this.lVassals.get(i)).mL = mL;
-/*  224 */           ((Vassal)this.lVassals.get(i)).cW = cW;
-/*  225 */           ((Vassal)this.lVassals.get(i)).lD = lD;
+/*  253 */       for (int i = this.iVassalsSize - 1; i >= 0; i--) {
+/*  254 */         if (((Vassal)this.lVassals.get(i)).c == iVassalCivID) {
+/*  255 */           ((Vassal)this.lVassals.get(i)).tL = tL;
+/*  256 */           ((Vassal)this.lVassals.get(i)).mL = mL;
+/*  257 */           ((Vassal)this.lVassals.get(i)).cW = cW;
+/*  258 */           ((Vassal)this.lVassals.get(i)).tO = tO;
+/*  259 */           ((Vassal)this.lVassals.get(i)).lD = lD;
 /*      */           return;
 /*      */         } 
 /*      */       } 
-/*  229 */     } catch (Exception ex) {
-/*  230 */       CFG.exceptionStack(ex);
+/*  263 */     } catch (Exception ex) {
+/*  264 */       CFG.exceptionStack(ex);
 /*      */     } 
 /*      */   }
 /*      */ 

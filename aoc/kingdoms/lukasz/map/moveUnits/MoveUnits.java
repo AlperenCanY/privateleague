@@ -6,6 +6,7 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game_Calendar;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Renderer.Renderer;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.MoveUnits.M_MoveUnits_Command_2;
+/*     */ import aoc.kingdoms.lukasz.league.canals.StrategicCanalPassageService;
 /*     */ import aoc.kingdoms.lukasz.league.oil.LeagueOilAssets;
 /*     */ import aoc.kingdoms.lukasz.league.oil.LeagueOilManager;
 /*     */ import aoc.kingdoms.lukasz.map.diplomacy.DiplomacyManager;
@@ -283,9 +284,13 @@
 /* 268 */       if (!landOnly && canUseSeaRoute(fromProvinceID)) {
 /* 269 */         for (iterator = (Game.getProvince(currentNode.provinceID)).lNeighboringSeaProvinces.iterator(); iterator.hasNext(); ) { int neighbor = ((Integer)iterator.next()).intValue();
 /* 270 */           if (!closedSet.containsKey(Integer.valueOf(neighbor))) {
-/* 271 */             float gCost = currentNode.gCost + Game.getDistanceFromProvinceToProvince(currentNode.provinceID, neighbor);
-/* 272 */             float hCost = Game.getDistanceFromProvinceToProvince(neighbor, toProvinceID);
-/* 273 */             float fCost = gCost + hCost;
+/* 271 */             if (!StrategicCanalPassageService.canPass(nCivID, currentNode.provinceID, neighbor)) {
+/* 272 */               closedSet.put(Integer.valueOf(neighbor), null);
+/*     */               continue;
+/*     */             }
+/* 275 */             float gCost = currentNode.gCost + Game.getDistanceFromProvinceToProvince(currentNode.provinceID, neighbor);
+/* 276 */             float hCost = Game.getDistanceFromProvinceToProvince(neighbor, toProvinceID);
+/* 277 */             float fCost = gCost + hCost;
 /*     */             
 /* 275 */             Node neighborNode = new Node(neighbor, currentNode, gCost, hCost);
 /*     */             
@@ -362,7 +367,10 @@
 /*     */     
 /* 345 */     if (!landOnly && canUseSeaRoute(fromProvinceID) && !provinceA.getSeaProvince()) {
 /* 346 */       for (j = 0; j < provinceA.getNeighboringSeaProvincesSize(); j++) {
-/* 347 */         in.add(Integer.valueOf(Game.getProvince(provinceA.getNeighboringSeaProvinces(j)).getProvinceID()));
+/* 347 */         if (!StrategicCanalPassageService.canPass(nCivID, provinceA.getProvinceID(), Game.getProvince(provinceA.getNeighboringSeaProvinces(j)).getProvinceID())) {
+/*     */           continue;
+/*     */         }
+/* 350 */         in.add(Integer.valueOf(Game.getProvince(provinceA.getNeighboringSeaProvinces(j)).getProvinceID()));
 /*     */         
 /* 349 */         List<Integer> tP = new ArrayList<>();
 /* 350 */         tP.add(Integer.valueOf(Game.getProvince(provinceA.getNeighboringSeaProvinces(j)).getProvinceID()));
@@ -418,8 +426,9 @@
 /*     */         
 /* 400 */         if (!landOnly && canUseSeaRoute(from) && !Game.getProvince(((Integer)in.get(i)).intValue()).getSeaProvince()) {
 /* 401 */           for (j = 0; j < Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringSeaProvincesSize(); j++) {
-/* 402 */             if (!getWas(Game.getProvince(Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringSeaProvinces(j)).getProvinceID())) {
-/* 403 */               if (Game.getProvince(Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringSeaProvinces(j)).getProvinceID() == lookingFor) {
+/* 402 */             if (!getWas(Game.getProvince(Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringSeaProvinces(j)).getProvinceID()) && 
+/* 403 */               StrategicCanalPassageService.canPass(civID, ((Integer)in.get(i)).intValue(), Game.getProvince(Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringSeaProvinces(j)).getProvinceID())) {
+/* 404 */               if (Game.getProvince(Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringSeaProvinces(j)).getProvinceID() == lookingFor) {
 /* 404 */                 setPath(from, lookingFor, inPath.get(i), lookingFor, from);
 /* 405 */                 clearWas(was);
 /* 406 */                 return true;
@@ -468,8 +477,9 @@
 /*     */         
 /* 449 */         if (!landOnly && canUseSeaRoute(from) && !Game.getProvince(((Integer)in.get(i)).intValue()).getSeaProvince()) {
 /* 450 */           for (j = Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringSeaProvincesSize() - 1; j >= 0; j--) {
-/* 451 */             if (!getWas(Game.getProvince(Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringSeaProvinces(j)).getProvinceID())) {
-/* 452 */               if (Game.getProvince(Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringSeaProvinces(j)).getProvinceID() == lookingFor) {
+/* 451 */             if (!getWas(Game.getProvince(Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringSeaProvinces(j)).getProvinceID()) && 
+/* 452 */               StrategicCanalPassageService.canPass(civID, ((Integer)in.get(i)).intValue(), Game.getProvince(Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringSeaProvinces(j)).getProvinceID())) {
+/* 453 */               if (Game.getProvince(Game.getProvince(((Integer)in.get(i)).intValue()).getNeighboringSeaProvinces(j)).getProvinceID() == lookingFor) {
 /* 453 */                 setPath(from, lookingFor, inPath.get(i), lookingFor, from);
 /* 454 */                 clearWas(was);
 /* 455 */                 return true;
@@ -545,15 +555,21 @@
 /* 525 */     if (Game.getProvince(nProvinceID).getWasteland() >= 0) {
 /* 526 */       return false;
 /*     */     }
+/* 528 */     if (!StrategicCanalPassageService.canPass(nCivID, fromProvince, nProvinceID)) {
+/* 529 */       return false;
+/*     */     }
 /*     */     
-/* 529 */     return (inRetreat || isFriendlyProvince_OrAtWAr(nCivID, nProvinceID) || Game.getProvince(nProvinceID).getCivID() == Game.getProvince(fromProvince).getCivID());
+/* 532 */     return (inRetreat || isFriendlyProvince_OrAtWAr(nCivID, nProvinceID) || Game.getProvince(nProvinceID).getCivID() == Game.getProvince(fromProvince).getCivID());
 /*     */   }
 /*     */   
 /*     */   private boolean canTravelToProvince(int nCivID, int targetProvinceID, int fromProvinceID) {
-/* 533 */     if (isNavalMovement(fromProvinceID)) {
-/* 534 */       return NavalArmyManager.isCoastalOrSeaProvince(targetProvinceID);
+/* 536 */     if (!StrategicCanalPassageService.canPass(nCivID, fromProvinceID, targetProvinceID)) {
+/* 537 */       return false;
 /*     */     }
-/* 536 */     return !Game.getProvince(targetProvinceID).getSeaProvince();
+/* 539 */     if (isNavalMovement(fromProvinceID)) {
+/* 540 */       return NavalArmyManager.isCoastalOrSeaProvince(targetProvinceID);
+/*     */     }
+/* 542 */     return !Game.getProvince(targetProvinceID).getSeaProvince();
 /*     */   }
 /*     */   
 /*     */   private boolean canUseSeaRoute(int fromProvinceID) {
@@ -791,11 +807,15 @@
 /* 714 */     this.lRoute.remove(0);
 /* 715 */     this.iRouteSize = this.lRoute.size();
 /*     */     
-/* 717 */     if (this.iRouteSize > 1 && !trySpendNavalOil(civID, ((Integer)this.lRoute.get(0)).intValue())) {
+/* 717 */     if (this.iRouteSize > 1 && !StrategicCanalPassageService.canPass(civID, ((Integer)this.lRoute.get(0)).intValue(), ((Integer)this.lRoute.get(1)).intValue())) {
 /* 718 */       stopMovementAtProvince(((Integer)this.lRoute.get(0)).intValue());
 /*     */       return;
 /*     */     }
-/* 721 */     buildMoveUnitsLine(false, civID);
+/* 721 */     if (this.iRouteSize > 1 && !trySpendNavalOil(civID, ((Integer)this.lRoute.get(0)).intValue())) {
+/* 722 */       stopMovementAtProvince(((Integer)this.lRoute.get(0)).intValue());
+/*     */       return;
+/*     */     }
+/* 725 */     buildMoveUnitsLine(false, civID);
 /*     */   }
 /*     */   
 /*     */   public final void buildMoveUnitsLine(boolean updateAnimation, int civID) {
