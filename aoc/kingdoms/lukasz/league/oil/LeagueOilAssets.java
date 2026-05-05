@@ -1,27 +1,33 @@
-package aoc.kingdoms.lukasz.league.oil;
+/*    */ package aoc.kingdoms.lukasz.league.oil;
+/*    */ 
+/*    */ import aoc.kingdoms.lukasz.jakowski.FileManager;
+/*    */ import aoc.kingdoms.lukasz.textures.ImageManager;
+/*    */ import aoc.kingdoms.lukasz.textures.Images;
+/*    */ 
+/*    */ public final class LeagueOilAssets {
+/*  8 */   private static int oilBarImage = -1;
+/*    */ 
+/*    */ 
+/*    */   
+/*    */   public static int getOilBarImage() {
+/* 13 */     if (oilBarImage < 0) {
+/*    */       try {
+/* 15 */         if (!FileManager.loadFile("ui/league/oil_bar.png").exists()) {
+/* 16 */           oilBarImage = Images.goods;
+/* 17 */           return oilBarImage;
+/*    */         } 
+/* 19 */         oilBarImage = ImageManager.addImage("ui/league/oil_bar.png");
+/* 20 */       } catch (Exception exception) {
+/* 21 */         oilBarImage = Images.goods;
+/*    */       } 
+/*    */     }
+/*    */     
+/* 25 */     return oilBarImage;
+/*    */   }
+/*    */ }
 
-import aoc.kingdoms.lukasz.jakowski.FileManager;
-import aoc.kingdoms.lukasz.textures.ImageManager;
-import aoc.kingdoms.lukasz.textures.Images;
 
-public final class LeagueOilAssets {
-  private static int oilBarImage = -1;
-
-  private LeagueOilAssets() {}
-
-  public static int getOilBarImage() {
-    if (oilBarImage < 0) {
-      try {
-        if (!FileManager.loadFile("ui/league/oil_bar.png").exists()) {
-          oilBarImage = Images.goods;
-          return oilBarImage;
-        }
-        oilBarImage = ImageManager.addImage("ui/league/oil_bar.png");
-      } catch (Exception exception) {
-        oilBarImage = Images.goods;
-      } 
-    }
-    
-    return oilBarImage;
-  }
-}
+/* Location:              C:\Users\PC\Downloads\Test16.jar!\aoc\kingdoms\lukasz\league\oil\LeagueOilAssets.class
+ * Java compiler version: 23 (67.0)
+ * JD-Core Version:       1.1.3
+ */

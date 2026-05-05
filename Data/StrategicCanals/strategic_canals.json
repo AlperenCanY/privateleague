@@ -1,0 +1,52 @@
+[
+  {
+    "id": "suez_canal",
+    "name": "Suez Canal",
+    "displayName": "S\u00fcvey\u015f Kanal\u0131",
+    "description": "Akdeniz ile K\u0131z\u0131ldeniz aras\u0131ndaki stratejik ge\u00e7i\u015f noktas\u0131.",
+    "type": "canal",
+    "requiredProvinceIds": [-1],
+    "optionalProvinceIds": [],
+    "monthlyGoldBonus": 250,
+    "monthlyPrestigeBonus": 2,
+    "diplomacyPowerBonus": 5,
+    "navalCapacityBonus": 0.05,
+    "oilTransportBonus": 0.10,
+    "canBeClosed": true,
+    "canChargeTransitFee": true,
+    "allowedDecisions": [
+      "increase_transit_fee",
+      "close_to_enemies",
+      "open_canal",
+      "militarize_canal_zone",
+      "repair_canal"
+    ],
+    "blockedCountries": [],
+    "status": "open"
+  },
+  {
+    "id": "panama_canal",
+    "name": "Panama Canal",
+    "displayName": "Panama Kanal\u0131",
+    "description": "Atlantik ve Pasifik aras\u0131ndaki stratejik ge\u00e7i\u015f noktas\u0131.",
+    "type": "canal",
+    "requiredProvinceIds": [-1],
+    "optionalProvinceIds": [],
+    "monthlyGoldBonus": 220,
+    "monthlyPrestigeBonus": 2,
+    "diplomacyPowerBonus": 4,
+    "navalCapacityBonus": 0.05,
+    "oilTransportBonus": 0.05,
+    "canBeClosed": true,
+    "canChargeTransitFee": true,
+    "allowedDecisions": [
+      "increase_transit_fee",
+      "close_to_enemies",
+      "open_canal",
+      "militarize_canal_zone",
+      "repair_canal"
+    ],
+    "blockedCountries": [],
+    "status": "open"
+  }
+]

@@ -18,50 +18,51 @@
 /*    */   public int tL;
 /*    */   public int mL;
 /*    */   public boolean cW;
-/* 21 */   public float lD = 0.0F;
+/*    */   public boolean tO;
+/* 22 */   public float lD = 0.0F;
 /*    */   
 /*    */   public Vassal() {}
 /*    */   
-/*    */   public Vassal(int iCivID) {
-/* 26 */     this.c = iCivID;
-/* 27 */     this.tL = 1;
-/* 28 */     this.mL = 1;
+/*    */   public Vassal(int paramInt) {
+/* 27 */     this.c = paramInt;
+/* 28 */     this.tL = 1;
+/* 29 */     this.mL = 1;
 /*    */ 
 /*    */ 
 /*    */ 
 /*    */     
-/* 33 */     this.cW = GameValues.vassal.VASSAL_CAN_DECLARE_WAR_DEFAULT;
+/* 34 */     this.cW = GameValues.vassal.VASSAL_CAN_DECLARE_WAR_DEFAULT;
 /*    */   }
 /*    */   
-/*    */   public final void setTribute(int iTribute) {
-/* 37 */     this.tL = Math.max(0, Math.min(GameValues.vassal.VASSAL_INCOME_TO_LORD.length - 1, iTribute));
+/*    */   public final void setTribute(int paramInt) {
+/* 38 */     this.tL = Math.max(0, Math.min(GameValues.vassal.VASSAL_INCOME_TO_LORD.length - 1, paramInt));
 /*    */     
-/* 39 */     if (this.tL == 2) {
-/* 40 */       this.mL = 0;
+/* 40 */     if (this.tL == 2) {
+/* 41 */       this.mL = 0;
 /*    */     }
-/* 42 */     else if (this.tL == 1) {
-/* 43 */       this.mL = Math.min(1, this.mL);
+/* 43 */     else if (this.tL == 1) {
+/* 44 */       this.mL = Math.min(1, this.mL);
 /*    */     } 
 /*    */   }
 /*    */   
-/*    */   public final void setManpower(int iManpowerLevel) {
-/* 48 */     this.mL = Math.max(0, Math.min(GameValues.vassal.VASSAL_MANPOWER_TO_LORD.length - 1, iManpowerLevel));
+/*    */   public final void setManpower(int paramInt) {
+/* 49 */     this.mL = Math.max(0, Math.min(GameValues.vassal.VASSAL_MANPOWER_TO_LORD.length - 1, paramInt));
 /*    */     
-/* 50 */     if (iManpowerLevel == 2) {
-/* 51 */       this.tL = 0;
+/* 51 */     if (paramInt == 2) {
+/* 52 */       this.tL = 0;
 /*    */     }
-/* 53 */     else if (iManpowerLevel == 1) {
-/* 54 */       this.tL = Math.min(1, this.tL);
+/* 54 */     else if (paramInt == 1) {
+/* 55 */       this.tL = Math.min(1, this.tL);
 /*    */     } 
 /*    */   }
 /*    */   
-/*    */   public void setLibertyDesire_Change(float value) {
-/* 59 */     this.lD = Math.min(Math.max(GameValues.vassal.LIBERTY_DESIRE_MIN, this.lD + value), GameValues.vassal.LIBERTY_DESIRE_MAX);
+/*    */   public void setLibertyDesire_Change(float paramFloat) {
+/* 60 */     this.lD = Math.min(Math.max(GameValues.vassal.LIBERTY_DESIRE_MIN, this.lD + paramFloat), GameValues.vassal.LIBERTY_DESIRE_MAX);
 /*    */   }
 /*    */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\map\diplomacy\Vassal.class
- * Java compiler version: 8 (52.0)
+/* Location:              C:\Users\PC\Downloads\Test16.jar!\aoc\kingdoms\lukasz\map\diplomacy\Vassal.class
+ * Java compiler version: 26 (70.0)
  * JD-Core Version:       1.1.3
  */

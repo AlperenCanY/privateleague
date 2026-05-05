@@ -27,8 +27,8 @@
 /*     */ public class RulersManager
 /*     */ {
 /*  29 */   public static Image rulerIMG = null;
-/*     */   
-/*  31 */   public static Image rulerIMG_DiplomacyLeft = null;
+/*     */   public static class Rulers {
+/*  31 */     public String Name; public String Surname; public String ImageID; public int BornDay; public int BornMonth; public int BornYear; public int ReignYear; } public static Image rulerIMG_DiplomacyLeft = null;
 /*  32 */   public static Image rulerIMG_DiplomacyRight = null;
 /*     */   
 /*     */   public static void loadRulerIMG(int iCivID) {
@@ -192,25 +192,25 @@
 /*     */     } 
 /*     */   }
 /*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
 /*     */   
 /*     */   public static class ConfigRulersData
 /*     */   {
 /*     */     public String Age_of_History;
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
 /*     */     
 /*     */     public ArrayList Rulers;
 /*     */   }
 /*     */ 
-/*     */   
-/*     */   public static class Rulers
-/*     */   {
-/*     */     public String Name;
-/*     */     
-/*     */     public String ImageID;
-/*     */     public int BornDay;
-/*     */     public int BornMonth;
-/*     */     public int BornYear;
-/*     */     public int ReignYear;
-/*     */   }
+/*     */ 
+/*     */ 
+/*     */ 
 /*     */   
 /*     */   public static final void loadRulers(int startID, int endID) {
 /* 216 */     for (int i = startID; i < endID; i++) {
@@ -994,7 +994,7 @@
 /*     */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\map\RulersManager.class
+/* Location:              C:\Users\PC\Downloads\Test16.jar!\aoc\kingdoms\lukasz\map\RulersManager.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

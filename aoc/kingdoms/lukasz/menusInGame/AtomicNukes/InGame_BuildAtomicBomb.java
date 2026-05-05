@@ -200,7 +200,7 @@
 /*     */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\menusInGame\AtomicNukes\InGame_BuildAtomicBomb.class
+/* Location:              C:\Users\PC\Downloads\Test16.jar!\aoc\kingdoms\lukasz\menusInGame\AtomicNukes\InGame_BuildAtomicBomb.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

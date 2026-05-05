@@ -7,7 +7,6 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.SaveLoad.SaveGameManager;
 /*     */ import aoc.kingdoms.lukasz.menu.Menu;
 /*     */ import aoc.kingdoms.lukasz.menu.View;
-/*     */ import aoc.kingdoms.lukasz.menu_element.MenuElement;
 /*     */ import aoc.kingdoms.lukasz.menu_element.Status;
 /*     */ import aoc.kingdoms.lukasz.menus.InitGame;
 /*     */ import aoc.kingdoms.lukasz.textures.ImageManager;
@@ -16,7 +15,8 @@
 /*     */ import com.badlogic.gdx.graphics.Color;
 /*     */ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 /*     */ import java.util.ArrayList;
-/*     */ import java.util.List;
+/*     */ 
+/*     */ 
 /*     */ 
 /*     */ 
 /*     */ 
@@ -24,7 +24,7 @@
 /*     */   extends Menu
 /*     */ {
 /*  26 */   public int iStepID = 0;
-/*  27 */   public int iNumOfSteps = 200;
+/*  27 */   public int iNumOfSteps = 226;
 /*     */   
 /*  29 */   public static int SAVE_FILE_ID = 0;
 /*     */   
@@ -41,56 +41,56 @@
 /*     */   
 /*     */   public Menu_LoadSavingGame() {
 /*  43 */     this.loadingName = "";
-/*     */     this.iStepID = 0;
-/*     */     List<MenuElement> menuElements = new ArrayList<>();
-/*     */     initMenu(null, 0, 0, CFG.GAME_WIDTH, CFG.GAME_HEIGHT, menuElements, true);
-/*     */     setLoadText(Game.lang.get("Saving") + " #1");
-/*     */   } public void draw(SpriteBatch oSB, int iTranslateX, int iTranslateY, boolean menuIsActive, Status titleStatus) {
+/*  44 */     this.iStepID = 0;
+/*  45 */     ArrayList arrayList = new ArrayList();
+/*  46 */     initMenu(null, 0, 0, CFG.GAME_WIDTH, CFG.GAME_HEIGHT, arrayList, true);
+/*  47 */     setLoadText(Game.lang.get("Saving") + " #1");
+/*     */   } public void draw(SpriteBatch paramSpriteBatch, int paramInt1, int paramInt2, boolean paramBoolean, Status paramStatus) {
 /*  49 */     loadAction();
 /*  50 */     if (InitGame.background != null) {
-/*  51 */       oSB.setColor(new Color(0.047058824F, 0.047058824F, 0.047058824F, 1.0F));
-/*  52 */       Images.pix.draw(oSB, iTranslateX, iTranslateY, CFG.GAME_WIDTH, CFG.GAME_HEIGHT);
+/*  51 */       paramSpriteBatch.setColor(new Color(0.047058824F, 0.047058824F, 0.047058824F, 1.0F));
+/*  52 */       Images.pix.draw(paramSpriteBatch, paramInt1, paramInt2, CFG.GAME_WIDTH, CFG.GAME_HEIGHT);
 /*     */       
-/*  54 */       oSB.setColor(new Color(1.0F, 1.0F, 1.0F, this.iStepID / this.iNumOfSteps * 0.25F));
-/*  55 */       InitGame.background.draw(oSB, iTranslateX + (CFG.GAME_WIDTH - InitGame.backgroundWidth) / 2, iTranslateY + (CFG.GAME_HEIGHT - InitGame.backgroundHeight) / 2, InitGame.backgroundWidth, InitGame.backgroundHeight);
+/*  54 */       paramSpriteBatch.setColor(new Color(1.0F, 1.0F, 1.0F, (this.iStepID / this.iNumOfSteps) * 0.25F));
+/*  55 */       InitGame.background.draw(paramSpriteBatch, paramInt1 + (CFG.GAME_WIDTH - InitGame.backgroundWidth) / 2, paramInt2 + (CFG.GAME_HEIGHT - InitGame.backgroundHeight) / 2, InitGame.backgroundWidth, InitGame.backgroundHeight);
 /*     */ 
 /*     */       
-/*  58 */       oSB.setColor(new Color(1.0F, 1.0F, 1.0F, 0.95F + this.iStepID / this.iNumOfSteps * 0.05F));
+/*  58 */       paramSpriteBatch.setColor(new Color(1.0F, 1.0F, 1.0F, 0.95F + (this.iStepID / this.iNumOfSteps) * 0.05F));
 /*     */       
-/*  60 */       oSB.setShader(Renderer.shaderAlpha);
+/*  60 */       paramSpriteBatch.setShader(Renderer.shaderAlpha);
 /*     */       
 /*  62 */       InitGame.background.getTexture().bind(1);
 /*  63 */       Gdx.gl.glActiveTexture(33984);
 /*     */       
-/*  65 */       Images.gradientXY.draw(oSB, getPosX() + (CFG.GAME_WIDTH - InitGame.backgroundWidth) / 2 + iTranslateX, getPosY() + (CFG.GAME_HEIGHT - InitGame.backgroundHeight) / 2 + iTranslateY, InitGame.backgroundWidth, InitGame.backgroundHeight);
+/*  65 */       Images.gradientXY.draw(paramSpriteBatch, getPosX() + (CFG.GAME_WIDTH - InitGame.backgroundWidth) / 2 + paramInt1, getPosY() + (CFG.GAME_HEIGHT - InitGame.backgroundHeight) / 2 + paramInt2, InitGame.backgroundWidth, InitGame.backgroundHeight);
 /*     */       
-/*  67 */       oSB.flush();
-/*  68 */       oSB.setShader(Renderer.shaderDefault);
+/*  67 */       paramSpriteBatch.flush();
+/*  68 */       paramSpriteBatch.setShader(Renderer.shaderDefault);
 /*     */       
-/*  70 */       oSB.setColor(Color.WHITE);
+/*  70 */       paramSpriteBatch.setColor(Color.WHITE);
 /*     */     } 
 /*     */     
-/*  73 */     oSB.setColor(new Color(0.0F, 0.0F, 0.0F, 0.6F));
-/*  74 */     ImageManager.getImage(Images.gradientVertical).draw(oSB, iTranslateX, iTranslateY, CFG.GAME_WIDTH, CFG.PADDING * 3);
-/*  75 */     ImageManager.getImage(Images.gradientVertical).draw(oSB, iTranslateX, CFG.GAME_HEIGHT - CFG.PADDING * 3 + iTranslateY, CFG.GAME_WIDTH, CFG.PADDING * 3, false, true);
-/*  76 */     oSB.setColor(Color.WHITE);
+/*  73 */     paramSpriteBatch.setColor(new Color(0.0F, 0.0F, 0.0F, 0.6F));
+/*  74 */     ImageManager.getImage(Images.gradientVertical).draw(paramSpriteBatch, paramInt1, paramInt2, CFG.GAME_WIDTH, CFG.PADDING * 3);
+/*  75 */     ImageManager.getImage(Images.gradientVertical).draw(paramSpriteBatch, paramInt1, CFG.GAME_HEIGHT - CFG.PADDING * 3 + paramInt2, CFG.GAME_WIDTH, CFG.PADDING * 3, false, true);
+/*  76 */     paramSpriteBatch.setColor(Color.WHITE);
 /*     */     
-/*  78 */     super.draw(oSB, iTranslateX, iTranslateY, menuIsActive, titleStatus);
+/*  78 */     super.draw(paramSpriteBatch, paramInt1, paramInt2, paramBoolean, paramStatus);
 /*     */     
-/*  80 */     Renderer.drawLoading(oSB, iTranslateX, iTranslateY, 0.12F + 0.88F * this.iStepID / this.iNumOfSteps);
+/*  80 */     Renderer.drawLoading(paramSpriteBatch, paramInt1, paramInt2, 0.12F + 0.88F * this.iStepID / this.iNumOfSteps);
 /*     */     
-/*  82 */     Renderer.drawTextWithShadow(oSB, CFG.FONT_REGULAR_SMALL, this.loadingName, iTranslateX + CFG.PADDING * 4, iTranslateY + CFG.PADDING * 4, new Color(1.0F, 1.0F, 1.0F, 0.15F));
+/*  82 */     Renderer.drawTextWithShadow(paramSpriteBatch, CFG.FONT_REGULAR_SMALL, this.loadingName, paramInt1 + CFG.PADDING * 4, paramInt2 + CFG.PADDING * 4, new Color(1.0F, 1.0F, 1.0F, 0.15F));
 /*     */   }
 /*     */   
-/*     */   public void setLoadText(String sText) {
-/*  86 */     this.loadingName = sText;
+/*     */   public void setLoadText(String paramString) {
+/*  86 */     this.loadingName = paramString;
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */   
 /*     */   public final void loadAction() {
 /*     */     try {
-/*  93 */       setLoadText(Game.lang.get("Saving") + " #" + (this.iStepID + 2));
+/*  93 */       setLoadText(Game.lang.get("Saving") + " #" + Game.lang.get("Saving"));
 /*     */       
 /*  95 */       switch (this.iStepID) {
 /*     */         case 0:
@@ -454,7 +454,11 @@
 /*     */ 
 /*     */         
 /*     */         case 223:
-/* 457 */           Game.menuManager.setViewIDWithoutAnimation(goToMenu);
+/* 457 */           SaveGameManager.Save_StrategicCanals();
+/*     */           break;
+/*     */         
+/*     */         case 225:
+/* 461 */           Game.menuManager.setViewIDWithoutAnimation(goToMenu);
 /*     */           break;
 /*     */       } 
 /*     */ 
@@ -463,17 +467,17 @@
 /*     */ 
 /*     */ 
 /*     */     
-/* 466 */     } catch (Exception ex) {
-/* 467 */       CFG.LOG(Game.lang.get("Saving") + ": " + this.iStepID);
-/* 468 */       CFG.exceptionStack(ex);
+/* 470 */     } catch (Exception exception) {
+/* 471 */       CFG.LOG(Game.lang.get("Saving") + ": " + Game.lang.get("Saving"));
+/* 472 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */     
-/* 471 */     this.iStepID++;
+/* 475 */     this.iStepID++;
 /*     */   }
 /*     */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\menus\LoadSave\Menu_LoadSavingGame.class
- * Java compiler version: 8 (52.0)
+/* Location:              C:\Users\PC\Downloads\Test16.jar!\aoc\kingdoms\lukasz\menus\LoadSave\Menu_LoadSavingGame.class
+ * Java compiler version: 26 (70.0)
  * JD-Core Version:       1.1.3
  */

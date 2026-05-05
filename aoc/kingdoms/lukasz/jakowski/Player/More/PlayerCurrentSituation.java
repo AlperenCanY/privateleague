@@ -3,6 +3,8 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.CFG;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game;
 /*     */ import aoc.kingdoms.lukasz.jakowski.GameValues;
+/*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.HotJoin.HotJoinManager;
+/*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_StartGame;
 /*     */ import aoc.kingdoms.lukasz.map.LawsManager;
 /*     */ import aoc.kingdoms.lukasz.map.LegacyManager;
 /*     */ import aoc.kingdoms.lukasz.map.WondersManager;
@@ -15,7 +17,7 @@
 /*     */ 
 /*     */ public class PlayerCurrentSituation
 /*     */ {
-/*  18 */   public int currentSituationNum = 0;
+/*  20 */   public int currentSituationNum = 0;
 /*     */   
 /*     */   public boolean noActiveResearch = false;
 /*     */   
@@ -26,10 +28,10 @@
 /*     */   public boolean availableAdvantage = false;
 /*     */   public boolean wonderCanBeBuilt = false;
 /*     */   public boolean newLawAvailable = false;
-/*  29 */   public int newLawAvailableNum = 0;
+/*  31 */   public int newLawAvailableNum = 0;
 /*     */   
-/*  31 */   public int noAdvisor = 0;
-/*  32 */   public int promoteAdvisor = 0;
+/*  33 */   public int noAdvisor = 0;
+/*  34 */   public int promoteAdvisor = 0;
 /*     */   
 /*     */   public boolean upgradeCapitalCity = false;
 /*     */   
@@ -38,9 +40,9 @@
 /*     */   public boolean upgradeSupremeCourt = false;
 /*     */   public boolean upgradeNuclearReactor = false;
 /*     */   public boolean nonCoreProvinces = false;
-/*  41 */   public int nonCoreProvincesNum = 0;
+/*  43 */   public int nonCoreProvincesNum = 0;
 /*     */   public boolean differentReligionProvinces = false;
-/*  43 */   public int differentReligionProvincesNum = 0;
+/*  45 */   public int differentReligionProvincesNum = 0;
 /*     */   
 /*     */   public boolean maxAmountOfGold = false;
 /*     */   
@@ -50,109 +52,121 @@
 /*     */   
 /*     */   public boolean allMissionsUnlocked = false;
 /*     */   public boolean missionCanBeUnlocked = false;
-/*  53 */   public int missionCanBeUnlockedNum = 0;
+/*  55 */   public int missionCanBeUnlockedNum = 0;
 /*     */ 
 /*     */ 
 /*     */   
 /*     */   public final void updateCurrentSituation() {
-/*  58 */     updateCurrentSituation(Game.player.iCivID);
+/*  60 */     if (M_StartGame.isStartInProgress() || HotJoinManager.isInProgress()) {
+/*  61 */       this.currentSituationNum = 0;
+/*     */       return;
+/*     */     } 
+/*  64 */     updateCurrentSituation(Game.player.iCivID);
 /*     */   }
 /*     */   
-/*     */   public final void updateCurrentSituation(int iCivID) {
+/*     */   public final void updateCurrentSituation(int paramInt) {
+/*  68 */     if (M_StartGame.isStartInProgress() || HotJoinManager.isInProgress()) {
+/*  69 */       this.currentSituationNum = 0;
+/*     */       return;
+/*     */     } 
+/*  72 */     if (paramInt <= 0 || paramInt >= Game.getCivsSize() || Game.getCiv(paramInt).getNumOfProvinces() <= 0) {
+/*  73 */       this.currentSituationNum = 0;
+/*     */       return;
+/*     */     } 
 /*     */     try {
-/*  63 */       this.currentSituationNum = 0;
+/*  77 */       this.currentSituationNum = 0;
 /*     */       
-/*  65 */       if (Game.getCiv(Game.player.iCivID).getActiveTechResearch() < 0) {
-/*  66 */         this.noActiveResearch = true;
-/*  67 */         this.currentSituationNum++;
+/*  79 */       if (Game.getCiv(Game.player.iCivID).getActiveTechResearch() < 0) {
+/*  80 */         this.noActiveResearch = true;
+/*  81 */         this.currentSituationNum++;
 /*     */       } else {
-/*  69 */         this.noActiveResearch = false;
+/*  83 */         this.noActiveResearch = false;
 /*     */       } 
 /*     */       
-/*  72 */       if (Game.getCiv(Game.player.iCivID).getAdvantagePoints() > 0) {
-/*  73 */         this.availableAdvantage = true;
-/*  74 */         this.currentSituationNum++;
+/*  86 */       if (Game.getCiv(Game.player.iCivID).getAdvantagePoints() > 0) {
+/*  87 */         this.availableAdvantage = true;
+/*  88 */         this.currentSituationNum++;
 /*     */       } else {
 /*     */         
-/*  77 */         this.availableAdvantage = false;
+/*  91 */         this.availableAdvantage = false;
 /*     */       } 
 /*     */       
-/*  80 */       updateLackOfGeneral(iCivID);
+/*  94 */       updateLackOfGeneral(paramInt);
 /*     */       
-/*  82 */       updateAvailableCivilizationLegacy(iCivID);
+/*  96 */       updateAvailableCivilizationLegacy(paramInt);
 /*     */       
-/*  84 */       updateWonderCanBeBuild(iCivID);
+/*  98 */       updateWonderCanBeBuild(paramInt);
 /*     */       
-/*  86 */       updateMilitaryAcademyCanBeUpgraded(iCivID);
+/* 100 */       updateMilitaryAcademyCanBeUpgraded(paramInt);
 /*     */       
-/*  88 */       updateMilitaryAcademyForGeneralsCanBeUpgraded(iCivID);
+/* 102 */       updateMilitaryAcademyForGeneralsCanBeUpgraded(paramInt);
 /*     */       
-/*  90 */       updateNonCoreProvinces(iCivID);
+/* 104 */       updateNonCoreProvinces(paramInt);
 /*     */       
-/*  92 */       updateDifferentReligion(iCivID);
+/* 106 */       updateDifferentReligion(paramInt);
 /*     */       
-/*  94 */       updateNoAdvisor(iCivID);
+/* 108 */       updateNoAdvisor(paramInt);
 /*     */       
-/*  96 */       updateNewLaw(iCivID);
+/* 110 */       updateNewLaw(paramInt);
 /*     */       
-/*  98 */       updateChooseRivals(iCivID);
+/* 112 */       updateChooseRivals(paramInt);
 /*     */       
-/* 100 */       this.highInflation = (Game.getCiv(iCivID).getInflation() >= GameValues.inflation.INFLATION_CURRENT_SITUATION_INFO);
-/* 101 */       if (this.highInflation) {
-/* 102 */         this.currentSituationNum++;
+/* 114 */       this.highInflation = (Game.getCiv(paramInt).getInflation() >= GameValues.inflation.INFLATION_CURRENT_SITUATION_INFO);
+/* 115 */       if (this.highInflation) {
+/* 116 */         this.currentSituationNum++;
 /*     */       }
 /*     */       
-/* 105 */       this.maxAmountOfGold = ((Game.getCiv(Game.player.iCivID)).fGold >= Game.getMaxAmountOfGold(iCivID));
+/* 119 */       this.maxAmountOfGold = ((Game.getCiv(Game.player.iCivID)).fGold >= Game.getMaxAmountOfGold(paramInt));
 /*     */       
-/* 107 */       if (this.maxAmountOfGold) {
-/* 108 */         this.currentSituationNum++;
+/* 121 */       if (this.maxAmountOfGold) {
+/* 122 */         this.currentSituationNum++;
 /*     */       }
 /*     */       
-/* 111 */       this.upgradeSupremeCourt = false;
-/* 112 */       if (Game.getCiv(iCivID).getCorruption() > 0.005F && Game.getCiv(iCivID).getSupremeCourtLevel() < Game.getSupremeCourt_MaxLvl(iCivID) && (Game.getCiv(iCivID)).fGold > Game.getSupremeCourt_Cost(iCivID)) {
-/* 113 */         this.upgradeSupremeCourt = true;
-/* 114 */         this.currentSituationNum++;
+/* 125 */       this.upgradeSupremeCourt = false;
+/* 126 */       if (Game.getCiv(paramInt).getCorruption() > 0.005F && Game.getCiv(paramInt).getSupremeCourtLevel() < Game.getSupremeCourt_MaxLvl(paramInt) && (Game.getCiv(paramInt)).fGold > Game.getSupremeCourt_Cost(paramInt)) {
+/* 127 */         this.upgradeSupremeCourt = true;
+/* 128 */         this.currentSituationNum++;
 /*     */       } 
 /*     */       
-/* 117 */       this.upgradeNuclearReactor = false;
-/* 118 */       if ((Game.getCiv(iCivID)).canBuildNuke && Game.getCiv(iCivID).getNuclearReactorLevel() < Game.getNuclearReactor_MaxLvl(iCivID) && (Game.getCiv(iCivID)).fGold > Game.getNuclearReactor_Cost(iCivID)) {
-/* 119 */         this.upgradeNuclearReactor = true;
-/* 120 */         this.currentSituationNum++;
+/* 131 */       this.upgradeNuclearReactor = false;
+/* 132 */       if ((Game.getCiv(paramInt)).canBuildNuke && Game.getCiv(paramInt).getNuclearReactorLevel() < Game.getNuclearReactor_MaxLvl(paramInt) && (Game.getCiv(paramInt)).fGold > Game.getNuclearReactor_Cost(paramInt)) {
+/* 133 */         this.upgradeNuclearReactor = true;
+/* 134 */         this.currentSituationNum++;
 /*     */       } 
 /*     */       
-/* 123 */       this.upgradeCapitalCity = false;
-/* 124 */       if (Game.getCiv(iCivID).getCapitalLevel() < Game.getCapital_MaxLvl(iCivID) && (Game.getCiv(iCivID)).fGold > Game.getCapital_Cost(iCivID)) {
-/* 125 */         this.upgradeCapitalCity = true;
-/* 126 */         this.currentSituationNum++;
+/* 137 */       this.upgradeCapitalCity = false;
+/* 138 */       if (Game.getCiv(paramInt).getCapitalLevel() < Game.getCapital_MaxLvl(paramInt) && (Game.getCiv(paramInt)).fGold > Game.getCapital_Cost(paramInt)) {
+/* 139 */         this.upgradeCapitalCity = true;
+/* 140 */         this.currentSituationNum++;
 /*     */       } 
 /*     */       
-/* 129 */       updateMissionsCanBeUnlocked(iCivID);
-/* 130 */     } catch (Exception ex) {
-/* 131 */       CFG.exceptionStack(ex);
+/* 143 */       updateMissionsCanBeUnlocked(paramInt);
+/* 144 */     } catch (Exception exception) {
+/* 145 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public final void updateNewLaw(int iCivID) {
-/* 138 */     this.newLawAvailable = false;
-/* 139 */     this.newLawAvailableNum = 0;
+/*     */   public final void updateNewLaw(int paramInt) {
+/* 152 */     this.newLawAvailable = false;
+/* 153 */     this.newLawAvailableNum = 0;
 /*     */     
-/* 141 */     for (int i = 0; i < LawsManager.iLawsSize; i++) {
-/* 142 */       for (int j = ((LawsManager.Law)LawsManager.laws.get(i)).RequiredTechID.length - 1; j > 0; ) {
-/* 143 */         if (!Game.getCiv(iCivID).getTechResearched(((LawsManager.Law)LawsManager.laws.get(i)).RequiredTechID[j]) || (
-/* 144 */           ((LawsManager.Law)LawsManager.laws.get(i)).RequiredGovernmentID != null && 
-/* 145 */           ((LawsManager.Law)LawsManager.laws.get(i)).RequiredGovernmentID[j] >= 0 && ((LawsManager.Law)LawsManager.laws.get(i)).RequiredGovernmentID[j] != Game.getCiv(iCivID).getIdeologyID())) {
-/*     */           j--;
+/* 155 */     for (byte b = 0; b < LawsManager.iLawsSize; b++) {
+/* 156 */       for (int i = ((LawsManager.Law)LawsManager.laws.get(b)).RequiredTechID.length - 1; i > 0; ) {
+/* 157 */         if (!Game.getCiv(paramInt).getTechResearched(((LawsManager.Law)LawsManager.laws.get(b)).RequiredTechID[i]) || (((LawsManager.Law)LawsManager.laws
+/* 158 */           .get(b)).RequiredGovernmentID != null && ((LawsManager.Law)LawsManager.laws
+/* 159 */           .get(b)).RequiredGovernmentID[i] >= 0 && ((LawsManager.Law)LawsManager.laws.get(b)).RequiredGovernmentID[i] != Game.getCiv(paramInt).getIdeologyID())) {
+/* 160 */           i--;
 /*     */           
 /*     */           continue;
 /*     */         } 
-/* 150 */         if (((Integer)(Game.getCiv(iCivID)).laws.get(i)).intValue() < j) {
-/* 151 */           if (!this.newLawAvailable) {
-/* 152 */             this.currentSituationNum++;
+/* 164 */         if (((Integer)(Game.getCiv(paramInt)).laws.get(b)).intValue() < i) {
+/* 165 */           if (!this.newLawAvailable) {
+/* 166 */             this.currentSituationNum++;
 /*     */           }
-/* 154 */           this.newLawAvailable = true;
-/* 155 */           this.newLawAvailableNum++;
+/* 168 */           this.newLawAvailable = true;
+/* 169 */           this.newLawAvailableNum++;
 /*     */         } 
 /*     */       } 
 /*     */     } 
@@ -163,222 +177,228 @@
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public final void updateChooseRivals(int iCivID) {
-/* 167 */     this.chooseRivals = false;
+/*     */   public final void updateChooseRivals(int paramInt) {
+/* 181 */     this.chooseRivals = false;
 /*     */     
-/* 169 */     if ((Game.getCiv(iCivID)).diplomacy.rivals.size() < GameValues.rivals.RIVALS_LIMIT) {
-/* 170 */       this.chooseRivals = true;
-/* 171 */       this.currentSituationNum++;
+/* 183 */     if ((Game.getCiv(paramInt)).diplomacy.rivals.size() < GameValues.rivals.RIVALS_LIMIT) {
+/* 184 */       this.chooseRivals = true;
+/* 185 */       this.currentSituationNum++;
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   private final void updateNoAdvisor(int iCivID) {
+/*     */   private final void updateNoAdvisor(int paramInt) {
 /*     */     try {
-/* 177 */       this.noAdvisor = 0;
-/* 178 */       this.promoteAdvisor = 0;
+/* 191 */       this.noAdvisor = 0;
+/* 192 */       this.promoteAdvisor = 0;
 /*     */       
-/* 180 */       int maxLevel = AdvisorManager.getAdvisorMaxLevel(iCivID);
+/* 194 */       int i = AdvisorManager.getAdvisorMaxLevel(paramInt);
 /*     */       
-/* 182 */       if ((Game.getCiv(iCivID)).advisorAdministration.sName == null) {
-/* 183 */         this.noAdvisor++;
+/* 196 */       if ((Game.getCiv(paramInt)).advisorAdministration.sName == null) {
+/* 197 */         this.noAdvisor++;
 /*     */       
 /*     */       }
-/* 186 */       else if ((Game.getCiv(iCivID)).advisorAdministration.iLevel < maxLevel) {
-/* 187 */         this.promoteAdvisor++;
+/* 200 */       else if ((Game.getCiv(paramInt)).advisorAdministration.iLevel < i) {
+/* 201 */         this.promoteAdvisor++;
 /*     */       } 
 /*     */ 
 /*     */       
-/* 191 */       if ((Game.getCiv(iCivID)).advisorEconomy.sName == null) {
-/* 192 */         this.noAdvisor++;
+/* 205 */       if ((Game.getCiv(paramInt)).advisorEconomy.sName == null) {
+/* 206 */         this.noAdvisor++;
 /*     */       
 /*     */       }
-/* 195 */       else if ((Game.getCiv(iCivID)).advisorEconomy.iLevel < maxLevel) {
-/* 196 */         this.promoteAdvisor++;
+/* 209 */       else if ((Game.getCiv(paramInt)).advisorEconomy.iLevel < i) {
+/* 210 */         this.promoteAdvisor++;
 /*     */       } 
 /*     */ 
 /*     */       
-/* 200 */       if ((Game.getCiv(iCivID)).advisorTechnology.sName == null) {
-/* 201 */         this.noAdvisor++;
+/* 214 */       if ((Game.getCiv(paramInt)).advisorTechnology.sName == null) {
+/* 215 */         this.noAdvisor++;
 /*     */       
 /*     */       }
-/* 204 */       else if ((Game.getCiv(iCivID)).advisorTechnology.iLevel < maxLevel) {
-/* 205 */         this.promoteAdvisor++;
+/* 218 */       else if ((Game.getCiv(paramInt)).advisorTechnology.iLevel < i) {
+/* 219 */         this.promoteAdvisor++;
 /*     */       } 
 /*     */ 
 /*     */       
-/* 209 */       if ((Game.getCiv(iCivID)).advisorMilitary.sName == null) {
-/* 210 */         this.noAdvisor++;
+/* 223 */       if ((Game.getCiv(paramInt)).advisorMilitary.sName == null) {
+/* 224 */         this.noAdvisor++;
 /*     */       
 /*     */       }
-/* 213 */       else if ((Game.getCiv(iCivID)).advisorMilitary.iLevel < maxLevel) {
-/* 214 */         this.promoteAdvisor++;
+/* 227 */       else if ((Game.getCiv(paramInt)).advisorMilitary.iLevel < i) {
+/* 228 */         this.promoteAdvisor++;
 /*     */       } 
 /*     */ 
 /*     */       
-/* 218 */       if (this.noAdvisor > 0) {
-/* 219 */         this.currentSituationNum++;
+/* 232 */       if (this.noAdvisor > 0) {
+/* 233 */         this.currentSituationNum++;
 /*     */       }
 /*     */       
-/* 222 */       if (this.promoteAdvisor > 0) {
-/* 223 */         this.currentSituationNum++;
+/* 236 */       if (this.promoteAdvisor > 0) {
+/* 237 */         this.currentSituationNum++;
 /*     */       }
-/* 225 */     } catch (Exception ex) {
-/* 226 */       CFG.exceptionStack(ex);
+/* 239 */     } catch (Exception exception) {
+/* 240 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   private final void updateLackOfGeneral(int iCivID) {
+/*     */   private final void updateLackOfGeneral(int paramInt) {
 /*     */     try {
-/* 232 */       this.lackOfGeneral = false;
+/* 246 */       this.lackOfGeneral = false;
 /*     */       
-/* 234 */       for (int i = 0; i < (Game.getCiv(iCivID)).iArmyPositionSize; i++) {
-/* 235 */         for (int j = 0; j < Game.getProvince(Game.getCiv(iCivID).getArmyPosition(i)).getArmySize(); j++) {
-/* 236 */           if ((Game.getProvince(Game.getCiv(iCivID).getArmyPosition(i)).getArmy(j)).civID == iCivID && 
-/* 237 */             (Game.getProvince(Game.getCiv(iCivID).getArmyPosition(i)).getArmy(j)).armyGeneral == null) {
-/* 238 */             this.lackOfGeneral = true;
-/* 239 */             this.currentSituationNum++;
+/* 248 */       for (byte b = 0; b < (Game.getCiv(paramInt)).iArmyPositionSize; b++) {
+/* 249 */         for (byte b1 = 0; b1 < Game.getProvince(Game.getCiv(paramInt).getArmyPosition(b)).getArmySize(); b1++) {
+/* 250 */           if ((Game.getProvince(Game.getCiv(paramInt).getArmyPosition(b)).getArmy(b1)).civID == paramInt && 
+/* 251 */             (Game.getProvince(Game.getCiv(paramInt).getArmyPosition(b)).getArmy(b1)).armyGeneral == null) {
+/* 252 */             this.lackOfGeneral = true;
+/* 253 */             this.currentSituationNum++;
 /*     */             
 /*     */             return;
 /*     */           } 
 /*     */         } 
 /*     */       } 
-/* 245 */     } catch (Exception ex) {
-/* 246 */       CFG.exceptionStack(ex);
+/* 259 */     } catch (Exception exception) {
+/* 260 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   private final void updateAvailableCivilizationLegacy(int iCivID) {
+/*     */   private final void updateAvailableCivilizationLegacy(int paramInt) {
 /*     */     try {
-/* 252 */       this.availableCivilizationLegacy = false;
+/* 266 */       this.availableCivilizationLegacy = false;
 /*     */       
-/* 254 */       for (int i = 0; i < LegacyManager.iLegaciesSize; i++) {
-/* 255 */         if (((Integer)this.playerLegaciesLVL.get(i)).intValue() >= 0 && 
-/* 256 */           (Game.getCiv(iCivID)).fLegacy >= ((LegacyManager.Legacy)LegacyManager.legacies.get(i)).CostLegacy[((Integer)this.playerLegaciesLVL.get(i)).intValue()]) {
-/* 257 */           this.availableCivilizationLegacy = true;
-/* 258 */           this.currentSituationNum++;
+/* 268 */       if (this.playerLegaciesLVL.size() < LegacyManager.iLegaciesSize) {
+/* 269 */         buildPlayerLegaciesLVL(paramInt);
+/*     */       }
+/* 271 */       for (byte b = 0; b < LegacyManager.iLegaciesSize && 
+/* 272 */         b < this.playerLegaciesLVL.size(); b++) {
+/*     */ 
+/*     */         
+/* 275 */         if (((Integer)this.playerLegaciesLVL.get(b)).intValue() >= 0 && 
+/* 276 */           (Game.getCiv(paramInt)).fLegacy >= ((LegacyManager.Legacy)LegacyManager.legacies.get(b)).CostLegacy[((Integer)this.playerLegaciesLVL.get(b)).intValue()]) {
+/* 277 */           this.availableCivilizationLegacy = true;
+/* 278 */           this.currentSituationNum++;
 /*     */           
 /*     */           break;
 /*     */         } 
 /*     */       } 
-/* 263 */     } catch (Exception ex) {
-/* 264 */       CFG.exceptionStack(ex);
+/* 283 */     } catch (Exception exception) {
+/* 284 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/* 268 */   public List<Integer> playerLegaciesLVL = new ArrayList<>();
+/* 288 */   public List<Integer> playerLegaciesLVL = new ArrayList<>();
 /*     */   
 /*     */   public final void buildPlayerLegaciesLVL() {
-/* 271 */     buildPlayerLegaciesLVL(Game.player.iCivID);
+/* 291 */     buildPlayerLegaciesLVL(Game.player.iCivID);
 /*     */   }
 /*     */   
-/*     */   public final void buildPlayerLegaciesLVL(int iCivID) {
+/*     */   public final void buildPlayerLegaciesLVL(int paramInt) {
 /*     */     try {
-/* 276 */       this.playerLegaciesLVL.clear();
+/* 296 */       this.playerLegaciesLVL.clear();
 /*     */       
-/* 278 */       for (int i = 0; i < LegacyManager.iLegaciesSize; i++) {
-/* 279 */         int tLevel = Game.getCiv(iCivID).getLegacyLevel(i) + 1;
+/* 298 */       for (byte b = 0; b < LegacyManager.iLegaciesSize; b++) {
+/* 299 */         int i = Game.getCiv(paramInt).getLegacyLevel(b) + 1;
 /*     */         
-/* 281 */         if (tLevel >= ((LegacyManager.Legacy)LegacyManager.legacies.get(i)).CostLegacy.length) {
-/* 282 */           tLevel = -1;
+/* 301 */         if (i >= ((LegacyManager.Legacy)LegacyManager.legacies.get(b)).CostLegacy.length) {
+/* 302 */           i = -1;
 /*     */         }
 /*     */         
-/* 285 */         this.playerLegaciesLVL.add(Integer.valueOf(tLevel));
+/* 305 */         this.playerLegaciesLVL.add(Integer.valueOf(i));
 /*     */       } 
-/* 287 */     } catch (Exception ex) {
-/* 288 */       CFG.exceptionStack(ex);
+/* 307 */     } catch (Exception exception) {
+/* 308 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public final void updateWonderCanBeBuild(int iCivID) {
+/*     */   public final void updateWonderCanBeBuild(int paramInt) {
 /*     */     try {
-/* 294 */       this.wonderCanBeBuilt = false;
+/* 314 */       this.wonderCanBeBuilt = false;
 /*     */       
-/* 296 */       for (int i = 0; i < Game.getCiv(iCivID).getNumOfProvinces(); i++) {
-/* 297 */         if ((Game.getProvince(Game.getCiv(iCivID).getProvinceID(i))).wonderID >= 0 && !Game.getProvince(Game.getCiv(iCivID).getProvinceID(i)).getWonderBuilt() && (Game.getProvince(Game.getCiv(iCivID).getProvinceID(i))).wonderConstruction == null && 
-/* 298 */           (Game.getCiv(iCivID)).fGold >= WondersManager.getWonderConstructionCost(Game.getCiv(iCivID).getProvinceID(i), (Game.getProvince(Game.getCiv(iCivID).getProvinceID(i))).wonderID)) {
-/* 299 */           this.wonderCanBeBuilt = true;
-/* 300 */           this.currentSituationNum++;
+/* 316 */       for (byte b = 0; b < Game.getCiv(paramInt).getNumOfProvinces(); b++) {
+/* 317 */         if ((Game.getProvince(Game.getCiv(paramInt).getProvinceID(b))).wonderID >= 0 && !Game.getProvince(Game.getCiv(paramInt).getProvinceID(b)).getWonderBuilt() && (Game.getProvince(Game.getCiv(paramInt).getProvinceID(b))).wonderConstruction == null && 
+/* 318 */           (Game.getCiv(paramInt)).fGold >= WondersManager.getWonderConstructionCost(Game.getCiv(paramInt).getProvinceID(b), (Game.getProvince(Game.getCiv(paramInt).getProvinceID(b))).wonderID)) {
+/* 319 */           this.wonderCanBeBuilt = true;
+/* 320 */           this.currentSituationNum++;
 /*     */           
 /*     */           break;
 /*     */         } 
 /*     */       } 
-/* 305 */     } catch (Exception ex) {
-/* 306 */       CFG.exceptionStack(ex);
+/* 325 */     } catch (Exception exception) {
+/* 326 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public final void updateMilitaryAcademyCanBeUpgraded(int iCivID) {
+/*     */   public final void updateMilitaryAcademyCanBeUpgraded(int paramInt) {
 /*     */     try {
-/* 312 */       this.militaryAcademyCanBeUpgraded = false;
+/* 332 */       this.militaryAcademyCanBeUpgraded = false;
 /*     */       
-/* 314 */       if (Game.getCiv(iCivID).getMilitaryAcademyLevel() < Game.getMilitaryAcademy_MaxLvl(iCivID) && 
-/* 315 */         (Game.getCiv(iCivID)).fGold >= Game.getMilitaryAcademy_Cost(iCivID)) {
-/* 316 */         this.militaryAcademyCanBeUpgraded = true;
-/* 317 */         this.currentSituationNum++;
+/* 334 */       if (Game.getCiv(paramInt).getMilitaryAcademyLevel() < Game.getMilitaryAcademy_MaxLvl(paramInt) && 
+/* 335 */         (Game.getCiv(paramInt)).fGold >= Game.getMilitaryAcademy_Cost(paramInt)) {
+/* 336 */         this.militaryAcademyCanBeUpgraded = true;
+/* 337 */         this.currentSituationNum++;
 /*     */       }
 /*     */     
-/* 320 */     } catch (Exception ex) {
-/* 321 */       CFG.exceptionStack(ex);
+/* 340 */     } catch (Exception exception) {
+/* 341 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public final void updateMilitaryAcademyForGeneralsCanBeUpgraded(int iCivID) {
+/*     */   public final void updateMilitaryAcademyForGeneralsCanBeUpgraded(int paramInt) {
 /*     */     try {
-/* 327 */       this.militaryAcademyForGeneralsCanBeUpgraded = false;
+/* 347 */       this.militaryAcademyForGeneralsCanBeUpgraded = false;
 /*     */       
-/* 329 */       if (Game.getCiv(iCivID).getMilitaryAcademyForGeneralsLevel() < Game.getMilitaryAcademyForGenerals_MaxLvl(iCivID) && 
-/* 330 */         (Game.getCiv(iCivID)).fGold >= Game.getMilitaryAcademyForGenerals_Cost(iCivID)) {
-/* 331 */         this.militaryAcademyForGeneralsCanBeUpgraded = true;
-/* 332 */         this.currentSituationNum++;
+/* 349 */       if (Game.getCiv(paramInt).getMilitaryAcademyForGeneralsLevel() < Game.getMilitaryAcademyForGenerals_MaxLvl(paramInt) && 
+/* 350 */         (Game.getCiv(paramInt)).fGold >= Game.getMilitaryAcademyForGenerals_Cost(paramInt)) {
+/* 351 */         this.militaryAcademyForGeneralsCanBeUpgraded = true;
+/* 352 */         this.currentSituationNum++;
 /*     */       }
 /*     */     
-/* 335 */     } catch (Exception ex) {
-/* 336 */       CFG.exceptionStack(ex);
+/* 355 */     } catch (Exception exception) {
+/* 356 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public final void updateNonCoreProvinces(int iCivID) {
+/*     */   public final void updateNonCoreProvinces(int paramInt) {
 /*     */     try {
-/* 342 */       this.nonCoreProvinces = false;
-/* 343 */       this.nonCoreProvincesNum = 0;
+/* 362 */       this.nonCoreProvinces = false;
+/* 363 */       this.nonCoreProvincesNum = 0;
 /*     */       
-/* 345 */       for (int i = Game.getCiv(iCivID).getNumOfProvinces() - 1; i >= 0; i--) {
-/* 346 */         if (!Game.getProvince(Game.getCiv(iCivID).getProvinceID(i)).isOccupied() && !Game.getProvince(Game.getCiv(iCivID).getProvinceID(i)).haveACore(iCivID) && (Game.getProvince(Game.getCiv(iCivID).getProvinceID(i))).coreCreation == null) {
-/* 347 */           if (!this.nonCoreProvinces) {
-/* 348 */             this.currentSituationNum++;
+/* 365 */       for (int i = Game.getCiv(paramInt).getNumOfProvinces() - 1; i >= 0; i--) {
+/* 366 */         if (!Game.getProvince(Game.getCiv(paramInt).getProvinceID(i)).isOccupied() && !Game.getProvince(Game.getCiv(paramInt).getProvinceID(i)).haveACore(paramInt) && (Game.getProvince(Game.getCiv(paramInt).getProvinceID(i))).coreCreation == null) {
+/* 367 */           if (!this.nonCoreProvinces) {
+/* 368 */             this.currentSituationNum++;
 /*     */           }
-/* 350 */           this.nonCoreProvinces = true;
-/* 351 */           this.nonCoreProvincesNum++;
+/* 370 */           this.nonCoreProvinces = true;
+/* 371 */           this.nonCoreProvincesNum++;
 /*     */         } 
 /*     */       } 
-/* 354 */     } catch (Exception ex) {
-/* 355 */       CFG.exceptionStack(ex);
+/* 374 */     } catch (Exception exception) {
+/* 375 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public final void updateDifferentReligion(int iCivID) {
+/*     */   public final void updateDifferentReligion(int paramInt) {
 /*     */     try {
-/* 361 */       this.differentReligionProvinces = false;
-/* 362 */       this.differentReligionProvincesNum = 0;
+/* 381 */       this.differentReligionProvinces = false;
+/* 382 */       this.differentReligionProvincesNum = 0;
 /*     */       
-/* 364 */       for (int i = Game.getCiv(iCivID).getNumOfProvinces() - 1; i >= 0; i--) {
-/* 365 */         if (!Game.getProvince(Game.getCiv(iCivID).getProvinceID(i)).isOccupied() && Game.getProvince(Game.getCiv(iCivID).getProvinceID(i)).getReligion() != Game.getCiv(iCivID).getReligionID() && (Game.getProvince(Game.getCiv(iCivID).getProvinceID(i))).religionConversion == null) {
-/* 366 */           if (!this.differentReligionProvinces) {
-/* 367 */             this.currentSituationNum++;
+/* 384 */       for (int i = Game.getCiv(paramInt).getNumOfProvinces() - 1; i >= 0; i--) {
+/* 385 */         if (!Game.getProvince(Game.getCiv(paramInt).getProvinceID(i)).isOccupied() && Game.getProvince(Game.getCiv(paramInt).getProvinceID(i)).getReligion() != Game.getCiv(paramInt).getReligionID() && (Game.getProvince(Game.getCiv(paramInt).getProvinceID(i))).religionConversion == null) {
+/* 386 */           if (!this.differentReligionProvinces) {
+/* 387 */             this.currentSituationNum++;
 /*     */           }
-/* 369 */           this.differentReligionProvinces = true;
-/* 370 */           this.differentReligionProvincesNum++;
+/* 389 */           this.differentReligionProvinces = true;
+/* 390 */           this.differentReligionProvincesNum++;
 /*     */         } 
 /*     */       } 
-/* 373 */     } catch (Exception ex) {
-/* 374 */       CFG.exceptionStack(ex);
+/* 393 */     } catch (Exception exception) {
+/* 394 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public final void updateMissionsCanBeUnlocked(int iCivID) {
+/*     */   public final void updateMissionsCanBeUnlocked(int paramInt) {
 /*     */     try {
-/* 380 */       this.missionCanBeUnlocked = false;
-/* 381 */       this.missionCanBeUnlockedNum = 0;
+/* 400 */       this.missionCanBeUnlocked = false;
+/* 401 */       this.missionCanBeUnlockedNum = 0;
 /*     */ 
 /*     */ 
 /*     */ 
@@ -413,14 +433,14 @@
 /*     */ 
 /*     */     
 /*     */     }
-/* 416 */     catch (Exception ex) {
-/* 417 */       CFG.exceptionStack(ex);
+/* 436 */     catch (Exception exception) {
+/* 437 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\jakowski\Player\More\PlayerCurrentSituation.class
+/* Location:              C:\Users\PC\Downloads\Test16.jar!\aoc\kingdoms\lukasz\jakowski\Player\More\PlayerCurrentSituation.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

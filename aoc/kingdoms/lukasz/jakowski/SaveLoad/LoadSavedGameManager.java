@@ -14,6 +14,8 @@
 /*      */ import aoc.kingdoms.lukasz.jakowski.Player.More.PlayerStats2;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Player.More.PlayerStats3;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Synchronize.M_GameState;
+/*      */ import aoc.kingdoms.lukasz.league.canals.StrategicCanalManager;
+/*      */ import aoc.kingdoms.lukasz.league.canals.StrategicCanalSaveData;
 /*      */ import aoc.kingdoms.lukasz.map.AdvantagesManager;
 /*      */ import aoc.kingdoms.lukasz.map.LawsManager;
 /*      */ import aoc.kingdoms.lukasz.map.Loan;
@@ -65,108 +67,108 @@
 /*      */ 
 /*      */ public class LoadSavedGameManager
 /*      */ {
-/*   68 */   public static String key = "";
-/*   69 */   public static String playerKey = "";
+/*   70 */   public static String key = "";
+/*   71 */   public static String playerKey = "";
 /*      */   
-/*      */   public static final SaveGameManager.SaveDetails loadSave_Details(String nKey) {
+/*      */   public static final SaveGameManager.SaveDetails loadSave_Details(String paramString) {
 /*      */     try {
-/*   73 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + nKey + "/" + "Details.json");
+/*   75 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + paramString + "/Details.json");
 /*      */       
-/*   75 */       Json json = new Json();
-/*   76 */       SaveGameManager.SaveDetails tempDetailsData = (SaveGameManager.SaveDetails)json.fromJson(SaveGameManager.SaveDetails.class, fileList);
-/*      */       
-/*   78 */       return tempDetailsData;
-/*   79 */     } catch (Exception ex) {
-/*   80 */       CFG.exceptionStack(ex);
+/*   77 */       Json json = new Json();
+/*   78 */       return (SaveGameManager.SaveDetails)json.fromJson(SaveGameManager.SaveDetails.class, fileHandle);
+/*      */     
+/*      */     }
+/*   81 */     catch (Exception exception) {
+/*   82 */       CFG.exceptionStack(exception);
 /*      */ 
 /*      */       
-/*   83 */       return null;
+/*   85 */       return null;
 /*      */     } 
 /*      */   }
 /*      */ 
 /*      */   
 /*      */   public static final void loadSave_Details() {
 /*      */     try {
-/*   90 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Details.json");
+/*   92 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Details.json");
 /*      */       
-/*   92 */       Json json = new Json();
-/*   93 */       SaveGameManager.SaveDetails tempDetailsData = (SaveGameManager.SaveDetails)json.fromJson(SaveGameManager.SaveDetails.class, fileList);
+/*   94 */       Json json = new Json();
+/*   95 */       SaveGameManager.SaveDetails saveDetails = (SaveGameManager.SaveDetails)json.fromJson(SaveGameManager.SaveDetails.class, fileHandle);
 /*      */       
-/*   95 */       playerKey = tempDetailsData.sCivTag;
+/*   97 */       playerKey = saveDetails.sCivTag;
 /*      */       
-/*   97 */       Game_Calendar.TURN_ID = tempDetailsData.iTurnID;
-/*   98 */       Game_Calendar.TURN_ID_HOST = tempDetailsData.iTurnID;
-/*   99 */       SaveGameManager.AUTO_SAVE_LAST_TURN_ID = tempDetailsData.iTurnID;
+/*   99 */       Game_Calendar.TURN_ID = saveDetails.iTurnID;
+/*  100 */       Game_Calendar.TURN_ID_HOST = saveDetails.iTurnID;
+/*  101 */       SaveGameManager.AUTO_SAVE_LAST_TURN_ID = saveDetails.iTurnID;
 /*      */       
-/*  101 */       Game_Calendar.currentDay = tempDetailsData.iDay;
-/*  102 */       Game_Calendar.currentMonth = tempDetailsData.iMonth;
-/*  103 */       Game_Calendar.currentYear = tempDetailsData.iYear;
+/*  103 */       Game_Calendar.currentDay = saveDetails.iDay;
+/*  104 */       Game_Calendar.currentMonth = saveDetails.iMonth;
+/*  105 */       Game_Calendar.currentYear = saveDetails.iYear;
 /*      */       
-/*  105 */       Game.mapScenarios.sActiveScenarioTag = tempDetailsData.scenarioTAG;
-/*  106 */       EventsManager.loadScenarioEventsTag = tempDetailsData.scenarioTAG;
+/*  107 */       Game.mapScenarios.sActiveScenarioTag = saveDetails.scenarioTAG;
+/*  108 */       EventsManager.loadScenarioEventsTag = saveDetails.scenarioTAG;
 /*      */       
-/*  108 */       Game.difficultyID = tempDetailsData.DIFFICULTY;
-/*  109 */       Game.FOG_OF_WAR = tempDetailsData.FOG_OF_WAR;
-/*  110 */       Game.SPECTATOR_MODE = tempDetailsData.SPECTATOR_MODE;
-/*  111 */       Game.SANDBOX = tempDetailsData.SANDBOX;
-/*  112 */       Game.ENABLE_CALL_VASSALS = tempDetailsData.ENABLE_CALL_VASSALS;
-/*  113 */       Game.SCENARIO_EVENTS = tempDetailsData.SCENARIO_EVENTS;
+/*  110 */       Game.difficultyID = saveDetails.DIFFICULTY;
+/*  111 */       Game.FOG_OF_WAR = saveDetails.FOG_OF_WAR;
+/*  112 */       Game.SPECTATOR_MODE = saveDetails.SPECTATOR_MODE;
+/*  113 */       Game.SANDBOX = saveDetails.SANDBOX;
+/*  114 */       Game.ENABLE_CALL_VASSALS = saveDetails.ENABLE_CALL_VASSALS;
+/*  115 */       Game.SCENARIO_EVENTS = saveDetails.SCENARIO_EVENTS;
 /*      */       
-/*  115 */       Game.HOURS_PER_TURN = 24;
+/*  117 */       Game.HOURS_PER_TURN = 24;
 /*      */       
-/*  117 */       Game.aiAggressivnes = tempDetailsData.AI_AGGRESSIVENESS;
+/*  119 */       Game.aiAggressivnes = saveDetails.AI_AGGRESSIVENESS;
 /*      */       
-/*  119 */       Game.gameThreadTurns.THREAD_TURN_ID = Game_Calendar.TURN_ID;
-/*  120 */       Game.gameThreadTurns.iLastUpdateTurnID = Game_Calendar.TURN_ID;
+/*  121 */       Game.gameThreadTurns.THREAD_TURN_ID = Game_Calendar.TURN_ID;
+/*  122 */       Game.gameThreadTurns.iLastUpdateTurnID = Game_Calendar.TURN_ID;
 /*      */ 
 /*      */       
-/*  123 */       Game_Calendar.updateManpowerImg();
-/*  124 */       Game_Calendar.updateAge(false);
+/*  125 */       Game_Calendar.updateManpowerImg();
+/*  126 */       Game_Calendar.updateAge(false);
 /*      */       
-/*  126 */       GameThread_Events.THREAD_TURN_ID = Game_Calendar.TURN_ID;
+/*  128 */       GameThread_Events.THREAD_TURN_ID = Game_Calendar.TURN_ID;
 /*      */       
-/*  128 */       M_GameState.initChannelsTurns();
-/*  129 */     } catch (Exception ex) {
-/*  130 */       CFG.exceptionStack(ex);
+/*  130 */       M_GameState.initChannelsTurns();
+/*  131 */     } catch (Exception exception) {
+/*  132 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
 /*      */ 
 /*      */   
 /*      */   public static final void loadSave_UpdatePlayersCivID() {
-/*  137 */     for (int i = 1; i < Game.getCivsSize(); i++) {
-/*  138 */       if (Game.getCiv(i).getCivTag().equals(playerKey)) {
-/*  139 */         Game.player.iCivID = i;
+/*  139 */     for (byte b = 1; b < Game.getCivsSize(); b++) {
+/*  140 */       if (Game.getCiv(b).getCivTag().equals(playerKey)) {
+/*  141 */         Game.player.iCivID = b;
 /*      */         break;
 /*      */       } 
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadSave_InitCivsData() {
-/*  146 */     for (int i = 0; i < Game.getCivsSize(); i++) {
-/*  147 */       Game.getCiv(i).initTechTree();
-/*  148 */       Game.getCiv(i).initGoodsProduced();
+/*  148 */     for (byte b = 0; b < Game.getCivsSize(); b++) {
+/*  149 */       Game.getCiv(b).initTechTree();
+/*  150 */       Game.getCiv(b).initGoodsProduced();
 /*      */     } 
 /*      */   }
 /*      */ 
 /*      */   
 /*      */   public static final void loadSave_BuildTechTree() {
-/*  154 */     for (int i = 0; i < Game.getCivsSize(); i++) {
-/*  155 */       Game.getCiv(i).buildTechTree_Load();
+/*  156 */     for (byte b = 0; b < Game.getCivsSize(); b++) {
+/*  157 */       Game.getCiv(b).buildTechTree_Load();
 /*      */     }
 /*      */   }
 /*      */   
 /*      */   public static final void loadSave_UpdateDiplomacyPerMonth() {
-/*  160 */     for (int i = 0; i < Game.getCivsSize(); i++) {
-/*  161 */       Game.getCiv(i).updateDiplomacyPerMonth();
+/*  162 */     for (byte b = 0; b < Game.getCivsSize(); b++) {
+/*  163 */       Game.getCiv(b).updateDiplomacyPerMonth();
 /*      */     }
 /*      */   }
 /*      */   
 /*      */   public static final void loadSave_InitCivsData_CoresReligionGenerals() {
-/*  166 */     for (int i = 0; i < Game.getCivsSize(); i++) {
-/*  167 */       (Game.getCiv(i)).convertReligion.buildProvincesConvertReligion(i);
-/*  168 */       (Game.getCiv(i)).civilizationCores.buildProvincesNonCore(i);
-/*  169 */       (Game.getCiv(i)).armiesWithoutGenerals.buildArmiesWithoutGenerals(i);
+/*  168 */     for (byte b = 0; b < Game.getCivsSize(); b++) {
+/*  169 */       (Game.getCiv(b)).convertReligion.buildProvincesConvertReligion(b);
+/*  170 */       (Game.getCiv(b)).civilizationCores.buildProvincesNonCore(b);
+/*  171 */       (Game.getCiv(b)).armiesWithoutGenerals.buildArmiesWithoutGenerals(b);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -175,55 +177,55 @@
 /*      */   
 /*      */   public static final void loadSave_Population() {
 /*      */     try {
-/*  178 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Provinces_Population.json");
+/*  180 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Provinces_Population.json");
 /*      */       
-/*  180 */       Json json = new Json();
-/*  181 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/*  182 */       Json json = new Json();
+/*  183 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/*  183 */       int id = 0;
+/*  185 */       byte b = 0;
 /*      */       
-/*  185 */       for (JsonValue jValue : tempArrayData) {
-/*  186 */         ProvinceData_Population tempData = (ProvinceData_Population)json.readValue(ProvinceData_Population.class, jValue);
+/*  187 */       for (JsonValue jsonValue : arrayList) {
+/*  188 */         ProvinceData_Population provinceData_Population = (ProvinceData_Population)json.readValue(ProvinceData_Population.class, jsonValue);
 /*      */         
-/*  188 */         Game.lProvincesPopulation.set(id++, tempData);
+/*  190 */         Game.lProvincesPopulation.set(b++, provinceData_Population);
 /*      */       } 
 /*      */       
-/*  191 */       tempArrayData.clear();
-/*  192 */       tempArrayData = null;
-/*  193 */     } catch (Exception ex) {
-/*  194 */       CFG.exceptionStack(ex);
+/*  193 */       arrayList.clear();
+/*  194 */       arrayList = null;
+/*  195 */     } catch (Exception exception) {
+/*  196 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void buildProvincePopulationData() {
 /*      */     try {
-/*  200 */       for (int i = 0; i < Game.getProvincesSize(); i++) {
-/*  201 */         Game.getProvince(i).buildPopulation_LoadGame();
+/*  202 */       for (byte b = 0; b < Game.getProvincesSize(); b++) {
+/*  203 */         Game.getProvince(b).buildPopulation_LoadGame();
 /*      */       }
-/*  203 */     } catch (Exception ex) {
-/*  204 */       CFG.exceptionStack(ex);
+/*  205 */     } catch (Exception exception) {
+/*  206 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void buildProvinceCores() {
 /*      */     try {
-/*  210 */       for (int i = 0; i < Game.getProvincesSize(); i++) {
-/*  211 */         Game.getProvince(i).updateCoresSize();
-/*  212 */         Game.getProvince(i).updateHaveACore();
+/*  212 */       for (byte b = 0; b < Game.getProvincesSize(); b++) {
+/*  213 */         Game.getProvince(b).updateCoresSize();
+/*  214 */         Game.getProvince(b).updateHaveACore();
 /*      */       } 
-/*  214 */     } catch (Exception ex) {
-/*  215 */       CFG.exceptionStack(ex);
+/*  216 */     } catch (Exception exception) {
+/*  217 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void buildProvinceData() {
 /*      */     try {
-/*  221 */       for (int i = 0; i < Game.getProvincesSize(); i++) {
-/*  222 */         Game.getProvince(i).updateBuildingLimit();
-/*  223 */         Game.getProvince(i).updateInfrastructureMax();
+/*  223 */       for (byte b = 0; b < Game.getProvincesSize(); b++) {
+/*  224 */         Game.getProvince(b).updateBuildingLimit();
+/*  225 */         Game.getProvince(b).updateInfrastructureMax();
 /*      */       } 
-/*  225 */     } catch (Exception ex) {
-/*  226 */       CFG.exceptionStack(ex);
+/*  227 */     } catch (Exception exception) {
+/*  228 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -231,89 +233,118 @@
 /*      */   
 /*      */   public static final boolean loadSave_Vassals() {
 /*      */     try {
-/*  234 */       if (FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Vassals.json").exists()) {
-/*  235 */         FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Vassals.json");
+/*  236 */       if (FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Vassals.json").exists()) {
+/*  237 */         FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Vassals.json");
 /*      */         
-/*  237 */         Json json = new Json();
-/*  238 */         ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/*  239 */         Json json = new Json();
+/*  240 */         ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */         
-/*  240 */         for (JsonValue jValue : tempArrayData) {
-/*  241 */           Vassal tempData = (Vassal)json.readValue(Vassal.class, jValue);
+/*  242 */         for (JsonValue jsonValue : arrayList) {
+/*  243 */           Vassal vassal = (Vassal)json.readValue(Vassal.class, jsonValue);
 /*      */           
-/*  243 */           (Game.getCiv(Game.getCiv(tempData.c).getPuppetOfCivID())).diplomacy.setVassal_LoadData(tempData.c, tempData.tL, tempData.mL, tempData.cW, tempData.lD);
+/*  245 */           (Game.getCiv(Game.getCiv(vassal.c).getPuppetOfCivID())).diplomacy.setVassal_LoadData(vassal.c, vassal.tL, vassal.mL, vassal.cW, vassal.tO, vassal.lD);
 /*      */         } 
 /*      */         
-/*  246 */         tempArrayData.clear();
-/*  247 */         tempArrayData = null;
-/*  248 */         return true;
+/*  248 */         arrayList.clear();
+/*  249 */         arrayList = null;
+/*  250 */         return true;
 /*      */       } 
 /*      */       
-/*  251 */       return false;
+/*  253 */       return false;
 /*      */     }
-/*  253 */     catch (Exception ex) {
-/*  254 */       CFG.exceptionStack(ex);
+/*  255 */     catch (Exception exception) {
+/*  256 */       CFG.exceptionStack(exception);
 /*      */ 
 /*      */       
-/*  257 */       return false;
+/*  259 */       return false;
 /*      */     } 
 /*      */   }
 /*      */ 
 /*      */   
-/*      */   public static final boolean loadSave_ProvincesBuildings(int id) {
+/*      */   public static final boolean loadSave_StrategicCanals() {
 /*      */     try {
-/*  264 */       if (FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Provinces_Buildings_" + id + ".json").exists()) {
-/*  265 */         FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Provinces_Buildings_" + id + ".json");
-/*      */         
-/*  267 */         Json json = new Json();
-/*  268 */         ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
-/*      */         
-/*  270 */         for (JsonValue jValue : tempArrayData) {
-/*  271 */           SaveManager.ScenarioData_Buildings tempData = (SaveManager.ScenarioData_Buildings)json.readValue(SaveManager.ScenarioData_Buildings.class, jValue);
-/*      */           
-/*  273 */           if (tempData.pid >= 0 && tempData.pid < Game.getProvincesSize()) {
-/*  274 */             for (int i = 0, iSize = tempData.b0.size(); i < iSize; i++) {
-/*  275 */               Game.getProvince(tempData.pid).addNewBuilding_LoadScenario(new ProvinceConstructedBuilding(((Integer)tempData.b0.get(i)).intValue(), ((Integer)tempData.b1.get(i)).intValue()));
-/*      */             }
+/*  266 */       StrategicCanalManager.ensureLoaded();
+/*  267 */       if (FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/StrategicCanals.json").exists()) {
+/*  268 */         FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/StrategicCanals.json");
+/*  269 */         Json json = new Json();
+/*  270 */         ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
+/*  271 */         ArrayList<StrategicCanalSaveData> arrayList1 = new ArrayList();
+/*  272 */         for (JsonValue jsonValue : arrayList) {
+/*  273 */           StrategicCanalSaveData strategicCanalSaveData = (StrategicCanalSaveData)json.readValue(StrategicCanalSaveData.class, jsonValue);
+/*  274 */           if (strategicCanalSaveData != null) {
+/*  275 */             arrayList1.add(strategicCanalSaveData);
 /*      */           }
 /*      */         } 
+/*  278 */         StrategicCanalManager.restoreSaveData(arrayList1);
+/*  279 */         arrayList.clear();
+/*  280 */         arrayList1.clear();
+/*  281 */         return true;
+/*      */       } 
+/*  283 */       StrategicCanalManager.UpdateCanalControllers();
+/*  284 */       return false;
+/*      */     }
+/*  286 */     catch (Exception exception) {
+/*  287 */       CFG.exceptionStack(exception);
+/*  288 */       return false;
+/*      */     } 
+/*      */   }
+/*      */ 
+/*      */   
+/*      */   public static final boolean loadSave_ProvincesBuildings(int paramInt) {
+/*      */     try {
+/*  295 */       if (FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Provinces_Buildings_" + paramInt + ".json").exists()) {
+/*  296 */         FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Provinces_Buildings_" + paramInt + ".json");
 /*      */         
-/*  280 */         tempArrayData.clear();
-/*  281 */         tempArrayData = null;
-/*  282 */         return true;
+/*  298 */         Json json = new Json();
+/*  299 */         ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
+/*      */         
+/*  301 */         for (JsonValue jsonValue : arrayList) {
+/*  302 */           SaveManager.ScenarioData_Buildings scenarioData_Buildings = (SaveManager.ScenarioData_Buildings)json.readValue(SaveManager.ScenarioData_Buildings.class, jsonValue);
+/*      */           
+/*  304 */           if (scenarioData_Buildings.pid >= 0 && scenarioData_Buildings.pid < Game.getProvincesSize()) {
+/*  305 */             byte b; int i; for (b = 0, i = scenarioData_Buildings.b0.size(); b < i; b++) {
+/*  306 */               Game.getProvince(scenarioData_Buildings.pid).addNewBuilding_LoadScenario(new ProvinceConstructedBuilding(((Integer)scenarioData_Buildings.b0.get(b)).intValue(), ((Integer)scenarioData_Buildings.b1.get(b)).intValue()));
+/*      */             }
+/*      */           } 
+/*      */         } 
+/*      */         
+/*  311 */         arrayList.clear();
+/*  312 */         arrayList = null;
+/*  313 */         return true;
 /*      */       } 
 /*      */       
-/*  285 */       return false;
+/*  316 */       return false;
 /*      */     }
-/*  287 */     catch (Exception ex) {
-/*  288 */       CFG.exceptionStack(ex);
+/*  318 */     catch (Exception exception) {
+/*  319 */       CFG.exceptionStack(exception);
 /*      */ 
 /*      */       
-/*  291 */       return false;
+/*  322 */       return false;
 /*      */     } 
 /*      */   }
 /*      */ 
 /*      */   
 /*      */   public static final void loadSave_ProvinceConstructionBuilding() {
 /*      */     try {
-/*  298 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Provinces_BuildingsConstruction.json");
+/*  329 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Provinces_BuildingsConstruction.json");
 /*      */       
-/*  300 */       Json json = new Json();
-/*  301 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/*  331 */       Json json = new Json();
+/*  332 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/*  303 */       for (JsonValue jValue : tempArrayData) {
-/*  304 */         SaveGameManager.ScenarioData_ProvinceConstructionBuilding tempData = (SaveGameManager.ScenarioData_ProvinceConstructionBuilding)json.readValue(SaveGameManager.ScenarioData_ProvinceConstructionBuilding.class, jValue);
+/*  334 */       for (JsonValue jsonValue : arrayList) {
+/*  335 */         SaveGameManager.ScenarioData_ProvinceConstructionBuilding scenarioData_ProvinceConstructionBuilding = (SaveGameManager.ScenarioData_ProvinceConstructionBuilding)json.readValue(SaveGameManager.ScenarioData_ProvinceConstructionBuilding.class, jsonValue);
 /*      */         
-/*  306 */         if (tempData.p >= 0 && tempData.p < Game.getProvincesSize()) {
-/*  307 */           for (int i = 0, iSize = tempData.b0.size(); i < iSize; i++) {
-/*  308 */             Game.getProvince(tempData.p).addBuildingConstruction_Load(new ProvinceConstructionBuilding(((Integer)tempData.b0.get(i)).intValue(), ((Integer)tempData.b1.get(i)).intValue(), ((Integer)tempData.ct.get(i)).intValue(), ((Integer)tempData.ctL.get(i)).intValue()));
+/*  337 */         if (scenarioData_ProvinceConstructionBuilding.p >= 0 && scenarioData_ProvinceConstructionBuilding.p < Game.getProvincesSize()) {
+/*  338 */           byte b; int i; for (b = 0, i = scenarioData_ProvinceConstructionBuilding.b0.size(); b < i; b++) {
+/*  339 */             Game.getProvince(scenarioData_ProvinceConstructionBuilding.p).addBuildingConstruction_Load(new ProvinceConstructionBuilding(((Integer)scenarioData_ProvinceConstructionBuilding.b0.get(b)).intValue(), ((Integer)scenarioData_ProvinceConstructionBuilding.b1.get(b)).intValue(), ((Integer)scenarioData_ProvinceConstructionBuilding.ct.get(b)).intValue(), ((Integer)scenarioData_ProvinceConstructionBuilding.ctL.get(b)).intValue()));
 /*      */           }
-/*      */         }
+/*      */         } 
 /*      */       } 
 /*      */       
-/*  313 */       tempArrayData.clear();
-/*  314 */       tempArrayData = null;
-/*  315 */     } catch (Exception ex) {
-/*  316 */       CFG.exceptionStack(ex);
+/*  344 */       arrayList.clear();
+/*  345 */       arrayList = null;
+/*  346 */     } catch (Exception exception) {
+/*  347 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -321,25 +352,25 @@
 /*      */   
 /*      */   public static final void loadSave_ProvinceInvestDaysLeft() {
 /*      */     try {
-/*  324 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Provinces_InvestEconomy.json");
+/*  355 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Provinces_InvestEconomy.json");
 /*      */       
-/*  326 */       Json json = new Json();
-/*  327 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/*  357 */       Json json = new Json();
+/*  358 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/*  329 */       for (JsonValue jValue : tempArrayData) {
-/*  330 */         SaveGameManager.Save_ProvinceInvest tempData = (SaveGameManager.Save_ProvinceInvest)json.readValue(SaveGameManager.Save_ProvinceInvest.class, jValue);
+/*  360 */       for (JsonValue jsonValue : arrayList) {
+/*  361 */         SaveGameManager.Save_ProvinceInvest save_ProvinceInvest = (SaveGameManager.Save_ProvinceInvest)json.readValue(SaveGameManager.Save_ProvinceInvest.class, jsonValue);
 /*      */         
-/*  332 */         if (tempData.p >= 0 && tempData.p < Game.getProvincesSize()) {
-/*  333 */           for (int i = 0, iSize = tempData.d.size(); i < iSize; i++) {
-/*  334 */             Game.getProvince(tempData.p).addInvestInProvince_Load(((Integer)tempData.d.get(i)).intValue(), ((Integer)tempData.n.get(i)).intValue());
+/*  363 */         if (save_ProvinceInvest.p >= 0 && save_ProvinceInvest.p < Game.getProvincesSize()) {
+/*  364 */           byte b; int i; for (b = 0, i = save_ProvinceInvest.d.size(); b < i; b++) {
+/*  365 */             Game.getProvince(save_ProvinceInvest.p).addInvestInProvince_Load(((Integer)save_ProvinceInvest.d.get(b)).intValue(), ((Integer)save_ProvinceInvest.n.get(b)).intValue());
 /*      */           }
-/*      */         }
+/*      */         } 
 /*      */       } 
 /*      */       
-/*  339 */       tempArrayData.clear();
-/*  340 */       tempArrayData = null;
-/*  341 */     } catch (Exception ex) {
-/*  342 */       CFG.exceptionStack(ex);
+/*  370 */       arrayList.clear();
+/*  371 */       arrayList = null;
+/*  372 */     } catch (Exception exception) {
+/*  373 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -347,25 +378,25 @@
 /*      */   
 /*      */   public static final void loadSave_ProvinceInvestTax() {
 /*      */     try {
-/*  350 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Provinces_InvestTax.json");
+/*  381 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Provinces_InvestTax.json");
 /*      */       
-/*  352 */       Json json = new Json();
-/*  353 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/*  383 */       Json json = new Json();
+/*  384 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/*  355 */       for (JsonValue jValue : tempArrayData) {
-/*  356 */         SaveGameManager.Save_ProvinceInvest tempData = (SaveGameManager.Save_ProvinceInvest)json.readValue(SaveGameManager.Save_ProvinceInvest.class, jValue);
+/*  386 */       for (JsonValue jsonValue : arrayList) {
+/*  387 */         SaveGameManager.Save_ProvinceInvest save_ProvinceInvest = (SaveGameManager.Save_ProvinceInvest)json.readValue(SaveGameManager.Save_ProvinceInvest.class, jsonValue);
 /*      */         
-/*  358 */         if (tempData.p >= 0 && tempData.p < Game.getProvincesSize()) {
-/*  359 */           for (int i = 0, iSize = tempData.d.size(); i < iSize; i++) {
-/*  360 */             Game.getProvince(tempData.p).addIncreaseTaxEfficiencyInProvince_Load(((Integer)tempData.d.get(i)).intValue(), ((Integer)tempData.n.get(i)).intValue());
+/*  389 */         if (save_ProvinceInvest.p >= 0 && save_ProvinceInvest.p < Game.getProvincesSize()) {
+/*  390 */           byte b; int i; for (b = 0, i = save_ProvinceInvest.d.size(); b < i; b++) {
+/*  391 */             Game.getProvince(save_ProvinceInvest.p).addIncreaseTaxEfficiencyInProvince_Load(((Integer)save_ProvinceInvest.d.get(b)).intValue(), ((Integer)save_ProvinceInvest.n.get(b)).intValue());
 /*      */           }
-/*      */         }
+/*      */         } 
 /*      */       } 
 /*      */       
-/*  365 */       tempArrayData.clear();
-/*  366 */       tempArrayData = null;
-/*  367 */     } catch (Exception ex) {
-/*  368 */       CFG.exceptionStack(ex);
+/*  396 */       arrayList.clear();
+/*  397 */       arrayList = null;
+/*  398 */     } catch (Exception exception) {
+/*  399 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -373,25 +404,25 @@
 /*      */   
 /*      */   public static final void loadSave_ProvinceInvestManpower() {
 /*      */     try {
-/*  376 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Provinces_InvestManpower.json");
+/*  407 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Provinces_InvestManpower.json");
 /*      */       
-/*  378 */       Json json = new Json();
-/*  379 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/*  409 */       Json json = new Json();
+/*  410 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/*  381 */       for (JsonValue jValue : tempArrayData) {
-/*  382 */         SaveGameManager.Save_ProvinceInvest tempData = (SaveGameManager.Save_ProvinceInvest)json.readValue(SaveGameManager.Save_ProvinceInvest.class, jValue);
+/*  412 */       for (JsonValue jsonValue : arrayList) {
+/*  413 */         SaveGameManager.Save_ProvinceInvest save_ProvinceInvest = (SaveGameManager.Save_ProvinceInvest)json.readValue(SaveGameManager.Save_ProvinceInvest.class, jsonValue);
 /*      */         
-/*  384 */         if (tempData.p >= 0 && tempData.p < Game.getProvincesSize()) {
-/*  385 */           for (int i = 0, iSize = tempData.d.size(); i < iSize; i++) {
-/*  386 */             Game.getProvince(tempData.p).addIncreaseManpowerInProvince_Load(((Integer)tempData.d.get(i)).intValue(), ((Integer)tempData.n.get(i)).intValue());
+/*  415 */         if (save_ProvinceInvest.p >= 0 && save_ProvinceInvest.p < Game.getProvincesSize()) {
+/*  416 */           byte b; int i; for (b = 0, i = save_ProvinceInvest.d.size(); b < i; b++) {
+/*  417 */             Game.getProvince(save_ProvinceInvest.p).addIncreaseManpowerInProvince_Load(((Integer)save_ProvinceInvest.d.get(b)).intValue(), ((Integer)save_ProvinceInvest.n.get(b)).intValue());
 /*      */           }
-/*      */         }
+/*      */         } 
 /*      */       } 
 /*      */       
-/*  391 */       tempArrayData.clear();
-/*  392 */       tempArrayData = null;
-/*  393 */     } catch (Exception ex) {
-/*  394 */       CFG.exceptionStack(ex);
+/*  422 */       arrayList.clear();
+/*  423 */       arrayList = null;
+/*  424 */     } catch (Exception exception) {
+/*  425 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -399,25 +430,25 @@
 /*      */   
 /*      */   public static final void loadSave_ProvinceInvestGrowthRate() {
 /*      */     try {
-/*  402 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Provinces_InvestGrowth.json");
+/*  433 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Provinces_InvestGrowth.json");
 /*      */       
-/*  404 */       Json json = new Json();
-/*  405 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/*  435 */       Json json = new Json();
+/*  436 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/*  407 */       for (JsonValue jValue : tempArrayData) {
-/*  408 */         SaveGameManager.Save_ProvinceInvest tempData = (SaveGameManager.Save_ProvinceInvest)json.readValue(SaveGameManager.Save_ProvinceInvest.class, jValue);
+/*  438 */       for (JsonValue jsonValue : arrayList) {
+/*  439 */         SaveGameManager.Save_ProvinceInvest save_ProvinceInvest = (SaveGameManager.Save_ProvinceInvest)json.readValue(SaveGameManager.Save_ProvinceInvest.class, jsonValue);
 /*      */         
-/*  410 */         if (tempData.p >= 0 && tempData.p < Game.getProvincesSize()) {
-/*  411 */           for (int i = 0, iSize = tempData.d.size(); i < iSize; i++) {
-/*  412 */             Game.getProvince(tempData.p).addIncreaseGrowthRateInProvince_Load(((Integer)tempData.d.get(i)).intValue(), ((Integer)tempData.n.get(i)).intValue());
+/*  441 */         if (save_ProvinceInvest.p >= 0 && save_ProvinceInvest.p < Game.getProvincesSize()) {
+/*  442 */           byte b; int i; for (b = 0, i = save_ProvinceInvest.d.size(); b < i; b++) {
+/*  443 */             Game.getProvince(save_ProvinceInvest.p).addIncreaseGrowthRateInProvince_Load(((Integer)save_ProvinceInvest.d.get(b)).intValue(), ((Integer)save_ProvinceInvest.n.get(b)).intValue());
 /*      */           }
-/*      */         }
+/*      */         } 
 /*      */       } 
 /*      */       
-/*  417 */       tempArrayData.clear();
-/*  418 */       tempArrayData = null;
-/*  419 */     } catch (Exception ex) {
-/*  420 */       CFG.exceptionStack(ex);
+/*  448 */       arrayList.clear();
+/*  449 */       arrayList = null;
+/*  450 */     } catch (Exception exception) {
+/*  451 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -425,25 +456,25 @@
 /*      */   
 /*      */   public static final void loadSave_ProvinceInvestInfrastructure() {
 /*      */     try {
-/*  428 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Provinces_InvestInfrastructure.json");
+/*  459 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Provinces_InvestInfrastructure.json");
 /*      */       
-/*  430 */       Json json = new Json();
-/*  431 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/*  461 */       Json json = new Json();
+/*  462 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/*  433 */       for (JsonValue jValue : tempArrayData) {
-/*  434 */         SaveGameManager.Save_ProvinceInvest tempData = (SaveGameManager.Save_ProvinceInvest)json.readValue(SaveGameManager.Save_ProvinceInvest.class, jValue);
+/*  464 */       for (JsonValue jsonValue : arrayList) {
+/*  465 */         SaveGameManager.Save_ProvinceInvest save_ProvinceInvest = (SaveGameManager.Save_ProvinceInvest)json.readValue(SaveGameManager.Save_ProvinceInvest.class, jsonValue);
 /*      */         
-/*  436 */         if (tempData.p >= 0 && tempData.p < Game.getProvincesSize()) {
-/*  437 */           for (int i = 0, iSize = tempData.d.size(); i < iSize; i++) {
-/*  438 */             Game.getProvince(tempData.p).addDevelopInfrastructure_Load(((Integer)tempData.d.get(i)).intValue(), ((Integer)tempData.n.get(i)).intValue());
+/*  467 */         if (save_ProvinceInvest.p >= 0 && save_ProvinceInvest.p < Game.getProvincesSize()) {
+/*  468 */           byte b; int i; for (b = 0, i = save_ProvinceInvest.d.size(); b < i; b++) {
+/*  469 */             Game.getProvince(save_ProvinceInvest.p).addDevelopInfrastructure_Load(((Integer)save_ProvinceInvest.d.get(b)).intValue(), ((Integer)save_ProvinceInvest.n.get(b)).intValue());
 /*      */           }
-/*      */         }
+/*      */         } 
 /*      */       } 
 /*      */       
-/*  443 */       tempArrayData.clear();
-/*  444 */       tempArrayData = null;
-/*  445 */     } catch (Exception ex) {
-/*  446 */       CFG.exceptionStack(ex);
+/*  474 */       arrayList.clear();
+/*  475 */       arrayList = null;
+/*  476 */     } catch (Exception exception) {
+/*  477 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -451,23 +482,23 @@
 /*      */   
 /*      */   public static final void loadSave_ProvinceCoreCreation() {
 /*      */     try {
-/*  454 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Provinces_CoreCreation.json");
+/*  485 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Provinces_CoreCreation.json");
 /*      */       
-/*  456 */       Json json = new Json();
-/*  457 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/*  487 */       Json json = new Json();
+/*  488 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/*  459 */       for (JsonValue jValue : tempArrayData) {
-/*  460 */         SaveGameManager.Save_ProvinceInvest_Single tempData = (SaveGameManager.Save_ProvinceInvest_Single)json.readValue(SaveGameManager.Save_ProvinceInvest_Single.class, jValue);
+/*  490 */       for (JsonValue jsonValue : arrayList) {
+/*  491 */         SaveGameManager.Save_ProvinceInvest_Single save_ProvinceInvest_Single = (SaveGameManager.Save_ProvinceInvest_Single)json.readValue(SaveGameManager.Save_ProvinceInvest_Single.class, jsonValue);
 /*      */         
-/*  462 */         if (tempData.p >= 0 && tempData.p < Game.getProvincesSize()) {
-/*  463 */           Game.getProvince(tempData.p).addCoreCreation_Load(tempData.d, tempData.n);
+/*  493 */         if (save_ProvinceInvest_Single.p >= 0 && save_ProvinceInvest_Single.p < Game.getProvincesSize()) {
+/*  494 */           Game.getProvince(save_ProvinceInvest_Single.p).addCoreCreation_Load(save_ProvinceInvest_Single.d, save_ProvinceInvest_Single.n);
 /*      */         }
 /*      */       } 
 /*      */       
-/*  467 */       tempArrayData.clear();
-/*  468 */       tempArrayData = null;
-/*  469 */     } catch (Exception ex) {
-/*  470 */       CFG.exceptionStack(ex);
+/*  498 */       arrayList.clear();
+/*  499 */       arrayList = null;
+/*  500 */     } catch (Exception exception) {
+/*  501 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -475,23 +506,23 @@
 /*      */   
 /*      */   public static final void loadSave_ProvinceReligionConversion() {
 /*      */     try {
-/*  478 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Provinces_Conversion.json");
+/*  509 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Provinces_Conversion.json");
 /*      */       
-/*  480 */       Json json = new Json();
-/*  481 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/*  511 */       Json json = new Json();
+/*  512 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/*  483 */       for (JsonValue jValue : tempArrayData) {
-/*  484 */         SaveGameManager.Save_ProvinceInvest_Single tempData = (SaveGameManager.Save_ProvinceInvest_Single)json.readValue(SaveGameManager.Save_ProvinceInvest_Single.class, jValue);
+/*  514 */       for (JsonValue jsonValue : arrayList) {
+/*  515 */         SaveGameManager.Save_ProvinceInvest_Single save_ProvinceInvest_Single = (SaveGameManager.Save_ProvinceInvest_Single)json.readValue(SaveGameManager.Save_ProvinceInvest_Single.class, jsonValue);
 /*      */         
-/*  486 */         if (tempData.p >= 0 && tempData.p < Game.getProvincesSize()) {
-/*  487 */           Game.getProvince(tempData.p).addReligionConversion_Load(tempData.d, tempData.n);
+/*  517 */         if (save_ProvinceInvest_Single.p >= 0 && save_ProvinceInvest_Single.p < Game.getProvincesSize()) {
+/*  518 */           Game.getProvince(save_ProvinceInvest_Single.p).addReligionConversion_Load(save_ProvinceInvest_Single.d, save_ProvinceInvest_Single.n);
 /*      */         }
 /*      */       } 
 /*      */       
-/*  491 */       tempArrayData.clear();
-/*  492 */       tempArrayData = null;
-/*  493 */     } catch (Exception ex) {
-/*  494 */       CFG.exceptionStack(ex);
+/*  522 */       arrayList.clear();
+/*  523 */       arrayList = null;
+/*  524 */     } catch (Exception exception) {
+/*  525 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -499,23 +530,23 @@
 /*      */   
 /*      */   public static final void loadSave_ProvinceWonderConstruction() {
 /*      */     try {
-/*  502 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Provinces_WonderConstruction.json");
+/*  533 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Provinces_WonderConstruction.json");
 /*      */       
-/*  504 */       Json json = new Json();
-/*  505 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/*  535 */       Json json = new Json();
+/*  536 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/*  507 */       for (JsonValue jValue : tempArrayData) {
-/*  508 */         SaveGameManager.Save_ProvinceInvest_Single tempData = (SaveGameManager.Save_ProvinceInvest_Single)json.readValue(SaveGameManager.Save_ProvinceInvest_Single.class, jValue);
+/*  538 */       for (JsonValue jsonValue : arrayList) {
+/*  539 */         SaveGameManager.Save_ProvinceInvest_Single save_ProvinceInvest_Single = (SaveGameManager.Save_ProvinceInvest_Single)json.readValue(SaveGameManager.Save_ProvinceInvest_Single.class, jsonValue);
 /*      */         
-/*  510 */         if (tempData.p >= 0 && tempData.p < Game.getProvincesSize()) {
-/*  511 */           Game.getProvince(tempData.p).addWonderConstruction_Load(tempData.d, tempData.n);
+/*  541 */         if (save_ProvinceInvest_Single.p >= 0 && save_ProvinceInvest_Single.p < Game.getProvincesSize()) {
+/*  542 */           Game.getProvince(save_ProvinceInvest_Single.p).addWonderConstruction_Load(save_ProvinceInvest_Single.d, save_ProvinceInvest_Single.n);
 /*      */         }
 /*      */       } 
 /*      */       
-/*  515 */       tempArrayData.clear();
-/*  516 */       tempArrayData = null;
-/*  517 */     } catch (Exception ex) {
-/*  518 */       CFG.exceptionStack(ex);
+/*  546 */       arrayList.clear();
+/*  547 */       arrayList = null;
+/*  548 */     } catch (Exception exception) {
+/*  549 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -523,25 +554,25 @@
 /*      */   
 /*      */   public static final void loadSave_CivsNukesProduction() {
 /*      */     try {
-/*  526 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "NukesProduction.json");
+/*  557 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/NukesProduction.json");
 /*      */       
-/*  528 */       Json json = new Json();
-/*  529 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/*  559 */       Json json = new Json();
+/*  560 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/*  531 */       for (JsonValue jValue : tempArrayData) {
-/*  532 */         SaveGameManager.Save_ProvinceInvest tempData = (SaveGameManager.Save_ProvinceInvest)json.readValue(SaveGameManager.Save_ProvinceInvest.class, jValue);
+/*  562 */       for (JsonValue jsonValue : arrayList) {
+/*  563 */         SaveGameManager.Save_ProvinceInvest save_ProvinceInvest = (SaveGameManager.Save_ProvinceInvest)json.readValue(SaveGameManager.Save_ProvinceInvest.class, jsonValue);
 /*      */         
-/*  534 */         if (tempData.p > 0 && tempData.p < Game.getCivsSize()) {
-/*  535 */           for (int i = 0, iSize = tempData.d.size(); i < iSize; i++) {
-/*  536 */             Game.getCiv(tempData.p).addNukeProduction_Load(((Integer)tempData.d.get(i)).intValue(), ((Integer)tempData.n.get(i)).intValue());
+/*  565 */         if (save_ProvinceInvest.p > 0 && save_ProvinceInvest.p < Game.getCivsSize()) {
+/*  566 */           byte b; int i; for (b = 0, i = save_ProvinceInvest.d.size(); b < i; b++) {
+/*  567 */             Game.getCiv(save_ProvinceInvest.p).addNukeProduction_Load(((Integer)save_ProvinceInvest.d.get(b)).intValue(), ((Integer)save_ProvinceInvest.n.get(b)).intValue());
 /*      */           }
-/*      */         }
+/*      */         } 
 /*      */       } 
 /*      */       
-/*  541 */       tempArrayData.clear();
-/*  542 */       tempArrayData = null;
-/*  543 */     } catch (Exception ex) {
-/*  544 */       CFG.exceptionStack(ex);
+/*  572 */       arrayList.clear();
+/*  573 */       arrayList = null;
+/*  574 */     } catch (Exception exception) {
+/*  575 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -549,114 +580,114 @@
 /*      */ 
 /*      */   
 /*      */   public static final void loadSave_Civs() {
-/*  552 */     Game.lCivs.add(Game.getNeutralCivilization());
-/*  553 */     ((Civilization)Game.lCivs.get(0)).iCivID = 0;
+/*  583 */     Game.lCivs.add(Game.getNeutralCivilization());
+/*  584 */     ((Civilization)Game.lCivs.get(0)).iCivID = 0;
 /*      */     
 /*      */     try {
-/*  556 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Civs.json");
+/*  587 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Civs.json");
 /*      */       
-/*  558 */       Json json = new Json();
-/*  559 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/*  589 */       Json json = new Json();
+/*  590 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/*  561 */       int tCivID = 1;
+/*  592 */       byte b = 1;
 /*      */       
-/*  563 */       for (JsonValue jValue : tempArrayData) {
-/*  564 */         CivData tempData = (CivData)json.readValue(CivData.class, jValue);
+/*  594 */       for (JsonValue jsonValue : arrayList) {
+/*  595 */         CivData civData = (CivData)json.readValue(CivData.class, jsonValue);
 /*      */         
-/*  566 */         Game.LoadCivilizationData civData = Game.loadCivilization(tempData.t);
+/*  597 */         Game.LoadCivilizationData loadCivilizationData = Game.loadCivilization(civData.t);
 /*      */         
-/*  568 */         Game.lCivs.add(new Civilization(tCivID, tempData.t, tempData.p, civData.iR, civData.iG, civData.iB, tempData.c, tempData.r, civData.GroupID, true));
+/*  599 */         Game.lCivs.add(new Civilization(b, civData.t, civData.p, loadCivilizationData.iR, loadCivilizationData.iG, loadCivilizationData.iB, civData.c, civData.r, loadCivilizationData.GroupID, true));
 /*      */ 
 /*      */ 
 /*      */ 
 /*      */ 
 /*      */ 
 /*      */         
-/*  575 */         tCivID++;
-/*  576 */         tempData = null;
+/*  606 */         b++;
+/*  607 */         civData = null;
 /*      */       } 
 /*      */       
-/*  579 */       tempArrayData.clear();
-/*  580 */       tempArrayData = null;
-/*  581 */     } catch (Exception ex) {
-/*  582 */       CFG.exceptionStack(ex);
+/*  610 */       arrayList.clear();
+/*  611 */       arrayList = null;
+/*  612 */     } catch (Exception exception) {
+/*  613 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */     
-/*  585 */     Game.iCivsSize = Game.lCivs.size();
+/*  616 */     Game.iCivsSize = Game.lCivs.size();
 /*      */   }
 /*      */   
 /*      */   public static final void loadSave_Civs2() {
 /*      */     try {
-/*  590 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Civs2.json");
+/*  621 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Civs2.json");
 /*      */       
-/*  592 */       Json json = new Json();
-/*  593 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/*  623 */       Json json = new Json();
+/*  624 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/*  595 */       int tCivID = 1;
+/*  626 */       byte b = 1;
 /*      */       
-/*  597 */       for (JsonValue jValue : tempArrayData) {
-/*  598 */         CivData2 tempData = (CivData2)json.readValue(CivData2.class, jValue);
+/*  628 */       for (JsonValue jsonValue : arrayList) {
+/*  629 */         CivData2 civData2 = (CivData2)json.readValue(CivData2.class, jsonValue);
 /*      */         
-/*  600 */         tempData.update(tCivID);
+/*  631 */         civData2.update(b);
 /*      */         
-/*  602 */         tCivID++;
-/*  603 */         tempData = null;
+/*  633 */         b++;
+/*  634 */         civData2 = null;
 /*      */       } 
 /*      */       
-/*  606 */       tempArrayData.clear();
-/*  607 */       tempArrayData = null;
-/*  608 */     } catch (Exception ex) {
-/*  609 */       CFG.exceptionStack(ex);
+/*  637 */       arrayList.clear();
+/*  638 */       arrayList = null;
+/*  639 */     } catch (Exception exception) {
+/*  640 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadSave_Civs3() {
 /*      */     try {
-/*  615 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Civs3.json");
+/*  646 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Civs3.json");
 /*      */       
-/*  617 */       Json json = new Json();
-/*  618 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/*  648 */       Json json = new Json();
+/*  649 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/*  620 */       int tCivID = 1;
+/*  651 */       byte b = 1;
 /*      */       
-/*  622 */       for (JsonValue jValue : tempArrayData) {
-/*  623 */         CivData3 tempData = (CivData3)json.readValue(CivData3.class, jValue);
+/*  653 */       for (JsonValue jsonValue : arrayList) {
+/*  654 */         CivData3 civData3 = (CivData3)json.readValue(CivData3.class, jsonValue);
 /*      */         
-/*  625 */         (Game.getCiv(tCivID)).civData3 = tempData;
+/*  656 */         (Game.getCiv(b)).civData3 = civData3;
 /*      */         
-/*  627 */         tCivID++;
-/*  628 */         tempData = null;
+/*  658 */         b++;
+/*  659 */         civData3 = null;
 /*      */       } 
 /*      */       
-/*  631 */       tempArrayData.clear();
-/*  632 */       tempArrayData = null;
-/*  633 */     } catch (Exception ex) {
-/*  634 */       CFG.exceptionStack(ex);
+/*  662 */       arrayList.clear();
+/*  663 */       arrayList = null;
+/*  664 */     } catch (Exception exception) {
+/*  665 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadSave_Civs4() {
 /*      */     try {
-/*  640 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Civs4.json");
+/*  671 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Civs4.json");
 /*      */       
-/*  642 */       Json json = new Json();
-/*  643 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/*  673 */       Json json = new Json();
+/*  674 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/*  645 */       int tCivID = 1;
+/*  676 */       byte b = 1;
 /*      */       
-/*  647 */       for (JsonValue jValue : tempArrayData) {
-/*  648 */         CivData4 tempData = (CivData4)json.readValue(CivData4.class, jValue);
+/*  678 */       for (JsonValue jsonValue : arrayList) {
+/*  679 */         CivData4 civData4 = (CivData4)json.readValue(CivData4.class, jsonValue);
 /*      */         
-/*  650 */         (Game.getCiv(tCivID)).civData4 = tempData;
+/*  681 */         (Game.getCiv(b)).civData4 = civData4;
 /*      */         
-/*  652 */         tCivID++;
-/*  653 */         tempData = null;
+/*  683 */         b++;
+/*  684 */         civData4 = null;
 /*      */       } 
 /*      */       
-/*  656 */       tempArrayData.clear();
-/*  657 */       tempArrayData = null;
-/*  658 */     } catch (Exception ex) {
-/*  659 */       CFG.exceptionStack(ex);
+/*  687 */       arrayList.clear();
+/*  688 */       arrayList = null;
+/*  689 */     } catch (Exception exception) {
+/*  690 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -664,34 +695,34 @@
 /*      */   
 /*      */   public static final void loadSave_CivsUnlockedTechnologies() {
 /*      */     try {
-/*  667 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "UnlockedTechnologies.json");
+/*  698 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/UnlockedTechnologies.json");
 /*      */       
-/*  669 */       Json json = new Json();
-/*  670 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/*  700 */       Json json = new Json();
+/*  701 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/*  672 */       int tCivID = 1;
+/*  703 */       byte b = 1;
 /*      */       
-/*  674 */       for (JsonValue jValue : tempArrayData) {
-/*  675 */         SaveGameManager.Save_Civ_UnlockedTechnologies tempData = (SaveGameManager.Save_Civ_UnlockedTechnologies)json.readValue(SaveGameManager.Save_Civ_UnlockedTechnologies.class, jValue);
+/*  705 */       for (JsonValue jsonValue : arrayList) {
+/*  706 */         SaveGameManager.Save_Civ_UnlockedTechnologies save_Civ_UnlockedTechnologies = (SaveGameManager.Save_Civ_UnlockedTechnologies)json.readValue(SaveGameManager.Save_Civ_UnlockedTechnologies.class, jsonValue);
+/*      */         
+/*      */         byte b1;
+/*  709 */         for (b1 = 0; b1 < save_Civ_UnlockedTechnologies.a; b1++) {
+/*  710 */           Game.getCiv(b).setTechnologyResearched(b1, true);
+/*      */         }
 /*      */         
 /*      */         int i;
-/*  678 */         for (i = 0; i < tempData.a; i++) {
-/*  679 */           Game.getCiv(tCivID).setTechnologyResearched(i, true);
+/*  714 */         for (b1 = 0, i = save_Civ_UnlockedTechnologies.u.size(); b1 < i; b1++) {
+/*  715 */           Game.getCiv(b).setTechnologyResearched(((Integer)save_Civ_UnlockedTechnologies.u.get(b1)).intValue(), true);
 /*      */         }
 /*      */         
-/*      */         int iSize;
-/*  683 */         for (i = 0, iSize = tempData.u.size(); i < iSize; i++) {
-/*  684 */           Game.getCiv(tCivID).setTechnologyResearched(((Integer)tempData.u.get(i)).intValue(), true);
-/*      */         }
-/*      */         
-/*  687 */         tCivID++;
-/*  688 */         tempData = null;
+/*  718 */         b++;
+/*  719 */         save_Civ_UnlockedTechnologies = null;
 /*      */       } 
 /*      */       
-/*  691 */       tempArrayData.clear();
-/*  692 */       tempArrayData = null;
-/*  693 */     } catch (Exception ex) {
-/*  694 */       CFG.exceptionStack(ex);
+/*  722 */       arrayList.clear();
+/*  723 */       arrayList = null;
+/*  724 */     } catch (Exception exception) {
+/*  725 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -699,28 +730,28 @@
 /*      */   
 /*      */   public static final void loadSave_CivsResearchProgress() {
 /*      */     try {
-/*  702 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "ResearchProgress.json");
+/*  733 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/ResearchProgress.json");
 /*      */       
-/*  704 */       Json json = new Json();
-/*  705 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/*  735 */       Json json = new Json();
+/*  736 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/*  707 */       int tCivID = 1;
+/*  738 */       byte b = 1;
 /*      */       
-/*  709 */       for (JsonValue jValue : tempArrayData) {
-/*  710 */         SaveGameManager.Save_Civ_ResearchProgress tempData = (SaveGameManager.Save_Civ_ResearchProgress)json.readValue(SaveGameManager.Save_Civ_ResearchProgress.class, jValue);
+/*  740 */       for (JsonValue jsonValue : arrayList) {
+/*  741 */         SaveGameManager.Save_Civ_ResearchProgress save_Civ_ResearchProgress = (SaveGameManager.Save_Civ_ResearchProgress)json.readValue(SaveGameManager.Save_Civ_ResearchProgress.class, jsonValue);
 /*      */         
-/*  712 */         for (int i = 0; i < tempData.t.size(); i++) {
-/*  713 */           (Game.getCiv(tCivID)).lResearching.add(new TechnologyResearch(((Integer)tempData.t.get(i)).intValue(), ((Integer)tempData.p.get(i)).intValue() / 1000.0F));
+/*  743 */         for (byte b1 = 0; b1 < save_Civ_ResearchProgress.t.size(); b1++) {
+/*  744 */           (Game.getCiv(b)).lResearching.add(new TechnologyResearch(((Integer)save_Civ_ResearchProgress.t.get(b1)).intValue(), ((Integer)save_Civ_ResearchProgress.p.get(b1)).intValue() / 1000.0F));
 /*      */         }
 /*      */         
-/*  716 */         tCivID++;
-/*  717 */         tempData = null;
+/*  747 */         b++;
+/*  748 */         save_Civ_ResearchProgress = null;
 /*      */       } 
 /*      */       
-/*  720 */       tempArrayData.clear();
-/*  721 */       tempArrayData = null;
-/*  722 */     } catch (Exception ex) {
-/*  723 */       CFG.exceptionStack(ex);
+/*  751 */       arrayList.clear();
+/*  752 */       arrayList = null;
+/*  753 */     } catch (Exception exception) {
+/*  754 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -728,30 +759,30 @@
 /*      */   
 /*      */   public static final void loadSave_CivsLaws() {
 /*      */     try {
-/*  731 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Laws.json");
+/*  762 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Laws.json");
 /*      */       
-/*  733 */       Json json = new Json();
-/*  734 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/*  764 */       Json json = new Json();
+/*  765 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/*  736 */       int tCivID = 1;
+/*  767 */       byte b = 1;
 /*      */       
-/*  738 */       for (JsonValue jValue : tempArrayData) {
-/*  739 */         SaveGameManager.Save_Civ_Laws tempData = (SaveGameManager.Save_Civ_Laws)json.readValue(SaveGameManager.Save_Civ_Laws.class, jValue);
-/*      */         
-/*  741 */         for (int i = 0, iSize = tempData.l.size(); i < iSize; i++) {
-/*  742 */           (Game.getCiv(tCivID)).laws.set(i, tempData.l.get(i));
+/*  769 */       for (JsonValue jsonValue : arrayList) {
+/*  770 */         SaveGameManager.Save_Civ_Laws save_Civ_Laws = (SaveGameManager.Save_Civ_Laws)json.readValue(SaveGameManager.Save_Civ_Laws.class, jsonValue); byte b1;
+/*      */         int i;
+/*  772 */         for (b1 = 0, i = save_Civ_Laws.l.size(); b1 < i; b1++) {
+/*  773 */           (Game.getCiv(b)).laws.set(b1, save_Civ_Laws.l.get(b1));
 /*      */           
-/*  744 */           LawsManager.updateCivBonuses(i, ((Integer)tempData.l.get(i)).intValue(), tCivID, 1.0F);
+/*  775 */           LawsManager.updateCivBonuses(b1, ((Integer)save_Civ_Laws.l.get(b1)).intValue(), b, 1.0F);
 /*      */         } 
 /*      */         
-/*  747 */         tCivID++;
-/*  748 */         tempData = null;
+/*  778 */         b++;
+/*  779 */         save_Civ_Laws = null;
 /*      */       } 
 /*      */       
-/*  751 */       tempArrayData.clear();
-/*  752 */       tempArrayData = null;
-/*  753 */     } catch (Exception ex) {
-/*  754 */       CFG.exceptionStack(ex);
+/*  782 */       arrayList.clear();
+/*  783 */       arrayList = null;
+/*  784 */     } catch (Exception exception) {
+/*  785 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -759,85 +790,85 @@
 /*      */   
 /*      */   public static final void loadSave_CivsRecruitArmyCreate() {
 /*      */     try {
-/*  762 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "RecruitArmyCreate.json");
+/*  793 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/RecruitArmyCreate.json");
 /*      */       
-/*  764 */       Json json = new Json();
-/*  765 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/*  795 */       Json json = new Json();
+/*  796 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/*  767 */       for (JsonValue jValue : tempArrayData) {
-/*  768 */         SaveGameManager.Save_Civ_RecruitArmyCreate tempData = (SaveGameManager.Save_Civ_RecruitArmyCreate)json.readValue(SaveGameManager.Save_Civ_RecruitArmyCreate.class, jValue);
-/*      */         
-/*  770 */         for (int i = 0, iSize = tempData.k.size(); i < iSize; i++) {
-/*  771 */           (Game.getCiv(tempData.c)).lCreateNewArmy.put(tempData.k.get(i), tempData.p.get(i));
+/*  798 */       for (JsonValue jsonValue : arrayList) {
+/*  799 */         SaveGameManager.Save_Civ_RecruitArmyCreate save_Civ_RecruitArmyCreate = (SaveGameManager.Save_Civ_RecruitArmyCreate)json.readValue(SaveGameManager.Save_Civ_RecruitArmyCreate.class, jsonValue); byte b;
+/*      */         int i;
+/*  801 */         for (b = 0, i = save_Civ_RecruitArmyCreate.k.size(); b < i; b++) {
+/*  802 */           (Game.getCiv(save_Civ_RecruitArmyCreate.c)).lCreateNewArmy.put(save_Civ_RecruitArmyCreate.k.get(b), save_Civ_RecruitArmyCreate.p.get(b));
 /*      */         }
 /*      */         
-/*  774 */         tempData = null;
+/*  805 */         save_Civ_RecruitArmyCreate = null;
 /*      */       } 
 /*      */       
-/*  777 */       tempArrayData.clear();
-/*  778 */       tempArrayData = null;
-/*  779 */     } catch (Exception ex) {
-/*  780 */       CFG.exceptionStack(ex);
+/*  808 */       arrayList.clear();
+/*  809 */       arrayList = null;
+/*  810 */     } catch (Exception exception) {
+/*  811 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadSave_CivsRecruitArmy() {
 /*      */     try {
-/*  786 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "RecruitArmy.json");
+/*  817 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/RecruitArmy.json");
 /*      */       
-/*  788 */       Json json = new Json();
-/*  789 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/*  819 */       Json json = new Json();
+/*  820 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/*  791 */       for (JsonValue jValue : tempArrayData) {
-/*  792 */         SaveGameManager.Save_Civ_RecruitArmy tempData = (SaveGameManager.Save_Civ_RecruitArmy)json.readValue(SaveGameManager.Save_Civ_RecruitArmy.class, jValue);
-/*      */         
-/*  794 */         for (int i = 0, iSize = tempData.a.size(); i < iSize; i++) {
-/*  795 */           Game.getCiv(tempData.c).addRecruitArmy_Load(tempData.a.get(i));
+/*  822 */       for (JsonValue jsonValue : arrayList) {
+/*  823 */         SaveGameManager.Save_Civ_RecruitArmy save_Civ_RecruitArmy = (SaveGameManager.Save_Civ_RecruitArmy)json.readValue(SaveGameManager.Save_Civ_RecruitArmy.class, jsonValue); byte b;
+/*      */         int i;
+/*  825 */         for (b = 0, i = save_Civ_RecruitArmy.a.size(); b < i; b++) {
+/*  826 */           Game.getCiv(save_Civ_RecruitArmy.c).addRecruitArmy_Load(save_Civ_RecruitArmy.a.get(b));
 /*      */         }
 /*      */         
-/*  798 */         Game.getCiv(tempData.c).addRecruitArmy_LoadUpdateSize();
+/*  829 */         Game.getCiv(save_Civ_RecruitArmy.c).addRecruitArmy_LoadUpdateSize();
 /*      */         
-/*  800 */         tempData = null;
+/*  831 */         save_Civ_RecruitArmy = null;
 /*      */       } 
 /*      */       
-/*  803 */       tempArrayData.clear();
-/*  804 */       tempArrayData = null;
-/*  805 */     } catch (Exception ex) {
-/*  806 */       CFG.exceptionStack(ex);
+/*  834 */       arrayList.clear();
+/*  835 */       arrayList = null;
+/*  836 */     } catch (Exception exception) {
+/*  837 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
 /*      */ 
 /*      */   
-/*      */   public static final boolean loadSave_ProvincesArmy_MoreFiles(int id) {
+/*      */   public static final boolean loadSave_ProvincesArmy_MoreFiles(int paramInt) {
 /*      */     try {
-/*  814 */       if (FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Provinces_Armies_" + id + ".json").exists()) {
-/*  815 */         FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Provinces_Armies_" + id + ".json");
+/*  845 */       if (FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Provinces_Armies_" + paramInt + ".json").exists()) {
+/*  846 */         FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Provinces_Armies_" + paramInt + ".json");
 /*      */         
-/*  817 */         Json json = new Json();
-/*  818 */         ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/*  848 */         Json json = new Json();
+/*  849 */         ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */         
-/*  820 */         for (JsonValue jValue : tempArrayData) {
-/*  821 */           SaveGameManager.Save_Provinces_ArmyDivision tempData = (SaveGameManager.Save_Provinces_ArmyDivision)json.readValue(SaveGameManager.Save_Provinces_ArmyDivision.class, jValue);
+/*  851 */         for (JsonValue jsonValue : arrayList) {
+/*  852 */           SaveGameManager.Save_Provinces_ArmyDivision save_Provinces_ArmyDivision = (SaveGameManager.Save_Provinces_ArmyDivision)json.readValue(SaveGameManager.Save_Provinces_ArmyDivision.class, jsonValue);
 /*      */           
-/*  823 */           Game.getProvince(tempData.p).addArmy_Load(new ArmyDivision(tempData));
+/*  854 */           Game.getProvince(save_Provinces_ArmyDivision.p).addArmy_Load(new ArmyDivision(save_Provinces_ArmyDivision));
 /*      */           
-/*  825 */           tempData = null;
+/*  856 */           save_Provinces_ArmyDivision = null;
 /*      */         } 
 /*      */         
-/*  828 */         tempArrayData.clear();
-/*  829 */         tempArrayData = null;
+/*  859 */         arrayList.clear();
+/*  860 */         arrayList = null;
 /*      */         
-/*  831 */         return true;
+/*  862 */         return true;
 /*      */       } 
 /*      */       
-/*  834 */       return false;
+/*  865 */       return false;
 /*      */     }
-/*  836 */     catch (Exception ex) {
-/*  837 */       CFG.exceptionStack(ex);
+/*  867 */     catch (Exception exception) {
+/*  868 */       CFG.exceptionStack(exception);
 /*      */ 
 /*      */       
-/*  840 */       return false;
+/*  871 */       return false;
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -888,25 +919,25 @@
 /*      */   
 /*      */   public static final void loadSave_MapPlagues() {
 /*      */     try {
-/*  891 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Plagues.json");
+/*  922 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Plagues.json");
 /*      */       
-/*  893 */       Json json = new Json();
-/*  894 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/*  924 */       Json json = new Json();
+/*  925 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/*  896 */       PlagueManager.activePlagues.clear();
+/*  927 */       PlagueManager.activePlagues.clear();
 /*      */       
-/*  898 */       for (JsonValue jValue : tempArrayData) {
-/*  899 */         Plague tempData = (Plague)json.readValue(Plague.class, jValue);
+/*  929 */       for (JsonValue jsonValue : arrayList) {
+/*  930 */         Plague plague = (Plague)json.readValue(Plague.class, jsonValue);
 /*      */         
-/*  901 */         PlagueManager.activePlagues.add(tempData);
+/*  932 */         PlagueManager.activePlagues.add(plague);
 /*      */         
-/*  903 */         tempData = null;
+/*  934 */         plague = null;
 /*      */       } 
 /*      */       
-/*  906 */       tempArrayData.clear();
-/*  907 */       tempArrayData = null;
-/*  908 */     } catch (Exception ex) {
-/*  909 */       CFG.exceptionStack(ex);
+/*  937 */       arrayList.clear();
+/*  938 */       arrayList = null;
+/*  939 */     } catch (Exception exception) {
+/*  940 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -914,23 +945,23 @@
 /*      */   
 /*      */   public static final void loadSave_ProvincesPlagues() {
 /*      */     try {
-/*  917 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Provinces_Plagues.json");
+/*  948 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Provinces_Plagues.json");
 /*      */       
-/*  919 */       Json json = new Json();
-/*  920 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/*  950 */       Json json = new Json();
+/*  951 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/*  922 */       for (JsonValue jValue : tempArrayData) {
-/*  923 */         SaveGameManager.Save_Province_Plague tempData = (SaveGameManager.Save_Province_Plague)json.readValue(SaveGameManager.Save_Province_Plague.class, jValue);
+/*  953 */       for (JsonValue jsonValue : arrayList) {
+/*  954 */         SaveGameManager.Save_Province_Plague save_Province_Plague = (SaveGameManager.Save_Province_Plague)json.readValue(SaveGameManager.Save_Province_Plague.class, jsonValue);
 /*      */         
-/*  925 */         (Game.getProvince(tempData.p)).provincePlague = tempData.l;
+/*  956 */         (Game.getProvince(save_Province_Plague.p)).provincePlague = save_Province_Plague.l;
 /*      */         
-/*  927 */         tempData = null;
+/*  958 */         save_Province_Plague = null;
 /*      */       } 
 /*      */       
-/*  930 */       tempArrayData.clear();
-/*  931 */       tempArrayData = null;
-/*  932 */     } catch (Exception ex) {
-/*  933 */       CFG.exceptionStack(ex);
+/*  961 */       arrayList.clear();
+/*  962 */       arrayList = null;
+/*  963 */     } catch (Exception exception) {
+/*  964 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -938,38 +969,38 @@
 /*      */   
 /*      */   public static final void loadSave_CivsUnlockedAdvantages() {
 /*      */     try {
-/*  941 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Advantages.json");
+/*  972 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Advantages.json");
 /*      */       
-/*  943 */       Json json = new Json();
-/*  944 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/*  974 */       Json json = new Json();
+/*  975 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/*  946 */       int tCivID = 1;
+/*  977 */       byte b = 1;
 /*      */       
-/*  948 */       for (JsonValue jValue : tempArrayData) {
-/*  949 */         SaveGameManager.Save_Civ_UnlockedAdvantages tempData = (SaveGameManager.Save_Civ_UnlockedAdvantages)json.readValue(SaveGameManager.Save_Civ_UnlockedAdvantages.class, jValue);
-/*      */         
-/*  951 */         for (int i = 0, iSize = tempData.a.size(); i < iSize; i++) {
-/*  952 */           (Game.getCiv(tCivID)).lAdvantages.add(new CivilizationLegacy(((Integer)tempData.a.get(i)).intValue(), ((Integer)tempData.l.get(i)).intValue()));
+/*  979 */       for (JsonValue jsonValue : arrayList) {
+/*  980 */         SaveGameManager.Save_Civ_UnlockedAdvantages save_Civ_UnlockedAdvantages = (SaveGameManager.Save_Civ_UnlockedAdvantages)json.readValue(SaveGameManager.Save_Civ_UnlockedAdvantages.class, jsonValue); byte b1;
+/*      */         int i;
+/*  982 */         for (b1 = 0, i = save_Civ_UnlockedAdvantages.a.size(); b1 < i; b1++) {
+/*  983 */           (Game.getCiv(b)).lAdvantages.add(new CivilizationLegacy(((Integer)save_Civ_UnlockedAdvantages.a.get(b1)).intValue(), ((Integer)save_Civ_UnlockedAdvantages.l.get(b1)).intValue()));
 /*      */           
 /*      */           try {
-/*  955 */             for (int a = ((Integer)tempData.l.get(i)).intValue(); a >= 0; a--) {
-/*  956 */               AdvantagesManager.updateCivBonuses(((Integer)tempData.a.get(i)).intValue(), a, tCivID, true);
+/*  986 */             for (int j = ((Integer)save_Civ_UnlockedAdvantages.l.get(b1)).intValue(); j >= 0; j--) {
+/*  987 */               AdvantagesManager.updateCivBonuses(((Integer)save_Civ_UnlockedAdvantages.a.get(b1)).intValue(), j, b, true);
 /*      */             }
-/*  958 */           } catch (Exception ex) {
-/*  959 */             CFG.exceptionStack(ex);
+/*  989 */           } catch (Exception exception) {
+/*  990 */             CFG.exceptionStack(exception);
 /*      */           } 
 /*      */         } 
 /*      */         
-/*  963 */         (Game.getCiv(tCivID)).iAdvantagesSize = (Game.getCiv(tCivID)).lAdvantages.size();
+/*  994 */         (Game.getCiv(b)).iAdvantagesSize = (Game.getCiv(b)).lAdvantages.size();
 /*      */         
-/*  965 */         tCivID++;
-/*  966 */         tempData = null;
+/*  996 */         b++;
+/*  997 */         save_Civ_UnlockedAdvantages = null;
 /*      */       } 
 /*      */       
-/*  969 */       tempArrayData.clear();
-/*  970 */       tempArrayData = null;
-/*  971 */     } catch (Exception ex) {
-/*  972 */       CFG.exceptionStack(ex);
+/* 1000 */       arrayList.clear();
+/* 1001 */       arrayList = null;
+/* 1002 */     } catch (Exception exception) {
+/* 1003 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -978,53 +1009,53 @@
 /*      */   
 /*      */   public static final void loadSave_CivsRulers() {
 /*      */     try {
-/*  981 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Rulers.json");
+/* 1012 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Rulers.json");
 /*      */       
-/*  983 */       Json json = new Json();
-/*  984 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1014 */       Json json = new Json();
+/* 1015 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/*  986 */       int tCivID = 1;
+/* 1017 */       byte b = 1;
 /*      */       
-/*  988 */       for (JsonValue jValue : tempArrayData) {
-/*  989 */         SaveGameManager.Save_Civ_Ruler tempData = (SaveGameManager.Save_Civ_Ruler)json.readValue(SaveGameManager.Save_Civ_Ruler.class, jValue);
+/* 1019 */       for (JsonValue jsonValue : arrayList) {
+/* 1020 */         SaveGameManager.Save_Civ_Ruler save_Civ_Ruler = (SaveGameManager.Save_Civ_Ruler)json.readValue(SaveGameManager.Save_Civ_Ruler.class, jsonValue);
 /*      */         
-/*  991 */         (Game.getCiv(tCivID)).ruler = new Ruler(tempData);
+/* 1022 */         (Game.getCiv(b)).ruler = new Ruler(save_Civ_Ruler);
 /*      */         
-/*  993 */         tCivID++;
-/*  994 */         tempData = null;
+/* 1024 */         b++;
+/* 1025 */         save_Civ_Ruler = null;
 /*      */       } 
 /*      */       
-/*  997 */       tempArrayData.clear();
-/*  998 */       tempArrayData = null;
-/*  999 */     } catch (Exception ex) {
-/* 1000 */       CFG.exceptionStack(ex);
+/* 1028 */       arrayList.clear();
+/* 1029 */       arrayList = null;
+/* 1030 */     } catch (Exception exception) {
+/* 1031 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadSave_CivsRulers_Bonuses() {
 /*      */     try {
-/* 1006 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "RulersBonuses.json");
+/* 1037 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/RulersBonuses.json");
 /*      */       
-/* 1008 */       Json json = new Json();
-/* 1009 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1039 */       Json json = new Json();
+/* 1040 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1011 */       int tCivID = 1;
+/* 1042 */       byte b = 1;
 /*      */       
-/* 1013 */       for (JsonValue jValue : tempArrayData) {
-/* 1014 */         CivilizationBonuses tempData = (CivilizationBonuses)json.readValue(CivilizationBonuses.class, jValue);
+/* 1044 */       for (JsonValue jsonValue : arrayList) {
+/* 1045 */         CivilizationBonuses civilizationBonuses = (CivilizationBonuses)json.readValue(CivilizationBonuses.class, jsonValue);
 /*      */         
-/* 1016 */         if ((Game.getCiv(tCivID)).ruler != null) {
-/* 1017 */           (Game.getCiv(tCivID)).ruler.initRulerBonuses_Load(tCivID, tempData);
+/* 1047 */         if ((Game.getCiv(b)).ruler != null) {
+/* 1048 */           (Game.getCiv(b)).ruler.initRulerBonuses_Load(b, civilizationBonuses);
 /*      */         }
 /*      */         
-/* 1020 */         tCivID++;
-/* 1021 */         tempData = null;
+/* 1051 */         b++;
+/* 1052 */         civilizationBonuses = null;
 /*      */       } 
 /*      */       
-/* 1024 */       tempArrayData.clear();
-/* 1025 */       tempArrayData = null;
-/* 1026 */     } catch (Exception ex) {
-/* 1027 */       CFG.exceptionStack(ex);
+/* 1055 */       arrayList.clear();
+/* 1056 */       arrayList = null;
+/* 1057 */     } catch (Exception exception) {
+/* 1058 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -1032,71 +1063,71 @@
 /*      */   
 /*      */   public static final void loadSave_CivsAdvisorsAdmBonuses() {
 /*      */     try {
-/* 1035 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "AdvisorAdministrationBonuses.json");
+/* 1066 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/AdvisorAdministrationBonuses.json");
 /*      */       
-/* 1037 */       Json json = new Json();
-/* 1038 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1068 */       Json json = new Json();
+/* 1069 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1040 */       int tCivID = 1;
+/* 1071 */       byte b = 1;
 /*      */       
-/* 1042 */       for (JsonValue jValue : tempArrayData) {
-/* 1043 */         Advisor tempData = (Advisor)json.readValue(Advisor.class, jValue);
+/* 1073 */       for (JsonValue jsonValue : arrayList) {
+/* 1074 */         Advisor advisor = (Advisor)json.readValue(Advisor.class, jsonValue);
 /*      */         
-/* 1045 */         if (tempData != null) {
-/* 1046 */           (Game.getCiv(tCivID)).advisorAdministration = tempData;
+/* 1076 */         if (advisor != null) {
+/* 1077 */           (Game.getCiv(b)).advisorAdministration = advisor;
 /*      */         }
 /*      */         
-/* 1049 */         tCivID++;
-/* 1050 */         tempData = null;
+/* 1080 */         b++;
+/* 1081 */         advisor = null;
 /*      */       } 
 /*      */       
-/* 1053 */       tempArrayData.clear();
-/* 1054 */       tempArrayData = null;
-/* 1055 */     } catch (Exception ex) {
-/* 1056 */       CFG.exceptionStack(ex);
+/* 1084 */       arrayList.clear();
+/* 1085 */       arrayList = null;
+/* 1086 */     } catch (Exception exception) {
+/* 1087 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
 /*      */   
 /*      */   public static final void loadSave_CivsAdvisorsAdm() {
 /*      */     try {
-/* 1063 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "AdvisorAdministration.json");
+/* 1094 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/AdvisorAdministration.json");
 /*      */       
-/* 1065 */       Json json = new Json();
-/* 1066 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1096 */       Json json = new Json();
+/* 1097 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1068 */       int tCivID = 1;
+/* 1099 */       byte b = 1;
 /*      */       
-/* 1070 */       for (JsonValue jValue : tempArrayData) {
-/* 1071 */         SaveGameManager.Save_Civ_Advisor tempData = (SaveGameManager.Save_Civ_Advisor)json.readValue(SaveGameManager.Save_Civ_Advisor.class, jValue);
+/* 1101 */       for (JsonValue jsonValue : arrayList) {
+/* 1102 */         SaveGameManager.Save_Civ_Advisor save_Civ_Advisor = (SaveGameManager.Save_Civ_Advisor)json.readValue(SaveGameManager.Save_Civ_Advisor.class, jsonValue);
 /*      */         
-/* 1073 */         if (tempData != null) {
-/* 1074 */           (Game.getCiv(tCivID)).advisorAdministration.sName = tempData.n;
+/* 1104 */         if (save_Civ_Advisor != null) {
+/* 1105 */           (Game.getCiv(b)).advisorAdministration.sName = save_Civ_Advisor.n;
 /*      */           
-/* 1076 */           (Game.getCiv(tCivID)).advisorAdministration.iYearOfBirth = tempData.y;
-/* 1077 */           (Game.getCiv(tCivID)).advisorAdministration.iMonthOfBirth = tempData.m;
-/* 1078 */           (Game.getCiv(tCivID)).advisorAdministration.iDayOfBirth = tempData.d;
+/* 1107 */           (Game.getCiv(b)).advisorAdministration.iYearOfBirth = save_Civ_Advisor.y;
+/* 1108 */           (Game.getCiv(b)).advisorAdministration.iMonthOfBirth = save_Civ_Advisor.m;
+/* 1109 */           (Game.getCiv(b)).advisorAdministration.iDayOfBirth = save_Civ_Advisor.d;
 /*      */           
-/* 1080 */           (Game.getCiv(tCivID)).advisorAdministration.sIMG = tempData.g;
-/* 1081 */           (Game.getCiv(tCivID)).advisorAdministration.imageID = tempData.e;
+/* 1111 */           (Game.getCiv(b)).advisorAdministration.sIMG = save_Civ_Advisor.g;
+/* 1112 */           (Game.getCiv(b)).advisorAdministration.imageID = save_Civ_Advisor.e;
 /*      */           
-/* 1083 */           (Game.getCiv(tCivID)).advisorAdministration.iLevel = tempData.l;
+/* 1114 */           (Game.getCiv(b)).advisorAdministration.iLevel = save_Civ_Advisor.l;
 /*      */           
 /*      */           try {
-/* 1086 */             AdvisorManager.updateCivBonuses((Game.getCiv(tCivID)).advisorAdministration, tCivID, 1);
-/* 1087 */           } catch (Exception ex) {
-/* 1088 */             CFG.exceptionStack(ex);
+/* 1117 */             AdvisorManager.updateCivBonuses((Game.getCiv(b)).advisorAdministration, b, 1);
+/* 1118 */           } catch (Exception exception) {
+/* 1119 */             CFG.exceptionStack(exception);
 /*      */           } 
 /*      */         } 
 /*      */         
-/* 1092 */         tCivID++;
-/* 1093 */         tempData = null;
+/* 1123 */         b++;
+/* 1124 */         save_Civ_Advisor = null;
 /*      */       } 
 /*      */       
-/* 1096 */       tempArrayData.clear();
-/* 1097 */       tempArrayData = null;
-/* 1098 */     } catch (Exception ex) {
-/* 1099 */       CFG.exceptionStack(ex);
+/* 1127 */       arrayList.clear();
+/* 1128 */       arrayList = null;
+/* 1129 */     } catch (Exception exception) {
+/* 1130 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -1104,71 +1135,71 @@
 /*      */   
 /*      */   public static final void loadSave_CivsAdvisorsEconomyBonuses() {
 /*      */     try {
-/* 1107 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "AdvisorEconomyBonuses.json");
+/* 1138 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/AdvisorEconomyBonuses.json");
 /*      */       
-/* 1109 */       Json json = new Json();
-/* 1110 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1140 */       Json json = new Json();
+/* 1141 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1112 */       int tCivID = 1;
+/* 1143 */       byte b = 1;
 /*      */       
-/* 1114 */       for (JsonValue jValue : tempArrayData) {
-/* 1115 */         Advisor tempData = (Advisor)json.readValue(Advisor.class, jValue);
+/* 1145 */       for (JsonValue jsonValue : arrayList) {
+/* 1146 */         Advisor advisor = (Advisor)json.readValue(Advisor.class, jsonValue);
 /*      */         
-/* 1117 */         if (tempData != null) {
-/* 1118 */           (Game.getCiv(tCivID)).advisorEconomy = tempData;
+/* 1148 */         if (advisor != null) {
+/* 1149 */           (Game.getCiv(b)).advisorEconomy = advisor;
 /*      */         }
 /*      */         
-/* 1121 */         tCivID++;
-/* 1122 */         tempData = null;
+/* 1152 */         b++;
+/* 1153 */         advisor = null;
 /*      */       } 
 /*      */       
-/* 1125 */       tempArrayData.clear();
-/* 1126 */       tempArrayData = null;
-/* 1127 */     } catch (Exception ex) {
-/* 1128 */       CFG.exceptionStack(ex);
+/* 1156 */       arrayList.clear();
+/* 1157 */       arrayList = null;
+/* 1158 */     } catch (Exception exception) {
+/* 1159 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
 /*      */   
 /*      */   public static final void loadSave_CivsAdvisorsEconomy() {
 /*      */     try {
-/* 1135 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "AdvisorEconomy.json");
+/* 1166 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/AdvisorEconomy.json");
 /*      */       
-/* 1137 */       Json json = new Json();
-/* 1138 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1168 */       Json json = new Json();
+/* 1169 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1140 */       int tCivID = 1;
+/* 1171 */       byte b = 1;
 /*      */       
-/* 1142 */       for (JsonValue jValue : tempArrayData) {
-/* 1143 */         SaveGameManager.Save_Civ_Advisor tempData = (SaveGameManager.Save_Civ_Advisor)json.readValue(SaveGameManager.Save_Civ_Advisor.class, jValue);
+/* 1173 */       for (JsonValue jsonValue : arrayList) {
+/* 1174 */         SaveGameManager.Save_Civ_Advisor save_Civ_Advisor = (SaveGameManager.Save_Civ_Advisor)json.readValue(SaveGameManager.Save_Civ_Advisor.class, jsonValue);
 /*      */         
-/* 1145 */         if (tempData != null) {
-/* 1146 */           (Game.getCiv(tCivID)).advisorEconomy.sName = tempData.n;
+/* 1176 */         if (save_Civ_Advisor != null) {
+/* 1177 */           (Game.getCiv(b)).advisorEconomy.sName = save_Civ_Advisor.n;
 /*      */           
-/* 1148 */           (Game.getCiv(tCivID)).advisorEconomy.iYearOfBirth = tempData.y;
-/* 1149 */           (Game.getCiv(tCivID)).advisorEconomy.iMonthOfBirth = tempData.m;
-/* 1150 */           (Game.getCiv(tCivID)).advisorEconomy.iDayOfBirth = tempData.d;
+/* 1179 */           (Game.getCiv(b)).advisorEconomy.iYearOfBirth = save_Civ_Advisor.y;
+/* 1180 */           (Game.getCiv(b)).advisorEconomy.iMonthOfBirth = save_Civ_Advisor.m;
+/* 1181 */           (Game.getCiv(b)).advisorEconomy.iDayOfBirth = save_Civ_Advisor.d;
 /*      */           
-/* 1152 */           (Game.getCiv(tCivID)).advisorEconomy.sIMG = tempData.g;
-/* 1153 */           (Game.getCiv(tCivID)).advisorEconomy.imageID = tempData.e;
+/* 1183 */           (Game.getCiv(b)).advisorEconomy.sIMG = save_Civ_Advisor.g;
+/* 1184 */           (Game.getCiv(b)).advisorEconomy.imageID = save_Civ_Advisor.e;
 /*      */           
-/* 1155 */           (Game.getCiv(tCivID)).advisorEconomy.iLevel = tempData.l;
+/* 1186 */           (Game.getCiv(b)).advisorEconomy.iLevel = save_Civ_Advisor.l;
 /*      */           
 /*      */           try {
-/* 1158 */             AdvisorManager.updateCivBonuses((Game.getCiv(tCivID)).advisorEconomy, tCivID, 1);
-/* 1159 */           } catch (Exception ex) {
-/* 1160 */             CFG.exceptionStack(ex);
+/* 1189 */             AdvisorManager.updateCivBonuses((Game.getCiv(b)).advisorEconomy, b, 1);
+/* 1190 */           } catch (Exception exception) {
+/* 1191 */             CFG.exceptionStack(exception);
 /*      */           } 
 /*      */         } 
 /*      */         
-/* 1164 */         tCivID++;
-/* 1165 */         tempData = null;
+/* 1195 */         b++;
+/* 1196 */         save_Civ_Advisor = null;
 /*      */       } 
 /*      */       
-/* 1168 */       tempArrayData.clear();
-/* 1169 */       tempArrayData = null;
-/* 1170 */     } catch (Exception ex) {
-/* 1171 */       CFG.exceptionStack(ex);
+/* 1199 */       arrayList.clear();
+/* 1200 */       arrayList = null;
+/* 1201 */     } catch (Exception exception) {
+/* 1202 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -1176,71 +1207,71 @@
 /*      */   
 /*      */   public static final void loadSave_CivsAdvisorsInnovationBonuses() {
 /*      */     try {
-/* 1179 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "AdvisorInnovationBonuses.json");
+/* 1210 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/AdvisorInnovationBonuses.json");
 /*      */       
-/* 1181 */       Json json = new Json();
-/* 1182 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1212 */       Json json = new Json();
+/* 1213 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1184 */       int tCivID = 1;
+/* 1215 */       byte b = 1;
 /*      */       
-/* 1186 */       for (JsonValue jValue : tempArrayData) {
-/* 1187 */         Advisor tempData = (Advisor)json.readValue(Advisor.class, jValue);
+/* 1217 */       for (JsonValue jsonValue : arrayList) {
+/* 1218 */         Advisor advisor = (Advisor)json.readValue(Advisor.class, jsonValue);
 /*      */         
-/* 1189 */         if (tempData != null) {
-/* 1190 */           (Game.getCiv(tCivID)).advisorTechnology = tempData;
+/* 1220 */         if (advisor != null) {
+/* 1221 */           (Game.getCiv(b)).advisorTechnology = advisor;
 /*      */         }
 /*      */         
-/* 1193 */         tCivID++;
-/* 1194 */         tempData = null;
+/* 1224 */         b++;
+/* 1225 */         advisor = null;
 /*      */       } 
 /*      */       
-/* 1197 */       tempArrayData.clear();
-/* 1198 */       tempArrayData = null;
-/* 1199 */     } catch (Exception ex) {
-/* 1200 */       CFG.exceptionStack(ex);
+/* 1228 */       arrayList.clear();
+/* 1229 */       arrayList = null;
+/* 1230 */     } catch (Exception exception) {
+/* 1231 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
 /*      */   
 /*      */   public static final void loadSave_CivsAdvisorsInnovation() {
 /*      */     try {
-/* 1207 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "AdvisorInnovation.json");
+/* 1238 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/AdvisorInnovation.json");
 /*      */       
-/* 1209 */       Json json = new Json();
-/* 1210 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1240 */       Json json = new Json();
+/* 1241 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1212 */       int tCivID = 1;
+/* 1243 */       byte b = 1;
 /*      */       
-/* 1214 */       for (JsonValue jValue : tempArrayData) {
-/* 1215 */         SaveGameManager.Save_Civ_Advisor tempData = (SaveGameManager.Save_Civ_Advisor)json.readValue(SaveGameManager.Save_Civ_Advisor.class, jValue);
+/* 1245 */       for (JsonValue jsonValue : arrayList) {
+/* 1246 */         SaveGameManager.Save_Civ_Advisor save_Civ_Advisor = (SaveGameManager.Save_Civ_Advisor)json.readValue(SaveGameManager.Save_Civ_Advisor.class, jsonValue);
 /*      */         
-/* 1217 */         if (tempData != null) {
-/* 1218 */           (Game.getCiv(tCivID)).advisorTechnology.sName = tempData.n;
+/* 1248 */         if (save_Civ_Advisor != null) {
+/* 1249 */           (Game.getCiv(b)).advisorTechnology.sName = save_Civ_Advisor.n;
 /*      */           
-/* 1220 */           (Game.getCiv(tCivID)).advisorTechnology.iYearOfBirth = tempData.y;
-/* 1221 */           (Game.getCiv(tCivID)).advisorTechnology.iMonthOfBirth = tempData.m;
-/* 1222 */           (Game.getCiv(tCivID)).advisorTechnology.iDayOfBirth = tempData.d;
+/* 1251 */           (Game.getCiv(b)).advisorTechnology.iYearOfBirth = save_Civ_Advisor.y;
+/* 1252 */           (Game.getCiv(b)).advisorTechnology.iMonthOfBirth = save_Civ_Advisor.m;
+/* 1253 */           (Game.getCiv(b)).advisorTechnology.iDayOfBirth = save_Civ_Advisor.d;
 /*      */           
-/* 1224 */           (Game.getCiv(tCivID)).advisorTechnology.sIMG = tempData.g;
-/* 1225 */           (Game.getCiv(tCivID)).advisorTechnology.imageID = tempData.e;
+/* 1255 */           (Game.getCiv(b)).advisorTechnology.sIMG = save_Civ_Advisor.g;
+/* 1256 */           (Game.getCiv(b)).advisorTechnology.imageID = save_Civ_Advisor.e;
 /*      */           
-/* 1227 */           (Game.getCiv(tCivID)).advisorTechnology.iLevel = tempData.l;
+/* 1258 */           (Game.getCiv(b)).advisorTechnology.iLevel = save_Civ_Advisor.l;
 /*      */           
 /*      */           try {
-/* 1230 */             AdvisorManager.updateCivBonuses((Game.getCiv(tCivID)).advisorTechnology, tCivID, 1);
-/* 1231 */           } catch (Exception ex) {
-/* 1232 */             CFG.exceptionStack(ex);
+/* 1261 */             AdvisorManager.updateCivBonuses((Game.getCiv(b)).advisorTechnology, b, 1);
+/* 1262 */           } catch (Exception exception) {
+/* 1263 */             CFG.exceptionStack(exception);
 /*      */           } 
 /*      */         } 
 /*      */         
-/* 1236 */         tCivID++;
-/* 1237 */         tempData = null;
+/* 1267 */         b++;
+/* 1268 */         save_Civ_Advisor = null;
 /*      */       } 
 /*      */       
-/* 1240 */       tempArrayData.clear();
-/* 1241 */       tempArrayData = null;
-/* 1242 */     } catch (Exception ex) {
-/* 1243 */       CFG.exceptionStack(ex);
+/* 1271 */       arrayList.clear();
+/* 1272 */       arrayList = null;
+/* 1273 */     } catch (Exception exception) {
+/* 1274 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -1248,71 +1279,71 @@
 /*      */   
 /*      */   public static final void loadSave_CivsAdvisorsMilitaryBonuses() {
 /*      */     try {
-/* 1251 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "AdvisorMilitaryBonuses.json");
+/* 1282 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/AdvisorMilitaryBonuses.json");
 /*      */       
-/* 1253 */       Json json = new Json();
-/* 1254 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1284 */       Json json = new Json();
+/* 1285 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1256 */       int tCivID = 1;
+/* 1287 */       byte b = 1;
 /*      */       
-/* 1258 */       for (JsonValue jValue : tempArrayData) {
-/* 1259 */         Advisor tempData = (Advisor)json.readValue(Advisor.class, jValue);
+/* 1289 */       for (JsonValue jsonValue : arrayList) {
+/* 1290 */         Advisor advisor = (Advisor)json.readValue(Advisor.class, jsonValue);
 /*      */         
-/* 1261 */         if (tempData != null) {
-/* 1262 */           (Game.getCiv(tCivID)).advisorMilitary = tempData;
+/* 1292 */         if (advisor != null) {
+/* 1293 */           (Game.getCiv(b)).advisorMilitary = advisor;
 /*      */         }
 /*      */         
-/* 1265 */         tCivID++;
-/* 1266 */         tempData = null;
+/* 1296 */         b++;
+/* 1297 */         advisor = null;
 /*      */       } 
 /*      */       
-/* 1269 */       tempArrayData.clear();
-/* 1270 */       tempArrayData = null;
-/* 1271 */     } catch (Exception ex) {
-/* 1272 */       CFG.exceptionStack(ex);
+/* 1300 */       arrayList.clear();
+/* 1301 */       arrayList = null;
+/* 1302 */     } catch (Exception exception) {
+/* 1303 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
 /*      */   
 /*      */   public static final void loadSave_CivsAdvisorsMilitary() {
 /*      */     try {
-/* 1279 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "AdvisorMilitary.json");
+/* 1310 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/AdvisorMilitary.json");
 /*      */       
-/* 1281 */       Json json = new Json();
-/* 1282 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1312 */       Json json = new Json();
+/* 1313 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1284 */       int tCivID = 1;
+/* 1315 */       byte b = 1;
 /*      */       
-/* 1286 */       for (JsonValue jValue : tempArrayData) {
-/* 1287 */         SaveGameManager.Save_Civ_Advisor tempData = (SaveGameManager.Save_Civ_Advisor)json.readValue(SaveGameManager.Save_Civ_Advisor.class, jValue);
+/* 1317 */       for (JsonValue jsonValue : arrayList) {
+/* 1318 */         SaveGameManager.Save_Civ_Advisor save_Civ_Advisor = (SaveGameManager.Save_Civ_Advisor)json.readValue(SaveGameManager.Save_Civ_Advisor.class, jsonValue);
 /*      */         
-/* 1289 */         if (tempData != null) {
-/* 1290 */           (Game.getCiv(tCivID)).advisorMilitary.sName = tempData.n;
+/* 1320 */         if (save_Civ_Advisor != null) {
+/* 1321 */           (Game.getCiv(b)).advisorMilitary.sName = save_Civ_Advisor.n;
 /*      */           
-/* 1292 */           (Game.getCiv(tCivID)).advisorMilitary.iYearOfBirth = tempData.y;
-/* 1293 */           (Game.getCiv(tCivID)).advisorMilitary.iMonthOfBirth = tempData.m;
-/* 1294 */           (Game.getCiv(tCivID)).advisorMilitary.iDayOfBirth = tempData.d;
+/* 1323 */           (Game.getCiv(b)).advisorMilitary.iYearOfBirth = save_Civ_Advisor.y;
+/* 1324 */           (Game.getCiv(b)).advisorMilitary.iMonthOfBirth = save_Civ_Advisor.m;
+/* 1325 */           (Game.getCiv(b)).advisorMilitary.iDayOfBirth = save_Civ_Advisor.d;
 /*      */           
-/* 1296 */           (Game.getCiv(tCivID)).advisorMilitary.sIMG = tempData.g;
-/* 1297 */           (Game.getCiv(tCivID)).advisorMilitary.imageID = tempData.e;
+/* 1327 */           (Game.getCiv(b)).advisorMilitary.sIMG = save_Civ_Advisor.g;
+/* 1328 */           (Game.getCiv(b)).advisorMilitary.imageID = save_Civ_Advisor.e;
 /*      */           
-/* 1299 */           (Game.getCiv(tCivID)).advisorMilitary.iLevel = tempData.l;
+/* 1330 */           (Game.getCiv(b)).advisorMilitary.iLevel = save_Civ_Advisor.l;
 /*      */           
 /*      */           try {
-/* 1302 */             AdvisorManager.updateCivBonuses((Game.getCiv(tCivID)).advisorMilitary, tCivID, 1);
-/* 1303 */           } catch (Exception ex) {
-/* 1304 */             CFG.exceptionStack(ex);
+/* 1333 */             AdvisorManager.updateCivBonuses((Game.getCiv(b)).advisorMilitary, b, 1);
+/* 1334 */           } catch (Exception exception) {
+/* 1335 */             CFG.exceptionStack(exception);
 /*      */           } 
 /*      */         } 
 /*      */         
-/* 1308 */         tCivID++;
-/* 1309 */         tempData = null;
+/* 1339 */         b++;
+/* 1340 */         save_Civ_Advisor = null;
 /*      */       } 
 /*      */       
-/* 1312 */       tempArrayData.clear();
-/* 1313 */       tempArrayData = null;
-/* 1314 */     } catch (Exception ex) {
-/* 1315 */       CFG.exceptionStack(ex);
+/* 1343 */       arrayList.clear();
+/* 1344 */       arrayList = null;
+/* 1345 */     } catch (Exception exception) {
+/* 1346 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -1320,25 +1351,25 @@
 /*      */   
 /*      */   public static final void loadSave_CivsGeneralsNotAssigned() {
 /*      */     try {
-/* 1323 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "GeneralsNotAssigned.json");
+/* 1354 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/GeneralsNotAssigned.json");
 /*      */       
-/* 1325 */       Json json = new Json();
-/* 1326 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1356 */       Json json = new Json();
+/* 1357 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1328 */       for (JsonValue jValue : tempArrayData) {
-/* 1329 */         ArmyGeneral tempData = (ArmyGeneral)json.readValue(ArmyGeneral.class, jValue);
+/* 1359 */       for (JsonValue jsonValue : arrayList) {
+/* 1360 */         ArmyGeneral armyGeneral = (ArmyGeneral)json.readValue(ArmyGeneral.class, jsonValue);
 /*      */         
-/* 1331 */         if (tempData != null) {
-/* 1332 */           Game.getCiv(tempData.c).addGeneral(tempData);
+/* 1362 */         if (armyGeneral != null) {
+/* 1363 */           Game.getCiv(armyGeneral.c).addGeneral(armyGeneral);
 /*      */         }
 /*      */         
-/* 1335 */         tempData = null;
+/* 1366 */         armyGeneral = null;
 /*      */       } 
 /*      */       
-/* 1338 */       tempArrayData.clear();
-/* 1339 */       tempArrayData = null;
-/* 1340 */     } catch (Exception ex) {
-/* 1341 */       CFG.exceptionStack(ex);
+/* 1369 */       arrayList.clear();
+/* 1370 */       arrayList = null;
+/* 1371 */     } catch (Exception exception) {
+/* 1372 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -1346,76 +1377,76 @@
 /*      */   
 /*      */   public static final void loadSave_CivsEventsData() {
 /*      */     try {
-/* 1349 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "EventsData.json");
+/* 1380 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/EventsData.json");
 /*      */       
-/* 1351 */       Json json = new Json();
-/* 1352 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1382 */       Json json = new Json();
+/* 1383 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1354 */       int tCivID = 1;
+/* 1385 */       byte b = 1;
 /*      */       
-/* 1356 */       for (JsonValue jValue : tempArrayData) {
-/* 1357 */         CivilizationEventsData tempData = (CivilizationEventsData)json.readValue(CivilizationEventsData.class, jValue);
+/* 1387 */       for (JsonValue jsonValue : arrayList) {
+/* 1388 */         CivilizationEventsData civilizationEventsData = (CivilizationEventsData)json.readValue(CivilizationEventsData.class, jsonValue);
 /*      */         
-/* 1359 */         (Game.getCiv(tCivID)).eventsData = tempData;
+/* 1390 */         (Game.getCiv(b)).eventsData = civilizationEventsData;
 /*      */         
-/* 1361 */         tCivID++;
-/* 1362 */         tempData = null;
+/* 1392 */         b++;
+/* 1393 */         civilizationEventsData = null;
 /*      */       } 
 /*      */       
-/* 1365 */       tempArrayData.clear();
-/* 1366 */       tempArrayData = null;
-/* 1367 */     } catch (Exception ex) {
-/* 1368 */       CFG.exceptionStack(ex);
+/* 1396 */       arrayList.clear();
+/* 1397 */       arrayList = null;
+/* 1398 */     } catch (Exception exception) {
+/* 1399 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadSave_CivsEventsData2() {
 /*      */     try {
-/* 1374 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "EventsData2.json");
+/* 1405 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/EventsData2.json");
 /*      */       
-/* 1376 */       Json json = new Json();
-/* 1377 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1407 */       Json json = new Json();
+/* 1408 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1379 */       int tCivID = 1;
+/* 1410 */       byte b = 1;
 /*      */       
-/* 1381 */       for (JsonValue jValue : tempArrayData) {
-/* 1382 */         CivilizationEventsData2 tempData = (CivilizationEventsData2)json.readValue(CivilizationEventsData2.class, jValue);
+/* 1412 */       for (JsonValue jsonValue : arrayList) {
+/* 1413 */         CivilizationEventsData2 civilizationEventsData2 = (CivilizationEventsData2)json.readValue(CivilizationEventsData2.class, jsonValue);
 /*      */         
-/* 1384 */         (Game.getCiv(tCivID)).eventsData2 = tempData;
+/* 1415 */         (Game.getCiv(b)).eventsData2 = civilizationEventsData2;
 /*      */         
-/* 1386 */         tCivID++;
-/* 1387 */         tempData = null;
+/* 1417 */         b++;
+/* 1418 */         civilizationEventsData2 = null;
 /*      */       } 
 /*      */       
-/* 1390 */       tempArrayData.clear();
-/* 1391 */       tempArrayData = null;
-/* 1392 */     } catch (Exception ex) {
-/* 1393 */       CFG.exceptionStack(ex);
+/* 1421 */       arrayList.clear();
+/* 1422 */       arrayList = null;
+/* 1423 */     } catch (Exception exception) {
+/* 1424 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadSave_CivsEventsData3() {
 /*      */     try {
-/* 1399 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "EventsData3.json");
+/* 1430 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/EventsData3.json");
 /*      */       
-/* 1401 */       Json json = new Json();
-/* 1402 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1432 */       Json json = new Json();
+/* 1433 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1404 */       int tCivID = 1;
+/* 1435 */       byte b = 1;
 /*      */       
-/* 1406 */       for (JsonValue jValue : tempArrayData) {
-/* 1407 */         CivilizationEventsData3 tempData = (CivilizationEventsData3)json.readValue(CivilizationEventsData3.class, jValue);
+/* 1437 */       for (JsonValue jsonValue : arrayList) {
+/* 1438 */         CivilizationEventsData3 civilizationEventsData3 = (CivilizationEventsData3)json.readValue(CivilizationEventsData3.class, jsonValue);
 /*      */         
-/* 1409 */         (Game.getCiv(tCivID)).eventsData3 = tempData;
+/* 1440 */         (Game.getCiv(b)).eventsData3 = civilizationEventsData3;
 /*      */         
-/* 1411 */         tCivID++;
-/* 1412 */         tempData = null;
+/* 1442 */         b++;
+/* 1443 */         civilizationEventsData3 = null;
 /*      */       } 
 /*      */       
-/* 1415 */       tempArrayData.clear();
-/* 1416 */       tempArrayData = null;
-/* 1417 */     } catch (Exception ex) {
-/* 1418 */       CFG.exceptionStack(ex);
+/* 1446 */       arrayList.clear();
+/* 1447 */       arrayList = null;
+/* 1448 */     } catch (Exception exception) {
+/* 1449 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -1423,30 +1454,30 @@
 /*      */   
 /*      */   public static final void loadSave_CivsTemporaryBonuses() {
 /*      */     try {
-/* 1426 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "BonusesTemp.json");
+/* 1457 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/BonusesTemp.json");
 /*      */       
-/* 1428 */       Json json = new Json();
-/* 1429 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1459 */       Json json = new Json();
+/* 1460 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1431 */       int tCivID = 1;
+/* 1462 */       byte b = 1;
 /*      */       
-/* 1433 */       for (JsonValue jValue : tempArrayData) {
-/* 1434 */         SaveGameManager.Save_Civ_TemporaryBonuses tempData = (SaveGameManager.Save_Civ_TemporaryBonuses)json.readValue(SaveGameManager.Save_Civ_TemporaryBonuses.class, jValue);
+/* 1464 */       for (JsonValue jsonValue : arrayList) {
+/* 1465 */         SaveGameManager.Save_Civ_TemporaryBonuses save_Civ_TemporaryBonuses = (SaveGameManager.Save_Civ_TemporaryBonuses)json.readValue(SaveGameManager.Save_Civ_TemporaryBonuses.class, jsonValue);
 /*      */         
-/* 1436 */         if (tempData != null) {
-/* 1437 */           for (int i = 0; i < tempData.b.size(); i++) {
-/* 1438 */             Game.getCiv(tCivID).addCivilizationBonus_Temporary(tempData.b.get(i));
+/* 1467 */         if (save_Civ_TemporaryBonuses != null) {
+/* 1468 */           for (byte b1 = 0; b1 < save_Civ_TemporaryBonuses.b.size(); b1++) {
+/* 1469 */             Game.getCiv(b).addCivilizationBonus_Temporary(save_Civ_TemporaryBonuses.b.get(b1));
 /*      */           }
 /*      */         }
 /*      */         
-/* 1442 */         tCivID++;
-/* 1443 */         tempData = null;
+/* 1473 */         b++;
+/* 1474 */         save_Civ_TemporaryBonuses = null;
 /*      */       } 
 /*      */       
-/* 1446 */       tempArrayData.clear();
-/* 1447 */       tempArrayData = null;
-/* 1448 */     } catch (Exception ex) {
-/* 1449 */       CFG.exceptionStack(ex);
+/* 1477 */       arrayList.clear();
+/* 1478 */       arrayList = null;
+/* 1479 */     } catch (Exception exception) {
+/* 1480 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -1454,55 +1485,55 @@
 /*      */   
 /*      */   public static final void loadSave_CivsEventsVariables() {
 /*      */     try {
-/* 1457 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "EventsVariables.json");
+/* 1488 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/EventsVariables.json");
 /*      */       
-/* 1459 */       Json json = new Json();
-/* 1460 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1490 */       Json json = new Json();
+/* 1491 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1462 */       int tCivID = 1;
+/* 1493 */       byte b = 1;
 /*      */       
-/* 1464 */       for (JsonValue jValue : tempArrayData) {
-/* 1465 */         CivilizationEventsData_Variables tempData = (CivilizationEventsData_Variables)json.readValue(CivilizationEventsData_Variables.class, jValue);
+/* 1495 */       for (JsonValue jsonValue : arrayList) {
+/* 1496 */         CivilizationEventsData_Variables civilizationEventsData_Variables = (CivilizationEventsData_Variables)json.readValue(CivilizationEventsData_Variables.class, jsonValue);
 /*      */         
-/* 1467 */         if (tempData != null) {
-/* 1468 */           (Game.getCiv(tCivID)).eventsDataVariables = tempData;
+/* 1498 */         if (civilizationEventsData_Variables != null) {
+/* 1499 */           (Game.getCiv(b)).eventsDataVariables = civilizationEventsData_Variables;
 /*      */         }
 /*      */         
-/* 1471 */         tCivID++;
-/* 1472 */         tempData = null;
+/* 1502 */         b++;
+/* 1503 */         civilizationEventsData_Variables = null;
 /*      */       } 
 /*      */       
-/* 1475 */       tempArrayData.clear();
-/* 1476 */       tempArrayData = null;
-/* 1477 */     } catch (Exception ex) {
-/* 1478 */       CFG.exceptionStack(ex);
+/* 1506 */       arrayList.clear();
+/* 1507 */       arrayList = null;
+/* 1508 */     } catch (Exception exception) {
+/* 1509 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadSave_CivsEventsVariables2() {
 /*      */     try {
-/* 1484 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "EventsVariables2.json");
+/* 1515 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/EventsVariables2.json");
 /*      */       
-/* 1486 */       Json json = new Json();
-/* 1487 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1517 */       Json json = new Json();
+/* 1518 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1489 */       int tCivID = (int)Math.floor((Game.getCivsSize() / 2.0F));
+/* 1520 */       int i = (int)Math.floor((Game.getCivsSize() / 2.0F));
 /*      */       
-/* 1491 */       for (JsonValue jValue : tempArrayData) {
-/* 1492 */         CivilizationEventsData_Variables tempData = (CivilizationEventsData_Variables)json.readValue(CivilizationEventsData_Variables.class, jValue);
+/* 1522 */       for (JsonValue jsonValue : arrayList) {
+/* 1523 */         CivilizationEventsData_Variables civilizationEventsData_Variables = (CivilizationEventsData_Variables)json.readValue(CivilizationEventsData_Variables.class, jsonValue);
 /*      */         
-/* 1494 */         if (tempData != null) {
-/* 1495 */           (Game.getCiv(tCivID)).eventsDataVariables = tempData;
+/* 1525 */         if (civilizationEventsData_Variables != null) {
+/* 1526 */           (Game.getCiv(i)).eventsDataVariables = civilizationEventsData_Variables;
 /*      */         }
 /*      */         
-/* 1498 */         tCivID++;
-/* 1499 */         tempData = null;
+/* 1529 */         i++;
+/* 1530 */         civilizationEventsData_Variables = null;
 /*      */       } 
 /*      */       
-/* 1502 */       tempArrayData.clear();
-/* 1503 */       tempArrayData = null;
-/* 1504 */     } catch (Exception ex) {
-/* 1505 */       CFG.exceptionStack(ex);
+/* 1533 */       arrayList.clear();
+/* 1534 */       arrayList = null;
+/* 1535 */     } catch (Exception exception) {
+/* 1536 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -1510,28 +1541,28 @@
 /*      */   
 /*      */   public static final void loadSave_CivsGoldenAges() {
 /*      */     try {
-/* 1513 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "GoldenAge.json");
+/* 1544 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/GoldenAge.json");
 /*      */       
-/* 1515 */       Json json = new Json();
-/* 1516 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1546 */       Json json = new Json();
+/* 1547 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1518 */       int tCivID = 1;
+/* 1549 */       byte b = 1;
 /*      */       
-/* 1520 */       for (JsonValue jValue : tempArrayData) {
-/* 1521 */         CivilizationGoldenAge tempData = (CivilizationGoldenAge)json.readValue(CivilizationGoldenAge.class, jValue);
+/* 1551 */       for (JsonValue jsonValue : arrayList) {
+/* 1552 */         CivilizationGoldenAge civilizationGoldenAge = (CivilizationGoldenAge)json.readValue(CivilizationGoldenAge.class, jsonValue);
 /*      */         
-/* 1523 */         if (tempData != null) {
-/* 1524 */           (Game.getCiv(tCivID)).goldenAge = tempData;
+/* 1554 */         if (civilizationGoldenAge != null) {
+/* 1555 */           (Game.getCiv(b)).goldenAge = civilizationGoldenAge;
 /*      */         }
 /*      */         
-/* 1527 */         tCivID++;
-/* 1528 */         tempData = null;
+/* 1558 */         b++;
+/* 1559 */         civilizationGoldenAge = null;
 /*      */       } 
 /*      */       
-/* 1531 */       tempArrayData.clear();
-/* 1532 */       tempArrayData = null;
-/* 1533 */     } catch (Exception ex) {
-/* 1534 */       CFG.exceptionStack(ex);
+/* 1562 */       arrayList.clear();
+/* 1563 */       arrayList = null;
+/* 1564 */     } catch (Exception exception) {
+/* 1565 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -1539,22 +1570,22 @@
 /*      */   
 /*      */   public static final void loadSave_CivsLoans() {
 /*      */     try {
-/* 1542 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Loans.json");
+/* 1573 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Loans.json");
 /*      */       
-/* 1544 */       Json json = new Json();
-/* 1545 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1575 */       Json json = new Json();
+/* 1576 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1547 */       for (JsonValue jValue : tempArrayData) {
-/* 1548 */         SaveGameManager.Save_Civ_Loan tempData = (SaveGameManager.Save_Civ_Loan)json.readValue(SaveGameManager.Save_Civ_Loan.class, jValue);
+/* 1578 */       for (JsonValue jsonValue : arrayList) {
+/* 1579 */         SaveGameManager.Save_Civ_Loan save_Civ_Loan = (SaveGameManager.Save_Civ_Loan)json.readValue(SaveGameManager.Save_Civ_Loan.class, jsonValue);
 /*      */         
-/* 1550 */         Game.getCiv(tempData.c).addLoan_Load(new Loan(tempData));
-/* 1551 */         tempData = null;
+/* 1581 */         Game.getCiv(save_Civ_Loan.c).addLoan_Load(new Loan(save_Civ_Loan));
+/* 1582 */         save_Civ_Loan = null;
 /*      */       } 
 /*      */       
-/* 1554 */       tempArrayData.clear();
-/* 1555 */       tempArrayData = null;
-/* 1556 */     } catch (Exception ex) {
-/* 1557 */       CFG.exceptionStack(ex);
+/* 1585 */       arrayList.clear();
+/* 1586 */       arrayList = null;
+/* 1587 */     } catch (Exception exception) {
+/* 1588 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -1562,30 +1593,30 @@
 /*      */   
 /*      */   public static final void loadSave_CivsLegacies() {
 /*      */     try {
-/* 1565 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Legacies.json");
+/* 1596 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Legacies.json");
 /*      */       
-/* 1567 */       Json json = new Json();
-/* 1568 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1598 */       Json json = new Json();
+/* 1599 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1570 */       int tCivID = 1;
+/* 1601 */       byte b = 1;
 /*      */       
-/* 1572 */       for (JsonValue jValue : tempArrayData) {
-/* 1573 */         SaveGameManager.Save_Civ_Legacies tempData = (SaveGameManager.Save_Civ_Legacies)json.readValue(SaveGameManager.Save_Civ_Legacies.class, jValue);
+/* 1603 */       for (JsonValue jsonValue : arrayList) {
+/* 1604 */         SaveGameManager.Save_Civ_Legacies save_Civ_Legacies = (SaveGameManager.Save_Civ_Legacies)json.readValue(SaveGameManager.Save_Civ_Legacies.class, jsonValue);
 /*      */         
-/* 1575 */         if (tempData.b.size() > 0) {
-/* 1576 */           for (int i = 0; i < tempData.b.size(); i++) {
-/* 1577 */             Game.getCiv(tCivID).addLegacy_Load(((CivilizationLegacy)tempData.b.get(i)).id, ((CivilizationLegacy)tempData.b.get(i)).lvl);
+/* 1606 */         if (save_Civ_Legacies.b.size() > 0) {
+/* 1607 */           for (byte b1 = 0; b1 < save_Civ_Legacies.b.size(); b1++) {
+/* 1608 */             Game.getCiv(b).addLegacy_Load(((CivilizationLegacy)save_Civ_Legacies.b.get(b1)).id, ((CivilizationLegacy)save_Civ_Legacies.b.get(b1)).lvl);
 /*      */           }
 /*      */         }
 /*      */         
-/* 1581 */         tCivID++;
-/* 1582 */         tempData = null;
+/* 1612 */         b++;
+/* 1613 */         save_Civ_Legacies = null;
 /*      */       } 
 /*      */       
-/* 1585 */       tempArrayData.clear();
-/* 1586 */       tempArrayData = null;
-/* 1587 */     } catch (Exception ex) {
-/* 1588 */       CFG.exceptionStack(ex);
+/* 1616 */       arrayList.clear();
+/* 1617 */       arrayList = null;
+/* 1618 */     } catch (Exception exception) {
+/* 1619 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -1593,29 +1624,29 @@
 /*      */   
 /*      */   public static final void loadSave_CivsMoveUnits() {
 /*      */     try {
-/* 1596 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "MoveUnits.json");
+/* 1627 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/MoveUnits.json");
 /*      */       
-/* 1598 */       Json json = new Json();
-/* 1599 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1629 */       Json json = new Json();
+/* 1630 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1601 */       for (JsonValue jValue : tempArrayData) {
-/* 1602 */         SaveGameManager.Save_Civ_MoveUnits tempData = (SaveGameManager.Save_Civ_MoveUnits)json.readValue(SaveGameManager.Save_Civ_MoveUnits.class, jValue);
+/* 1632 */       for (JsonValue jsonValue : arrayList) {
+/* 1633 */         SaveGameManager.Save_Civ_MoveUnits save_Civ_MoveUnits = (SaveGameManager.Save_Civ_MoveUnits)json.readValue(SaveGameManager.Save_Civ_MoveUnits.class, jsonValue);
 /*      */         
-/* 1604 */         ArmyDivision armyDivision = Game.getProvince(tempData.f).getArmy(tempData.k);
+/* 1635 */         ArmyDivision armyDivision = Game.getProvince(save_Civ_MoveUnits.f).getArmy(save_Civ_MoveUnits.k);
 /*      */         
-/* 1606 */         if (armyDivision != null && 
-/* 1607 */           Game.getCiv(tempData.c).newMove(tempData.f, tempData.t, tempData.k, 0, armyDivision.inRetreat)) {
-/* 1608 */           Game.getCiv(tempData.c).updateMoveUnits_Load(tempData, armyDivision.inRetreat, armyDivision.inBattle);
+/* 1637 */         if (armyDivision != null && 
+/* 1638 */           Game.getCiv(save_Civ_MoveUnits.c).newMove(save_Civ_MoveUnits.f, save_Civ_MoveUnits.t, save_Civ_MoveUnits.k, 0, armyDivision.inRetreat)) {
+/* 1639 */           Game.getCiv(save_Civ_MoveUnits.c).updateMoveUnits_Load(save_Civ_MoveUnits, armyDivision.inRetreat, armyDivision.inBattle);
 /*      */         }
 /*      */ 
 /*      */         
-/* 1612 */         tempData = null;
+/* 1643 */         save_Civ_MoveUnits = null;
 /*      */       } 
 /*      */       
-/* 1615 */       tempArrayData.clear();
-/* 1616 */       tempArrayData = null;
-/* 1617 */     } catch (Exception ex) {
-/* 1618 */       CFG.exceptionStack(ex);
+/* 1646 */       arrayList.clear();
+/* 1647 */       arrayList = null;
+/* 1648 */     } catch (Exception exception) {
+/* 1649 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -1623,38 +1654,38 @@
 /*      */   
 /*      */   public static final void loadSave_RebelsMoveUnits() {
 /*      */     try {
-/* 1626 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "RebelsMoveUnits.json");
+/* 1657 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/RebelsMoveUnits.json");
 /*      */       
-/* 1628 */       Json json = new Json();
-/* 1629 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1659 */       Json json = new Json();
+/* 1660 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1631 */       for (JsonValue jValue : tempArrayData) {
-/* 1632 */         SaveGameManager.Save_Civ_MoveUnits tempData = (SaveGameManager.Save_Civ_MoveUnits)json.readValue(SaveGameManager.Save_Civ_MoveUnits.class, jValue);
+/* 1662 */       for (JsonValue jsonValue : arrayList) {
+/* 1663 */         SaveGameManager.Save_Civ_MoveUnits save_Civ_MoveUnits = (SaveGameManager.Save_Civ_MoveUnits)json.readValue(SaveGameManager.Save_Civ_MoveUnits.class, jsonValue);
 /*      */         
-/* 1634 */         ArmyDivision armyDivision = Game.getProvince(tempData.f).getArmy(tempData.k);
+/* 1665 */         ArmyDivision armyDivision = Game.getProvince(save_Civ_MoveUnits.f).getArmy(save_Civ_MoveUnits.k);
 /*      */         
-/* 1636 */         if (armyDivision != null && 
-/* 1637 */           Game.revolutionMoveUnits.newMove(tempData.f, tempData.t, tempData.k, 0, false)) {
-/* 1638 */           Game.revolutionMoveUnits.updateMoveUnits_Load(tempData, false, armyDivision.inBattle);
+/* 1667 */         if (armyDivision != null && Game.revolutionMoveUnits
+/* 1668 */           .newMove(save_Civ_MoveUnits.f, save_Civ_MoveUnits.t, save_Civ_MoveUnits.k, 0, false)) {
+/* 1669 */           Game.revolutionMoveUnits.updateMoveUnits_Load(save_Civ_MoveUnits, false, armyDivision.inBattle);
 /*      */         }
 /*      */ 
 /*      */         
-/* 1642 */         tempData = null;
+/* 1673 */         save_Civ_MoveUnits = null;
 /*      */       } 
 /*      */       
-/* 1645 */       tempArrayData.clear();
-/* 1646 */       tempArrayData = null;
-/* 1647 */     } catch (Exception ex) {
-/* 1648 */       CFG.exceptionStack(ex);
+/* 1676 */       arrayList.clear();
+/* 1677 */       arrayList = null;
+/* 1678 */     } catch (Exception exception) {
+/* 1679 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadSave_Rebels() {
 /*      */     try {
-/* 1654 */       Json json = new Json();
-/* 1655 */       Game.revolutionManager = (RevolutionManager)json.fromJson(RevolutionManager.class, FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Rebels.json"));
-/* 1656 */     } catch (Exception ex) {
-/* 1657 */       CFG.exceptionStack(ex);
+/* 1685 */       Json json = new Json();
+/* 1686 */       Game.revolutionManager = (RevolutionManager)json.fromJson(RevolutionManager.class, FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Rebels.json"));
+/* 1687 */     } catch (Exception exception) {
+/* 1688 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -1662,35 +1693,35 @@
 /*      */   
 /*      */   public static final void loadSave_MapBattles() {
 /*      */     try {
-/* 1665 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Battles.json");
+/* 1696 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Battles.json");
 /*      */       
-/* 1667 */       Json json = new Json();
-/* 1668 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1698 */       Json json = new Json();
+/* 1699 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1670 */       for (JsonValue jValue : tempArrayData) {
-/* 1671 */         Battle tempData = (Battle)json.readValue(Battle.class, jValue);
+/* 1701 */       for (JsonValue jsonValue : arrayList) {
+/* 1702 */         Battle battle = (Battle)json.readValue(Battle.class, jsonValue);
 /*      */         
-/* 1673 */         tempData.attackingArmy.updateLoaded_Load();
-/* 1674 */         tempData.defendingArmy.updateLoaded_Load();
+/* 1704 */         battle.attackingArmy.updateLoaded_Load();
+/* 1705 */         battle.defendingArmy.updateLoaded_Load();
 /*      */         
-/* 1676 */         Game.battleManager.lBattle.add(tempData);
+/* 1707 */         Game.battleManager.lBattle.add(battle);
 /*      */         
-/* 1678 */         tempData = null;
+/* 1709 */         battle = null;
 /*      */       } 
 /*      */       
-/* 1681 */       tempArrayData.clear();
-/* 1682 */       tempArrayData = null;
-/* 1683 */     } catch (Exception ex) {
-/* 1684 */       CFG.exceptionStack(ex);
+/* 1712 */       arrayList.clear();
+/* 1713 */       arrayList = null;
+/* 1714 */     } catch (Exception exception) {
+/* 1715 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */     
-/* 1687 */     Game.battleManager.iBattleSize = Game.battleManager.lBattle.size();
+/* 1718 */     Game.battleManager.iBattleSize = Game.battleManager.lBattle.size();
 /*      */   }
 /*      */   
 /*      */   public static final void loadSave_MapBattles_Update() {
-/* 1691 */     for (int i = 0; i < Game.battleManager.iBattleSize; i++) {
-/* 1692 */       ((Battle)Game.battleManager.lBattle.get(i)).attackingArmy.updateInBattle_Load(((Battle)Game.battleManager.lBattle.get(i)).provinceID);
-/* 1693 */       ((Battle)Game.battleManager.lBattle.get(i)).defendingArmy.updateInBattle_Load(((Battle)Game.battleManager.lBattle.get(i)).provinceID);
+/* 1722 */     for (byte b = 0; b < Game.battleManager.iBattleSize; b++) {
+/* 1723 */       ((Battle)Game.battleManager.lBattle.get(b)).attackingArmy.updateInBattle_Load(((Battle)Game.battleManager.lBattle.get(b)).provinceID);
+/* 1724 */       ((Battle)Game.battleManager.lBattle.get(b)).defendingArmy.updateInBattle_Load(((Battle)Game.battleManager.lBattle.get(b)).provinceID);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -1699,49 +1730,49 @@
 /*      */   
 /*      */   public static final void loadSaveRelations() {
 /*      */     try {
-/* 1702 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Relations.json");
+/* 1733 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Relations.json");
 /*      */       
-/* 1704 */       Json json = new Json();
-/* 1705 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1735 */       Json json = new Json();
+/* 1736 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1707 */       for (JsonValue jValue : tempArrayData) {
-/* 1708 */         SaveManager.ScenarioData_Relations tempData = (SaveManager.ScenarioData_Relations)json.readValue(SaveManager.ScenarioData_Relations.class, jValue);
+/* 1738 */       for (JsonValue jsonValue : arrayList) {
+/* 1739 */         SaveManager.ScenarioData_Relations scenarioData_Relations = (SaveManager.ScenarioData_Relations)json.readValue(SaveManager.ScenarioData_Relations.class, jsonValue);
 /*      */         
-/* 1710 */         if (tempData.c > 0 && tempData.c < Game.getCivsSize()) {
-/* 1711 */           for (int i = tempData.w.size() - 1; i >= 0; i--) {
-/* 1712 */             (Game.getCiv(tempData.c)).diplomacy.setRelation_Load(((Integer)tempData.w.get(i)).intValue(), ((Integer)tempData.r.get(i)).intValue());
+/* 1741 */         if (scenarioData_Relations.c > 0 && scenarioData_Relations.c < Game.getCivsSize()) {
+/* 1742 */           for (int i = scenarioData_Relations.w.size() - 1; i >= 0; i--) {
+/* 1743 */             (Game.getCiv(scenarioData_Relations.c)).diplomacy.setRelation_Load(((Integer)scenarioData_Relations.w.get(i)).intValue(), ((Integer)scenarioData_Relations.r.get(i)).intValue());
 /*      */           }
 /*      */         }
 /*      */       } 
 /*      */       
-/* 1717 */       tempArrayData.clear();
-/* 1718 */       tempArrayData = null;
-/* 1719 */     } catch (Exception ex) {
-/* 1720 */       CFG.exceptionStack(ex);
+/* 1748 */       arrayList.clear();
+/* 1749 */       arrayList = null;
+/* 1750 */     } catch (Exception exception) {
+/* 1751 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadSaveRelations2() {
 /*      */     try {
-/* 1726 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Relations2.json");
+/* 1757 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Relations2.json");
 /*      */       
-/* 1728 */       Json json = new Json();
-/* 1729 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1759 */       Json json = new Json();
+/* 1760 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1731 */       for (JsonValue jValue : tempArrayData) {
-/* 1732 */         SaveManager.ScenarioData_Relations tempData = (SaveManager.ScenarioData_Relations)json.readValue(SaveManager.ScenarioData_Relations.class, jValue);
+/* 1762 */       for (JsonValue jsonValue : arrayList) {
+/* 1763 */         SaveManager.ScenarioData_Relations scenarioData_Relations = (SaveManager.ScenarioData_Relations)json.readValue(SaveManager.ScenarioData_Relations.class, jsonValue);
 /*      */         
-/* 1734 */         if (tempData.c > 0 && tempData.c < Game.getCivsSize()) {
-/* 1735 */           for (int i = tempData.w.size() - 1; i >= 0; i--) {
-/* 1736 */             (Game.getCiv(tempData.c)).diplomacy.setRelation_Load(((Integer)tempData.w.get(i)).intValue(), ((Integer)tempData.r.get(i)).intValue());
+/* 1765 */         if (scenarioData_Relations.c > 0 && scenarioData_Relations.c < Game.getCivsSize()) {
+/* 1766 */           for (int i = scenarioData_Relations.w.size() - 1; i >= 0; i--) {
+/* 1767 */             (Game.getCiv(scenarioData_Relations.c)).diplomacy.setRelation_Load(((Integer)scenarioData_Relations.w.get(i)).intValue(), ((Integer)scenarioData_Relations.r.get(i)).intValue());
 /*      */           }
 /*      */         }
 /*      */       } 
 /*      */       
-/* 1741 */       tempArrayData.clear();
-/* 1742 */       tempArrayData = null;
-/* 1743 */     } catch (Exception ex) {
-/* 1744 */       CFG.exceptionStack(ex);
+/* 1772 */       arrayList.clear();
+/* 1773 */       arrayList = null;
+/* 1774 */     } catch (Exception exception) {
+/* 1775 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -1749,362 +1780,362 @@
 /*      */   
 /*      */   public static final void loadSaveAlliances() {
 /*      */     try {
-/* 1752 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Alliances.json");
+/* 1783 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Alliances.json");
 /*      */       
-/* 1754 */       Json json = new Json();
-/* 1755 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1785 */       Json json = new Json();
+/* 1786 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1757 */       for (JsonValue jValue : tempArrayData) {
-/* 1758 */         SaveManager.ScenarioData_Diplomacy tempData = (SaveManager.ScenarioData_Diplomacy)json.readValue(SaveManager.ScenarioData_Diplomacy.class, jValue);
+/* 1788 */       for (JsonValue jsonValue : arrayList) {
+/* 1789 */         SaveManager.ScenarioData_Diplomacy scenarioData_Diplomacy = (SaveManager.ScenarioData_Diplomacy)json.readValue(SaveManager.ScenarioData_Diplomacy.class, jsonValue);
 /*      */         
-/* 1760 */         if (tempData.pid > 0 && tempData.pid < Game.getCivsSize()) {
-/* 1761 */           for (int i = tempData.w0.size() - 1; i >= 0; i--) {
-/* 1762 */             (Game.getCiv(tempData.pid)).diplomacy.addAlliance(((Integer)tempData.w0.get(i)).intValue(), ((Integer)tempData.t0.get(i)).intValue());
-/* 1763 */             (Game.getCiv(((Integer)tempData.w0.get(i)).intValue())).diplomacy.addAlliance(tempData.pid, ((Integer)tempData.t0.get(i)).intValue());
+/* 1791 */         if (scenarioData_Diplomacy.pid > 0 && scenarioData_Diplomacy.pid < Game.getCivsSize()) {
+/* 1792 */           for (int i = scenarioData_Diplomacy.w0.size() - 1; i >= 0; i--) {
+/* 1793 */             (Game.getCiv(scenarioData_Diplomacy.pid)).diplomacy.addAlliance(((Integer)scenarioData_Diplomacy.w0.get(i)).intValue(), ((Integer)scenarioData_Diplomacy.t0.get(i)).intValue());
+/* 1794 */             (Game.getCiv(((Integer)scenarioData_Diplomacy.w0.get(i)).intValue())).diplomacy.addAlliance(scenarioData_Diplomacy.pid, ((Integer)scenarioData_Diplomacy.t0.get(i)).intValue());
 /*      */           } 
 /*      */         }
 /*      */       } 
 /*      */       
-/* 1768 */       tempArrayData.clear();
-/* 1769 */       tempArrayData = null;
-/* 1770 */     } catch (Exception ex) {
-/* 1771 */       CFG.exceptionStack(ex);
+/* 1799 */       arrayList.clear();
+/* 1800 */       arrayList = null;
+/* 1801 */     } catch (Exception exception) {
+/* 1802 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadSaveRivals() {
 /*      */     try {
-/* 1777 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Rivals.json");
+/* 1808 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Rivals.json");
 /*      */       
-/* 1779 */       Json json = new Json();
-/* 1780 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1810 */       Json json = new Json();
+/* 1811 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1782 */       for (JsonValue jValue : tempArrayData) {
-/* 1783 */         SaveManager.ScenarioData_Diplomacy tempData = (SaveManager.ScenarioData_Diplomacy)json.readValue(SaveManager.ScenarioData_Diplomacy.class, jValue);
+/* 1813 */       for (JsonValue jsonValue : arrayList) {
+/* 1814 */         SaveManager.ScenarioData_Diplomacy scenarioData_Diplomacy = (SaveManager.ScenarioData_Diplomacy)json.readValue(SaveManager.ScenarioData_Diplomacy.class, jsonValue);
 /*      */         
-/* 1785 */         if (tempData.pid > 0 && tempData.pid < Game.getCivsSize()) {
-/* 1786 */           for (int i = 0, iSize = tempData.w0.size(); i < iSize; i++) {
-/* 1787 */             (Game.getCiv(tempData.pid)).diplomacy.addRival_load(((Integer)tempData.w0.get(i)).intValue(), ((Integer)tempData.t0.get(i)).intValue());
+/* 1816 */         if (scenarioData_Diplomacy.pid > 0 && scenarioData_Diplomacy.pid < Game.getCivsSize()) {
+/* 1817 */           byte b; int i; for (b = 0, i = scenarioData_Diplomacy.w0.size(); b < i; b++) {
+/* 1818 */             (Game.getCiv(scenarioData_Diplomacy.pid)).diplomacy.addRival_load(((Integer)scenarioData_Diplomacy.w0.get(b)).intValue(), ((Integer)scenarioData_Diplomacy.t0.get(b)).intValue());
 /*      */           }
-/*      */         }
+/*      */         } 
 /*      */       } 
 /*      */       
-/* 1792 */       tempArrayData.clear();
-/* 1793 */       tempArrayData = null;
-/* 1794 */     } catch (Exception ex) {
-/* 1795 */       CFG.exceptionStack(ex);
+/* 1823 */       arrayList.clear();
+/* 1824 */       arrayList = null;
+/* 1825 */     } catch (Exception exception) {
+/* 1826 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadSaveRelationsImprove() {
 /*      */     try {
-/* 1801 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "RelationsImprove.json");
+/* 1832 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/RelationsImprove.json");
 /*      */       
-/* 1803 */       Json json = new Json();
-/* 1804 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1834 */       Json json = new Json();
+/* 1835 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1806 */       for (JsonValue jValue : tempArrayData) {
-/* 1807 */         SaveManager.ScenarioData_Diplomacy tempData = (SaveManager.ScenarioData_Diplomacy)json.readValue(SaveManager.ScenarioData_Diplomacy.class, jValue);
+/* 1837 */       for (JsonValue jsonValue : arrayList) {
+/* 1838 */         SaveManager.ScenarioData_Diplomacy scenarioData_Diplomacy = (SaveManager.ScenarioData_Diplomacy)json.readValue(SaveManager.ScenarioData_Diplomacy.class, jsonValue);
 /*      */         
-/* 1809 */         if (tempData.pid > 0 && tempData.pid < Game.getCivsSize()) {
-/* 1810 */           for (int i = 0, iSize = tempData.w0.size(); i < iSize; i++) {
-/* 1811 */             (Game.getCiv(tempData.pid)).diplomacy.addImproveRelations_Load(((Integer)tempData.w0.get(i)).intValue(), ((Integer)tempData.t0.get(i)).intValue());
+/* 1840 */         if (scenarioData_Diplomacy.pid > 0 && scenarioData_Diplomacy.pid < Game.getCivsSize()) {
+/* 1841 */           byte b; int i; for (b = 0, i = scenarioData_Diplomacy.w0.size(); b < i; b++) {
+/* 1842 */             (Game.getCiv(scenarioData_Diplomacy.pid)).diplomacy.addImproveRelations_Load(((Integer)scenarioData_Diplomacy.w0.get(b)).intValue(), ((Integer)scenarioData_Diplomacy.t0.get(b)).intValue());
 /*      */           }
 /*      */           
-/* 1814 */           (Game.getCiv(tempData.pid)).diplomacy.iImprovingRelationsSize = (Game.getCiv(tempData.pid)).diplomacy.improvingRelations.size();
+/* 1845 */           (Game.getCiv(scenarioData_Diplomacy.pid)).diplomacy.iImprovingRelationsSize = (Game.getCiv(scenarioData_Diplomacy.pid)).diplomacy.improvingRelations.size();
 /*      */         } 
 /*      */       } 
 /*      */       
-/* 1818 */       tempArrayData.clear();
-/* 1819 */       tempArrayData = null;
-/* 1820 */     } catch (Exception ex) {
-/* 1821 */       CFG.exceptionStack(ex);
+/* 1849 */       arrayList.clear();
+/* 1850 */       arrayList = null;
+/* 1851 */     } catch (Exception exception) {
+/* 1852 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
 /*      */   
 /*      */   public static final void loadSaveRelationsDamage() {
 /*      */     try {
-/* 1828 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "RelationsDamage.json");
+/* 1859 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/RelationsDamage.json");
 /*      */       
-/* 1830 */       Json json = new Json();
-/* 1831 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1861 */       Json json = new Json();
+/* 1862 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1833 */       for (JsonValue jValue : tempArrayData) {
-/* 1834 */         SaveManager.ScenarioData_Diplomacy tempData = (SaveManager.ScenarioData_Diplomacy)json.readValue(SaveManager.ScenarioData_Diplomacy.class, jValue);
+/* 1864 */       for (JsonValue jsonValue : arrayList) {
+/* 1865 */         SaveManager.ScenarioData_Diplomacy scenarioData_Diplomacy = (SaveManager.ScenarioData_Diplomacy)json.readValue(SaveManager.ScenarioData_Diplomacy.class, jsonValue);
 /*      */         
-/* 1836 */         if (tempData.pid > 0 && tempData.pid < Game.getCivsSize()) {
-/* 1837 */           for (int i = 0, iSize = tempData.w0.size(); i < iSize; i++) {
-/* 1838 */             (Game.getCiv(tempData.pid)).diplomacy.addDamageRelations_Load(((Integer)tempData.w0.get(i)).intValue(), ((Integer)tempData.t0.get(i)).intValue());
+/* 1867 */         if (scenarioData_Diplomacy.pid > 0 && scenarioData_Diplomacy.pid < Game.getCivsSize()) {
+/* 1868 */           byte b; int i; for (b = 0, i = scenarioData_Diplomacy.w0.size(); b < i; b++) {
+/* 1869 */             (Game.getCiv(scenarioData_Diplomacy.pid)).diplomacy.addDamageRelations_Load(((Integer)scenarioData_Diplomacy.w0.get(b)).intValue(), ((Integer)scenarioData_Diplomacy.t0.get(b)).intValue());
 /*      */           }
 /*      */           
-/* 1841 */           (Game.getCiv(tempData.pid)).diplomacy.iDamagingRelationsSize = (Game.getCiv(tempData.pid)).diplomacy.damagingRelations.size();
+/* 1872 */           (Game.getCiv(scenarioData_Diplomacy.pid)).diplomacy.iDamagingRelationsSize = (Game.getCiv(scenarioData_Diplomacy.pid)).diplomacy.damagingRelations.size();
 /*      */         } 
 /*      */       } 
 /*      */       
-/* 1845 */       tempArrayData.clear();
-/* 1846 */       tempArrayData = null;
-/* 1847 */     } catch (Exception ex) {
-/* 1848 */       CFG.exceptionStack(ex);
+/* 1876 */       arrayList.clear();
+/* 1877 */       arrayList = null;
+/* 1878 */     } catch (Exception exception) {
+/* 1879 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadSaveDefensive() {
 /*      */     try {
-/* 1854 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Defensive.json");
+/* 1885 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Defensive.json");
 /*      */       
-/* 1856 */       Json json = new Json();
-/* 1857 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1887 */       Json json = new Json();
+/* 1888 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1859 */       for (JsonValue jValue : tempArrayData) {
-/* 1860 */         SaveManager.ScenarioData_Diplomacy tempData = (SaveManager.ScenarioData_Diplomacy)json.readValue(SaveManager.ScenarioData_Diplomacy.class, jValue);
+/* 1890 */       for (JsonValue jsonValue : arrayList) {
+/* 1891 */         SaveManager.ScenarioData_Diplomacy scenarioData_Diplomacy = (SaveManager.ScenarioData_Diplomacy)json.readValue(SaveManager.ScenarioData_Diplomacy.class, jsonValue);
 /*      */         
-/* 1862 */         if (tempData.pid > 0 && tempData.pid < Game.getCivsSize()) {
-/* 1863 */           for (int i = tempData.w0.size() - 1; i >= 0; i--) {
-/* 1864 */             (Game.getCiv(tempData.pid)).diplomacy.addDefensivePact(((Integer)tempData.w0.get(i)).intValue(), ((Integer)tempData.t0.get(i)).intValue());
-/* 1865 */             (Game.getCiv(((Integer)tempData.w0.get(i)).intValue())).diplomacy.addDefensivePact(tempData.pid, ((Integer)tempData.t0.get(i)).intValue());
+/* 1893 */         if (scenarioData_Diplomacy.pid > 0 && scenarioData_Diplomacy.pid < Game.getCivsSize()) {
+/* 1894 */           for (int i = scenarioData_Diplomacy.w0.size() - 1; i >= 0; i--) {
+/* 1895 */             (Game.getCiv(scenarioData_Diplomacy.pid)).diplomacy.addDefensivePact(((Integer)scenarioData_Diplomacy.w0.get(i)).intValue(), ((Integer)scenarioData_Diplomacy.t0.get(i)).intValue());
+/* 1896 */             (Game.getCiv(((Integer)scenarioData_Diplomacy.w0.get(i)).intValue())).diplomacy.addDefensivePact(scenarioData_Diplomacy.pid, ((Integer)scenarioData_Diplomacy.t0.get(i)).intValue());
 /*      */           } 
 /*      */         }
 /*      */       } 
 /*      */       
-/* 1870 */       tempArrayData.clear();
-/* 1871 */       tempArrayData = null;
-/* 1872 */     } catch (Exception ex) {
-/* 1873 */       CFG.exceptionStack(ex);
+/* 1901 */       arrayList.clear();
+/* 1902 */       arrayList = null;
+/* 1903 */     } catch (Exception exception) {
+/* 1904 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadSaveTruce() {
 /*      */     try {
-/* 1879 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Trcues.json");
+/* 1910 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Trcues.json");
 /*      */       
-/* 1881 */       Json json = new Json();
-/* 1882 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1912 */       Json json = new Json();
+/* 1913 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1884 */       for (JsonValue jValue : tempArrayData) {
-/* 1885 */         SaveManager.ScenarioData_Diplomacy tempData = (SaveManager.ScenarioData_Diplomacy)json.readValue(SaveManager.ScenarioData_Diplomacy.class, jValue);
+/* 1915 */       for (JsonValue jsonValue : arrayList) {
+/* 1916 */         SaveManager.ScenarioData_Diplomacy scenarioData_Diplomacy = (SaveManager.ScenarioData_Diplomacy)json.readValue(SaveManager.ScenarioData_Diplomacy.class, jsonValue);
 /*      */         
-/* 1887 */         if (tempData.pid > 0 && tempData.pid < Game.getCivsSize()) {
-/* 1888 */           for (int i = tempData.w0.size() - 1; i >= 0; i--) {
-/* 1889 */             (Game.getCiv(tempData.pid)).diplomacy.addTruce(((Integer)tempData.w0.get(i)).intValue(), ((Integer)tempData.t0.get(i)).intValue());
-/* 1890 */             (Game.getCiv(((Integer)tempData.w0.get(i)).intValue())).diplomacy.addTruce(tempData.pid, ((Integer)tempData.t0.get(i)).intValue());
+/* 1918 */         if (scenarioData_Diplomacy.pid > 0 && scenarioData_Diplomacy.pid < Game.getCivsSize()) {
+/* 1919 */           for (int i = scenarioData_Diplomacy.w0.size() - 1; i >= 0; i--) {
+/* 1920 */             (Game.getCiv(scenarioData_Diplomacy.pid)).diplomacy.addTruce(((Integer)scenarioData_Diplomacy.w0.get(i)).intValue(), ((Integer)scenarioData_Diplomacy.t0.get(i)).intValue());
+/* 1921 */             (Game.getCiv(((Integer)scenarioData_Diplomacy.w0.get(i)).intValue())).diplomacy.addTruce(scenarioData_Diplomacy.pid, ((Integer)scenarioData_Diplomacy.t0.get(i)).intValue());
 /*      */           } 
 /*      */         }
 /*      */       } 
 /*      */       
-/* 1895 */       tempArrayData.clear();
-/* 1896 */       tempArrayData = null;
-/* 1897 */     } catch (Exception ex) {
-/* 1898 */       CFG.exceptionStack(ex);
+/* 1926 */       arrayList.clear();
+/* 1927 */       arrayList = null;
+/* 1928 */     } catch (Exception exception) {
+/* 1929 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadSaveNonAggression() {
 /*      */     try {
-/* 1904 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "NonAggression.json");
+/* 1935 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/NonAggression.json");
 /*      */       
-/* 1906 */       Json json = new Json();
-/* 1907 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1937 */       Json json = new Json();
+/* 1938 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1909 */       for (JsonValue jValue : tempArrayData) {
-/* 1910 */         SaveManager.ScenarioData_Diplomacy tempData = (SaveManager.ScenarioData_Diplomacy)json.readValue(SaveManager.ScenarioData_Diplomacy.class, jValue);
+/* 1940 */       for (JsonValue jsonValue : arrayList) {
+/* 1941 */         SaveManager.ScenarioData_Diplomacy scenarioData_Diplomacy = (SaveManager.ScenarioData_Diplomacy)json.readValue(SaveManager.ScenarioData_Diplomacy.class, jsonValue);
 /*      */         
-/* 1912 */         if (tempData.pid > 0 && tempData.pid < Game.getCivsSize()) {
-/* 1913 */           for (int i = tempData.w0.size() - 1; i >= 0; i--) {
-/* 1914 */             (Game.getCiv(tempData.pid)).diplomacy.addNonAggressionPact(((Integer)tempData.w0.get(i)).intValue(), ((Integer)tempData.t0.get(i)).intValue());
-/* 1915 */             (Game.getCiv(((Integer)tempData.w0.get(i)).intValue())).diplomacy.addNonAggressionPact(tempData.pid, ((Integer)tempData.t0.get(i)).intValue());
+/* 1943 */         if (scenarioData_Diplomacy.pid > 0 && scenarioData_Diplomacy.pid < Game.getCivsSize()) {
+/* 1944 */           for (int i = scenarioData_Diplomacy.w0.size() - 1; i >= 0; i--) {
+/* 1945 */             (Game.getCiv(scenarioData_Diplomacy.pid)).diplomacy.addNonAggressionPact(((Integer)scenarioData_Diplomacy.w0.get(i)).intValue(), ((Integer)scenarioData_Diplomacy.t0.get(i)).intValue());
+/* 1946 */             (Game.getCiv(((Integer)scenarioData_Diplomacy.w0.get(i)).intValue())).diplomacy.addNonAggressionPact(scenarioData_Diplomacy.pid, ((Integer)scenarioData_Diplomacy.t0.get(i)).intValue());
 /*      */           } 
 /*      */         }
 /*      */       } 
 /*      */       
-/* 1920 */       tempArrayData.clear();
-/* 1921 */       tempArrayData = null;
-/* 1922 */     } catch (Exception ex) {
-/* 1923 */       CFG.exceptionStack(ex);
+/* 1951 */       arrayList.clear();
+/* 1952 */       arrayList = null;
+/* 1953 */     } catch (Exception exception) {
+/* 1954 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadSaveMilitaryAccess() {
 /*      */     try {
-/* 1929 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "MilitaryAccess.json");
+/* 1960 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/MilitaryAccess.json");
 /*      */       
-/* 1931 */       Json json = new Json();
-/* 1932 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1962 */       Json json = new Json();
+/* 1963 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1934 */       for (JsonValue jValue : tempArrayData) {
-/* 1935 */         SaveManager.ScenarioData_Diplomacy tempData = (SaveManager.ScenarioData_Diplomacy)json.readValue(SaveManager.ScenarioData_Diplomacy.class, jValue);
+/* 1965 */       for (JsonValue jsonValue : arrayList) {
+/* 1966 */         SaveManager.ScenarioData_Diplomacy scenarioData_Diplomacy = (SaveManager.ScenarioData_Diplomacy)json.readValue(SaveManager.ScenarioData_Diplomacy.class, jsonValue);
 /*      */         
-/* 1937 */         if (tempData.pid > 0 && tempData.pid < Game.getCivsSize()) {
-/* 1938 */           for (int i = tempData.w0.size() - 1; i >= 0; i--) {
-/* 1939 */             (Game.getCiv(tempData.pid)).diplomacy.addMilitaryAccess(((Integer)tempData.w0.get(i)).intValue(), ((Integer)tempData.t0.get(i)).intValue());
+/* 1968 */         if (scenarioData_Diplomacy.pid > 0 && scenarioData_Diplomacy.pid < Game.getCivsSize()) {
+/* 1969 */           for (int i = scenarioData_Diplomacy.w0.size() - 1; i >= 0; i--) {
+/* 1970 */             (Game.getCiv(scenarioData_Diplomacy.pid)).diplomacy.addMilitaryAccess(((Integer)scenarioData_Diplomacy.w0.get(i)).intValue(), ((Integer)scenarioData_Diplomacy.t0.get(i)).intValue());
 /*      */           }
 /*      */         }
 /*      */       } 
 /*      */       
-/* 1944 */       tempArrayData.clear();
-/* 1945 */       tempArrayData = null;
-/* 1946 */     } catch (Exception ex) {
-/* 1947 */       CFG.exceptionStack(ex);
+/* 1975 */       arrayList.clear();
+/* 1976 */       arrayList = null;
+/* 1977 */     } catch (Exception exception) {
+/* 1978 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadSaveGuarantee() {
 /*      */     try {
-/* 1953 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Guarantee.json");
+/* 1984 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Guarantee.json");
 /*      */       
-/* 1955 */       Json json = new Json();
-/* 1956 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 1986 */       Json json = new Json();
+/* 1987 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1958 */       for (JsonValue jValue : tempArrayData) {
-/* 1959 */         SaveManager.ScenarioData_Diplomacy tempData = (SaveManager.ScenarioData_Diplomacy)json.readValue(SaveManager.ScenarioData_Diplomacy.class, jValue);
+/* 1989 */       for (JsonValue jsonValue : arrayList) {
+/* 1990 */         SaveManager.ScenarioData_Diplomacy scenarioData_Diplomacy = (SaveManager.ScenarioData_Diplomacy)json.readValue(SaveManager.ScenarioData_Diplomacy.class, jsonValue);
 /*      */         
-/* 1961 */         if (tempData.pid > 0 && tempData.pid < Game.getCivsSize()) {
-/* 1962 */           for (int i = tempData.w0.size() - 1; i >= 0; i--) {
-/* 1963 */             (Game.getCiv(tempData.pid)).diplomacy.addGuarantee(((Integer)tempData.w0.get(i)).intValue(), ((Integer)tempData.t0.get(i)).intValue());
-/* 1964 */             (Game.getCiv(((Integer)tempData.w0.get(i)).intValue())).diplomacy.addGuaranteeByCivID(tempData.pid, ((Integer)tempData.t0.get(i)).intValue());
+/* 1992 */         if (scenarioData_Diplomacy.pid > 0 && scenarioData_Diplomacy.pid < Game.getCivsSize()) {
+/* 1993 */           for (int i = scenarioData_Diplomacy.w0.size() - 1; i >= 0; i--) {
+/* 1994 */             (Game.getCiv(scenarioData_Diplomacy.pid)).diplomacy.addGuarantee(((Integer)scenarioData_Diplomacy.w0.get(i)).intValue(), ((Integer)scenarioData_Diplomacy.t0.get(i)).intValue());
+/* 1995 */             (Game.getCiv(((Integer)scenarioData_Diplomacy.w0.get(i)).intValue())).diplomacy.addGuaranteeByCivID(scenarioData_Diplomacy.pid, ((Integer)scenarioData_Diplomacy.t0.get(i)).intValue());
 /*      */           } 
 /*      */         }
 /*      */       } 
 /*      */       
-/* 1969 */       tempArrayData.clear();
-/* 1970 */       tempArrayData = null;
-/* 1971 */     } catch (Exception ex) {
-/* 1972 */       CFG.exceptionStack(ex);
+/* 2000 */       arrayList.clear();
+/* 2001 */       arrayList = null;
+/* 2002 */     } catch (Exception exception) {
+/* 2003 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
 /*      */   
 /*      */   public static final void loadSave_AllianceSpecial() {
 /*      */     try {
-/* 1979 */       Game.alliancesSpecial.clear();
-/* 1980 */       Game.alliancesSpecialSize = 0;
+/* 2010 */       Game.alliancesSpecial.clear();
+/* 2011 */       Game.alliancesSpecialSize = 0;
 /*      */       
-/* 1982 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "AllianceSpecial.json");
+/* 2013 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/AllianceSpecial.json");
 /*      */       
-/* 1984 */       Json json = new Json();
-/* 1985 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 2015 */       Json json = new Json();
+/* 2016 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 1987 */       for (JsonValue jValue : tempArrayData) {
-/* 1988 */         Alliance tempData = (Alliance)json.readValue(Alliance.class, jValue);
+/* 2018 */       for (JsonValue jsonValue : arrayList) {
+/* 2019 */         Alliance alliance = (Alliance)json.readValue(Alliance.class, jsonValue);
 /*      */         
-/* 1990 */         Game.alliancesSpecial.add(tempData);
+/* 2021 */         Game.alliancesSpecial.add(alliance);
 /*      */         
-/* 1992 */         tempData = null;
+/* 2023 */         alliance = null;
 /*      */       } 
 /*      */       
-/* 1995 */       tempArrayData.clear();
-/* 1996 */       tempArrayData = null;
-/* 1997 */     } catch (Exception ex) {
-/* 1998 */       CFG.exceptionStack(ex);
+/* 2026 */       arrayList.clear();
+/* 2027 */       arrayList = null;
+/* 2028 */     } catch (Exception exception) {
+/* 2029 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */     
-/* 2001 */     Game.alliancesSpecialSize = Game.alliancesSpecial.size();
+/* 2032 */     Game.alliancesSpecialSize = Game.alliancesSpecial.size();
 /*      */   }
 /*      */ 
 /*      */ 
 /*      */   
 /*      */   public static final void loadSave_AI_Merge() {
 /*      */     try {
-/* 2008 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "AI_Merge.json");
+/* 2039 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/AI_Merge.json");
 /*      */       
-/* 2010 */       Json json = new Json();
-/* 2011 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 2041 */       Json json = new Json();
+/* 2042 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */ 
 /*      */       
-/* 2014 */       for (JsonValue jValue : tempArrayData) {
-/* 2015 */         SaveGameManager.Save_Civ_AI_Merge tempData = (SaveGameManager.Save_Civ_AI_Merge)json.readValue(SaveGameManager.Save_Civ_AI_Merge.class, jValue);
+/* 2045 */       for (JsonValue jsonValue : arrayList) {
+/* 2046 */         SaveGameManager.Save_Civ_AI_Merge save_Civ_AI_Merge = (SaveGameManager.Save_Civ_AI_Merge)json.readValue(SaveGameManager.Save_Civ_AI_Merge.class, jsonValue);
 /*      */         
-/* 2017 */         (Game.getCiv(tempData.c)).aiMerge = tempData.a;
+/* 2048 */         (Game.getCiv(save_Civ_AI_Merge.c)).aiMerge = save_Civ_AI_Merge.a;
 /*      */         
-/* 2019 */         tempData = null;
+/* 2050 */         save_Civ_AI_Merge = null;
 /*      */       } 
 /*      */       
-/* 2022 */       tempArrayData.clear();
-/* 2023 */       tempArrayData = null;
-/* 2024 */     } catch (Exception ex) {
-/* 2025 */       CFG.exceptionStack(ex);
+/* 2053 */       arrayList.clear();
+/* 2054 */       arrayList = null;
+/* 2055 */     } catch (Exception exception) {
+/* 2056 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadSave_AI_CreateNewArmy() {
 /*      */     try {
-/* 2031 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "AI_CreateNewArmy.json");
+/* 2062 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/AI_CreateNewArmy.json");
 /*      */       
-/* 2033 */       Json json = new Json();
-/* 2034 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 2064 */       Json json = new Json();
+/* 2065 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */ 
 /*      */       
-/* 2037 */       for (JsonValue jValue : tempArrayData) {
-/* 2038 */         SaveGameManager.Save_Civ_AI_CreateNewArmy tempData = (SaveGameManager.Save_Civ_AI_CreateNewArmy)json.readValue(SaveGameManager.Save_Civ_AI_CreateNewArmy.class, jValue);
+/* 2068 */       for (JsonValue jsonValue : arrayList) {
+/* 2069 */         SaveGameManager.Save_Civ_AI_CreateNewArmy save_Civ_AI_CreateNewArmy = (SaveGameManager.Save_Civ_AI_CreateNewArmy)json.readValue(SaveGameManager.Save_Civ_AI_CreateNewArmy.class, jsonValue);
 /*      */         
-/* 2040 */         (Game.getCiv(tempData.c)).aiCivCreateNewArmy = tempData.a;
+/* 2071 */         (Game.getCiv(save_Civ_AI_CreateNewArmy.c)).aiCivCreateNewArmy = save_Civ_AI_CreateNewArmy.a;
 /*      */         
-/* 2042 */         tempData = null;
+/* 2073 */         save_Civ_AI_CreateNewArmy = null;
 /*      */       } 
 /*      */       
-/* 2045 */       tempArrayData.clear();
-/* 2046 */       tempArrayData = null;
-/* 2047 */     } catch (Exception ex) {
-/* 2048 */       CFG.exceptionStack(ex);
+/* 2076 */       arrayList.clear();
+/* 2077 */       arrayList = null;
+/* 2078 */     } catch (Exception exception) {
+/* 2079 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadSave_AI_Diplomacy() {
 /*      */     try {
-/* 2054 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "AI_Diplomacy.json");
+/* 2085 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/AI_Diplomacy.json");
 /*      */       
-/* 2056 */       Json json = new Json();
-/* 2057 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 2087 */       Json json = new Json();
+/* 2088 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 2059 */       int civID = 1;
+/* 2090 */       byte b = 1;
 /*      */       
-/* 2061 */       for (JsonValue jValue : tempArrayData) {
-/* 2062 */         AI_CivDiplomacy tempData = (AI_CivDiplomacy)json.readValue(AI_CivDiplomacy.class, jValue);
+/* 2092 */       for (JsonValue jsonValue : arrayList) {
+/* 2093 */         AI_CivDiplomacy aI_CivDiplomacy = (AI_CivDiplomacy)json.readValue(AI_CivDiplomacy.class, jsonValue);
 /*      */         
-/* 2064 */         (Game.getCiv(civID++)).aiCivDiplomacy = tempData;
+/* 2095 */         (Game.getCiv(b++)).aiCivDiplomacy = aI_CivDiplomacy;
 /*      */         
-/* 2066 */         tempData = null;
+/* 2097 */         aI_CivDiplomacy = null;
 /*      */       } 
 /*      */       
-/* 2069 */       tempArrayData.clear();
-/* 2070 */       tempArrayData = null;
-/* 2071 */     } catch (Exception ex) {
-/* 2072 */       CFG.exceptionStack(ex);
+/* 2100 */       arrayList.clear();
+/* 2101 */       arrayList = null;
+/* 2102 */     } catch (Exception exception) {
+/* 2103 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadSave_AI_Budget() {
 /*      */     try {
-/* 2078 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "AI_Budget.json");
+/* 2109 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/AI_Budget.json");
 /*      */       
-/* 2080 */       Json json = new Json();
-/* 2081 */       AI_Budget tempData = (AI_Budget)json.fromJson(AI_Budget.class, fileList);
+/* 2111 */       Json json = new Json();
+/* 2112 */       AI_Budget aI_Budget = (AI_Budget)json.fromJson(AI_Budget.class, fileHandle);
 /*      */       
-/* 2083 */       AI_Manager.aiBudget = tempData;
+/* 2114 */       AI_Manager.aiBudget = aI_Budget;
 /*      */       
-/* 2085 */       tempData = null;
-/* 2086 */     } catch (Exception ex) {
-/* 2087 */       CFG.exceptionStack(ex);
+/* 2116 */       aI_Budget = null;
+/* 2117 */     } catch (Exception exception) {
+/* 2118 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
 /*      */ 
 /*      */   
 /*      */   public static void loadBuildColonization() {
-/* 2094 */     for (int i = 1; i < Game.getCivsSize(); i++) {
-/* 2095 */       Game.getCiv(i).buildColonizationProvince();
+/* 2125 */     for (byte b = 1; b < Game.getCivsSize(); b++) {
+/* 2126 */       Game.getCiv(b).buildColonizationProvince();
 /*      */     }
 /*      */   }
 /*      */   
 /*      */   public static void loadBuild_ProvincesUnderSiege() {
-/* 2100 */     for (int i = 1; i < Game.getCivsSize(); i++) {
-/* 2101 */       Game.getCiv(i).buildUnderSiege();
+/* 2131 */     for (byte b = 1; b < Game.getCivsSize(); b++) {
+/* 2132 */       Game.getCiv(b).buildUnderSiege();
 /*      */     }
 /*      */   }
 /*      */   
 /*      */   public static void loadBuild_ProvincesOccupied() {
-/* 2106 */     for (int i = 1; i < Game.getCivsSize(); i++) {
-/* 2107 */       Game.getCiv(i).buildOccupiedProvinces();
+/* 2137 */     for (byte b = 1; b < Game.getCivsSize(); b++) {
+/* 2138 */       Game.getCiv(b).buildOccupiedProvinces();
 /*      */     }
 /*      */   }
 /*      */ 
@@ -2112,35 +2143,35 @@
 /*      */   
 /*      */   public static final void loadSaveWars() {
 /*      */     try {
-/* 2115 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Wars.json");
+/* 2146 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Wars.json");
 /*      */       
-/* 2117 */       Json json = new Json();
-/* 2118 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 2148 */       Json json = new Json();
+/* 2149 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 2120 */       WarManager.lWars.clear();
+/* 2151 */       WarManager.lWars.clear();
 /*      */       
-/* 2122 */       for (JsonValue jValue : tempArrayData) {
-/* 2123 */         War tempData = (War)json.readValue(War.class, jValue);
+/* 2153 */       for (JsonValue jsonValue : arrayList) {
+/* 2154 */         War war = (War)json.readValue(War.class, jsonValue);
 /*      */         
-/* 2125 */         WarManager.lWars.put(tempData.key, tempData);
+/* 2156 */         WarManager.lWars.put(war.key, war);
 /*      */         
-/* 2127 */         tempData.loadSave_AddInWar();
+/* 2158 */         war.loadSave_AddInWar();
 /*      */       } 
 /*      */       
-/* 2130 */       tempArrayData.clear();
-/* 2131 */       tempArrayData = null;
-/* 2132 */     } catch (Exception ex) {
-/* 2133 */       CFG.exceptionStack(ex);
+/* 2161 */       arrayList.clear();
+/* 2162 */       arrayList = null;
+/* 2163 */     } catch (Exception exception) {
+/* 2164 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */     
-/* 2136 */     WarManager.iWarsSize = WarManager.lWars.size();
+/* 2167 */     WarManager.iWarsSize = WarManager.lWars.size();
 /*      */   }
 /*      */   
 /*      */   public static final void loadSaveWars_BuildData() {
 /*      */     try {
-/* 2141 */       WarManager.buildWars_Load();
-/* 2142 */     } catch (Exception ex) {
-/* 2143 */       CFG.exceptionStack(ex);
+/* 2172 */       WarManager.buildWars_Load();
+/* 2173 */     } catch (Exception exception) {
+/* 2174 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -2148,67 +2179,67 @@
 /*      */   
 /*      */   public static final void loadPlayer_Data() {
 /*      */     try {
-/* 2151 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "PlayerData.json");
+/* 2182 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/PlayerData.json");
 /*      */       
-/* 2153 */       Json json = new Json();
-/* 2154 */       PlayerData tempData = (PlayerData)json.fromJson(PlayerData.class, fileList);
+/* 2184 */       Json json = new Json();
+/* 2185 */       PlayerData playerData = (PlayerData)json.fromJson(PlayerData.class, fileHandle);
 /*      */       
-/* 2156 */       Game.player.playerData = tempData;
+/* 2187 */       Game.player.playerData = playerData;
 /*      */       
-/* 2158 */       tempData = null;
-/* 2159 */     } catch (Exception ex) {
-/* 2160 */       CFG.exceptionStack(ex);
+/* 2189 */       playerData = null;
+/* 2190 */     } catch (Exception exception) {
+/* 2191 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */     
-/* 2163 */     Game.player.iPinnedArmiesSize = Game.player.playerData.pinnedArmies.size();
-/* 2164 */     Game.player.iPinnedProvincesSize = Game.player.playerData.pinnedProvinces.size();
-/* 2165 */     Game.player.iActiveEventsSize = Game.player.playerData.activeEvents.size();
+/* 2194 */     Game.player.iPinnedArmiesSize = Game.player.playerData.pinnedArmies.size();
+/* 2195 */     Game.player.iPinnedProvincesSize = Game.player.playerData.pinnedProvinces.size();
+/* 2196 */     Game.player.iActiveEventsSize = Game.player.playerData.activeEvents.size();
 /*      */   }
 /*      */ 
 /*      */ 
 /*      */   
 /*      */   public static final void loadPlayer_Stats() {
 /*      */     try {
-/* 2172 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "PlayerStats.json");
+/* 2203 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/PlayerStats.json");
 /*      */       
-/* 2174 */       Json json = new Json();
-/* 2175 */       PlayerStats tempData = (PlayerStats)json.fromJson(PlayerStats.class, fileList);
+/* 2205 */       Json json = new Json();
+/* 2206 */       PlayerStats playerStats = (PlayerStats)json.fromJson(PlayerStats.class, fileHandle);
 /*      */       
-/* 2177 */       Game.player.playerStats = tempData;
+/* 2208 */       Game.player.playerStats = playerStats;
 /*      */       
-/* 2179 */       tempData = null;
-/* 2180 */     } catch (Exception ex) {
-/* 2181 */       CFG.exceptionStack(ex);
+/* 2210 */       playerStats = null;
+/* 2211 */     } catch (Exception exception) {
+/* 2212 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadPlayer_Stats2() {
 /*      */     try {
-/* 2187 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "PlayerStats2.json");
+/* 2218 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/PlayerStats2.json");
 /*      */       
-/* 2189 */       Json json = new Json();
-/* 2190 */       PlayerStats2 tempData = (PlayerStats2)json.fromJson(PlayerStats2.class, fileList);
+/* 2220 */       Json json = new Json();
+/* 2221 */       PlayerStats2 playerStats2 = (PlayerStats2)json.fromJson(PlayerStats2.class, fileHandle);
 /*      */       
-/* 2192 */       Game.player.playerStats2 = tempData;
+/* 2223 */       Game.player.playerStats2 = playerStats2;
 /*      */       
-/* 2194 */       tempData = null;
-/* 2195 */     } catch (Exception ex) {
-/* 2196 */       CFG.exceptionStack(ex);
+/* 2225 */       playerStats2 = null;
+/* 2226 */     } catch (Exception exception) {
+/* 2227 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadPlayer_Stats3() {
 /*      */     try {
-/* 2202 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "PlayerStats3.json");
+/* 2233 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/PlayerStats3.json");
 /*      */       
-/* 2204 */       Json json = new Json();
-/* 2205 */       PlayerStats3 tempData = (PlayerStats3)json.fromJson(PlayerStats3.class, fileList);
+/* 2235 */       Json json = new Json();
+/* 2236 */       PlayerStats3 playerStats3 = (PlayerStats3)json.fromJson(PlayerStats3.class, fileHandle);
 /*      */       
-/* 2207 */       Game.player.playerStats3 = tempData;
+/* 2238 */       Game.player.playerStats3 = playerStats3;
 /*      */       
-/* 2209 */       tempData = null;
-/* 2210 */     } catch (Exception ex) {
-/* 2211 */       CFG.exceptionStack(ex);
+/* 2240 */       playerStats3 = null;
+/* 2241 */     } catch (Exception exception) {
+/* 2242 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -2216,247 +2247,247 @@
 /*      */   
 /*      */   public static final void loadSave_ProvinceData() {
 /*      */     try {
-/* 2219 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Provinces_Data.json");
+/* 2250 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Provinces_Data.json");
 /*      */       
-/* 2221 */       Json json = new Json();
-/* 2222 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 2252 */       Json json = new Json();
+/* 2253 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 2224 */       int tID = 0;
+/* 2255 */       byte b = 0;
 /*      */       
-/* 2226 */       for (JsonValue jValue : tempArrayData) {
-/* 2227 */         ProvinceData tempData = (ProvinceData)json.readValue(ProvinceData.class, jValue);
+/* 2257 */       for (JsonValue jsonValue : arrayList) {
+/* 2258 */         ProvinceData provinceData = (ProvinceData)json.readValue(ProvinceData.class, jsonValue);
 /*      */         
-/* 2229 */         Game.lProvincesData.set(tID, tempData);
+/* 2260 */         Game.lProvincesData.set(b, provinceData);
 /*      */         
-/* 2231 */         tID++;
+/* 2262 */         b++;
 /*      */       } 
 /*      */       
-/* 2234 */       tempArrayData.clear();
-/* 2235 */       tempArrayData = null;
-/* 2236 */     } catch (Exception ex) {
-/* 2237 */       CFG.exceptionStack(ex);
+/* 2265 */       arrayList.clear();
+/* 2266 */       arrayList = null;
+/* 2267 */     } catch (Exception exception) {
+/* 2268 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadSave_ProvinceData2() {
 /*      */     try {
-/* 2243 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Provinces_Data2.json");
+/* 2274 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Provinces_Data2.json");
 /*      */       
-/* 2245 */       Json json = new Json();
-/* 2246 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 2276 */       Json json = new Json();
+/* 2277 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 2248 */       int tID = 0;
+/* 2279 */       byte b = 0;
 /*      */       
-/* 2250 */       for (JsonValue jValue : tempArrayData) {
-/* 2251 */         ProvinceData2 tempData = (ProvinceData2)json.readValue(ProvinceData2.class, jValue);
+/* 2281 */       for (JsonValue jsonValue : arrayList) {
+/* 2282 */         ProvinceData2 provinceData2 = (ProvinceData2)json.readValue(ProvinceData2.class, jsonValue);
 /*      */         
-/* 2253 */         Game.lProvincesData2.set(tID, tempData);
+/* 2284 */         Game.lProvincesData2.set(b, provinceData2);
 /*      */         
-/* 2255 */         tID++;
+/* 2286 */         b++;
 /*      */       } 
 /*      */       
-/* 2258 */       tempArrayData.clear();
-/* 2259 */       tempArrayData = null;
-/* 2260 */     } catch (Exception ex) {
-/* 2261 */       CFG.exceptionStack(ex);
+/* 2289 */       arrayList.clear();
+/* 2290 */       arrayList = null;
+/* 2291 */     } catch (Exception exception) {
+/* 2292 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadSave_ProvinceData3() {
 /*      */     try {
-/* 2267 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Provinces_Data3.json");
+/* 2298 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Provinces_Data3.json");
 /*      */       
-/* 2269 */       Json json = new Json();
-/* 2270 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 2300 */       Json json = new Json();
+/* 2301 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 2272 */       int tID = 0;
+/* 2303 */       byte b = 0;
 /*      */       
-/* 2274 */       for (JsonValue jValue : tempArrayData) {
-/* 2275 */         ProvinceData3 tempData = (ProvinceData3)json.readValue(ProvinceData3.class, jValue);
+/* 2305 */       for (JsonValue jsonValue : arrayList) {
+/* 2306 */         ProvinceData3 provinceData3 = (ProvinceData3)json.readValue(ProvinceData3.class, jsonValue);
 /*      */         
-/* 2277 */         Game.lProvincesData3.set(tID, tempData);
+/* 2308 */         Game.lProvincesData3.set(b, provinceData3);
 /*      */         
-/* 2279 */         tID++;
+/* 2310 */         b++;
 /*      */       } 
 /*      */       
-/* 2282 */       tempArrayData.clear();
-/* 2283 */       tempArrayData = null;
-/* 2284 */     } catch (Exception ex) {
-/* 2285 */       CFG.exceptionStack(ex);
+/* 2313 */       arrayList.clear();
+/* 2314 */       arrayList = null;
+/* 2315 */     } catch (Exception exception) {
+/* 2316 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadSave_ProvinceData4() {
 /*      */     try {
-/* 2291 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Provinces_Data4.json");
+/* 2322 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Provinces_Data4.json");
 /*      */       
-/* 2293 */       Json json = new Json();
-/* 2294 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 2324 */       Json json = new Json();
+/* 2325 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 2296 */       int tID = 0;
+/* 2327 */       byte b = 0;
 /*      */       
-/* 2298 */       for (JsonValue jValue : tempArrayData) {
-/* 2299 */         ProvinceData4 tempData = (ProvinceData4)json.readValue(ProvinceData4.class, jValue);
+/* 2329 */       for (JsonValue jsonValue : arrayList) {
+/* 2330 */         ProvinceData4 provinceData4 = (ProvinceData4)json.readValue(ProvinceData4.class, jsonValue);
 /*      */         
-/* 2301 */         Game.lProvincesData4.set(tID, tempData);
+/* 2332 */         Game.lProvincesData4.set(b, provinceData4);
 /*      */         
-/* 2303 */         tID++;
+/* 2334 */         b++;
 /*      */       } 
 /*      */       
-/* 2306 */       tempArrayData.clear();
-/* 2307 */       tempArrayData = null;
-/* 2308 */     } catch (Exception ex) {
-/* 2309 */       CFG.exceptionStack(ex);
+/* 2337 */       arrayList.clear();
+/* 2338 */       arrayList = null;
+/* 2339 */     } catch (Exception exception) {
+/* 2340 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadSave_ProvinceData5() {
 /*      */     try {
-/* 2315 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Provinces_Data5.json");
+/* 2346 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Provinces_Data5.json");
 /*      */       
-/* 2317 */       Json json = new Json();
-/* 2318 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 2348 */       Json json = new Json();
+/* 2349 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 2320 */       int tID = 0;
+/* 2351 */       byte b = 0;
 /*      */       
-/* 2322 */       for (JsonValue jValue : tempArrayData) {
-/* 2323 */         ProvinceData5 tempData = (ProvinceData5)json.readValue(ProvinceData5.class, jValue);
+/* 2353 */       for (JsonValue jsonValue : arrayList) {
+/* 2354 */         ProvinceData5 provinceData5 = (ProvinceData5)json.readValue(ProvinceData5.class, jsonValue);
 /*      */         
-/* 2325 */         Game.lProvincesData5.set(tID, tempData);
+/* 2356 */         Game.lProvincesData5.set(b, provinceData5);
 /*      */         
-/* 2327 */         tID++;
+/* 2358 */         b++;
 /*      */       } 
 /*      */       
-/* 2330 */       tempArrayData.clear();
-/* 2331 */       tempArrayData = null;
-/* 2332 */     } catch (Exception ex) {
-/* 2333 */       CFG.exceptionStack(ex);
+/* 2361 */       arrayList.clear();
+/* 2362 */       arrayList = null;
+/* 2363 */     } catch (Exception exception) {
+/* 2364 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadSave_ProvinceData6() {
 /*      */     try {
-/* 2339 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Provinces_Data6.json");
+/* 2370 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Provinces_Data6.json");
 /*      */       
-/* 2341 */       Json json = new Json();
-/* 2342 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 2372 */       Json json = new Json();
+/* 2373 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 2344 */       int tID = 0;
+/* 2375 */       byte b = 0;
 /*      */       
-/* 2346 */       for (JsonValue jValue : tempArrayData) {
-/* 2347 */         ProvinceData6 tempData = (ProvinceData6)json.readValue(ProvinceData6.class, jValue);
+/* 2377 */       for (JsonValue jsonValue : arrayList) {
+/* 2378 */         ProvinceData6 provinceData6 = (ProvinceData6)json.readValue(ProvinceData6.class, jsonValue);
 /*      */         
-/* 2349 */         Game.lProvincesData6.set(tID, tempData);
+/* 2380 */         Game.lProvincesData6.set(b, provinceData6);
 /*      */         
-/* 2351 */         tID++;
+/* 2382 */         b++;
 /*      */       } 
 /*      */       
-/* 2354 */       tempArrayData.clear();
-/* 2355 */       tempArrayData = null;
-/* 2356 */     } catch (Exception ex) {
-/* 2357 */       CFG.exceptionStack(ex);
+/* 2385 */       arrayList.clear();
+/* 2386 */       arrayList = null;
+/* 2387 */     } catch (Exception exception) {
+/* 2388 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadSave_ProvinceData7() {
 /*      */     try {
-/* 2363 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Provinces_Data7.json");
+/* 2394 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Provinces_Data7.json");
 /*      */       
-/* 2365 */       Json json = new Json();
-/* 2366 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 2396 */       Json json = new Json();
+/* 2397 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 2368 */       int tID = 0;
+/* 2399 */       byte b = 0;
 /*      */       
-/* 2370 */       for (JsonValue jValue : tempArrayData) {
-/* 2371 */         ProvinceData7 tempData = (ProvinceData7)json.readValue(ProvinceData7.class, jValue);
+/* 2401 */       for (JsonValue jsonValue : arrayList) {
+/* 2402 */         ProvinceData7 provinceData7 = (ProvinceData7)json.readValue(ProvinceData7.class, jsonValue);
 /*      */         
-/* 2373 */         Game.lProvincesData7.set(tID, tempData);
+/* 2404 */         Game.lProvincesData7.set(b, provinceData7);
 /*      */         
-/* 2375 */         tID++;
+/* 2406 */         b++;
 /*      */       } 
 /*      */       
-/* 2378 */       tempArrayData.clear();
-/* 2379 */       tempArrayData = null;
-/* 2380 */     } catch (Exception ex) {
-/* 2381 */       CFG.exceptionStack(ex);
+/* 2409 */       arrayList.clear();
+/* 2410 */       arrayList = null;
+/* 2411 */     } catch (Exception exception) {
+/* 2412 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadSave_ProvinceData8() {
 /*      */     try {
-/* 2387 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Provinces_Data8.json");
+/* 2418 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Provinces_Data8.json");
 /*      */       
-/* 2389 */       Json json = new Json();
-/* 2390 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 2420 */       Json json = new Json();
+/* 2421 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 2392 */       int tID = 0;
+/* 2423 */       byte b = 0;
 /*      */       
-/* 2394 */       for (JsonValue jValue : tempArrayData) {
-/* 2395 */         ProvinceData8 tempData = (ProvinceData8)json.readValue(ProvinceData8.class, jValue);
+/* 2425 */       for (JsonValue jsonValue : arrayList) {
+/* 2426 */         ProvinceData8 provinceData8 = (ProvinceData8)json.readValue(ProvinceData8.class, jsonValue);
 /*      */         
-/* 2397 */         Game.lProvincesData8.set(tID, tempData);
+/* 2428 */         Game.lProvincesData8.set(b, provinceData8);
 /*      */         
-/* 2399 */         tID++;
+/* 2430 */         b++;
 /*      */       } 
 /*      */       
-/* 2402 */       tempArrayData.clear();
-/* 2403 */       tempArrayData = null;
-/* 2404 */     } catch (Exception ex) {
-/* 2405 */       CFG.exceptionStack(ex);
+/* 2433 */       arrayList.clear();
+/* 2434 */       arrayList = null;
+/* 2435 */     } catch (Exception exception) {
+/* 2436 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadSave_ProvinceData9() {
 /*      */     try {
-/* 2411 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Provinces_Data9.json");
+/* 2442 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Provinces_Data9.json");
 /*      */       
-/* 2413 */       Json json = new Json();
-/* 2414 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 2444 */       Json json = new Json();
+/* 2445 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 2416 */       int tID = 0;
+/* 2447 */       byte b = 0;
 /*      */       
-/* 2418 */       for (JsonValue jValue : tempArrayData) {
-/* 2419 */         ProvinceData9 tempData = (ProvinceData9)json.readValue(ProvinceData9.class, jValue);
+/* 2449 */       for (JsonValue jsonValue : arrayList) {
+/* 2450 */         ProvinceData9 provinceData9 = (ProvinceData9)json.readValue(ProvinceData9.class, jsonValue);
 /*      */         
-/* 2421 */         Game.lProvincesData9.set(tID, tempData);
+/* 2452 */         Game.lProvincesData9.set(b, provinceData9);
 /*      */         
-/* 2423 */         tID++;
+/* 2454 */         b++;
 /*      */       } 
 /*      */       
-/* 2426 */       tempArrayData.clear();
-/* 2427 */       tempArrayData = null;
-/* 2428 */     } catch (Exception ex) {
-/* 2429 */       CFG.exceptionStack(ex);
+/* 2457 */       arrayList.clear();
+/* 2458 */       arrayList = null;
+/* 2459 */     } catch (Exception exception) {
+/* 2460 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
 /*      */   public static final void loadSave_ProvinceData10() {
 /*      */     try {
-/* 2435 */       FileHandle fileList = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/" + "Provinces_Data10.json");
+/* 2466 */       FileHandle fileHandle = FileManager.loadFile("saves/" + Game.map.getFile_ActiveMap_Path() + key + "/Provinces_Data10.json");
 /*      */       
-/* 2437 */       Json json = new Json();
-/* 2438 */       ArrayList<JsonValue> tempArrayData = (ArrayList<JsonValue>)json.fromJson(ArrayList.class, fileList);
+/* 2468 */       Json json = new Json();
+/* 2469 */       ArrayList arrayList = (ArrayList)json.fromJson(ArrayList.class, fileHandle);
 /*      */       
-/* 2440 */       int tID = 0;
+/* 2471 */       byte b = 0;
 /*      */       
-/* 2442 */       for (JsonValue jValue : tempArrayData) {
-/* 2443 */         ProvinceData10 tempData = (ProvinceData10)json.readValue(ProvinceData10.class, jValue);
+/* 2473 */       for (JsonValue jsonValue : arrayList) {
+/* 2474 */         ProvinceData10 provinceData10 = (ProvinceData10)json.readValue(ProvinceData10.class, jsonValue);
 /*      */         
-/* 2445 */         Game.lProvincesData10.set(tID, tempData);
+/* 2476 */         Game.lProvincesData10.set(b, provinceData10);
 /*      */         
-/* 2447 */         tID++;
+/* 2478 */         b++;
 /*      */       } 
 /*      */       
-/* 2450 */       tempArrayData.clear();
-/* 2451 */       tempArrayData = null;
-/* 2452 */     } catch (Exception ex) {
-/* 2453 */       CFG.exceptionStack(ex);
+/* 2481 */       arrayList.clear();
+/* 2482 */       arrayList = null;
+/* 2483 */     } catch (Exception exception) {
+/* 2484 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\jakowski\SaveLoad\LoadSavedGameManager.class
- * Java compiler version: 8 (52.0)
+/* Location:              C:\Users\PC\Downloads\Test16.jar!\aoc\kingdoms\lukasz\jakowski\SaveLoad\LoadSavedGameManager.class
+ * Java compiler version: 26 (70.0)
  * JD-Core Version:       1.1.3
  */

@@ -1,20 +1,26 @@
-package aoc.kingdoms.lukasz.menu_element.textStatic;
+/*    */ package aoc.kingdoms.lukasz.menu_element.textStatic;
+/*    */ 
+/*    */ import aoc.kingdoms.lukasz.jakowski.Game;
+/*    */ 
+/*    */ public class TextTop_Ships extends TextTop {
+/*    */   public TextTop_Ships(int paramInt1, String paramString1, String paramString2, int paramInt2, int paramInt3) {
+/*  7 */     super(paramInt1, paramString1, paramString2, paramInt2, paramInt3);
+/*  8 */     setText("");
+/*  9 */     setText2("");
+/* 10 */     setWidthOfButton();
+/*    */   }
+/*    */   
+/*    */   public String getTextToDraw() {
+/* 14 */     return "";
+/*    */   }
+/*    */   
+/*    */   public boolean getIsActiveButton() {
+/* 18 */     return Game.menuManager.getVisibleInGame_RecruitArmy();
+/*    */   }
+/*    */ }
 
-import aoc.kingdoms.lukasz.jakowski.Game;
 
-public class TextTop_Ships extends TextTop {
-  public TextTop_Ships(int imageID, String sText, String sText2, int iPosX, int iPosY) {
-    super(imageID, sText, sText2, iPosX, iPosY);
-    setText("");
-    setText2("");
-    setWidthOfButton();
-  }
-
-  public String getTextToDraw() {
-    return "";
-  }
-
-  public boolean getIsActiveButton() {
-    return Game.menuManager.getVisibleInGame_RecruitArmy();
-  }
-}
+/* Location:              C:\Users\PC\Downloads\Test16.jar!\aoc\kingdoms\lukasz\menu_element\textStatic\TextTop_Ships.class
+ * Java compiler version: 23 (67.0)
+ * JD-Core Version:       1.1.3
+ */
