@@ -3,6 +3,8 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.CFG;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game;
 /*     */ import aoc.kingdoms.lukasz.jakowski.GameValues;
+/*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.HotJoin.HotJoinManager;
+/*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_StartGame;
 /*     */ import aoc.kingdoms.lukasz.map.LawsManager;
 /*     */ import aoc.kingdoms.lukasz.map.LegacyManager;
 /*     */ import aoc.kingdoms.lukasz.map.WondersManager;
@@ -55,10 +57,22 @@
 /*     */ 
 /*     */   
 /*     */   public final void updateCurrentSituation() {
+/*     */     if (M_StartGame.isStartInProgress() || HotJoinManager.isInProgress()) {
+/*     */       this.currentSituationNum = 0;
+/*     */       return;
+/*     */     }
 /*  58 */     updateCurrentSituation(Game.player.iCivID);
 /*     */   }
 /*     */   
 /*     */   public final void updateCurrentSituation(int iCivID) {
+/*     */     if (M_StartGame.isStartInProgress() || HotJoinManager.isInProgress()) {
+/*     */       this.currentSituationNum = 0;
+/*     */       return;
+/*     */     }
+/*     */     if (iCivID <= 0 || iCivID >= Game.getCivsSize() || Game.getCiv(iCivID).getNumOfProvinces() <= 0) {
+/*     */       this.currentSituationNum = 0;
+/*     */       return;
+/*     */     }
 /*     */     try {
 /*  63 */       this.currentSituationNum = 0;
 /*     */       
