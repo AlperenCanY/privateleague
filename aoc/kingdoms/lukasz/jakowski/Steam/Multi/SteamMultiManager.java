@@ -4,6 +4,7 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game_Calendar;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Player.Notification.Notification;
+/*     */ import aoc.kingdoms.lukasz.jakowski.SaveLoad.SaveGameManager;
 /*     */ import aoc.kingdoms.lukasz.league.resources.LeagueResourceMarketManager;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Army.M_Army_Merge;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.ArmyRecruit.M_ArmyRecruit;
@@ -36,6 +37,7 @@
 /*     */ import aoc.kingdoms.lukasz.map.diplomacy.DiplomacyManager;
 /*     */ import aoc.kingdoms.lukasz.map.map.Map_Data;
 /*     */ import aoc.kingdoms.lukasz.menu.View;
+/*     */ import aoc.kingdoms.lukasz.menus.LoadSave.Menu_LoadSavingGame;
 /*     */ import aoc.kingdoms.lukasz.menus.Multi.MultiGames;
 /*     */ import aoc.kingdoms.lukasz.menus.Multi.MultiLobbyCreate;
 /*     */ import aoc.kingdoms.lukasz.textures.Images;
@@ -96,9 +98,15 @@
 /*     */   
 /*  93 */   public static List<String> lobbyChat = new ArrayList<>();
 /*     */   public static final String MULTI_GIFT_PREFIX = "[AOH3_MULTI_GIFT];";
+/*     */   public static final String HOTJOIN_PASSWORD_KEY = "password_joinable";
 /*     */   public static String loadedSaveHostKey = "";
 /*     */   public static String pendingJoinSaveKey = "";
 /*     */   public static String pendingJoinLobbyName = "";
+/*     */   private static boolean hotJoinSavePending = false;
+/*     */   private static String hotJoinPendingSaveKey = "";
+/*     */   private static int hotJoinReturnLocalCivID = 0;
+/*     */   private static boolean hotJoinJoinRequestPending = false;
+/*     */   private static boolean hotJoinLoadFromCurrentLobby = false;
 /*     */   
 /*     */   public static void clearData() {
 /*  96 */     lobbyChat.clear();
@@ -151,6 +159,11 @@
 /*     */     
 /* 143 */     M_General_Recruit_AI.generalRecruitList.clear();
 /* 144 */     LeagueResourceMarketManager.clearData();
+/* 145 */     hotJoinSavePending = false;
+/* 146 */     hotJoinPendingSaveKey = "";
+/* 147 */     hotJoinReturnLocalCivID = 0;
+/* 148 */     hotJoinJoinRequestPending = false;
+/* 149 */     hotJoinLoadFromCurrentLobby = false;
 /*     */   }
 /*     */ 
 /*     */ 
@@ -270,6 +283,10 @@
 /* 259 */               if (!SteamMultiManager.isHost()) {
 /* 260 */                 Game.player.iCivID = 0;
 /* 261 */                 M_Players.updateCivToHost();
+/* 262 */                 if (SteamMultiManager.hotJoinJoinRequestPending && SteamMultiManager.lobbyData.saveKey != null && SteamMultiManager.lobbyData.saveKey.length() > 0) {
+/* 263 */                   SteamMultiManager.hotJoinJoinRequestPending = false;
+/* 264 */                   M_HotJoinSnapshot.requestSnapshot(SteamMultiManager.lobbyData.saveKey);
+/*     */                 }
 /*     */               } 
 /*     */             } else {
 /*     */               
@@ -425,8 +442,15 @@
 /*     */                     if (SteamMultiManager.handleHiddenLobbyCommand(str)) {
 /*     */                       return;
 /*     */                     }
-/* 410 */                     if (Game.menuManager.getInMultiLobby() && str.indexOf(M_StartGame.START_GAME) >= 0) {
-/* 411 */                       M_StartGame.startGameAll();
+/* 410 */                     if (str.indexOf(M_StartGame.HOTJOIN_RETURN_TO_LOBBY) >= 0) {
+/* 411 */                       if (Game.player.iCivID > 0) {
+/* 412 */                         SteamMultiManager.hotJoinReturnLocalCivID = Game.player.iCivID;
+/*     */                       }
+/* 411 */                       SteamMultiManager.enterHotJoinLobbyState();
+/*     */                       return;
+/*     */                     }
+/* 414 */                     if (Game.menuManager.getInMultiLobby() && str.indexOf(M_StartGame.START_GAME) >= 0) {
+/* 415 */                       M_StartGame.startGameAll();
 /*     */                       
 /* 413 */                       SteamMultiManager.lobbyData.password = CFG.extraRandomTag();
 /* 414 */                       SteamMultiManager.lobbyData.gameStarted = true;
@@ -556,6 +580,7 @@
 /* 530 */               SteamMultiManager.steamMatchmaking.setLobbyData(param1SteamID, "password", MultiLobbyCreate.password);
 /* 531 */               SteamMultiManager.steamMatchmaking.setLobbyData(param1SteamID, "game_started", "0");
 /* 532 */               SteamMultiManager.steamMatchmaking.setLobbyData(param1SteamID, "save_key", (SteamMultiManager.loadedSaveHostKey == null) ? "" : SteamMultiManager.loadedSaveHostKey);
+/* 533 */               SteamMultiManager.steamMatchmaking.setLobbyData(param1SteamID, HOTJOIN_PASSWORD_KEY, MultiLobbyCreate.password);
 /*     */ 
 /*     */               
 /* 534 */               SteamMultiManager.lobbyData.lobbyName = MultiLobbyCreate.sName;
@@ -637,6 +662,35 @@
 /* 608 */     loadedSaveHostKey = "";
 /* 609 */     pendingJoinSaveKey = "";
 /* 610 */     pendingJoinLobbyName = "";
+/* 611 */     hotJoinLoadFromCurrentLobby = false;
+/*     */   }
+/*     */   
+/*     */   public static void beginHotJoinJoin(Lobby_MultiData lobby) {
+/*     */     try {
+/* 615 */       if (lobby == null || lobby.lobbyID == null || lobby.saveKey == null || lobby.saveKey.length() == 0) {
+/*     */         return;
+/*     */       }
+/* 618 */       hotJoinJoinRequestPending = true;
+/* 619 */       hotJoinLoadFromCurrentLobby = false;
+/* 620 */       pendingJoinSaveKey = lobby.saveKey;
+/* 621 */       pendingJoinLobbyName = lobby.lobbyName;
+/* 622 */       steamMatchmaking.joinLobby(lobby.lobbyID);
+/* 623 */       Game.menuManager.setViewIDWithoutAnimation(View.MULTIPLAYER_LOBBY);
+/*     */     } catch (Exception exception) {
+/* 625 */       CFG.exceptionStack(exception);
+/*     */     } 
+/*     */   }
+/*     */   
+/*     */   public static void markHotJoinSnapshotReady(String saveKey) {
+/* 630 */     pendingJoinSaveKey = ((saveKey == null) ? "" : saveKey);
+/* 631 */     hotJoinLoadFromCurrentLobby = true;
+/*     */   }
+/*     */   
+/*     */   public static boolean consumeHotJoinLoadFromCurrentLobby() {
+/* 635 */     boolean result = hotJoinLoadFromCurrentLobby;
+/* 636 */     hotJoinLoadFromCurrentLobby = false;
+/* 637 */     hotJoinJoinRequestPending = false;
+/* 638 */     return result;
 /*     */   }
 /*     */ 
 /*     */   public static boolean tryJoinPendingSaveLobby() {
@@ -776,6 +830,80 @@
 /*     */   public static boolean isHost() {
 /*     */     updateIsHost();
 /* 652 */     return isHost;
+/*     */   }
+/*     */   
+/*     */   public static String buildHotJoinSaveKey() {
+/* 656 */     if (lobbyData.saveKey != null && lobbyData.saveKey.length() > 0) {
+/* 657 */       return lobbyData.saveKey;
+/*     */     }
+/* 659 */     String lobbyToken = (lobbyData.lobbyID == null) ? "0" : lobbyData.lobbyID.toString();
+/* 660 */     return ("hotjoin_" + lobbyToken + "_" + CFG.currentTimeMillis).replace(" ", "_");
+/*     */   }
+/*     */   
+/*     */   public static void requestHotJoinSnapshot() {
+/* 664 */     if (!isHost() || lobbyData == null || lobbyData.lobbyID == null) {
+/*     */       return;
+/*     */     }
+/* 667 */     hotJoinPendingSaveKey = buildHotJoinSaveKey();
+/* 668 */     hotJoinSavePending = true;
+/* 669 */     hotJoinReturnLocalCivID = Game.player.iCivID;
+/* 670 */     SaveGameManager.saveKey = hotJoinPendingSaveKey;
+/* 671 */     Menu_LoadSavingGame.goToMenu = View.MULTIPLAYER_LOBBY;
+/* 672 */     Game.menuManager.setViewIDWithoutAnimation(View.LOAD_SAVE_GAME);
+/*     */   }
+/*     */   
+/*     */   public static boolean hasPendingHotJoinSnapshot() {
+/* 675 */     return hotJoinSavePending;
+/*     */   }
+/*     */   
+/*     */   public static void finishPendingHotJoinSnapshot() {
+/* 679 */     if (!hotJoinSavePending || !isHost() || lobbyData == null || lobbyData.lobbyID == null) {
+/*     */       return;
+/*     */     }
+/*     */     try {
+/* 683 */       lobbyData.saveKey = hotJoinPendingSaveKey;
+/* 684 */       lobbyData.gameStarted = false;
+/* 685 */       lobbyData.password = "";
+/* 686 */       steamMatchmaking.setLobbyData(lobbyData.lobbyID, "save_key", hotJoinPendingSaveKey);
+/* 687 */       steamMatchmaking.setLobbyData(lobbyData.lobbyID, "game_started", "0");
+/* 688 */       steamMatchmaking.setLobbyData(lobbyData.lobbyID, "password", "");
+/* 689 */       M_StartGame.startHotJoin(lobbyData.lobbyID);
+/* 690 */     } catch (Exception exception) {
+/* 691 */       CFG.exceptionStack(exception);
+/*     */     } finally {
+/* 693 */       hotJoinSavePending = false;
+/* 694 */       hotJoinPendingSaveKey = "";
+/*     */     } 
+/*     */   }
+/*     */   
+/*     */   public static void enterHotJoinLobbyState() {
+/*     */     try {
+/* 700 */       if (steamMatchmaking != null && lobbyData != null && lobbyData.lobbyID != null) {
+/* 701 */         lobbyData.saveKey = steamMatchmaking.getLobbyData(lobbyData.lobbyID, "save_key");
+/* 702 */         lobbyData.password = steamMatchmaking.getLobbyData(lobbyData.lobbyID, "password");
+/* 703 */         lobbyData.gameStarted = steamMatchmaking.getLobbyData(lobbyData.lobbyID, "game_started").equals("1");
+/*     */       }
+/* 705 */       if (hotJoinReturnLocalCivID <= 0) {
+/* 706 */         M_Players.PlayerCiv playerCiv = M_Players.getPlayerBySteamID(playerID);
+/* 707 */         if (playerCiv != null && playerCiv.civID > 0) {
+/* 708 */           hotJoinReturnLocalCivID = playerCiv.civID;
+/*     */         }
+/*     */       }
+/* 711 */       if (hotJoinReturnLocalCivID > 0) {
+/* 712 */         Game.player.iCivID = hotJoinReturnLocalCivID;
+/*     */       }
+/* 714 */       Game.gameThread.play = false;
+/* 715 */       Game.menuManager.setViewIDWithoutAnimation(View.MULTIPLAYER_LOBBY);
+/* 716 */       if (isHost()) {
+/* 717 */         M_Players.updateHostCiv();
+/* 718 */       } else if (Game.player.iCivID > 0) {
+/* 719 */         M_Players.updateCivToHost();
+/*     */       }
+/* 721 */       Game.menuManager.rebuildMultiLobby();
+/* 722 */       Game.menuManager.rebuildNewGameCiv_MultiLobby();
+/* 723 */     } catch (Exception exception) {
+/* 724 */       CFG.exceptionStack(exception);
+/*     */     } 
 /*     */   }
 /*     */   
 /*     */   public static void sendDataToHost(ByteBuffer paramByteBuffer) {
@@ -934,6 +1062,23 @@
 /*     */       } 
 /* 809 */     } catch (Exception exception) {
 /* 810 */       CFG.exceptionStack(exception);
+/*     */     } 
+/*     */   }
+/*     */   
+/*     */   public static void sendDataToPlayer_Large(ByteBuffer paramByteBuffer, SteamID paramSteamID) {
+/*     */     try {
+/* 814 */       int i = steamMatchmaking.getNumLobbyMembers(lobbyData.lobbyID);
+/*     */       
+/* 816 */       for (byte b = 0; b < i; b++) {
+/* 817 */         SteamID steamID = steamMatchmaking.getLobbyMemberByIndex(lobbyData.lobbyID, b);
+/*     */         
+/* 819 */         if (steamID.equals(paramSteamID))
+/*     */         {
+/* 821 */           steamNetworking.sendP2PPacket(steamID, paramByteBuffer, SteamNetworking.P2PSend.ReliableWithBuffering, M_ReadPacket.channelLarge);
+/*     */         }
+/*     */       } 
+/* 824 */     } catch (Exception exception) {
+/* 825 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   

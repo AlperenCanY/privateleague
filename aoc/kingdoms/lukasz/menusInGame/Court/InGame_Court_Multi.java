@@ -4,6 +4,7 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Renderer.Renderer;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_Players;
+/*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_StartGame;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
 /*     */ import aoc.kingdoms.lukasz.map.civilization.CivilizationRanking;
 /*     */ import aoc.kingdoms.lukasz.menu.Menu;
@@ -55,7 +56,16 @@
 /*     */ 
 /*     */     
 /*     */     try {
-/*  58 */       int buttonH = CFG.BUTTON_HEIGHT3;
+/*  58 */       if (SteamMultiManager.isHost()) {
+/*  59 */         menuElements.add(new ButtonGame2("Hotjoin", CFG.FONT_REGULAR_SMALL, -1, paddingLeft, buttonY, menuWidth - paddingLeft * 2, true, CFG.BUTTON_HEIGHT3)
+/*     */             {
+/*     */               public void actionElement() {
+/*  62 */                 SteamMultiManager.requestHotJoinSnapshot();
+/*     */               }
+/*     */             });
+/*  65 */         buttonY += ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight() + CFG.PADDING;
+/*     */       }
+/*  67 */       int buttonH = CFG.BUTTON_HEIGHT3;
 /*     */       
 /*  60 */       int numPlayers = SteamMultiManager.steamMatchmaking.getNumLobbyMembers(SteamMultiManager.lobbyData.lobbyID);
 /*     */       

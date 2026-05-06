@@ -31,10 +31,15 @@
 /*    */ {
 /* 32 */   public static String START_GAME = "START_F32J4DZuX5Q1IOfDGW";
 /* 33 */   public static String KICK_FROM_LOBBY = "KICK_VG14FOVC27AXPNQ12";
+/* 34 */   public static String HOTJOIN_RETURN_TO_LOBBY = "HOTJOIN_QV9P2L1N8M4R7T";
 /*    */   
 /*    */   public static void startGame(SteamID steamIDLobby) {
 /* 36 */     SteamMultiManager.sendLobbyMessage(steamIDLobby, "The game is about to start!");
 /* 37 */     SteamMultiManager.sendLobbyMessage3(steamIDLobby, START_GAME);
+/*    */   }
+/*    */   
+/*    */   public static void startHotJoin(SteamID steamIDLobby) {
+/* 41 */     SteamMultiManager.sendLobbyMessage3(steamIDLobby, HOTJOIN_RETURN_TO_LOBBY);
 /*    */   }
 /*    */   
 /*    */   public static void startGameAll() {
