@@ -157,7 +157,13 @@
 /*     */                           } 
 /*     */                         } 
 /* 155 */                         if (scenarioID >= 0) {
-/* 156 */                           if (((SteamMultiManager.Lobby_MultiData)SteamMultiManager.lobbiesList.get(getCurrent())).password.length() > 0) {
+/* 156 */                           SteamMultiManager.Lobby_MultiData lobbyData = (SteamMultiManager.Lobby_MultiData)SteamMultiManager.lobbiesList.get(getCurrent());
+/* 157 */                           if (lobbyData.saveKey != null && lobbyData.saveKey.length() > 0) {
+/* 158 */                             SteamMultiManager.beginHotJoinJoin(lobbyData);
+/*     */                             
+/*     */                             return;
+/*     */                           }
+/* 163 */                           if (lobbyData.password.length() > 0) {
 /* 157 */                             MultiPassword.lobbyID = getCurrent();
 /*     */                             
 /* 159 */                             Game.menuManager.setViewID(View.MULTIPLAYER_PASSWORD);

@@ -2,6 +2,7 @@
 /*    */ 
 /*    */ import aoc.kingdoms.lukasz.jakowski.CFG;
 /*    */ import aoc.kingdoms.lukasz.jakowski.Game;
+/*    */ import aoc.kingdoms.lukasz.map.province.ProvinceDraw;
 /*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_MessageType;
 /*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_ReadPacket;
 /*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
@@ -10,6 +11,22 @@
 /*    */ 
 /*    */ public class M_SyncProvincesCivs
 /*    */ {
+/*    */   private static void refreshProvinceOwnershipView() {
+/* 13 */     Game.addSimpleTask(new Game.SimpleTask("Hotjoin_RebuildProvinceOwnership")
+/*    */         {
+/*    */           public void update() {
+/* 16 */             Game.mapCities.updateCities();
+/* 17 */             for (int i = 1; i < Game.getCivsSize(); i++) {
+/* 18 */               Game.mapCities.updateNameToNewTrueOwner_Civ(i, false);
+/*    */             }
+/* 20 */             ProvinceDraw.updateDrawProvinces();
+/* 21 */             ProvinceDraw.updateDrawExtraDetails();
+/* 22 */             Game.mapBG.requestToDisposeMinimap = true;
+/* 23 */             Game.mapBG.updateActiveMapBGShader();
+/*    */           }
+/*    */         });
+/*    */   }
+/*    */   
 /*    */   public static void serializeData() {
 /*    */     try {
 /* 15 */       ByteBuffer buffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE_LARGE);
@@ -37,6 +54,9 @@
 /*    */         
 /* 38 */         provinceID++;
 /*    */       } 
+/* 40 */       if (provinceID > 0) {
+/* 41 */         refreshProvinceOwnershipView();
+/*    */       }
 /* 40 */     } catch (Exception ex) {
 /* 41 */       CFG.exceptionStack(ex);
 /*    */     } 

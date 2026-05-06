@@ -208,17 +208,34 @@
 /*      */             break;
 /*      */ 
 /*      */           
+/*      */           case HOTJOIN_SNAPSHOT_REQUEST:
+/*  210 */             M_HotJoinSnapshot.readRequest(steamID, byteBuffer);
+/*      */             break;
+/*      */           
+/*      */           case HOTJOIN_SNAPSHOT_BEGIN:
+/*  214 */             M_HotJoinSnapshot.readBegin(byteBuffer);
+/*      */             break;
+/*      */           
+/*      */           case HOTJOIN_SNAPSHOT_FILE_CHUNK:
+/*  218 */             M_HotJoinSnapshot.readFileChunk(byteBuffer);
+/*      */             break;
+/*      */           
+/*      */           case HOTJOIN_SNAPSHOT_COMPLETE:
+/*  222 */             M_HotJoinSnapshot.readComplete(byteBuffer);
+/*      */             break;
+/*      */ 
+/*      */           
 /*      */           case NEW_GAME_SELECT_CIV_TO_HOST:
-/*  211 */             M_Players.readCivToHost(byteBuffer);
+/*  226 */             M_Players.readCivToHost(byteBuffer);
 /*      */             break;
 /*      */           
 /*      */           case NEW_GAME_SELECT_CIV_TO_ALL:
-/*  215 */             M_Players.readCivToAll(byteBuffer);
+/*  230 */             M_Players.readCivToAll(byteBuffer);
 /*      */             break;
 /*      */ 
 /*      */           
 /*      */           case SYNC_GAME_STATE:
-/*  220 */             M_GameState.readGameState(byteBuffer);
+/*  235 */             M_GameState.readGameState(byteBuffer);
 /*      */             break;
 /*      */ 
 /*      */           

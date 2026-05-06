@@ -5,6 +5,7 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game_Calendar;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_Helper;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_MessageType;
+/*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_Players;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_ReadPacket;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
 /*     */ import java.nio.ByteBuffer;
@@ -105,9 +106,22 @@
 /*     */       
 /* 106 */       int currentDay = buffer.getInt();
 /* 107 */       int currentMonth = buffer.getInt();
-/* 108 */       int i = buffer.getInt();
-/* 109 */     } catch (Exception ex) {
-/* 110 */       CFG.exceptionStack(ex);
+/* 108 */       int currentYear = buffer.getInt();
+/*     */       
+/* 110 */       Game_Calendar.TURN_ID = turnID;
+/* 111 */       Game_Calendar.TURN_ID_HOST = turnID;
+/* 112 */       Game_Calendar.currentDay = currentDay;
+/* 113 */       Game_Calendar.currentMonth = currentMonth;
+/* 114 */       Game_Calendar.currentYear = currentYear;
+/* 115 */       Game_Calendar.updateAge(false);
+/* 116 */       M_Players.seedAllPlayerTurns(turnID);
+/* 117 */       M_Players.syncHostShadowTurn(turnID);
+/* 118 */       M_Players.syncLocalTurnRecord();
+/* 119 */       if (!SteamMultiManager.isHost()) {
+/* 120 */         M_GameStateTurn.updateToHost_InTurnID();
+/*     */       }
+/* 122 */     } catch (Exception ex) {
+/* 123 */       CFG.exceptionStack(ex);
 /*     */     } 
 /*     */   }
 /*     */   

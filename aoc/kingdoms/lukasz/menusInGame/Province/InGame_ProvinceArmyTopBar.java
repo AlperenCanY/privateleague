@@ -11,6 +11,7 @@
 /*     */ import aoc.kingdoms.lukasz.menu.Colors;
 /*     */ import aoc.kingdoms.lukasz.menu.Menu;
 /*     */ import aoc.kingdoms.lukasz.menu_element.MenuElement;
+/*     */ import aoc.kingdoms.lukasz.menu_element.Status;
 /*     */ import aoc.kingdoms.lukasz.menu_element.button.ButtonArmyID;
 /*     */ import aoc.kingdoms.lukasz.menu_element.button.ButtonArmyIcon;
 /*     */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_Hover;
@@ -43,8 +44,17 @@
 /*  41 */   public static int mPosY = 0;
 /*  42 */   public static int mWidth = 0;
 /*     */   
+/*     */   private static boolean hasValidActiveArmySelection() {
+/*  45 */     return (Game.activeArmy != null && Game.activeArmySize > 0 && InGame_ProvinceArmy.iActiveID >= 0 && InGame_ProvinceArmy.iActiveID < Game.activeArmy.size());
+/*     */   }
+/*     */   
 /*     */   public InGame_ProvinceArmyTopBar() {
 /*  45 */     List<MenuElement> menuElements = new ArrayList<>();
+/*  46 */     if (!hasValidActiveArmySelection()) {
+/*  47 */       initMenu(null, mPosX, mPosY, mWidth, CFG.PADDING, menuElements, false);
+/*  48 */       this.drawScrollPositionAlways = false;
+/*     */       return;
+/*     */     }
 /*     */     
 /*  47 */     int buttonX = CFG.PADDING * 2;
 /*  48 */     int buttonY = CFG.PADDING * 2;
@@ -689,6 +699,14 @@
 /*     */   
 /*     */   public int getMenuPosX() {
 /* 637 */     return super.getMenuPosX() + InGame_ProvinceArmy.nTranslateX;
+/*     */   }
+/*     */   
+/*     */   public void draw(SpriteBatch oSB, int iTranslateX, int iTranslateY, boolean menuIsActive, Status titleStatus) {
+/* 641 */     if (!hasValidActiveArmySelection()) {
+/* 642 */       Game.menuManager.setVisibleInGame_ProvinceArmy(false);
+/*     */       return;
+/*     */     } 
+/* 645 */     super.draw(oSB, iTranslateX, iTranslateY, menuIsActive, titleStatus);
 /*     */   }
 /*     */ }
 

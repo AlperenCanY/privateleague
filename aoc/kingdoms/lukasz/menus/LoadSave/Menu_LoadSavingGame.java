@@ -5,6 +5,7 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.GameValues;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Renderer.Renderer;
 /*     */ import aoc.kingdoms.lukasz.jakowski.SaveLoad.SaveGameManager;
+/*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
 /*     */ import aoc.kingdoms.lukasz.menu.Menu;
 /*     */ import aoc.kingdoms.lukasz.menu.View;
 /*     */ import aoc.kingdoms.lukasz.menu_element.MenuElement;
@@ -454,7 +455,10 @@
 /*     */ 
 /*     */         
 /*     */         case 223:
-/* 457 */           Game.menuManager.setViewIDWithoutAnimation(goToMenu);
+/* 457 */           if (SteamMultiManager.hasPendingHotJoinSnapshot()) {
+/* 458 */             SteamMultiManager.finishPendingHotJoinSnapshot();
+/*     */           }
+/* 460 */           Game.menuManager.setViewIDWithoutAnimation(goToMenu);
 /*     */           break;
 /*     */       } 
 /*     */ 

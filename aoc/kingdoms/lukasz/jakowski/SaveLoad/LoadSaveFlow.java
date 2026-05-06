@@ -2,9 +2,9 @@ package aoc.kingdoms.lukasz.jakowski.SaveLoad;
 
 import aoc.kingdoms.lukasz.jakowski.Game;
 import aoc.kingdoms.lukasz.jakowski.Game_Calendar;
+import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_Players;
 import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
 import aoc.kingdoms.lukasz.map.map.MapScale;
-import aoc.kingdoms.lukasz.map.province.ProvinceDraw;
 import aoc.kingdoms.lukasz.menu.View;
 import aoc.kingdoms.lukasz.menus.MainMenu;
 
@@ -84,10 +84,7 @@ public class LoadSaveFlow {
   private static void rebuildLoadedState() {
     Game.addSimpleTask(new Game.SimpleTask("LoadSaveFlow_RebuildState") {
           public void update() {
-            Game.menuManager.rebuildInGame_Messages();
-            Game.menuManager.rebuildInGame_Wars();
-            Game.menuManager.rebuildInGame_Right();
-            ProvinceDraw.updateDrawExtraDetails();
+            Game.mapBG.requestToDisposeMinimap = true;
           }
         });
   }
@@ -106,6 +103,7 @@ public class LoadSaveFlow {
     Game.reloadScenario = false;
     Game.mapScale.definedScale = MapScale.defScales.definedScale_Default;
     Game.mapScale.setCurrentScale(1.0F);
+    M_Players.seedAllPlayerTurns(Game_Calendar.TURN_ID);
     Game.mapBG.requestToDisposeMinimap = true;
     rebuildLoadedState();
 
@@ -115,10 +113,14 @@ public class LoadSaveFlow {
       Game.menuManager.setViewIDWithoutAnimation(View.MULTIPLAYER_CREATE_LOBBY);
     } else if (routeMode == RouteMode.MULTI_JOIN) {
       loadedMultiplayerState = true;
-      SteamMultiManager.prepareLoadedSaveJoin(saveKey, lobbyNameHint);
-      SteamMultiManager.updatePlayerID();
-      SteamMultiManager.steamMatchmaking.requestLobbyList();
-      Game.menuManager.setViewIDWithoutAnimation(View.MULTIPLAYER);
+      if (SteamMultiManager.consumeHotJoinLoadFromCurrentLobby()) {
+        SteamMultiManager.enterHotJoinLobbyState();
+      } else {
+        SteamMultiManager.prepareLoadedSaveJoin(saveKey, lobbyNameHint);
+        SteamMultiManager.updatePlayerID();
+        SteamMultiManager.steamMatchmaking.requestLobbyList();
+        Game.menuManager.setViewIDWithoutAnimation(View.MULTIPLAYER);
+      }
     } else {
       loadedMultiplayerState = false;
       Game.menuManager.setViewIDWithoutAnimation(View.IN_GAME);
