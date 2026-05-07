@@ -69,6 +69,7 @@
 /*  69 */     int topButtonW = (menuWidth - paddingLeft * 2 - CFG.PADDING) / 2;
 /*     */     
 /*  71 */     if (SteamMultiManager.isHost()) {
+/*  72 */       topButtonW = (menuWidth - paddingLeft * 2 - CFG.PADDING * 2) / 3;
 /*  72 */       menuElements.add(new ButtonGame(Game.lang.get("Back"), CFG.FONT_REGULAR, -1, paddingLeft, buttonY, topButtonW, true)
 /*     */           {
 /*     */             public void actionElement() {
@@ -83,6 +84,15 @@
 /*  83 */               SteamMultiManager.updateIsHost();
 /*     */               
 /*  85 */               M_StartGame.startGame(SteamMultiManager.lobbyData.lobbyID);
+/*     */             }
+/*     */           });
+/*     */       
+/*  88 */       menuElements.add(new ButtonGame("Coop: " + (SteamMultiManager.isCoopEnabled() ? "ON" : "OFF"), CFG.FONT_REGULAR, -1, paddingLeft + (CFG.PADDING + topButtonW) * 2, buttonY, topButtonW, true)
+/*     */           {
+/*     */             public void actionElement() {
+/*  91 */               SteamMultiManager.setCoopEnabled(!SteamMultiManager.isCoopEnabled());
+/*  92 */               Game.menuManager.rebuildMultiLobby();
+/*  93 */               Game.menuManager.rebuildNewGameCiv_MultiLobby();
 /*     */             }
 /*     */           });
 /*     */     } else {

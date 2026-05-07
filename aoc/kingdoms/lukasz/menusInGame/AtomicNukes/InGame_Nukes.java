@@ -230,6 +230,7 @@
 /*     */           public void actionElement() {
 /* 231 */             if (Game.getCiv(Game.player.iCivID).getNukes() <= 0) {
 /* 232 */               Game.menuManager.addToast_Error(Game.lang.get("AtomicBombs") + ": " + Game.getCiv(Game.player.iCivID).getNukes(), Images.nuke);
+/* 233 */               return;
 /*     */             }
 /*     */             
 /* 235 */             if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_NUKE_CHOOSE_PROVINCE) {

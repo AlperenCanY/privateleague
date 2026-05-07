@@ -306,6 +306,10 @@
 /*  253 */                   if (Game.getProvince(Game.iActiveProvince).getCivID() == Game.player.iCivID) {
 /*  254 */                     Game.menuManager.addToastInsufficient(Game.getProvince(Game.iActiveProvince).getProvinceName() + ": ", Game.getCiv(Game.getProvince(Game.iActiveProvince).getCivID()).getCivName(), Images.nuke);
 /*      */                   }
+/*  255 */                   else if (Game.getCiv(Game.player.iCivID).getNukes() <= 0) {
+/*  256 */                     Game.menuManager.addToast_Error(Game.lang.get("AtomicBombs") + ": " + Game.getCiv(Game.player.iCivID).getNukes(), Images.nuke);
+/*  257 */                     Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
+/*      */                   }
 /*  256 */                   else if (!DiplomacyManager.isAtWar(Game.player.iCivID, Game.getProvince(Game.iActiveProvince).getCivID())) {
 /*  257 */                     Game.menuManager.addToast_Error(Game.lang.get("AtPeace"), Images.peace);
 /*      */                   } else {
@@ -1116,11 +1120,13 @@
 /* 1059 */               Game.getProvince(Game.iActiveProvince).getCivID()) {
 /* 1060 */               int i = Game.getProvince(Game.iActiveProvince).getCivID();
 /*      */               
-/* 1062 */               for (byte b = 0; b < M_Players.players.size(); b++) {
-/* 1063 */                 if (((M_Players.PlayerCiv)M_Players.players.get(b)).civID == i) {
-/*      */                   return;
-/*      */                 }
-/*      */               } 
+/* 1062 */               if (!SteamMultiManager.isCoopEnabled()) {
+/* 1063 */                 for (byte b = 0; b < M_Players.players.size(); b++) {
+/* 1064 */                   if (((M_Players.PlayerCiv)M_Players.players.get(b)).civID == i) {
+/*      */                     return;
+/*      */                   }
+/*      */                 } 
+/*      */               }
 /*      */               
 /* 1068 */               Game.player.iCivID = i;
 /*      */               
