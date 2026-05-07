@@ -201,7 +201,7 @@
 /* 125 */         List<Integer> possibleCivs = new ArrayList<>();
 /*     */         
 /* 127 */         for (int j = 1; j < Game.getCivsSize(); j++) {
-/* 128 */           if (Game.getCiv(j).getNumOfProvinces() > 0 && !isPlayer(j)) {
+/* 128 */           if (Game.getCiv(j).getNumOfProvinces() > 0 && (SteamMultiManager.isCoopEnabled() || !isPlayer(j))) {
 /* 129 */             possibleCivs.add(Integer.valueOf(j));
 /*     */           }
 /*     */         } 
@@ -213,7 +213,7 @@
 /*     */           
 /* 138 */           civID = 0;
 /*     */         } 
-/*     */       } else {
+/*     */       } else if (!SteamMultiManager.isCoopEnabled()) {
 /*     */         
 /* 142 */         for (int j = 0; j < players.size(); j++) {
 /* 143 */           if (((PlayerCiv)players.get(j)).civID == civID) {

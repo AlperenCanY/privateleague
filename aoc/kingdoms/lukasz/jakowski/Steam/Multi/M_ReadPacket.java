@@ -20,6 +20,7 @@
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Budget.M_BudgetResearch;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Budget.M_BudgetTaxation;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Capital.M_DropAtomicBomb;
+/*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Vassal.M_VassalOilSiphon;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Capital.M_MoveCapital;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Capital.M_UpgradeCapitalCity;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Capital.M_UpgradeMilitaryAcademy;
@@ -1021,6 +1022,14 @@
 /*      */           
 /*      */           case DROP_ATOMIC_BOMB_COMMAND:
 /* 1005 */             M_DropAtomicBomb.readCommand(byteBuffer);
+/*      */             break;
+/*      */           
+/*      */           case LEAGUE_VASSAL_OIL_SIPHON_REQUEST:
+/* 1009 */             M_VassalOilSiphon.readRequestHost(byteBuffer);
+/*      */             break;
+/*      */           
+/*      */           case LEAGUE_VASSAL_OIL_SIPHON_COMMAND:
+/* 1013 */             M_VassalOilSiphon.readCommand(byteBuffer);
 /*      */             break;
 /*      */         } 
 /*      */ 

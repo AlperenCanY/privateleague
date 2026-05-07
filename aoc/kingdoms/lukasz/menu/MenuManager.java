@@ -4856,6 +4856,7 @@
 /*      */ 
 /*      */     
 /* 4855 */     ((List<InGame_Civ>)this.menus.get(this.IN_GAME)).set(this.IN_GAME_CIV, new InGame_Civ());
+/* 4856 */     injectLeagueVassalOilButtons((Menu)((List<Menu>)this.menus.get(this.IN_GAME)).get(this.IN_GAME_CIV));
 /*      */     
 /* 4857 */     if (rebuildMode) {
 /* 4858 */       ((Menu)((List<Menu>)this.menus.get(this.IN_GAME)).get(this.IN_GAME_CIV)).setVisible(true);
@@ -4866,6 +4867,78 @@
 /*      */     } 
 /*      */     
 /* 4865 */     InGame_Civ.enabledByScaleOut = false;
+/*      */   }
+/*      */   
+/*      */   private void injectLeagueVassalOilButtons(Menu menu) {
+/*      */     try {
+/* 4869 */       final int lordCivID = Game.player.iCivID;
+/* 4870 */       final int vassalCivID = InGame_Civ.iActiveCivID;
+/* 4871 */       if (menu == null || lordCivID <= 0 || vassalCivID <= 0 || Game.getCiv(vassalCivID).getPuppetOfCivID() != lordCivID) {
+/*      */         return;
+/*      */       }
+/* 4874 */       List<MenuElement> menuElements = getMutableMenuElements(menu);
+/* 4875 */       if (menuElements == null || menuElements.isEmpty()) {
+/*      */         return;
+/*      */       }
+/* 4878 */       int buttonY = 0;
+/* 4879 */       for (int i = 0; i < menuElements.size(); i++) {
+/* 4880 */         buttonY = Math.max(buttonY, ((MenuElement)menuElements.get(i)).getPosY() + ((MenuElement)menuElements.get(i)).getHeight());
+/*      */       }
+/* 4882 */       final int iconID = aoc.kingdoms.lukasz.league.LeagueAssets.getOilBarImage();
+/* 4883 */       int buttonX = CFG.PADDING * 2;
+/* 4884 */       int buttonW = menu.getWidth() - CFG.PADDING * 4;
+/* 4885 */       int buttonH = CFG.BUTTON_HEIGHT3;
+/* 4886 */       int maxIconWidth = aoc.kingdoms.lukasz.textures.ImageManager.getImage(iconID).getWidth();
+/* 4887 */       buttonY += CFG.PADDING;
+/* 4888 */       menuElements.add(new aoc.kingdoms.lukasz.menu_element.button.ButtonStatsRectIMG_Active_Click("Vasala Petrol Binasi Insaa Et", iconID, buttonX, buttonY, buttonW, buttonH, maxIconWidth, 0, true)
+/*      */           {
+/*      */             public void actionElement() {
+/* 4891 */               aoc.kingdoms.lukasz.league.oil.LeagueOilManager.buildOilBuildingForVassal(lordCivID, vassalCivID);
+/*      */             }
+/*      */           });
+/* 4894 */       buttonY += buttonH + CFG.PADDING;
+/* 4895 */       menuElements.add(new aoc.kingdoms.lukasz.menu_element.button.ButtonStatsRectIMG_Active_Click("", iconID, buttonX, buttonY, buttonW, buttonH, maxIconWidth, 0, true)
+/*      */           {
+/*      */             public String getTextToDraw() {
+/* 4898 */               setText("Vasalin Petrolunu Cek: " + (aoc.kingdoms.lukasz.league.oil.LeagueOilManager.isOilSiphonActive(lordCivID, vassalCivID) ? "ON" : "OFF"));
+/* 4899 */               return super.getTextToDraw();
+/*      */             }
+/*      */             
+/*      */             public void actionElement() {
+/* 4903 */               if (!aoc.kingdoms.lukasz.league.oil.LeagueOilManager.requestToggleOilSiphon(lordCivID, vassalCivID)) {
+/*      */                 return;
+/*      */               }
+/* 4906 */               boolean active = aoc.kingdoms.lukasz.league.oil.LeagueOilManager.isOilSiphonActive(lordCivID, vassalCivID);
+/* 4907 */               Game.menuManager.addToastPositive("Petrol Hatti: ", active ? "ON" : "OFF", aoc.kingdoms.lukasz.league.LeagueAssets.getOilBarImage());
+/*      */             }
+/*      */           });
+/* 4910 */       setMenuElementsSize(menu, menuElements.size());
+/* 4911 */       menu.setHeight(Math.max(menu.getHeight(), buttonY + buttonH + CFG.PADDING * 2));
+/* 4912 */       menu.updateScrollable();
+/*      */     } catch (Exception ex) {
+/* 4914 */       CFG.exceptionStack(ex);
+/*      */     } 
+/*      */   }
+/*      */   
+/*      */   private List<MenuElement> getMutableMenuElements(Menu menu) {
+/*      */     try {
+/* 4919 */       java.lang.reflect.Field field = Menu.class.getDeclaredField("menuElements");
+/* 4920 */       field.setAccessible(true);
+/* 4921 */       return (List<MenuElement>)field.get(menu);
+/*      */     } catch (Exception ex) {
+/* 4923 */       CFG.exceptionStack(ex);
+/* 4924 */       return null;
+/*      */     } 
+/*      */   }
+/*      */   
+/*      */   private void setMenuElementsSize(Menu menu, int size) {
+/*      */     try {
+/* 4930 */       java.lang.reflect.Field field = Menu.class.getDeclaredField("iMenuElementsSize");
+/* 4931 */       field.setAccessible(true);
+/* 4932 */       field.setInt(menu, size);
+/*      */     } catch (Exception ex) {
+/* 4934 */       CFG.exceptionStack(ex);
+/*      */     } 
 /*      */   }
 /*      */   
 /*      */   public final void rebuildInGame_Civ_Government() {

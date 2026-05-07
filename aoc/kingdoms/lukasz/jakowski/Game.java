@@ -864,10 +864,11 @@
 /*      */       } 
 /*      */       
 /*  866 */       RendererGame.addNuke(iProvinceID);
+/*  867 */       return 1;
 /*      */     } 
 /*      */ 
 /*      */     
-/*  870 */     return -1;
+/*  870 */     return 0;
 /*      */   }
 /*      */ 
 /*      */ 
