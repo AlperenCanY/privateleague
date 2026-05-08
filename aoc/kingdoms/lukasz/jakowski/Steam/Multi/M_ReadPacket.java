@@ -48,6 +48,7 @@
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_DefensivePact;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_DefensivePactAccept_Player;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_DefensivePactOffer_Player;
+/*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_AnnexVassal;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_DemandMilitaryAccess;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_DemandMilitaryAccessAccept_Player;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_DemandMilitaryAccess_Player;
@@ -63,6 +64,7 @@
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_Rivals;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_RivalsEnd_Player;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_SellProvince;
+/*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_SellVassal;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_SendInsult;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.Relations.M_DamageRelations;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.Relations.M_DamageRelationsRemove;
@@ -986,6 +988,22 @@
 /*      */           
 /*      */           case DIPLOMACY_SELL_PROVINCE_COMMAND:
 /*  969 */             M_SellProvince.readCommand(byteBuffer);
+/*      */             break;
+/*      */           
+/*      */           case DIPLOMACY_SELL_VASSAL_REQUEST:
+/*      */             M_SellVassal.readRequestHost(byteBuffer);
+/*      */             break;
+/*      */           
+/*      */           case DIPLOMACY_SELL_VASSAL_COMMAND:
+/*      */             M_SellVassal.readCommand(byteBuffer);
+/*      */             break;
+/*      */           
+/*      */           case DIPLOMACY_ANNEX_VASSAL_REQUEST:
+/*      */             M_AnnexVassal.readRequestHost(byteBuffer);
+/*      */             break;
+/*      */           
+/*      */           case DIPLOMACY_ANNEX_VASSAL_COMMAND:
+/*      */             M_AnnexVassal.readCommand(byteBuffer);
 /*      */             break;
 /*      */           
 /*      */           case FORM_CIV_REQUEST:
