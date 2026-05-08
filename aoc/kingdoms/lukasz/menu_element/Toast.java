@@ -114,7 +114,7 @@
 /*     */   
 /*     */   private final List<MenuElement_HoverElement> initText(String paramString) {
 /* 116 */     ArrayList<MenuElement_HoverElement> arrayList = new ArrayList();
-/* 117 */     ArrayList<MenuElement_HoverElement_Type_Text> arrayList1 = new ArrayList();
+/* 117 */     ArrayList<aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type> arrayList1 = new ArrayList();
 /*     */     
 /* 119 */     arrayList1.add(new MenuElement_HoverElement_Type_Text(paramString));
 /* 120 */     arrayList.add(new MenuElement_HoverElement(arrayList1));
@@ -125,7 +125,7 @@
 /*     */   
 /*     */   private final List<MenuElement_HoverElement> initText(String paramString, Color paramColor) {
 /* 127 */     ArrayList<MenuElement_HoverElement> arrayList = new ArrayList();
-/* 128 */     ArrayList<MenuElement_HoverElement_Type_Text> arrayList1 = new ArrayList();
+/* 128 */     ArrayList<aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type> arrayList1 = new ArrayList();
 /*     */     
 /* 130 */     arrayList1.add(new MenuElement_HoverElement_Type_Text(paramString, paramColor));
 /* 131 */     arrayList.add(new MenuElement_HoverElement(arrayList1));
@@ -170,9 +170,16 @@
 /* 170 */     this.iTimeInView = paramInt1;
 /* 171 */     if (LeagueAssets.isLeagueToast(this.iFontID)) {
 /*     */       try {
+/*     */         int contentHeight = 0;
+/*     */         for (b = 0; b < this.iElementsSize; b++) {
+/*     */           contentHeight += ((MenuElement_HoverElement)this.lElements.get(b)).getHeight();
+/*     */           if (b + 1 < this.iElementsSize) {
+/*     */             contentHeight += CFG.PADDING;
+/*     */           }
+/*     */         }
 /* 173 */         int i = LeagueAssets.getCallNotificationImage();
-/* 174 */         this.iWidth = Math.max(this.iWidth + CFG.PADDING * 2, ImageManager.getImage(i).getWidth());
-/* 175 */         this.iHeight = Math.max(this.iHeight + CFG.PADDING * 2, ImageManager.getImage(i).getHeight());
+/* 174 */         this.iWidth = Math.max(this.iWidth + CFG.PADDING * 10, ImageManager.getImage(i).getWidth() * 3);
+/* 175 */         this.iHeight = Math.max(contentHeight + CFG.PADDING * 4, ImageManager.getImage(i).getHeight() * 2);
 /* 176 */       } catch (Exception exception) {}
 /*     */     }
 /*     */   }
@@ -279,10 +286,23 @@
 /* 279 */     paramSpriteBatch.setColor(new Color(1.0F, 1.0F, 1.0F, this.fAlpha));
 /* 280 */     int j = paramInt2 + CFG.PADDING - CFG.PADDING / 2;
 /* 281 */     if (LeagueAssets.isLeagueToast(this.iFontID)) {
-/* 282 */       j = paramInt2 + this.iHeight / 2 - (CFG.TEXT_HEIGHT * this.iElementsSize + CFG.PADDING * (this.iElementsSize - 1)) / 2;
+/* 282 */       int contentHeight = 0;
+/*     */       for (byte c = 0; c < this.iElementsSize; c++) {
+/*     */         contentHeight += ((MenuElement_HoverElement)this.lElements.get(c)).getHeight();
+/*     */         if (c + 1 < this.iElementsSize) {
+/*     */           contentHeight += CFG.PADDING;
+/*     */         }
+/*     */       }
+/*     */       j = paramInt2 + this.iHeight / 2 - contentHeight / 2;
 /*     */     }
-/* 284 */     for (byte b = 0; b < this.iElementsSize; b++) {
-/* 285 */       ((MenuElement_HoverElement)this.lElements.get(b)).draw(paramSpriteBatch, paramInt1 + i + CFG.PADDING * 3, j + CFG.TEXT_HEIGHT * b + CFG.PADDING * b, this.fAlpha, this.iMaxWidth);
+/* 284 */     int leagueY = j;
+/*     */     for (byte b = 0; b < this.iElementsSize; b++) {
+/* 285 */       if (LeagueAssets.isLeagueToast(this.iFontID)) {
+/*     */         ((MenuElement_HoverElement)this.lElements.get(b)).draw(paramSpriteBatch, paramInt1 + i + this.iWidth / 20, leagueY, this.fAlpha, this.iMaxWidth);
+/*     */         leagueY += ((MenuElement_HoverElement)this.lElements.get(b)).getHeight() + CFG.PADDING;
+/*     */       } else {
+/*     */         ((MenuElement_HoverElement)this.lElements.get(b)).draw(paramSpriteBatch, paramInt1 + i + CFG.PADDING * 3, j + CFG.TEXT_HEIGHT * b + CFG.PADDING * b, this.fAlpha, this.iMaxWidth);
+/*     */       }
 /*     */     }
 /* 287 */     paramSpriteBatch.setColor(Color.WHITE);
 /*     */   }
@@ -334,7 +354,7 @@
 /*     */   
 /*     */   public final void setInView(String paramString, int paramInt) {
 /* 336 */     ArrayList<MenuElement_HoverElement> arrayList = new ArrayList();
-/* 337 */     ArrayList<MenuElement_HoverElement_Type_Text> arrayList1 = new ArrayList();
+/* 337 */     ArrayList<aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type> arrayList1 = new ArrayList();
 /*     */     
 /* 339 */     arrayList1.add(new MenuElement_HoverElement_Type_Text(paramString));
 /* 340 */     arrayList.add(new MenuElement_HoverElement(arrayList1));
