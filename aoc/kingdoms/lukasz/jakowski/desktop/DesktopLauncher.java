@@ -6,13 +6,24 @@
 /*     */ import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
 /*     */ import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
 /*     */ import java.io.BufferedReader;
+/*     */ import java.io.FileWriter;
 /*     */ import java.io.FileReader;
 /*     */ import java.io.IOException;
+/*     */ import java.io.PrintWriter;
+/*     */ import java.text.SimpleDateFormat;
+/*     */ import java.util.Date;
 /*     */ 
 /*     */ 
 /*     */ public class DesktopLauncher
 /*     */ {
+/*     */   private static boolean crashLogWriting = false;
+/*     */   
 /*     */   public static void main(String[] arg) {
+/*     */     Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
+/*     */       public void uncaughtException(Thread thread, Throwable throwable) {
+/*     */         DesktopLauncher.writeCrashLog("Uncaught exception on thread: " + thread.getName(), throwable);
+/*     */       }
+/*     */     });
 /*  16 */     Lwjgl3ApplicationConfiguration config = new Lwjgl3ApplicationConfiguration();
 /*     */ 
 /*     */ 
@@ -105,7 +116,37 @@
 /*     */     
 /* 106 */     config.setAudioConfig(32, 512, 18);
 /*     */     
-/* 108 */     new Lwjgl3Application((ApplicationListener)new AA_Game(), config);
+/*     */     try {
+/* 108 */       new Lwjgl3Application((ApplicationListener)new AA_Game(), config);
+/*     */     } catch (Throwable throwable) {
+/*     */       writeCrashLog("Fatal crash in main thread", throwable);
+/*     */       throw throwable;
+/*     */     } 
+/*     */   }
+/*     */   
+/*     */   private static synchronized void writeCrashLog(String context, Throwable throwable) {
+/*     */     if (crashLogWriting) {
+/*     */       return;
+/*     */     }
+/*     */     crashLogWriting = true;
+/*     */     PrintWriter writer = null;
+/*     */     try {
+/*     */       writer = new PrintWriter(new FileWriter("league_crash.txt", false));
+/*     */       writer.println("League crash report");
+/*     */       writer.println("Time: " + (new SimpleDateFormat("yyyy-MM-dd HH:mm:ss")).format(new Date()));
+/*     */       writer.println("Context: " + context);
+/*     */       writer.println("Java: " + System.getProperty("java.version"));
+/*     */       writer.println("OS: " + System.getProperty("os.name") + " " + System.getProperty("os.version") + " " + System.getProperty("os.arch"));
+/*     */       writer.println("Working directory: " + System.getProperty("user.dir"));
+/*     */       writer.println();
+/*     */       throwable.printStackTrace(writer);
+/*     */     } catch (Throwable ignored) {
+/*     */     } finally {
+/*     */       if (writer != null) {
+/*     */         writer.close();
+/*     */       }
+/*     */       crashLogWriting = false;
+/*     */     } 
 /*     */   }
 /*     */ }
 
