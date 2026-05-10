@@ -6,7 +6,9 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_MessageType;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_ReadPacket;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
+/*     */ import aoc.kingdoms.lukasz.map.LeaderPortraitSafe;
 /*     */ import aoc.kingdoms.lukasz.map.Ruler;
+/*     */ import aoc.kingdoms.lukasz.map.civilization.CivilizationBonuses;
 /*     */ import java.nio.ByteBuffer;
 /*     */ 
 /*     */ 
@@ -19,6 +21,9 @@
 /*     */     try {
 /*  20 */       if (ruler == null) {
 /*     */         return;
+/*     */       }
+/*  23 */       if (ruler.rulerBonuses == null) {
+/*  24 */         ruler.rulerBonuses = new CivilizationBonuses();
 /*     */       }
 /*     */       
 /*  24 */       ByteBuffer buffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE);
@@ -54,6 +59,9 @@
 /*     */     try {
 /*  55 */       if (ruler == null) {
 /*  56 */         return null;
+/*     */       }
+/*  58 */       if (ruler.rulerBonuses == null) {
+/*  59 */         ruler.rulerBonuses = new CivilizationBonuses();
 /*     */       }
 /*     */       
 /*  59 */       buffer.putInt(civID);
@@ -103,9 +111,15 @@
 /*     */       
 /* 104 */       ruler.rulerBonuses = M_CivilizationBonuses.deserializeBonuses(buffer);
 /*     */       
-/* 106 */       (Game.getCiv(civID)).ruler.updateCivBonuses(civID, -1);
-/* 107 */       (Game.getCiv(civID)).ruler = ruler;
-/* 108 */       (Game.getCiv(civID)).ruler.updateCivBonuses(civID, 1);
+/* 106 */       LeaderPortraitSafe.ensureRuler(civID);
+/* 107 */       if (ruler.rulerBonuses == null) {
+/* 108 */         ruler.rulerBonuses = new CivilizationBonuses();
+/*     */       }
+/* 109 */       if ((Game.getCiv(civID)).ruler != null) {
+/* 110 */         (Game.getCiv(civID)).ruler.updateCivBonuses(civID, -1);
+/*     */       }
+/* 111 */       (Game.getCiv(civID)).ruler = ruler;
+/* 112 */       (Game.getCiv(civID)).ruler.updateCivBonuses(civID, 1);
 /* 109 */     } catch (Exception ex) {
 /* 110 */       CFG.exceptionStack(ex);
 /*     */     } 
@@ -173,9 +187,15 @@
 /*     */         
 /* 174 */         ruler.rulerBonuses = M_CivilizationBonuses.deserializeBonuses(buffer);
 /*     */         
-/* 176 */         (Game.getCiv(civID)).ruler.updateCivBonuses(civID, -1);
-/* 177 */         (Game.getCiv(civID)).ruler = ruler;
-/* 178 */         (Game.getCiv(civID)).ruler.updateCivBonuses(civID, 1);
+/* 176 */         LeaderPortraitSafe.ensureRuler(civID);
+/* 177 */         if (ruler.rulerBonuses == null) {
+/* 178 */           ruler.rulerBonuses = new CivilizationBonuses();
+/*     */         }
+/* 179 */         if ((Game.getCiv(civID)).ruler != null) {
+/* 180 */           (Game.getCiv(civID)).ruler.updateCivBonuses(civID, -1);
+/*     */         }
+/* 181 */         (Game.getCiv(civID)).ruler = ruler;
+/* 182 */         (Game.getCiv(civID)).ruler.updateCivBonuses(civID, 1);
 /*     */       } 
 /* 180 */     } catch (Exception ex) {
 /* 181 */       CFG.exceptionStack(ex);

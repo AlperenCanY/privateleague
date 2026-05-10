@@ -4,6 +4,7 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game_Calendar;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Renderer.Renderer;
+/*     */ import aoc.kingdoms.lukasz.map.LeaderPortraitSafe;
 /*     */ import aoc.kingdoms.lukasz.map.RulersManager;
 /*     */ import aoc.kingdoms.lukasz.menu.Colors;
 /*     */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_Hover;
@@ -87,6 +88,9 @@
 /*     */   public static final MenuElement_Hover getHoverRuler(int iCivID, boolean openDiplomacyView) {
 /*  88 */     List<MenuElement_HoverElement> nElements = new ArrayList<>();
 /*  89 */     List<MenuElement_HoverElement_Type> nData = new ArrayList<>();
+/*  90 */     if (!LeaderPortraitSafe.ensureRuler(iCivID)) {
+/*  91 */       return new MenuElement_Hover(nElements, openDiplomacyView);
+/*     */     }
 /*     */     
 /*  91 */     nData.add(new MenuElement_HoverElement_Type_FlagCiv_Title(iCivID, (Game.ideologiesManager.getIdeology(Game.getCiv(iCivID).getIdeologyID())).RulerTitle + ": " + (Game.getCiv(iCivID)).ruler.Name));
 /*  92 */     nElements.add(new MenuElement_HoverElement(nData));

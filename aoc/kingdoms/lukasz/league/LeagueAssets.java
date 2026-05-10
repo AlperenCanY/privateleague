@@ -28,7 +28,7 @@
 /*  25 */   private static Sound meetingSound = null;
 /*     */   private static final int MEETING_LINE_WRAP = 72;
 /*     */   
-/*  26 */   private static final String[] MEETING_MESSAGES = new String[] { "Mühim meseleleri müzakere etmek üzere sizi başkentimize bekliyoruz.", "Size reddedemeyeceğiniz bir teklif sunmak için görüşmeyi şart görüyorum.", "Aramızdaki meseleleri çözüme kavuşturmak maksadıyla görüşme talep ediyorum.", "İttifakımızın kaderini belirleyecek kararlar için yüz yüze gelmemiz elzemdir.", "Ortak tehditler kapıdayken, iki liderin buluşması bir zorunluluktur.", "Bu mesajı yanıtsız bırakmanızın sonuçlarını kimse istemez.", "Dört duvar arasında kalması gereken konular için özel bir görüşme talep ediyorum." };
+/*  26 */   private static final String[] MEETING_MESSAGES = new String[] { "Ülkeniz ile diplomatik bir görüşme gerçekleştirmek istiyoruz.", "İki devlet arasındaki ilişkileri geliştirmek adına toplantı talep ediyoruz.", "Önemli konuları görüşmek için temsilcilerinizle bir araya gelmek istiyoruz.", "Karşılıklı çıkarlarımız doğrultusunda diplomatik görüşme öneriyoruz.", "Yakın zamanda resmi bir toplantı düzenlemek istiyoruz.", "Bölgesel gelişmeler hakkında görüş alışverişi yapmak istiyoruz.", "Ülkelerimiz arasındaki iş birliğini artırmak amacıyla görüşme talep ediyoruz.", "Diplomatik ilişkiler konusunda müzakere yapmak istiyoruz.", "Barışçıl çözümler adına sizinle görüşmek istiyoruz.", "Hükümetiniz ile resmi temas kurmak adına toplantı talebinde bulunuyoruz." };
 /*     */ 
 /*     */ 
 /*     */ 

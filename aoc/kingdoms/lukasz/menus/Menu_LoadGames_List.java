@@ -43,6 +43,7 @@
 /*     */   
 /*  42 */   public static List<SaveGameManager.SaveDetails> savedGames = new ArrayList<>();
 /*  43 */   public static List<String> savedGamesKey = new ArrayList<>();
+/*  44 */   public static int multiplayerChoiceSaveID = -1;
 /*     */   
 /*     */   public Menu_LoadGames_List() {
 /*  46 */     List<MenuElement> menuElements = new ArrayList<>();
@@ -60,6 +61,7 @@
 /*  58 */     menuElements.add(new ButtonGame(Game.lang.get("Back"), CFG.FONT_REGULAR, -1, paddingLeft, buttonY, menuWidth - paddingLeft * 2, true)
 /*     */         {
 /*     */           public void actionElement() {
+/*  60 */             Menu_LoadGames_List.multiplayerChoiceSaveID = -1;
 /*  61 */             Game.menuManager.setViewID(View.MAINMENU);
 /*     */           }
 /*     */         });
@@ -118,7 +120,7 @@
 /*     */         
 /* 117 */         for (j = 0, k = savedGames.size(); j < k; j++)
 /*     */         {
-/* 119 */           int saveButtonWidth = menuWidth - paddingLeft * 2 - CFG.PADDING * 2 - CFG.BUTTON_WIDTH * 2;
+/* 119 */           int saveButtonWidth = menuWidth - paddingLeft * 2 - CFG.PADDING - CFG.BUTTON_WIDTH;
 /* 120 */           int actionButtonX = paddingLeft + saveButtonWidth + CFG.PADDING;
 /*     */ 
 /*     */ 
@@ -131,29 +133,45 @@
 /*     */               {
 /*     */                 public void actionElement()
 /*     */                 {
-/* 130 */                   LoadSaveFlow.beginMultiplayerJoin(Menu_LoadGames_List.savedGamesKey.get(getCurrent()));
-/*     */                   
-/* 132 */                   Game.menuManager.setViewIDWithoutAnimation(View.LOAD_SAVED_GAME);
+/* 130 */                   Menu_LoadGames_List.multiplayerChoiceSaveID = (Menu_LoadGames_List.multiplayerChoiceSaveID == getCurrent()) ? -1 : getCurrent();
+/* 131 */                   Game.menuManager.setViewIDWithoutAnimation(View.LOAD_GAMES_LIST);
 /*     */                 }
 /*     */               });
 /*     */           
-/* 136 */           menuElements.add(new Button_LoadGameMode("H", actionButtonX, buttonY, CFG.BUTTON_WIDTH, ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight(), j, new Color(0.34117648F, 0.84313726F, 0.45490196F, 1.0F), Game.lang.get("CreateLobby"), Images.world)
-/*     */               {
-/*     */                 public void actionElement() {
-/* 139 */                   LoadSaveFlow.beginMultiplayerHost(Menu_LoadGames_List.savedGamesKey.get(getCurrent()));
-/*     */                   
-/* 141 */                   Game.menuManager.setViewIDWithoutAnimation(View.LOAD_SAVED_GAME);
-/*     */                 }
-/*     */               });
-/*     */           
-/* 145 */           menuElements.add(new Button_LoadGameX("X", actionButtonX + CFG.BUTTON_WIDTH + CFG.PADDING, buttonY, CFG.BUTTON_WIDTH, ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight(), j)
+/* 145 */           int rowHeight = ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight();
+/* 146 */           menuElements.add(new Button_LoadGameX("X", actionButtonX, buttonY, CFG.BUTTON_WIDTH, rowHeight, j)
 /*     */               {
 /*     */                 public void actionElement() {
 /* 148 */                   SaveGameManager.deleteSavedGameKey = Menu_LoadGames_List.savedGamesKey.get(getCurrent());
+/* 149 */                   Menu_LoadGames_List.multiplayerChoiceSaveID = -1;
 /*     */                   
 /* 150 */                   Dialog.setDialogType(Dialog.DialogType.DELETE_SAVE);
 /*     */                 }
 /*     */               });
+/*     */           
+/* 153 */           if (Menu_LoadGames_List.multiplayerChoiceSaveID == j) {
+/* 154 */             final int selectedSaveID = j;
+/* 154 */             buttonY += rowHeight + CFG.PADDING;
+/* 155 */             int choiceX = paddingLeft + CFG.PADDING;
+/* 156 */             int choiceW = menuWidth - paddingLeft * 2 - CFG.PADDING * 2;
+/* 157 */             menuElements.add(new ButtonGame("Kaydettiğin oyunun lobisini aç", CFG.FONT_REGULAR, -1, choiceX, buttonY, choiceW, true)
+/*     */                 {
+/*     */                   public void actionElement() {
+/* 160 */                     Menu_LoadGames_List.multiplayerChoiceSaveID = -1;
+/* 161 */                     LoadSaveFlow.beginMultiplayerHost(Menu_LoadGames_List.savedGamesKey.get(selectedSaveID));
+/* 162 */                     Game.menuManager.setViewIDWithoutAnimation(View.LOAD_SAVED_GAME);
+/*     */                   }
+/*     */                 });
+/* 165 */             buttonY += ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight() + CFG.PADDING;
+/* 166 */             menuElements.add(new ButtonGame("Kaydettiğin oyunun lobisine katıl", CFG.FONT_REGULAR, -1, choiceX, buttonY, choiceW, true)
+/*     */                 {
+/*     */                   public void actionElement() {
+/* 169 */                     Menu_LoadGames_List.multiplayerChoiceSaveID = -1;
+/* 170 */                     LoadSaveFlow.beginMultiplayerJoin(Menu_LoadGames_List.savedGamesKey.get(selectedSaveID));
+/* 171 */                     Game.menuManager.setViewIDWithoutAnimation(View.LOAD_SAVED_GAME);
+/*     */                   }
+/*     */                 });
+/*     */           }
 /*     */           
 /* 154 */           buttonY += ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight() + CFG.PADDING;
 /*     */         }

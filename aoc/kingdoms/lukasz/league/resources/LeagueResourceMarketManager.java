@@ -213,8 +213,15 @@ public final class LeagueResourceMarketManager {
 
   public static boolean handleHiddenCommand(String command) {
     try {
-      if (command == null || !command.startsWith(HIDDEN_PREFIX)) {
+      if (command == null) {
         return false;
+      }
+      if (!command.startsWith(HIDDEN_PREFIX)) {
+        int hiddenIndex = command.indexOf(HIDDEN_PREFIX);
+        if (hiddenIndex <= 0 || command.charAt(hiddenIndex - 1) != ';') {
+          return false;
+        }
+        command = command.substring(hiddenIndex);
       }
 
       String payload = command.substring(HIDDEN_PREFIX.length());
@@ -320,7 +327,7 @@ public final class LeagueResourceMarketManager {
   private static void sendHiddenCommand(String payload) {
     try {
       if (SteamMultiManager.lobbyData != null && SteamMultiManager.lobbyData.lobbyID != null) {
-        SteamMultiManager.sendLobbyMessage_InGame(
+        SteamMultiManager.sendLobbyMessage3(
             SteamMultiManager.lobbyData.lobbyID, HIDDEN_PREFIX + payload);
       }
     } catch (Exception ex) {
