@@ -395,23 +395,61 @@
 /*     */   }
 /*     */   
 /*     */   public static final boolean isUnitBestForCiv(int civID, int unitTypeID, int armyID) {
-/* 284 */     return Game.getCiv(civID).isUnitBest(getArmyManagerUnitTypeID(unitTypeID), armyID);
+/* 284 */     ensureLoaded();
+/*     */     try {
+/* 286 */       if (Game.getCiv(civID).isUnitBest(getArmyManagerUnitTypeID(unitTypeID), armyID)) return true; 
+/* 287 */     } catch (Exception exception) {}
+/* 288 */     return (armyID == getBestResearchedArmyIDForCiv(civID, unitTypeID));
 /*     */   }
 /*     */   
 /*     */   public static final boolean isUnitResearchedForCiv(int civID, int unitTypeID, int armyID) {
-/* 288 */     return Game.getCiv(civID).isUnitResearched(getArmyManagerUnitTypeID(unitTypeID), armyID);
+/* 292 */     ensureLoaded();
+/* 293 */     if (!isValidUnit(unitTypeID, armyID)) return false; 
+/*     */     try {
+/* 295 */       if (Game.getCiv(civID).isUnitResearched(getArmyManagerUnitTypeID(unitTypeID), armyID)) return true; 
+/* 296 */     } catch (Exception exception) {}
+/* 297 */     return isRequiredTechResearched(civID, ((Data_Army)((ArrayList)lArmy.get(unitTypeID)).get(armyID)).RequiredTechID);
 /*     */   }
 /*     */   
 /*     */   public static final boolean shouldDisplayUnitForCiv(int civID, int unitTypeID, int armyID) {
-/* 292 */     ensureLoaded();
-/* 293 */     if (unitTypeID < 0 || unitTypeID >= lArmy.size()) return false; 
-/* 294 */     if (armyID < 0 || armyID >= ((ArrayList)lArmy.get(unitTypeID)).size()) return false; 
-/* 295 */     if (((ArrayList)lArmy.get(unitTypeID)).size() == 1) return true; 
+/* 301 */     ensureLoaded();
+/* 302 */     if (!isUnitResearchedForCiv(civID, unitTypeID, armyID)) return false; 
+/* 303 */     if (((ArrayList)lArmy.get(unitTypeID)).size() == 1) return true; 
 /*     */     try {
-/* 297 */       return isUnitBestForCiv(civID, unitTypeID, armyID);
-/* 298 */     } catch (Exception ex) {
-/* 299 */       return true;
+/* 305 */       return isUnitBestForCiv(civID, unitTypeID, armyID);
+/* 306 */     } catch (Exception ex) {
+/* 307 */       return true;
 /*     */     } 
+/*     */   }
+/*     */   
+/*     */   private static boolean isValidUnit(int unitTypeID, int armyID) {
+/* 312 */     return (unitTypeID >= 0 && unitTypeID < lArmy.size() && armyID >= 0 && armyID < ((ArrayList)lArmy.get(unitTypeID)).size());
+/*     */   }
+/*     */   
+/*     */   private static boolean isRequiredTechResearched(int civID, int techID) {
+/* 316 */     if (techID < 0) return true; 
+/*     */     try {
+/* 318 */       return Game.getCiv(civID).getTechResearched(techID);
+/* 319 */     } catch (Exception exception) {
+/* 320 */       return false;
+/*     */     } 
+/*     */   }
+/*     */   
+/*     */   private static int getBestResearchedArmyIDForCiv(int civID, int unitTypeID) {
+/* 325 */     if (unitTypeID < 0 || unitTypeID >= lArmy.size()) return -1; 
+/* 326 */     int bestID = -1;
+/* 327 */     int bestScore = -2147483648;
+/* 328 */     for (int i = 0; i < ((ArrayList)lArmy.get(unitTypeID)).size(); i++) {
+/* 329 */       if (isUnitResearchedForCiv(civID, unitTypeID, i)) {
+/* 330 */         Data_Army unit = (Data_Army)((ArrayList)lArmy.get(unitTypeID)).get(i);
+/* 331 */         int score = unit.UnitLevel * 100000 + unit.getAttack() * 100 + unit.getDefense();
+/* 332 */         if (score >= bestScore) {
+/* 333 */           bestScore = score;
+/* 334 */           bestID = i;
+/*     */         } 
+/*     */       } 
+/*     */     } 
+/* 338 */     return bestID;
 /*     */   }
 /*     */   
 /*     */   private static final void syncToArmyManager() { if (syncedToArmyManager && !armyManagerUnitTypeIDs.isEmpty()) return; if (!armyManagerUnitTypeIDs.isEmpty()) return; Json mapper = new Json(); for (int i = 0; i < iUnitsTypesSize; i++) { ArmyManager.Data_UnitTypes unitType = new ArmyManager.Data_UnitTypes(); unitType.File = ((Data_UnitTypes)lUnitsTypes.get(i)).File; unitType.ID = ((Data_UnitTypes)lUnitsTypes.get(i)).ID; unitType.Line = ((Data_UnitTypes)lUnitsTypes.get(i)).Line; ArmyManager.lUnitsTypes.add(unitType); ArmyManager.lArmy.add(new ArrayList<>()); int mappedUnitTypeID = ArmyManager.lUnitsTypes.size() - 1; armyManagerUnitTypeIDs.add(Integer.valueOf(mappedUnitTypeID)); for (int j = 0; j < ((ArrayList)lArmy.get(i)).size(); j++) { Data_Army navalArmy = (Data_Army)((ArrayList)lArmy.get(i)).get(j); ArmyManager.Data_Army armyData = (ArmyManager.Data_Army)mapper.fromJson(ArmyManager.Data_Army.class, mapper.toJson(navalArmy)); ((ArrayList<ArmyManager.Data_Army>)ArmyManager.lArmy.get(mappedUnitTypeID)).add(armyData); } ArmyManager.lArmySize.add(Integer.valueOf(((ArrayList)ArmyManager.lArmy.get(mappedUnitTypeID)).size())); } ArmyManager.iUnitsTypesSize = ArmyManager.lUnitsTypes.size(); syncedToArmyManager = true; } public static final int upgradeAllArmies(int iCivID) {

@@ -9,6 +9,7 @@
 /*      */ import aoc.kingdoms.lukasz.jakowski.Renderer.Renderer;
 /*      */ import aoc.kingdoms.lukasz.jakowski.SoundsManager;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.SteamAchievementsManager;
+/*      */ import aoc.kingdoms.lukasz.map.LeaderPortraitSafe;
 /*      */ import aoc.kingdoms.lukasz.map.RulersManager;
 /*      */ import aoc.kingdoms.lukasz.map.advisors.AdvisorManager;
 /*      */ import aoc.kingdoms.lukasz.map.civilization.CivilizationRanking;
@@ -128,7 +129,8 @@
 /*  128 */       modeID = 0;
 /*      */     }
 /*      */     
-/*  131 */     RulersManager.loadRulerIMG(iActiveCivID);
+/*  131 */     LeaderPortraitSafe.ensureRuler(iActiveCivID);
+/*  132 */     RulersManager.loadRulerIMG(iActiveCivID);
 /*      */     
 /*  133 */     buttonX = paddingLeft;
 /*      */     

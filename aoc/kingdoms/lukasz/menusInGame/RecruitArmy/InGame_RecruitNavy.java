@@ -321,34 +321,6 @@
 /*  317 */     buttonY += ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight() + CFG.PADDING;
 /*      */ 
 /*      */     
-/*  320 */     menuElements.add(new ButtonStatsRectIMG_Active_Click(Game.lang.get("Mercenaries"), Images.mercenaries, buttonX + CFG.PADDING + rightW, buttonY, leftW, buttonH, maxIconWidth, 0, true)
-/*      */         {
-/*      */           public void actionElement() {
-/*  323 */             InGame_RecruitNavy.actionMercenaries();
-/*      */           }
-/*      */ 
-/*      */           
-/*      */           public void buildElementHover() {
-/*  328 */             List<MenuElement_HoverElement> nElements = new ArrayList<>();
-/*  329 */             List<MenuElement_HoverElement_Type> nData = new ArrayList<>();
-/*      */             
-/*  331 */             nData.add(new MenuElement_HoverElement_Type_TextTitle_BG(Game.lang.get("RecruitMercenaries"), Colors.HOVER_GOLD));
-/*  332 */             nData.add(new MenuElement_HoverElement_Type_ImageTitle_BG(Images.mercenaries, CFG.PADDING, 0));
-/*  333 */             nElements.add(new MenuElement_HoverElement(nData));
-/*  334 */             nData.clear();
-/*      */             
-/*  336 */             if (CFG.isDesktop()) {
-/*  337 */               nData.add(new MenuElement_HoverElement_Type_Text(Game.lang.get("Shortcut") + ": ", CFG.FONT_REGULAR_SMALL, Colors.HOVER_LEFT));
-/*  338 */               nData.add(new MenuElement_HoverElement_Type_Text("C", CFG.FONT_BOLD_SMALL, Colors.HOVER_GOLD));
-/*  339 */               nData.add(new MenuElement_HoverElement_Type_Image(Images.mercenaries, CFG.PADDING, 0));
-/*  340 */               nElements.add(new MenuElement_HoverElement(nData));
-/*  341 */               nData.clear();
-/*      */             } 
-/*      */             
-/*  344 */             this.menuElementHover = new MenuElement_Hover(nElements, !CFG.isDesktop());
-/*      */           }
-/*      */         });
-/*      */     
 /*  348 */     menuElements.add(new ButtonStatsRectIMG_Active_Click("" + Game.getCiv(Game.player.iCivID).getTotalGenerals(), Images.general, buttonX, buttonY, rightW, buttonH, maxIconWidth, 0)
 /*      */         {
 /*      */           public int getSFX() {

@@ -20,6 +20,7 @@ public final class SpyDeathSafeX {
                             @Override
                             public void update() {
                                 try {
+                                    LeaderPortraitSafe.ensureRuler(this.id);
                                     if (SteamMultiManager.isHost()) {
                                         M_Ruler.serializeData(this.id, Game.getCiv(this.id).ruler);
                                     }

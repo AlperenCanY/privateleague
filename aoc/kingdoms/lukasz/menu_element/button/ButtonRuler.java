@@ -5,6 +5,7 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.GameValues;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game_Calendar;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Renderer.Renderer;
+/*     */ import aoc.kingdoms.lukasz.map.LeaderPortraitSafe;
 /*     */ import aoc.kingdoms.lukasz.map.RulersManager;
 /*     */ import aoc.kingdoms.lukasz.menu.Colors;
 /*     */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_Hover;
@@ -35,7 +36,7 @@
 /*     */   public ButtonRuler(int iCivID, int iPosX, int iPosY) {
 /*  36 */     this.iCivID = iCivID;
 /*     */     
-/*  38 */     init((Game.getCiv(iCivID)).ruler.Name, CFG.FONT_REGULAR_SMALL, this.iTextPositionX, iPosX, iPosY, getButtonWidth(), getButtonHeight(), true, true, false, false);
+/*  38 */     init(LeaderPortraitSafe.getRulerName(iCivID), CFG.FONT_REGULAR_SMALL, this.iTextPositionX, iPosX, iPosY, getButtonWidth(), getButtonHeight(), true, true, false, false);
 /*     */     
 /*  40 */     int tWMax = 0;
 /*  41 */     while (this.iTextWidth > getWidth() && getText().length() > 5 && ++tWMax < 100) {
@@ -101,6 +102,10 @@
 /*     */   public void buildElementHover() {
 /* 102 */     List<MenuElement_HoverElement> nElements = new ArrayList<>();
 /* 103 */     List<MenuElement_HoverElement_Type> nData = new ArrayList<>();
+/* 104 */     if (!LeaderPortraitSafe.ensureRuler(this.iCivID)) {
+/* 105 */       this.menuElementHover = new MenuElement_Hover(nElements);
+/*     */       return;
+/*     */     }
 /*     */     
 /* 105 */     nData.add(new MenuElement_HoverElement_Type_FlagCiv_Title(this.iCivID, (Game.ideologiesManager.getIdeology(Game.getCiv(this.iCivID).getIdeologyID())).RulerTitle + ": " + (Game.getCiv(this.iCivID)).ruler.Name));
 /* 106 */     nElements.add(new MenuElement_HoverElement(nData));
