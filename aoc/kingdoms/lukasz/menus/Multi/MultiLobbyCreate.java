@@ -94,6 +94,9 @@
 /*     */         {
 /*     */           public void actionElement() {
 /*  96 */             MultiLobbyCreate.visibilityType = !MultiLobbyCreate.visibilityType;
+/*     */             if (MultiLobbyCreate.visibilityType) {
+/*     */               MultiLobbyCreate.password = "";
+/*     */             }
 /*  97 */             Game.menuManager.rebuildMultiCreateLobby();
 /*     */           }
 /*     */         });
@@ -102,6 +105,9 @@
 /*     */         {
 /*     */           public void actionElement() {
 /* 104 */             MultiLobbyCreate.visibilityType = !MultiLobbyCreate.visibilityType;
+/*     */             if (MultiLobbyCreate.visibilityType) {
+/*     */               MultiLobbyCreate.password = "";
+/*     */             }
 /* 105 */             Game.menuManager.rebuildMultiCreateLobby();
 /*     */           }
 /*     */         });
@@ -197,6 +203,9 @@
 /* 197 */               Game.menuManager.addToast_Error(Game.lang.get("Name"), Images.x);
 /*     */             } else {
 /*     */               
+/*     */               if (MultiLobbyCreate.visibilityType) {
+/*     */                 MultiLobbyCreate.password = "";
+/*     */               }
 /* 200 */               SteamMultiManager.createLobby();
 /* 201 */               Game.menuManager.setViewID(View.MULTIPLAYER_LOBBY);
 /*     */             } 
@@ -223,7 +232,7 @@
 /*     */           public long getTime() {
 /* 224 */             return MultiLobbyCreate.lTime;
 /*     */           }
-/*     */         }CFG.GAME_WIDTH / 10, menuY, menuWidth, menuHeight, menuElements, true, false);
+/*     */         }, CFG.GAME_WIDTH / 10, menuY, menuWidth, menuHeight, menuElements, true, false);
 /*     */   }
 /*     */ 
 /*     */ 

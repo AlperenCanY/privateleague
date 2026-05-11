@@ -561,13 +561,14 @@
 /* 524 */             if (param1SteamResult == SteamResult.OK) {
 /* 525 */               SteamMultiManager.lobbyData.lobbyID = param1SteamID;
 /*     */               
+/*     */               String lobbyPassword = MultiLobbyCreate.visibilityType ? "" : MultiLobbyCreate.password;
 /* 527 */               SteamMultiManager.steamMatchmaking.setLobbyData(param1SteamID, "name", MultiLobbyCreate.sName);
 /* 528 */               SteamMultiManager.steamMatchmaking.setLobbyData(param1SteamID, "map_id", ((Map_Data)Game.map.lMaps.get(Game.map.iActiveMapID)).Folder);
 /* 529 */               SteamMultiManager.steamMatchmaking.setLobbyData(param1SteamID, "scenario_id", Game.mapScenarios.lScenarios_TagsList.get(Game.scenarioID));
-/* 530 */               SteamMultiManager.steamMatchmaking.setLobbyData(param1SteamID, "password", MultiLobbyCreate.password);
+/* 530 */               SteamMultiManager.steamMatchmaking.setLobbyData(param1SteamID, "password", lobbyPassword);
 /* 531 */               SteamMultiManager.steamMatchmaking.setLobbyData(param1SteamID, "game_started", "0");
 /* 532 */               SteamMultiManager.steamMatchmaking.setLobbyData(param1SteamID, "save_key", (SteamMultiManager.loadedSaveHostKey == null) ? "" : SteamMultiManager.loadedSaveHostKey);
-/* 533 */               SteamMultiManager.steamMatchmaking.setLobbyData(param1SteamID, HOTJOIN_PASSWORD_KEY, MultiLobbyCreate.password);
+/* 533 */               SteamMultiManager.steamMatchmaking.setLobbyData(param1SteamID, HOTJOIN_PASSWORD_KEY, lobbyPassword);
 /* 534 */               SteamMultiManager.steamMatchmaking.setLobbyData(param1SteamID, LOBBY_DATA_COOP_KEY, "0");
 /*     */ 
 /*     */               
@@ -575,7 +576,7 @@
 /* 535 */               SteamMultiManager.lobbyData.lobbyMapID = ((Map_Data)Game.map.lMaps.get(Game.map.iActiveMapID)).Folder;
 /* 536 */               SteamMultiManager.lobbyData.lobbyScenarioID = Game.mapScenarios.lScenarios_TagsList.get(Game.scenarioID);
 /* 537 */               SteamMultiManager.lobbyData.saveKey = (SteamMultiManager.loadedSaveHostKey == null) ? "" : SteamMultiManager.loadedSaveHostKey;
-/* 537 */               SteamMultiManager.lobbyData.password = MultiLobbyCreate.password;
+/* 537 */               SteamMultiManager.lobbyData.password = lobbyPassword;
 /* 538 */               SteamMultiManager.lobbyData.coopEnabled = false;
 /*     */               
 /* 539 */               SteamMultiManager.steamMatchmaking.setLobbyData(param1SteamID, "fog", Game.FOG_OF_WAR ? "1" : "0");

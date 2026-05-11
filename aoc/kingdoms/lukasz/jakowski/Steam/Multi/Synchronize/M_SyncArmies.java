@@ -186,20 +186,29 @@
 /*     */ 
 /*     */ 
 /*     */       
-/* 189 */       for (int j = 0; j < Game.getProvince(army.provinceID).getArmySize(); j++) {
-/* 190 */         if ((Game.getProvince(army.provinceID).getArmy(j)).civID == army.civID && (Game.getProvince(army.provinceID).getArmy(j)).key.equals(army.key)) {
-/* 191 */           Game.getProvince(army.provinceID).setArmy(j, army);
-/*     */           
-/*     */           return;
+/* 189 */       army.iArmyRegimentSize = army.lArmyRegiment.size();
+/* 190 */       army.updateMoraleIMG();
+/* 191 */       army.updateArmy(true);
+/*     */       
+/* 193 */       boolean updated = false;
+/* 194 */       for (int j = 0; j < Game.getProvince(army.provinceID).getArmySize(); j++) {
+/* 195 */         if ((Game.getProvince(army.provinceID).getArmy(j)).civID == army.civID && (Game.getProvince(army.provinceID).getArmy(j)).key.equals(army.key)) {
+/* 196 */           Game.getProvince(army.provinceID).setArmy(j, army);
+/* 197 */           Game.getProvince(army.provinceID).updateDrawArmy();
+/* 198 */           Game.getProvince(army.provinceID).updateArmyPosY();
+/* 199 */           updated = true;
+/* 200 */           break;
 /*     */         } 
 /*     */       } 
 /*     */       
-/* 197 */       army.updateMoraleIMG();
+/* 204 */       if (updated) {
+/* 205 */         continue;
+/*     */       }
 /*     */       
-/* 199 */       army.iArmyRegimentSize = army.lArmyRegiment.size();
-/* 200 */       army.updateArmy(true);
-/*     */       
-/* 202 */       Game.getProvince(army.provinceID).addArmy(army);
+/* 208 */       Game.getProvince(army.provinceID).addArmy(army);
+/* 209 */       Game.getProvince(army.provinceID).updateDrawArmy();
+/* 210 */       Game.getProvince(army.provinceID).updateArmyPosY();
+/* 211 */       Game.gameThread.addCivUpdateArmyMaintenance(civID);
 /*     */     } 
 /*     */   }
 /*     */ }

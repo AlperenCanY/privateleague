@@ -249,6 +249,31 @@
 /*      */         });
 /*  248 */     buttonX += ((MenuElement)menuElements.get(menuElements.size() - 1)).getWidth() + CFG.PADDING;
 /*      */     
+/*      */     menuElements.add(new TextIcon2("Mutluluk", Images.heart, buttonX, buttonY, tWidth, statsH)
+/*      */         {
+/*      */           public void actionElement() {
+/*      */             Game.menuManager.rebuildInGame_Revolutions();
+/*      */           }
+/*      */ 
+/*      */           
+/*      */           public void buildElementHover() {
+/*      */             List<MenuElement_HoverElement> nElements = new ArrayList<>();
+/*      */             List<MenuElement_HoverElement_Type> nData = new ArrayList<>();
+/*      */             
+/*      */             nData.add(new MenuElement_HoverElement_Type_TextTitle("Mutluluk", CFG.FONT_BOLD, Colors.HOVER_GOLD));
+/*      */             nData.add(new MenuElement_HoverElement_Type_ImageTitle(Images.heart, CFG.PADDING, 0));
+/*      */             nElements.add(new MenuElement_HoverElement(nData));
+/*      */             
+/*      */             this.menuElementHover = new MenuElement_Hover(nElements);
+/*      */           }
+/*      */ 
+/*      */           
+/*      */           public int getSFX() {
+/*      */             return SoundsManager.getClickSound_CivOptions();
+/*      */           }
+/*      */         });
+/*      */     buttonX += ((MenuElement)menuElements.get(menuElements.size() - 1)).getWidth() + CFG.PADDING;
+/*      */     
 /*  250 */     if ((Game.getCiv(iActiveCivID)).ruler.rulerBonuses.MonthlyIncome != 0.0F) {
 /*  251 */       menuElements.add(new TextIcon2(CFG.getPrecision2((Game.getCiv(iActiveCivID)).ruler.rulerBonuses.MonthlyIncome, 100), Images.gold, buttonX, buttonY, tWidth, statsH)
 /*      */           {
