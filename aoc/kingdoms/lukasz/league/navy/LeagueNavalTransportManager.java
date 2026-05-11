@@ -2,6 +2,8 @@ package aoc.kingdoms.lukasz.league.navy;
 
 import aoc.kingdoms.lukasz.jakowski.CFG;
 import aoc.kingdoms.lukasz.jakowski.Game;
+import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Army.M_Army_Update;
+import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
 import aoc.kingdoms.lukasz.map.army.ArmyDivision;
 import aoc.kingdoms.lukasz.map.army.ArmyGeneral;
 import aoc.kingdoms.lukasz.map.army.ArmyRegiment;
@@ -167,11 +169,13 @@ public final class LeagueNavalTransportManager {
       ArmyDivision restoredNavalArmy = Game.getProvince(resolvedProvinceID).getArmy(mergedArmyKey);
       if (restoredNavalArmy != null) {
         restoredNavalArmy.setArmyGeneral(state.navalGeneral);
+        resetDetachedArmyState(restoredNavalArmy, resolvedProvinceID);
       }
 
       String activeArmyKey = mergedArmyKey;
+      ArmyDivision restoredLandArmy = null;
       if (!landRegiments.isEmpty()) {
-        ArmyDivision restoredLandArmy = new ArmyDivision(state.civID, resolvedProvinceID, landRegiments);
+        restoredLandArmy = new ArmyDivision(state.civID, resolvedProvinceID, landRegiments);
         String generatedKey = restoredLandArmy.key;
         restoredLandArmy.key = state.landArmyKey;
         if (state.landGeneral != null) {
@@ -182,19 +186,77 @@ public final class LeagueNavalTransportManager {
           Game.getCiv(state.civID).armiesWithoutGenerals.addArmyKey(restoredLandArmy.key);
         }
         Game.getProvince(resolvedProvinceID).addArmy(restoredLandArmy);
+        resetDetachedArmyState(restoredLandArmy, resolvedProvinceID);
         activeArmyKey = restoredLandArmy.key;
-        if (state.civID == Game.player.iCivID && Game.player != null && Game.player.playerData != null && Game.player.playerData.invasion != null) {
+        if (Game.player != null && state.civID == Game.player.iCivID && Game.player.playerData != null && Game.player.playerData.invasion != null) {
           if (!Game.player.playerData.invasion.transferInvasion(mergedArmyKey, restoredLandArmy.key)) {
             Game.player.playerData.invasion.removeInvasion(mergedArmyKey);
           }
         }
       }
 
+      clearMoveState(state.civID, mergedArmyKey);
+      refreshDetachedProvince(resolvedProvinceID);
+      syncDetachedArmy(restoredNavalArmy);
+      syncDetachedArmy(restoredLandArmy);
       transportStates.remove(mergedArmyKey);
       return activeArmyKey;
     } catch (Exception ex) {
       CFG.exceptionStack(ex);
       return null;
+    }
+  }
+
+  private static void resetDetachedArmyState(ArmyDivision army, int provinceID) {
+    try {
+      if (army == null) {
+        return;
+      }
+      army.provinceID = provinceID;
+      army.iArmyOfProvinceID = provinceID;
+      army.setInMovement(false);
+      army.inBattle = false;
+      army.addedToBattle = false;
+      army.inRetreat = false;
+      army.iShiftX = army.defaultShiftX();
+      army.iShiftY = army.defaultShiftY();
+      army.iShiftX_Scaled = 0;
+      army.iShiftY_Scaled = 0;
+      army.updateMorale();
+      army.updateSpeed();
+      army.updateArmy(true);
+    } catch (Exception ex) {
+      CFG.exceptionStack(ex);
+    }
+  }
+
+  private static void clearMoveState(int civID, String armyKey) {
+    try {
+      if (civID >= 0 && civID < Game.getCivsSize() && armyKey != null) {
+        Game.getCiv(civID).removeMove(armyKey);
+      }
+    } catch (Exception ex) {
+      CFG.exceptionStack(ex);
+    }
+  }
+
+  private static void refreshDetachedProvince(int provinceID) {
+    try {
+      Game.getProvince(provinceID).updateDrawArmy();
+      Game.getProvince(provinceID).updateArmyPosY();
+      Game.getProvince(provinceID).checkForBattle();
+    } catch (Exception ex) {
+      CFG.exceptionStack(ex);
+    }
+  }
+
+  private static void syncDetachedArmy(ArmyDivision army) {
+    try {
+      if (army != null && SteamMultiManager.isHost()) {
+        M_Army_Update.serializeArmy(army);
+      }
+    } catch (Exception ex) {
+      CFG.exceptionStack(ex);
     }
   }
 

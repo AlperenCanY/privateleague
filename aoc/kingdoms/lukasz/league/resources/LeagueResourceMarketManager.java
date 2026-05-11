@@ -129,6 +129,26 @@ public final class LeagueResourceMarketManager {
     return committed;
   }
 
+  private static int getMarketOilCapacity(int civID) {
+    int total = Math.max(0, LeagueOilManager.getMonthlyOilFromBuildings(civID));
+    try {
+      for (int otherCivID = 0; otherCivID < Game.getCivsSize(); otherCivID++) {
+        if (otherCivID == civID) {
+          continue;
+        }
+        if (LeagueOilManager.isOilSiphonActive(otherCivID, civID)) {
+          return 0;
+        }
+        if (LeagueOilManager.isOilSiphonActive(civID, otherCivID)) {
+          total += Math.max(0, LeagueOilManager.getMonthlyOilFromBuildings(otherCivID));
+        }
+      }
+    } catch (Exception ex) {
+      CFG.exceptionStack(ex);
+    }
+    return total;
+  }
+
   public static float getNetMonthlyIncome(int civID) {
     try {
       Civilization civ = Game.getCiv(civID);
@@ -147,7 +167,7 @@ public final class LeagueResourceMarketManager {
       return false;
     }
 
-    int monthlyOil = Math.max(0, LeagueOilManager.getMonthlyOilFromBuildings(sellerCivID));
+    int monthlyOil = getMarketOilCapacity(sellerCivID);
     int activeContracts = getCommittedOilFromContracts(sellerCivID);
     return monthlyOil >= activeContracts + quantity * oilPerMonth;
   }

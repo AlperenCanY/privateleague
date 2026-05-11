@@ -8,6 +8,7 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.MoveUnits.M_MoveUnits_Command_2;
 /*     */ import aoc.kingdoms.lukasz.league.oil.LeagueOilAssets;
 /*     */ import aoc.kingdoms.lukasz.league.oil.LeagueOilManager;
+/*     */ import aoc.kingdoms.lukasz.map.army.ArmyDivision;
 /*     */ import aoc.kingdoms.lukasz.map.diplomacy.DiplomacyManager;
 /*     */ import aoc.kingdoms.lukasz.map.navy.NavalArmyManager;
 /*     */ import aoc.kingdoms.lukasz.map.province.Province;
@@ -604,6 +605,26 @@
 /*     */       {
 /*     */         public void update() {}
 /*     */       };
+/*     */     try {
+/*     */       ArmyDivision army = Game.getProvince(provinceID).getArmy(this.key);
+/*     */       if (army != null) {
+/*     */         army.setInMovement(false);
+/*     */         army.inBattle = false;
+/*     */         army.addedToBattle = false;
+/*     */         army.inRetreat = false;
+/*     */         army.iShiftX = army.defaultShiftX();
+/*     */         army.iShiftY = army.defaultShiftY();
+/*     */         army.iShiftX_Scaled = 0;
+/*     */         army.iShiftY_Scaled = 0;
+/*     */         Game.getProvince(provinceID).updateArmyPosY();
+/*     */         Game.getProvince(provinceID).checkForBattle();
+/*     */         if (army.civID >= 0 && army.civID < Game.getCivsSize()) {
+/*     */           Game.getCiv(army.civID).removeMove(this.key);
+/*     */         }
+/*     */       }
+/*     */     } catch (Exception ex) {
+/*     */       CFG.exceptionStack(ex);
+/*     */     }
 /*     */   }
 /*     */ 
 /*     */ 
