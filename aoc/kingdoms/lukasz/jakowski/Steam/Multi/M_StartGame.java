@@ -15,6 +15,7 @@
 /*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Synchronize.GameValues.M_GV_Generals;
 /*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Synchronize.M_GameState;
 /*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Synchronize.M_SyncArmies;
+/*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Synchronize.M_SyncBuildings;
 /*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Synchronize.M_SyncCivilizationsData;
 /*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Synchronize.M_SyncGeneralsNotAssigned;
 /*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Synchronize.M_SyncProvinces;
@@ -71,6 +72,7 @@
 /* 66 */               M_SyncProvinces.serializeProvinces();
 /* 67 */               M_SyncProvincesCores.serializeData();
 /* 68 */               M_SyncProvincesPopulation.serializeData();
+/*    */               M_SyncBuildings.serializeData();
 /*    */               
 /* 70 */               M_SyncArmies.serializeArmies();
 /*    */               

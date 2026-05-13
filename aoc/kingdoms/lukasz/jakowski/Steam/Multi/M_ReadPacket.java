@@ -111,6 +111,7 @@
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Synchronize.M_GameState;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Synchronize.M_GameStateTurn;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Synchronize.M_SyncArmies;
+/*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Synchronize.M_SyncBuildings;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Synchronize.M_SyncCivilizationsData;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Synchronize.M_SyncGeneralsNotAssigned;
 /*      */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Synchronize.M_SyncProvinces;
@@ -197,6 +198,11 @@
 /*      */         
 /*  193 */         int j = byteBuffer.getInt();
 /*      */         
+/*  194 */         if (j < 0 || j >= M_MessageType.values().length) {
+/*  195 */           byteBuffer.clear();
+/*      */           continue;
+/*      */         }
+/*      */         
 /*  195 */         M_MessageType m_MessageType = M_MessageType.values()[j];
 /*      */ 
 /*      */ 
@@ -217,15 +223,15 @@
 /*      */             break;
 /*      */           
 /*      */           case HOTJOIN_SNAPSHOT_BEGIN:
-/*  214 */             M_HotJoinSnapshot.readBegin(byteBuffer);
+/*  214 */             M_HotJoinSnapshot.readBegin(steamID, byteBuffer);
 /*      */             break;
 /*      */           
 /*      */           case HOTJOIN_SNAPSHOT_FILE_CHUNK:
-/*  218 */             M_HotJoinSnapshot.readFileChunk(byteBuffer);
+/*  218 */             M_HotJoinSnapshot.readFileChunk(steamID, byteBuffer);
 /*      */             break;
 /*      */           
 /*      */           case HOTJOIN_SNAPSHOT_COMPLETE:
-/*  222 */             M_HotJoinSnapshot.readComplete(byteBuffer);
+/*  222 */             M_HotJoinSnapshot.readComplete(steamID, byteBuffer);
 /*      */             break;
 /*      */ 
 /*      */           
@@ -275,6 +281,10 @@
 /*      */           
 /*      */           case SYNC_PROVINCES_POPULATION:
 /*  255 */             M_SyncProvincesPopulation.readData(byteBuffer);
+/*      */             break;
+/*      */           
+/*      */           case SYNC_BUILDINGS:
+/*      */             M_SyncBuildings.readData(byteBuffer);
 /*      */             break;
 /*      */ 
 /*      */           

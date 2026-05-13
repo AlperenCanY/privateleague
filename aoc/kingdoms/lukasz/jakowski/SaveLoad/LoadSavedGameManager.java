@@ -272,7 +272,11 @@
 /*      */           
 /*  273 */           if (tempData.pid >= 0 && tempData.pid < Game.getProvincesSize()) {
 /*  274 */             for (int i = 0, iSize = tempData.b0.size(); i < iSize; i++) {
-/*  275 */               Game.getProvince(tempData.pid).addNewBuilding_LoadScenario(new ProvinceConstructedBuilding(((Integer)tempData.b0.get(i)).intValue(), ((Integer)tempData.b1.get(i)).intValue()));
+/*      */               try {
+/*  275 */                 Game.getProvince(tempData.pid).addNewBuilding(new ProvinceConstructedBuilding(((Integer)tempData.b0.get(i)).intValue(), ((Integer)tempData.b1.get(i)).intValue()));
+/*      */               } catch (Exception ex) {
+/*      */                 CFG.exceptionStack(ex);
+/*      */               }
 /*      */             }
 /*      */           }
 /*      */         } 
