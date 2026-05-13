@@ -275,6 +275,7 @@
 /* 274 */           Menu_LoadSavingGame.SAVE_FILE_ID = 0;
 /*     */           
 /* 276 */           LoadSavedGameManager.loadSave_ProvinceConstructionBuilding();
+/*     */           MapScenarios.buildProvinceData();
 /*     */           break;
 /*     */         
 /*     */         case 48:
