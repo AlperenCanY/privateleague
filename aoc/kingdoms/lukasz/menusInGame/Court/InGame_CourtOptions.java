@@ -16,7 +16,7 @@
 /*     */ import com.badlogic.gdx.graphics.Color;
 /*     */ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 /*     */ import java.util.ArrayList;
-/*     */ import java.util.List;
+/*     */ 
 /*     */ 
 /*     */ 
 /*     */ public class InGame_CourtOptions
@@ -31,23 +31,24 @@
 /*  31 */   public static int iGovernmentID = 0;
 /*  32 */   public static int iLawID = 0;
 /*  33 */   public static int iMultiID = 0;
+/*  34 */   public static int iSpyID = 0;
 /*     */   
 /*     */   public InGame_CourtOptions() {
-/*  36 */     List<MenuElement> menuElements = new ArrayList<>();
+/*  37 */     ArrayList<Empty> arrayList = new ArrayList();
 /*     */     
-/*  38 */     int paddingLeft = CFG.PADDING;
+/*  39 */     int i = CFG.PADDING;
 /*     */     
-/*  40 */     int menuWidth = ImageManager.getImage(Images.insideTop500).getWidth() - Images.boxTitleBORDERWIDTH * 2;
+/*  41 */     int j = ImageManager.getImage(Images.insideTop500).getWidth() - Images.boxTitleBORDERWIDTH * 2;
 /*     */     
-/*  42 */     int menuX = Images.boxTitleBORDERWIDTH + InGame_CourtOptions2.getOtherMenuPosX();
-/*  43 */     int menuY = ImageManager.getImage(Images.flagBG).getHeight() + Renderer.boxBGExtraY + CFG.PADDING + ImageManager.getImage(Images.title1Red).getHeight();
+/*  43 */     int k = Images.boxTitleBORDERWIDTH + InGame_CourtOptions2.getOtherMenuPosX();
+/*  44 */     int m = ImageManager.getImage(Images.flagBG).getHeight() + Renderer.boxBGExtraY + CFG.PADDING + ImageManager.getImage(Images.title1Red).getHeight();
 /*     */     
-/*  45 */     int buttonYPadding = CFG.PADDING * 2;
-/*  46 */     int buttonX = paddingLeft;
-/*  47 */     int buttonY = 0;
+/*  46 */     int n = CFG.PADDING * 2;
+/*  47 */     int i1 = i;
+/*  48 */     int i2 = 0;
 /*     */     
-/*  49 */     int buttonW = CFG.BUTTON_HEIGHT2;
-/*  50 */     int buttonH = CFG.isDesktop() ? CFG.BUTTON_HEIGHT4 : CFG.BUTTON_HEIGHT2;
+/*  50 */     int i3 = CFG.BUTTON_HEIGHT2;
+/*  51 */     int i4 = CFG.isDesktop() ? CFG.BUTTON_HEIGHT4 : CFG.BUTTON_HEIGHT2;
 /*     */ 
 /*     */ 
 /*     */ 
@@ -758,21 +759,20 @@
 /*     */ 
 /*     */ 
 /*     */ 
-/*     */ 
-/*     */     
-/* 763 */     menuElements.add(new Empty(0, 0, 1, 1));
 /*     */ 
 /*     */     
-/* 766 */     buttonY = ((MenuElement)menuElements.get(0)).getPosY() + ((MenuElement)menuElements.get(0)).getHeight();
+/* 764 */     arrayList.add(new Empty(0, 0, 1, 1));
+/*     */ 
 /*     */     
-/* 768 */     int menuHeight = buttonY + 2;
+/* 767 */     i2 = ((MenuElement)arrayList.get(0)).getPosY() + ((MenuElement)arrayList.get(0)).getHeight();
 /*     */     
-/* 770 */     menuHeight = 0;
+/* 769 */     int i5 = i2 + 2;
 /*     */     
-/* 772 */     menuH = menuHeight + ImageManager.getImage(Images.title500).getHeight();
+/* 771 */     i5 = 0;
 /*     */     
-/* 774 */     initMenu((MenuTitle)new MenuTitleIMG_FlagCenter2(Game.lang.get(GameValues.court.COUNCIL_NAME), false, false, Images.title500)
-/*     */         {
+/* 773 */     menuH = i5 + ImageManager.getImage(Images.title500).getHeight();
+/*     */     
+/* 775 */     initMenu((MenuTitle)new MenuTitleIMG_FlagCenter2(Game.lang.get(GameValues.court.COUNCIL_NAME), false, false, Images.title500) {
 /*     */           public int getFlagCivID() {
 /* 777 */             return InGame_Court.iActiveCivID;
 /*     */           }
@@ -793,99 +793,100 @@
 /*     */             
 /* 794 */             Game.menuManager.setOrderOfMenu_InGameCourt();
 /*     */           }
-/*     */         }menuX, menuY, menuWidth, menuHeight, menuElements, false, true);
+/*     */         }k, m, j, i5, arrayList, false, true);
+/*     */ 
 /*     */     
-/* 798 */     this.drawScrollPositionAlways = false;
+/* 799 */     this.drawScrollPositionAlways = false;
 /*     */   }
 /*     */ 
 /*     */   
-/*     */   public void draw(SpriteBatch oSB, int iTranslateX, int iTranslateY, boolean menuIsActive, Status titleStatus) {
-/* 803 */     if (InGame_Court.lTime + 60L >= CFG.currentTimeMillis) {
-/* 804 */       iTranslateX = iTranslateX - CFG.BUTTON_WIDTH + (int)(CFG.BUTTON_WIDTH * (float)(CFG.currentTimeMillis - InGame_Court.lTime) / 60.0F);
+/*     */   public void draw(SpriteBatch paramSpriteBatch, int paramInt1, int paramInt2, boolean paramBoolean, Status paramStatus) {
+/* 804 */     if (InGame_Court.lTime + 60L >= CFG.currentTimeMillis) {
+/* 805 */       paramInt1 = paramInt1 - CFG.BUTTON_WIDTH + (int)(CFG.BUTTON_WIDTH * (float)(CFG.currentTimeMillis - InGame_Court.lTime) / 60.0F);
 /*     */     }
 /*     */     
-/* 807 */     Renderer.drawMenusBoxTopOnly(oSB, getPosX() - Images.boxTitleBORDERWIDTH + iTranslateX, getPosY() + iTranslateY, getWidth() + Images.boxTitleBORDERWIDTH * 2, getHeight(), false, Images.insideTop500);
+/* 808 */     Renderer.drawMenusBoxTopOnly(paramSpriteBatch, getPosX() - Images.boxTitleBORDERWIDTH + paramInt1, getPosY() + paramInt2, getWidth() + Images.boxTitleBORDERWIDTH * 2, getHeight(), false, Images.insideTop500);
 /*     */     
-/* 809 */     oSB.setColor(Colors.COLOR_GRADIENT_OVER_BLUE);
-/* 810 */     Images.gradientFull.draw(oSB, getPosX() + iTranslateX, getPosY() + iTranslateY, getWidth(), getHeight(), false, true);
-/* 811 */     oSB.setColor(Color.WHITE);
+/* 810 */     paramSpriteBatch.setColor(Colors.COLOR_GRADIENT_OVER_BLUE);
+/* 811 */     Images.gradientFull.draw(paramSpriteBatch, getPosX() + paramInt1, getPosY() + paramInt2, getWidth(), getHeight(), false, true);
+/* 812 */     paramSpriteBatch.setColor(Color.WHITE);
 /*     */     
-/* 813 */     oSB.setColor(Colors.COLOR_GRADIENT_BG_BLUE);
+/* 814 */     paramSpriteBatch.setColor(Colors.COLOR_GRADIENT_BG_BLUE);
 /*     */     
-/* 815 */     Images.gradientXY.draw(oSB, getPosX() + iTranslateX, getPosY() + iTranslateY, getWidth(), getHeight(), false, true);
-/* 816 */     oSB.setColor(Color.WHITE);
+/* 816 */     Images.gradientXY.draw(paramSpriteBatch, getPosX() + paramInt1, getPosY() + paramInt2, getWidth(), getHeight(), false, true);
+/* 817 */     paramSpriteBatch.setColor(Color.WHITE);
 /*     */     
-/* 818 */     oSB.setColor(new Color(0.0F, 0.0F, 0.0F, 0.5F));
-/* 819 */     Images.gradientXY.draw(oSB, getPosX() + iTranslateX, getPosY() + iTranslateY, getWidth(), CFG.PADDING * 2, false, true);
-/* 820 */     Images.gradientXY.draw(oSB, getPosX() + iTranslateX, getPosY() + getHeight() - CFG.PADDING * 2 - 1 + iTranslateY, getWidth(), CFG.PADDING * 2);
+/* 819 */     paramSpriteBatch.setColor(new Color(0.0F, 0.0F, 0.0F, 0.5F));
+/* 820 */     Images.gradientXY.draw(paramSpriteBatch, getPosX() + paramInt1, getPosY() + paramInt2, getWidth(), CFG.PADDING * 2, false, true);
+/* 821 */     Images.gradientXY.draw(paramSpriteBatch, getPosX() + paramInt1, getPosY() + getHeight() - CFG.PADDING * 2 - 1 + paramInt2, getWidth(), CFG.PADDING * 2);
 /*     */     
-/* 822 */     oSB.setColor(Colors.COLOR_GRADIENT_BG_BLUE);
-/* 823 */     Images.pix.draw(oSB, getPosX() + iTranslateX, getPosY() + getHeight() - 1 + iTranslateY, getWidth(), 1);
-/* 824 */     oSB.setColor(new Color(Colors.COLOR_BOX_FRAME.r, Colors.COLOR_BOX_FRAME.g, Colors.COLOR_BOX_FRAME.b, 0.35F));
-/* 825 */     Images.pix.draw(oSB, getPosX() + iTranslateX, getPosY() + getHeight() - 1 + iTranslateY, getWidth(), 1);
-/* 826 */     oSB.setColor(Colors.COLOR_BOX_FRAME);
-/* 827 */     Images.gradientFull.draw(oSB, getPosX() + iTranslateX, getPosY() + getHeight() - 1 + iTranslateY, getWidth(), 1);
-/* 828 */     oSB.setColor(Color.WHITE);
+/* 823 */     paramSpriteBatch.setColor(Colors.COLOR_GRADIENT_BG_BLUE);
+/* 824 */     Images.pix.draw(paramSpriteBatch, getPosX() + paramInt1, getPosY() + getHeight() - 1 + paramInt2, getWidth(), 1);
+/* 825 */     paramSpriteBatch.setColor(new Color(Colors.COLOR_BOX_FRAME.r, Colors.COLOR_BOX_FRAME.g, Colors.COLOR_BOX_FRAME.b, 0.35F));
+/* 826 */     Images.pix.draw(paramSpriteBatch, getPosX() + paramInt1, getPosY() + getHeight() - 1 + paramInt2, getWidth(), 1);
+/* 827 */     paramSpriteBatch.setColor(Colors.COLOR_BOX_FRAME);
+/* 828 */     Images.gradientFull.draw(paramSpriteBatch, getPosX() + paramInt1, getPosY() + getHeight() - 1 + paramInt2, getWidth(), 1);
+/* 829 */     paramSpriteBatch.setColor(Color.WHITE);
 /*     */     
-/* 830 */     ImageManager.getImage(Images.newGameOver).draw2(oSB, getPosX() + getWidth() / 2 - ImageManager.getImage(Images.newGameOver).getWidth() / 2 + iTranslateX, getPosY() + iTranslateY, getWidth(), Math.min(getHeight(), ImageManager.getImage(Images.newGameOver).getHeight()));
+/* 831 */     ImageManager.getImage(Images.newGameOver).draw2(paramSpriteBatch, getPosX() + getWidth() / 2 - ImageManager.getImage(Images.newGameOver).getWidth() / 2 + paramInt1, getPosY() + paramInt2, getWidth(), Math.min(getHeight(), ImageManager.getImage(Images.newGameOver).getHeight()));
 /*     */     
-/* 832 */     super.draw(oSB, iTranslateX, iTranslateY, menuIsActive, titleStatus);
+/* 833 */     super.draw(paramSpriteBatch, paramInt1, paramInt2, paramBoolean, paramStatus);
 /*     */   }
 /*     */ 
 /*     */   
 /*     */   public void onHovered() {
-/* 837 */     super.onHovered();
+/* 838 */     super.onHovered();
 /*     */     
-/* 839 */     Game.menuManager.setOrderOfMenu_InGameCourt();
+/* 840 */     Game.menuManager.setOrderOfMenu_InGameCourt();
 /*     */   }
 /*     */ 
 /*     */   
 /*     */   public void actionCloseMenu() {
-/* 844 */     super.actionCloseMenu();
+/* 845 */     super.actionCloseMenu();
 /*     */     
-/* 846 */     Game.menuManager.setVisibleInGame_Court(false);
+/* 847 */     Game.menuManager.setVisibleInGame_Court(false);
 /*     */   }
 /*     */   
 /*     */   public static void disableAllViews() {
-/* 850 */     if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_INVEST_IN_ECONOMY) {
-/* 851 */       Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
+/* 851 */     if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_INVEST_IN_ECONOMY) {
+/* 852 */       Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
 /*     */     }
-/* 853 */     else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_DEVELOP_INFRASTRUCTURE) {
-/* 854 */       Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
+/* 854 */     else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_DEVELOP_INFRASTRUCTURE) {
+/* 855 */       Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
 /*     */     }
-/* 856 */     else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_INCREASE_TAX_EFFICIENCY) {
-/* 857 */       Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
+/* 857 */     else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_INCREASE_TAX_EFFICIENCY) {
+/* 858 */       Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
 /*     */     }
-/* 859 */     else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_INCREASE_MANPOWER) {
-/* 860 */       Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
+/* 860 */     else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_INCREASE_MANPOWER) {
+/* 861 */       Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
 /*     */     }
-/* 862 */     else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_MOVE_CAPITAL) {
-/* 863 */       Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
+/* 863 */     else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_MOVE_CAPITAL) {
+/* 864 */       Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
 /*     */     }
-/* 865 */     else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_INCREASE_GROWTH_RATE) {
-/* 866 */       Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
+/* 866 */     else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_INCREASE_GROWTH_RATE) {
+/* 867 */       Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
 /*     */     }
-/* 868 */     else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_CONVERT_RELIGION) {
-/* 869 */       Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
+/* 869 */     else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_CONVERT_RELIGION) {
+/* 870 */       Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
 /*     */     }
-/* 871 */     else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_CORE) {
-/* 872 */       Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
+/* 872 */     else if (Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_CORE) {
+/* 873 */       Game.mapModes.setActiveViewID(Game.mapModes.MODE_DEFAULT);
 /*     */     } 
 /*     */     
-/* 875 */     InGame_Court_Buildings2.oBuildingID = null;
+/* 876 */     InGame_Court_Buildings2.oBuildingID = null;
 /*     */   }
 /*     */ 
 /*     */   
-/*     */   public void actionElement(int nMenuElementID) {
-/* 880 */     super.actionElement(nMenuElementID);
+/*     */   public void actionElement(int paramInt) {
+/* 881 */     super.actionElement(paramInt);
 /*     */     
-/* 882 */     if (InGame_Court.iActiveCivID != Game.player.iCivID)
-/* 883 */       InGame_Court.iActiveCivID = Game.player.iCivID; 
+/* 883 */     if (InGame_Court.iActiveCivID != Game.player.iCivID)
+/* 884 */       InGame_Court.iActiveCivID = Game.player.iCivID; 
 /*     */   }
 /*     */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\menusInGame\Court\InGame_CourtOptions.class
+/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\menusInGame\Court\InGame_CourtOptions.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

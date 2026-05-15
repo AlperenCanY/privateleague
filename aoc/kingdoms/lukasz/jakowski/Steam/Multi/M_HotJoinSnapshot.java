@@ -1,439 +1,435 @@
-package aoc.kingdoms.lukasz.jakowski.Steam.Multi;
+/*     */ package aoc.kingdoms.lukasz.jakowski.Steam.Multi;
+/*     */ 
+/*     */ import aoc.kingdoms.lukasz.jakowski.CFG;
+/*     */ import aoc.kingdoms.lukasz.jakowski.FileManager;
+/*     */ import aoc.kingdoms.lukasz.jakowski.Game;
+/*     */ import aoc.kingdoms.lukasz.jakowski.SaveLoad.LoadSaveFlow;
+/*     */ import aoc.kingdoms.lukasz.menu.View;
+/*     */ import aoc.kingdoms.lukasz.textures.Images;
+/*     */ import com.badlogic.gdx.files.FileHandle;
+/*     */ import com.codedisaster.steamworks.SteamID;
+/*     */ import java.io.ByteArrayOutputStream;
+/*     */ import java.nio.ByteBuffer;
+/*     */ import java.nio.charset.StandardCharsets;
+/*     */ import java.util.HashMap;
+/*     */ import java.util.HashSet;
+/*     */ import java.util.Map;
+/*     */ import java.util.Set;
+/*     */ import javax.swing.JOptionPane;
+/*     */ 
+/*     */ public class M_HotJoinSnapshot
+/*     */ {
+/*     */   private static final int CHUNK_SIZE = 180000;
+/*     */   private static final int MAX_SNAPSHOT_FILES = 512;
+/*     */   private static final int MAX_CHUNKS_PER_FILE = 1024;
+/*     */   private static final int MAX_FILE_BYTES = 67108864;
+/*     */   private static final long MAX_SNAPSHOT_BYTES = 268435456L;
+/*  27 */   private static final String[] SAVE_FILE_NAMES = new String[] { "Details.json", "Provinces_Data.json", "Provinces_Data2.json", "Provinces_Data3.json", "Provinces_Data4.json", "Provinces_Data5.json", "Provinces_Data6.json", "Provinces_Data7.json", "Provinces_Data8.json", "Provinces_Data9.json", "Provinces_Data10.json", "Provinces_Population.json", "Vassals.json", "Relations.json", "Relations2.json", "Alliances.json", "Rivals.json", "RelationsImprove.json", "RelationsDamage.json", "Defensive.json", "Trcues.json", "NonAggression.json", "MilitaryAccess.json", "Guarantee.json", "Wars.json", "Provinces_BuildingsConstruction.json", "Provinces_InvestEconomy.json", "Provinces_InvestTax.json", "Provinces_InvestManpower.json", "Provinces_InvestGrowth.json", "Provinces_InvestInfrastructure.json", "Provinces_CoreCreation.json", "Provinces_Conversion.json", "Provinces_WonderConstruction.json", "NukesProduction.json", "UnlockedTechnologies.json", "ResearchProgress.json", "Laws.json", "RecruitArmy.json", "RecruitArmyCreate.json", "Advantages.json", "Plagues.json", "Provinces_Plagues.json", "Rulers.json", "RulersBonuses.json", "AdvisorAdministration.json", "AdvisorAdministrationBonuses.json", "AdvisorEconomy.json", "AdvisorEconomyBonuses.json", "AdvisorInnovation.json", "AdvisorInnovationBonuses.json", "AdvisorMilitary.json", "AdvisorMilitaryBonuses.json", "GeneralsNotAssigned.json", "EventsData.json", "EventsData2.json", "EventsData3.json", "Civs.json", "Civs2.json", "Civs3.json", "Civs4.json", "BonusesTemp.json", "EventsVariables.json", "EventsVariables2.json", "GoldenAge.json", "Loans.json", "Legacies.json", "MoveUnits.json", "RebelsMoveUnits.json", "Rebels.json", "Battles.json", "PlayerData.json", "PlayerStats.json", "PlayerStats2.json", "PlayerStats3.json", "AllianceSpecial.json", "AI_Merge.json", "AI_CreateNewArmy.json", "AI_Diplomacy.json", "AI_Budget.json" };
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */   
+/*  50 */   private static String incomingSaveKey = "";
+/*  51 */   private static int expectedFiles = 0;
+/*  52 */   private static int receivedFiles = 0;
+/*  53 */   private static long receivedBytes = 0L;
+/*     */   private static volatile boolean consentPromptOpen = false;
+/*  55 */   private static final Map<String, IncomingFileState> incomingFiles = new HashMap<>();
+/*  56 */   private static final Set<String> receivedFileNames = new HashSet<>();
+/*     */   
+/*     */   private static class IncomingFileState {
+/*  59 */     ByteArrayOutputStream output = new ByteArrayOutputStream();
+/*  60 */     int expectedChunks = 0;
+/*  61 */     int receivedChunks = 0;
+/*  62 */     int receivedBytes = 0;
+/*     */   }
+/*     */   
+/*     */   private static String normalize(String paramString) {
+/*  66 */     return (paramString == null) ? "" : paramString;
+/*     */   }
+/*     */   
+/*     */   private static void clearIncomingSnapshotState() {
+/*  70 */     incomingSaveKey = "";
+/*  71 */     expectedFiles = 0;
+/*  72 */     receivedFiles = 0;
+/*  73 */     receivedBytes = 0L;
+/*  74 */     incomingFiles.clear();
+/*  75 */     receivedFileNames.clear();
+/*     */   }
+/*     */   
+/*     */   private static boolean isSafeSaveKey(String paramString) {
+/*  79 */     if (paramString == null || paramString.length() == 0 || paramString.length() > 128) return false; 
+/*  80 */     if (paramString.equals(".") || paramString.equals("..") || paramString.indexOf("..") >= 0) return false; 
+/*  81 */     for (byte b = 0; b < paramString.length(); b++) {
+/*  82 */       char c = paramString.charAt(b);
+/*  83 */       if (Character.isISOControl(c) || c == '/' || c == '\\' || c == ':' || c == '*' || c == '?' || c == '"' || c == '<' || c == '>' || c == '|')
+/*     */       {
+/*  85 */         return false;
+/*     */       }
+/*     */     } 
+/*  88 */     return true;
+/*     */   }
+/*     */   
+/*     */   private static boolean isSafePlainFileName(String paramString) {
+/*  92 */     if (paramString == null || paramString.length() == 0 || paramString.length() > 96) return false; 
+/*  93 */     if (paramString.equals(".") || paramString.equals("..") || paramString.indexOf("..") >= 0) return false; 
+/*  94 */     for (byte b = 0; b < paramString.length(); b++) {
+/*  95 */       char c = paramString.charAt(b);
+/*  96 */       if ((c < 'A' || c > 'Z') && (c < 'a' || c > 'z') && (c < '0' || c > '9') && c != '_' && c != '.') {
+/*  97 */         return false;
+/*     */       }
+/*     */     } 
+/* 100 */     return paramString.endsWith(".json");
+/*     */   }
+/*     */   
+/*     */   private static boolean isIndexedSaveFile(String paramString1, String paramString2) {
+/* 104 */     if (!paramString1.startsWith(paramString2) || !paramString1.endsWith(".json")) return false; 
+/* 105 */     int i = paramString2.length();
+/* 106 */     int j = paramString1.length() - ".json".length();
+/* 107 */     if (i >= j) return false; 
+/* 108 */     for (int k = i; k < j; k++) {
+/* 109 */       char c = paramString1.charAt(k);
+/* 110 */       if (c < '0' || c > '9') return false; 
+/*     */     } 
+/* 112 */     return true;
+/*     */   }
+/*     */   
+/*     */   private static boolean isAllowedSaveFileName(String paramString) {
+/* 116 */     if (!isSafePlainFileName(paramString)) return false; 
+/* 117 */     if (isIndexedSaveFile(paramString, "Provinces_Buildings_") || isIndexedSaveFile(paramString, "Provinces_Armies_")) return true; 
+/* 118 */     for (String str : SAVE_FILE_NAMES) {
+/* 119 */       if (str.equals(paramString)) return true; 
+/*     */     } 
+/* 121 */     return false;
+/*     */   }
+/*     */   
+/*     */   private static boolean isSnapshotSenderTrusted(SteamID paramSteamID) {
+/*     */     try {
+/* 126 */       if (paramSteamID == null || SteamMultiManager.steamMatchmaking == null || SteamMultiManager.lobbyData == null || SteamMultiManager.lobbyData.lobbyID == null)
+/*     */       {
+/* 128 */         return false;
+/*     */       }
+/* 130 */       SteamID steamID = SteamMultiManager.steamMatchmaking.getLobbyOwner(SteamMultiManager.lobbyData.lobbyID);
+/* 131 */       return (steamID != null && paramSteamID.equals(steamID));
+/* 132 */     } catch (Exception exception) {
+/* 133 */       CFG.exceptionStack(exception);
+/* 134 */       return false;
+/*     */     } 
+/*     */   }
+/*     */   
+/*     */   private static String getSaveFolderPath(String paramString) {
+/* 139 */     return "saves/" + Game.map.getFile_ActiveMap_Path() + paramString;
+/*     */   }
+/*     */   
+/*     */   private static FileHandle getSaveFolder(String paramString) {
+/* 143 */     return FileManager.getSaveType(getSaveFolderPath(paramString));
+/*     */   }
+/*     */   
+/*     */   private static void ensureSaveListed(String paramString) {
+/*     */     try {
+/* 148 */       String str1 = "saves/" + Game.map.getFile_ActiveMap_Path() + "AoH.txt";
+/* 149 */       FileHandle fileHandle = FileManager.getSaveType(str1);
+/* 150 */       String str2 = fileHandle.exists() ? fileHandle.readString() : "";
+/* 151 */       String str3 = paramString + ";";
+/* 152 */       if (str2.indexOf(str3) < 0) {
+/* 153 */         fileHandle.writeString(str2 + str2, false);
+/*     */       }
+/* 155 */     } catch (Exception exception) {
+/* 156 */       CFG.exceptionStack(exception);
+/*     */     } 
+/*     */   }
+/*     */   
+/*     */   private static boolean looksLikeJson(byte[] paramArrayOfbyte) {
+/* 161 */     if (paramArrayOfbyte == null || paramArrayOfbyte.length == 0 || paramArrayOfbyte.length > 67108864) return false; 
+/* 162 */     int i = -1;
+/* 163 */     int j = -1;
+/* 164 */     for (byte b = 0; b < paramArrayOfbyte.length; b++) {
+/* 165 */       int k = paramArrayOfbyte[b] & 0xFF;
+/* 166 */       if (k == 0) return false; 
+/* 167 */       if (k < 32 && k != 10 && k != 13 && k != 9) return false; 
+/* 168 */       if (!Character.isWhitespace((char)k)) {
+/* 169 */         if (i < 0) i = k; 
+/* 170 */         j = k;
+/*     */       } 
+/*     */     } 
+/* 173 */     if ((i != 123 || j != 125) && (i != 91 || j != 93)) return false; 
+/* 174 */     String str = new String(paramArrayOfbyte, StandardCharsets.UTF_8);
+/* 175 */     return (str.indexOf('�') < 0);
+/*     */   }
+/*     */   
+/*     */   public static void requestSnapshot(String paramString) {
+/*     */     try {
+/* 180 */       final String requestedSaveKey = normalize(paramString);
+/* 181 */       if (!isSafeSaveKey(str))
+/* 182 */         return;  if (consentPromptOpen) {
+/* 183 */         System.out.println("[LR Hotjoin Consent] Hotjoin consent prompt already open, ignoring duplicate request.");
+/*     */         return;
+/*     */       } 
+/* 186 */       consentPromptOpen = true;
+/* 187 */       (new Thread(new Runnable()
+/*     */           {
+/*     */             public void run() {
+/*     */               try {
+/* 191 */                 if (!M_HotJoinSnapshot.showHotjoinConsentDialog()) {
+/* 192 */                   System.out.println("[LR Hotjoin Consent] Hotjoin snapshot declined before transfer request.");
+/* 193 */                   M_HotJoinSnapshot.rejectHotjoinBeforeTransfer();
+/*     */                   return;
+/*     */                 } 
+/* 196 */                 System.out.println("[LR Hotjoin Consent] Hotjoin snapshot accepted before transfer request.");
+/* 197 */                 M_HotJoinSnapshot.sendSnapshotRequestAfterConsent(requestedSaveKey);
+/* 198 */               } catch (Exception exception) {
+/* 199 */                 CFG.exceptionStack(exception);
+/*     */               } finally {
+/* 201 */                 M_HotJoinSnapshot.consentPromptOpen = false;
+/*     */               } 
+/*     */             }
+/* 204 */           },  "LR-Hotjoin-Consent-Client")).start();
+/* 205 */     } catch (Exception exception) {
+/* 206 */       consentPromptOpen = false;
+/* 207 */       CFG.exceptionStack(exception);
+/*     */     } 
+/*     */   }
+/*     */   
+/*     */   private static void sendSnapshotRequestAfterConsent(String paramString) {
+/*     */     try {
+/* 213 */       paramString = normalize(paramString);
+/* 214 */       if (!isSafeSaveKey(paramString))
+/* 215 */         return;  ByteBuffer byteBuffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE);
+/* 216 */       byteBuffer.putInt(M_MessageType.HOTJOIN_SNAPSHOT_REQUEST.ordinal());
+/* 217 */       M_Helper.writeStringToBuffer(byteBuffer, paramString);
+/* 218 */       byteBuffer.flip();
+/* 219 */       SteamMultiManager.sendDataToHost_Command(byteBuffer);
+/* 220 */       Game.menuManager.addToastGold("Receiving Hotjoin Snapshot", Images.world);
+/* 221 */     } catch (Exception exception) {
+/* 222 */       CFG.exceptionStack(exception);
+/*     */     } 
+/*     */   }
+/*     */   
+/*     */   private static boolean showHotjoinConsentDialog() {
+/* 227 */     String str = "Transfer edilen dosyaların içeriği tamamen host kullanıcısının sorumluluğundadır.\n\nMod ekibimiz bu dosyaları gerçek zamanlı olarak denetleme yetkisine sahip değildir.";
+/*     */     
+/* 229 */     Object[] arrayOfObject = { "Kabul ediyorum", "Kabul etmiyorum" };
+/* 230 */     int i = JOptionPane.showOptionDialog(null, str, "Hotjoin Dosya Transferi", 0, 2, null, arrayOfObject, arrayOfObject[1]);
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */     
+/* 239 */     return (i == 0);
+/*     */   }
+/*     */   
+/*     */   private static void rejectHotjoinBeforeTransfer() {
+/* 243 */     clearIncomingSnapshotState();
+/*     */     try {
+/* 245 */       SteamMultiManager.resetLoadedSaveLinkState();
+/* 246 */       if (SteamMultiManager.steamMatchmaking != null && SteamMultiManager.lobbyData != null && SteamMultiManager.lobbyData.lobbyID != null)
+/*     */       {
+/* 248 */         SteamMultiManager.steamMatchmaking.leaveLobby(SteamMultiManager.lobbyData.lobbyID);
+/*     */       }
+/* 250 */       if (Game.menuManager != null) {
+/* 251 */         Game.menuManager.setViewID(View.MULTIPLAYER);
+/*     */       }
+/* 253 */     } catch (Exception exception) {
+/* 254 */       CFG.exceptionStack(exception);
+/*     */     } 
+/*     */   }
+/*     */   
+/*     */   public static void readRequest(SteamID paramSteamID, ByteBuffer paramByteBuffer) {
+/*     */     try {
+/* 260 */       if (!SteamMultiManager.isHost())
+/* 261 */         return;  String str = normalize(M_Helper.readStringFromBuffer(paramByteBuffer));
+/* 262 */       if (!isSafeSaveKey(str))
+/* 263 */         return;  if (SteamMultiManager.lobbyData == null || SteamMultiManager.lobbyData.saveKey == null || 
+/* 264 */         !str.equals(SteamMultiManager.lobbyData.saveKey)) {
+/*     */         return;
+/*     */       }
+/* 267 */       sendSnapshotToPlayer(paramSteamID, str);
+/* 268 */     } catch (Exception exception) {
+/* 269 */       CFG.exceptionStack(exception);
+/*     */     } 
+/*     */   }
+/*     */   
+/*     */   private static void sendSnapshotBegin(SteamID paramSteamID, String paramString, int paramInt) {
+/* 274 */     ByteBuffer byteBuffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE);
+/* 275 */     byteBuffer.putInt(M_MessageType.HOTJOIN_SNAPSHOT_BEGIN.ordinal());
+/* 276 */     M_Helper.writeStringToBuffer(byteBuffer, paramString);
+/* 277 */     byteBuffer.putInt(paramInt);
+/* 278 */     byteBuffer.flip();
+/* 279 */     SteamMultiManager.sendDataToPlayer_Large(byteBuffer, paramSteamID);
+/*     */   }
+/*     */   
+/*     */   private static void sendSnapshotComplete(SteamID paramSteamID, String paramString) {
+/* 283 */     ByteBuffer byteBuffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE);
+/* 284 */     byteBuffer.putInt(M_MessageType.HOTJOIN_SNAPSHOT_COMPLETE.ordinal());
+/* 285 */     M_Helper.writeStringToBuffer(byteBuffer, paramString);
+/* 286 */     byteBuffer.flip();
+/* 287 */     SteamMultiManager.sendDataToPlayer_Large(byteBuffer, paramSteamID);
+/*     */   }
+/*     */   
+/*     */   private static void sendSnapshotFileChunk(SteamID paramSteamID, String paramString1, String paramString2, int paramInt1, int paramInt2, byte[] paramArrayOfbyte, int paramInt3, int paramInt4) {
+/* 291 */     int i = 4 + M_Helper.calculateStringSize(paramString1) + M_Helper.calculateStringSize(paramString2) + 12 + 4 + paramInt4;
+/* 292 */     ByteBuffer byteBuffer = ByteBuffer.allocateDirect(Math.max(i, 64));
+/* 293 */     byteBuffer.putInt(M_MessageType.HOTJOIN_SNAPSHOT_FILE_CHUNK.ordinal());
+/* 294 */     M_Helper.writeStringToBuffer(byteBuffer, paramString1);
+/* 295 */     M_Helper.writeStringToBuffer(byteBuffer, paramString2);
+/* 296 */     byteBuffer.putInt(paramInt1);
+/* 297 */     byteBuffer.putInt(paramInt2);
+/* 298 */     byteBuffer.putInt(paramInt4);
+/* 299 */     byteBuffer.put(paramArrayOfbyte, paramInt3, paramInt4);
+/* 300 */     byteBuffer.flip();
+/* 301 */     SteamMultiManager.sendDataToPlayer_Large(byteBuffer, paramSteamID);
+/*     */   }
+/*     */   
+/*     */   private static void sendSnapshotToPlayer(SteamID paramSteamID, String paramString) {
+/*     */     try {
+/* 306 */       if (!isSafeSaveKey(paramString))
+/* 307 */         return;  FileHandle fileHandle = FileManager.loadFile(getSaveFolderPath(paramString));
+/* 308 */       if (!fileHandle.exists() || !fileHandle.isDirectory())
+/* 309 */         return;  FileHandle[] arrayOfFileHandle = fileHandle.list();
+/* 310 */       byte b = 0;
+/* 311 */       for (FileHandle fileHandle1 : arrayOfFileHandle) {
+/* 312 */         if (fileHandle1 != null && !fileHandle1.isDirectory() && isAllowedSaveFileName(fileHandle1.name()) && looksLikeJson(fileHandle1.readBytes())) b++; 
+/*     */       } 
+/* 314 */       if (b <= 0 || b > 'Ȁ')
+/* 315 */         return;  sendSnapshotBegin(paramSteamID, paramString, b);
+/* 316 */       for (FileHandle fileHandle1 : arrayOfFileHandle) {
+/* 317 */         if (fileHandle1 != null && !fileHandle1.isDirectory() && isAllowedSaveFileName(fileHandle1.name())) {
+/* 318 */           byte[] arrayOfByte = fileHandle1.readBytes();
+/* 319 */           if (looksLikeJson(arrayOfByte)) {
+/* 320 */             int i = Math.max(1, (arrayOfByte.length + 180000 - 1) / 180000);
+/* 321 */             if (i <= 1024)
+/* 322 */               for (byte b1 = 0; b1 < i; b1++)
+/* 323 */               { int j = b1 * 180000;
+/* 324 */                 int k = Math.min(180000, arrayOfByte.length - j);
+/* 325 */                 sendSnapshotFileChunk(paramSteamID, paramString, fileHandle1.name(), b1, i, arrayOfByte, j, k); }  
+/*     */           } 
+/*     */         } 
+/* 328 */       }  sendSnapshotComplete(paramSteamID, paramString);
+/* 329 */     } catch (Exception exception) {
+/* 330 */       CFG.exceptionStack(exception);
+/*     */     } 
+/*     */   }
+/*     */   
+/*     */   public static void readBegin(SteamID paramSteamID, ByteBuffer paramByteBuffer) {
+/*     */     try {
+/* 336 */       if (!isSnapshotSenderTrusted(paramSteamID))
+/* 337 */         return;  String str = normalize(M_Helper.readStringFromBuffer(paramByteBuffer));
+/* 338 */       int i = paramByteBuffer.getInt();
+/* 339 */       if (!isSafeSaveKey(str) || i <= 0 || i > 512) {
+/* 340 */         clearIncomingSnapshotState();
+/*     */         return;
+/*     */       } 
+/* 343 */       incomingSaveKey = str;
+/* 344 */       expectedFiles = i;
+/* 345 */       receivedFiles = 0;
+/* 346 */       receivedBytes = 0L;
+/* 347 */       incomingFiles.clear();
+/* 348 */       receivedFileNames.clear();
+/* 349 */       FileHandle fileHandle = getSaveFolder(incomingSaveKey);
+/*     */       try {
+/* 351 */         if (fileHandle.exists()) fileHandle.deleteDirectory(); 
+/* 352 */       } catch (Exception exception) {}
+/*     */       
+/* 354 */       fileHandle.mkdirs();
+/* 355 */     } catch (Exception exception) {
+/* 356 */       CFG.exceptionStack(exception);
+/*     */     } 
+/*     */   }
+/*     */   
+/*     */   public static void readFileChunk(SteamID paramSteamID, ByteBuffer paramByteBuffer) {
+/*     */     try {
+/* 362 */       if (!isSnapshotSenderTrusted(paramSteamID))
+/* 363 */         return;  String str1 = normalize(M_Helper.readStringFromBuffer(paramByteBuffer));
+/* 364 */       String str2 = normalize(M_Helper.readStringFromBuffer(paramByteBuffer));
+/* 365 */       int i = paramByteBuffer.getInt();
+/* 366 */       int j = paramByteBuffer.getInt();
+/* 367 */       int k = paramByteBuffer.getInt();
+/* 368 */       if (!isSafeSaveKey(str1) || !str1.equals(incomingSaveKey) || !isAllowedSaveFileName(str2) || receivedFileNames
+/* 369 */         .contains(str2))
+/* 370 */         return;  if (i < 0 || j <= 0 || j > 1024 || i >= j || k < 0 || k > 180000 || k > paramByteBuffer
+/* 371 */         .remaining())
+/* 372 */         return;  IncomingFileState incomingFileState = incomingFiles.get(str2);
+/* 373 */       if (incomingFileState == null) {
+/* 374 */         incomingFileState = new IncomingFileState();
+/* 375 */         incomingFileState.expectedChunks = j;
+/* 376 */         incomingFiles.put(str2, incomingFileState);
+/*     */       } 
+/* 378 */       if (incomingFileState.expectedChunks != j) {
+/* 379 */         incomingFiles.remove(str2);
+/*     */         return;
+/*     */       } 
+/* 382 */       if (i != incomingFileState.receivedChunks)
+/* 383 */         return;  if (incomingFileState.receivedBytes + k > 67108864L || receivedBytes + k > 268435456L) {
+/* 384 */         incomingFiles.remove(str2);
+/*     */         return;
+/*     */       } 
+/* 387 */       byte[] arrayOfByte = new byte[k];
+/* 388 */       paramByteBuffer.get(arrayOfByte);
+/* 389 */       incomingFileState.output.write(arrayOfByte);
+/* 390 */       incomingFileState.receivedChunks++;
+/* 391 */       incomingFileState.receivedBytes += k;
+/* 392 */       receivedBytes += k;
+/* 393 */       if (incomingFileState.receivedChunks >= incomingFileState.expectedChunks) {
+/* 394 */         byte[] arrayOfByte1 = incomingFileState.output.toByteArray();
+/* 395 */         if (!looksLikeJson(arrayOfByte1)) {
+/* 396 */           incomingFiles.remove(str2);
+/*     */           return;
+/*     */         } 
+/* 399 */         FileHandle fileHandle = getSaveFolder(str1).child(str2);
+/* 400 */         fileHandle.parent().mkdirs();
+/* 401 */         fileHandle.writeBytes(arrayOfByte1, false);
+/* 402 */         incomingFiles.remove(str2);
+/* 403 */         receivedFileNames.add(str2);
+/* 404 */         receivedFiles++;
+/*     */       } 
+/* 406 */     } catch (Exception exception) {
+/* 407 */       CFG.exceptionStack(exception);
+/*     */     } 
+/*     */   }
+/*     */   
+/*     */   public static void readComplete(SteamID paramSteamID, ByteBuffer paramByteBuffer) {
+/*     */     try {
+/* 413 */       if (!isSnapshotSenderTrusted(paramSteamID))
+/* 414 */         return;  String str = normalize(M_Helper.readStringFromBuffer(paramByteBuffer));
+/* 415 */       if (!isSafeSaveKey(str) || !str.equals(incomingSaveKey) || expectedFiles <= 0 || receivedFiles != expectedFiles || 
+/* 416 */         !incomingFiles.isEmpty() || 
+/* 417 */         !receivedFileNames.contains("Details.json")) {
+/*     */         return;
+/*     */       }
+/* 420 */       ensureSaveListed(str);
+/* 421 */       clearIncomingSnapshotState();
+/* 422 */       LoadSaveFlow.beginMultiplayerJoin(str);
+/* 423 */       SteamMultiManager.markHotJoinSnapshotReady(str);
+/* 424 */       Game.menuManager.setViewIDWithoutAnimation(View.LOAD_SAVED_GAME);
+/* 425 */     } catch (Exception exception) {
+/* 426 */       CFG.exceptionStack(exception);
+/*     */     } 
+/*     */   }
+/*     */ }
 
-import aoc.kingdoms.lukasz.jakowski.CFG;
-import aoc.kingdoms.lukasz.jakowski.FileManager;
-import aoc.kingdoms.lukasz.jakowski.Game;
-import aoc.kingdoms.lukasz.jakowski.SaveLoad.LoadSaveFlow;
-import aoc.kingdoms.lukasz.menu.View;
-import com.badlogic.gdx.files.FileHandle;
-import com.codedisaster.steamworks.SteamID;
-import java.io.ByteArrayOutputStream;
-import java.nio.ByteBuffer;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
 
-public class M_HotJoinSnapshot {
-  private static final int CHUNK_SIZE = 180000;
-  private static final int MAX_SNAPSHOT_FILES = 512;
-  private static final int MAX_CHUNKS_PER_FILE = 1024;
-  private static final int MAX_FILE_BYTES = 134217728;
-  private static final long MAX_SNAPSHOT_BYTES = 536870912L;
-  private static final String[] SAVE_FILE_NAMES = new String[] {
-    "Details.json",
-    "Provinces_Data.json",
-    "Provinces_Data2.json",
-    "Provinces_Data3.json",
-    "Provinces_Data4.json",
-    "Provinces_Data5.json",
-    "Provinces_Data6.json",
-    "Provinces_Data7.json",
-    "Provinces_Data8.json",
-    "Provinces_Data9.json",
-    "Provinces_Data10.json",
-    "Provinces_Population.json",
-    "Vassals.json",
-    "Relations.json",
-    "Relations2.json",
-    "Alliances.json",
-    "Rivals.json",
-    "RelationsImprove.json",
-    "RelationsDamage.json",
-    "Defensive.json",
-    "Trcues.json",
-    "NonAggression.json",
-    "MilitaryAccess.json",
-    "Guarantee.json",
-    "Wars.json",
-    "Provinces_BuildingsConstruction.json",
-    "Provinces_InvestEconomy.json",
-    "Provinces_InvestTax.json",
-    "Provinces_InvestManpower.json",
-    "Provinces_InvestGrowth.json",
-    "Provinces_InvestInfrastructure.json",
-    "Provinces_CoreCreation.json",
-    "Provinces_Conversion.json",
-    "Provinces_WonderConstruction.json",
-    "NukesProduction.json",
-    "UnlockedTechnologies.json",
-    "ResearchProgress.json",
-    "Laws.json",
-    "RecruitArmy.json",
-    "RecruitArmyCreate.json",
-    "Advantages.json",
-    "Plagues.json",
-    "Provinces_Plagues.json",
-    "Rulers.json",
-    "RulersBonuses.json",
-    "AdvisorAdministration.json",
-    "AdvisorAdministrationBonuses.json",
-    "AdvisorEconomy.json",
-    "AdvisorEconomyBonuses.json",
-    "AdvisorInnovation.json",
-    "AdvisorInnovationBonuses.json",
-    "AdvisorMilitary.json",
-    "AdvisorMilitaryBonuses.json",
-    "GeneralsNotAssigned.json",
-    "EventsData.json",
-    "EventsData2.json",
-    "EventsData3.json",
-    "Civs.json",
-    "Civs2.json",
-    "Civs3.json",
-    "Civs4.json",
-    "BonusesTemp.json",
-    "EventsVariables.json",
-    "EventsVariables2.json",
-    "GoldenAge.json",
-    "Loans.json",
-    "Legacies.json",
-    "MoveUnits.json",
-    "RebelsMoveUnits.json",
-    "Rebels.json",
-    "Battles.json",
-    "PlayerData.json",
-    "PlayerStats.json",
-    "PlayerStats2.json",
-    "PlayerStats3.json",
-    "AllianceSpecial.json",
-    "AI_Merge.json",
-    "AI_CreateNewArmy.json",
-    "AI_Diplomacy.json",
-    "AI_Budget.json"
-  };
-  private static String incomingSaveKey = "";
-  private static int expectedFiles = 0;
-  private static int receivedFiles = 0;
-  private static long receivedBytes = 0L;
-  private static final Map<String, IncomingFileState> incomingFiles = new HashMap<>();
-  private static final Set<String> receivedFileNames = new HashSet<>();
-
-  private static class IncomingFileState {
-    ByteArrayOutputStream output = new ByteArrayOutputStream();
-    int expectedChunks = 0;
-    int receivedChunks = 0;
-    int receivedBytes = 0;
-  }
-
-  private static String normalize(String value) {
-    return (value == null) ? "" : value;
-  }
-
-  private static void clearIncomingSnapshotState() {
-    incomingSaveKey = "";
-    expectedFiles = 0;
-    receivedFiles = 0;
-    receivedBytes = 0L;
-    incomingFiles.clear();
-    receivedFileNames.clear();
-  }
-
-  private static boolean isSafeSaveKey(String value) {
-    if (value == null || value.length() == 0 || value.length() > 128) {
-      return false;
-    }
-    if (value.equals(".") || value.equals("..") || value.indexOf("..") >= 0) {
-      return false;
-    }
-    for (int i = 0; i < value.length(); i++) {
-      char c = value.charAt(i);
-      if (Character.isISOControl(c) || c == '/' || c == '\\' || c == ':' || c == '*' || c == '?' || c == '"' || c == '<' || c == '>' || c == '|') {
-        return false;
-      }
-    }
-    return true;
-  }
-
-  private static boolean isSafePlainFileName(String value) {
-    if (value == null || value.length() == 0 || value.length() > 96) {
-      return false;
-    }
-    if (value.equals(".") || value.equals("..") || value.indexOf("..") >= 0) {
-      return false;
-    }
-    for (int i = 0; i < value.length(); i++) {
-      char c = value.charAt(i);
-      if (!((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_' || c == '.')) {
-        return false;
-      }
-    }
-    return value.endsWith(".json");
-  }
-
-  private static boolean isIndexedSaveFile(String fileName, String prefix) {
-    if (!fileName.startsWith(prefix) || !fileName.endsWith(".json")) {
-      return false;
-    }
-    int begin = prefix.length();
-    int end = fileName.length() - ".json".length();
-    if (begin >= end) {
-      return false;
-    }
-    for (int i = begin; i < end; i++) {
-      char c = fileName.charAt(i);
-      if (c < '0' || c > '9') {
-        return false;
-      }
-    }
-    return true;
-  }
-
-  private static boolean isAllowedSaveFileName(String fileName) {
-    if (!isSafePlainFileName(fileName)) {
-      return false;
-    }
-    if (isIndexedSaveFile(fileName, "Provinces_Buildings_") || isIndexedSaveFile(fileName, "Provinces_Armies_")) {
-      return true;
-    }
-    for (int i = 0; i < SAVE_FILE_NAMES.length; i++) {
-      if (SAVE_FILE_NAMES[i].equals(fileName)) {
-        return true;
-      }
-    }
-    return false;
-  }
-
-  private static boolean isSnapshotSenderTrusted(SteamID sender) {
-    try {
-      if (sender == null || SteamMultiManager.steamMatchmaking == null || SteamMultiManager.lobbyData == null || SteamMultiManager.lobbyData.lobbyID == null) {
-        return false;
-      }
-      SteamID owner = SteamMultiManager.steamMatchmaking.getLobbyOwner(SteamMultiManager.lobbyData.lobbyID);
-      return owner != null && sender.equals(owner);
-    } catch (Exception exception) {
-      CFG.exceptionStack(exception);
-      return false;
-    }
-  }
-
-  private static String getSaveFolderPath(String saveKey) {
-    return "saves/" + Game.map.getFile_ActiveMap_Path() + saveKey;
-  }
-
-  private static FileHandle getSaveFolder(String saveKey) {
-    return FileManager.getSaveType(getSaveFolderPath(saveKey));
-  }
-
-  private static void ensureSaveListed(String saveKey) {
-    try {
-      String listPath = "saves/" + Game.map.getFile_ActiveMap_Path() + "AoH.txt";
-      FileHandle fileList = FileManager.getSaveType(listPath);
-      String content = fileList.exists() ? fileList.readString() : "";
-      String tag = saveKey + ";";
-      if (content.indexOf(tag) < 0) {
-        StringBuilder updatedContent = new StringBuilder(content);
-        updatedContent.append(saveKey);
-        updatedContent.append(';');
-        fileList.writeString(updatedContent.toString(), false);
-      }
-    } catch (Exception exception) {
-      CFG.exceptionStack(exception);
-    }
-  }
-
-  public static void requestSnapshot(String saveKey) {
-    try {
-      saveKey = normalize(saveKey);
-      if (!isSafeSaveKey(saveKey)) {
-        return;
-      }
-      ByteBuffer buffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE);
-      buffer.putInt(M_MessageType.HOTJOIN_SNAPSHOT_REQUEST.ordinal());
-      M_Helper.writeStringToBuffer(buffer, saveKey);
-      buffer.flip();
-      SteamMultiManager.sendDataToHost_Command(buffer);
-      Game.menuManager.addToastGold("Receiving Hotjoin Snapshot", aoc.kingdoms.lukasz.textures.Images.world);
-    } catch (Exception exception) {
-      CFG.exceptionStack(exception);
-    }
-  }
-
-  public static void readRequest(SteamID sender, ByteBuffer buffer) {
-    try {
-      if (!SteamMultiManager.isHost()) {
-        return;
-      }
-      String saveKey = normalize(M_Helper.readStringFromBuffer(buffer));
-      if (!isSafeSaveKey(saveKey)) {
-        return;
-      }
-      if (SteamMultiManager.lobbyData == null || SteamMultiManager.lobbyData.saveKey == null || !saveKey.equals(SteamMultiManager.lobbyData.saveKey)) {
-        return;
-      }
-      sendSnapshotToPlayer(sender, saveKey);
-    } catch (Exception exception) {
-      CFG.exceptionStack(exception);
-    }
-  }
-
-  private static void sendSnapshotBegin(SteamID target, String saveKey, int fileCount) {
-    ByteBuffer buffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE);
-    buffer.putInt(M_MessageType.HOTJOIN_SNAPSHOT_BEGIN.ordinal());
-    M_Helper.writeStringToBuffer(buffer, saveKey);
-    buffer.putInt(fileCount);
-    buffer.flip();
-    SteamMultiManager.sendDataToPlayer_Large(buffer, target);
-  }
-
-  private static void sendSnapshotComplete(SteamID target, String saveKey) {
-    ByteBuffer buffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE);
-    buffer.putInt(M_MessageType.HOTJOIN_SNAPSHOT_COMPLETE.ordinal());
-    M_Helper.writeStringToBuffer(buffer, saveKey);
-    buffer.flip();
-    SteamMultiManager.sendDataToPlayer_Large(buffer, target);
-  }
-
-  private static void sendSnapshotFileChunk(SteamID target, String saveKey, String fileName, int chunkIndex, int totalChunks, byte[] data, int offset, int length) {
-    int capacity = 4 + M_Helper.calculateStringSize(saveKey) + M_Helper.calculateStringSize(fileName) + 12 + 4 + length;
-    ByteBuffer buffer = ByteBuffer.allocateDirect(Math.max(capacity, 64));
-    buffer.putInt(M_MessageType.HOTJOIN_SNAPSHOT_FILE_CHUNK.ordinal());
-    M_Helper.writeStringToBuffer(buffer, saveKey);
-    M_Helper.writeStringToBuffer(buffer, fileName);
-    buffer.putInt(chunkIndex);
-    buffer.putInt(totalChunks);
-    buffer.putInt(length);
-    buffer.put(data, offset, length);
-    buffer.flip();
-    SteamMultiManager.sendDataToPlayer_Large(buffer, target);
-  }
-
-  private static void sendSnapshotToPlayer(SteamID target, String saveKey) {
-    try {
-      if (!isSafeSaveKey(saveKey)) {
-        return;
-      }
-      FileHandle saveFolder = FileManager.loadFile(getSaveFolderPath(saveKey));
-      if (!saveFolder.exists() || !saveFolder.isDirectory()) {
-        return;
-      }
-      FileHandle[] files = saveFolder.list();
-      int fileCount = 0;
-      for (int i = 0; i < files.length; i++) {
-        if (files[i] != null && !files[i].isDirectory() && isAllowedSaveFileName(files[i].name())) {
-          fileCount++;
-        }
-      }
-      if (fileCount <= 0 || fileCount > MAX_SNAPSHOT_FILES) {
-        return;
-      }
-      sendSnapshotBegin(target, saveKey, fileCount);
-      for (int i = 0; i < files.length; i++) {
-        FileHandle file = files[i];
-        if (file == null || file.isDirectory() || !isAllowedSaveFileName(file.name())) {
-          continue;
-        }
-        byte[] bytes = file.readBytes();
-        int totalChunks = Math.max(1, (bytes.length + CHUNK_SIZE - 1) / CHUNK_SIZE);
-        for (int chunkIndex = 0; chunkIndex < totalChunks; chunkIndex++) {
-          int offset = chunkIndex * CHUNK_SIZE;
-          int length = Math.min(CHUNK_SIZE, bytes.length - offset);
-          sendSnapshotFileChunk(target, saveKey, file.name(), chunkIndex, totalChunks, bytes, offset, length);
-        }
-      }
-      sendSnapshotComplete(target, saveKey);
-    } catch (Exception exception) {
-      CFG.exceptionStack(exception);
-    }
-  }
-
-  public static void readBegin(SteamID sender, ByteBuffer buffer) {
-    try {
-      if (!isSnapshotSenderTrusted(sender)) {
-        return;
-      }
-      String saveKey = normalize(M_Helper.readStringFromBuffer(buffer));
-      int fileCount = buffer.getInt();
-      if (!isSafeSaveKey(saveKey) || fileCount <= 0 || fileCount > MAX_SNAPSHOT_FILES) {
-        clearIncomingSnapshotState();
-        return;
-      }
-      incomingSaveKey = saveKey;
-      expectedFiles = fileCount;
-      receivedFiles = 0;
-      receivedBytes = 0L;
-      incomingFiles.clear();
-      receivedFileNames.clear();
-      FileHandle dir = getSaveFolder(incomingSaveKey);
-      try {
-        if (dir.exists()) {
-          dir.deleteDirectory();
-        }
-      } catch (Exception exception) {}
-      dir.mkdirs();
-    } catch (Exception exception) {
-      CFG.exceptionStack(exception);
-    }
-  }
-
-  public static void readFileChunk(SteamID sender, ByteBuffer buffer) {
-    try {
-      if (!isSnapshotSenderTrusted(sender)) {
-        return;
-      }
-      String saveKey = normalize(M_Helper.readStringFromBuffer(buffer));
-      String fileName = normalize(M_Helper.readStringFromBuffer(buffer));
-      int chunkIndex = buffer.getInt();
-      int totalChunks = buffer.getInt();
-      int length = buffer.getInt();
-      if (!isSafeSaveKey(saveKey) || !saveKey.equals(incomingSaveKey) || !isAllowedSaveFileName(fileName) || receivedFileNames.contains(fileName)) {
-        return;
-      }
-      if (chunkIndex < 0 || totalChunks <= 0 || totalChunks > MAX_CHUNKS_PER_FILE || chunkIndex >= totalChunks || length < 0 || length > CHUNK_SIZE || length > buffer.remaining()) {
-        return;
-      }
-      IncomingFileState state = incomingFiles.get(fileName);
-      if (state == null) {
-        state = new IncomingFileState();
-        state.expectedChunks = totalChunks;
-        incomingFiles.put(fileName, state);
-      }
-      if (state.expectedChunks != totalChunks) {
-        incomingFiles.remove(fileName);
-        return;
-      }
-      if (chunkIndex != state.receivedChunks) {
-        return;
-      }
-      if ((long)state.receivedBytes + (long)length > (long)MAX_FILE_BYTES || receivedBytes + (long)length > MAX_SNAPSHOT_BYTES) {
-        incomingFiles.remove(fileName);
-        return;
-      }
-      byte[] data = new byte[length];
-      buffer.get(data);
-      state.output.write(data);
-      state.receivedChunks++;
-      state.receivedBytes += length;
-      receivedBytes += length;
-      if (state.receivedChunks >= state.expectedChunks) {
-        FileHandle file = getSaveFolder(saveKey).child(fileName);
-        file.parent().mkdirs();
-        file.writeBytes(state.output.toByteArray(), false);
-        incomingFiles.remove(fileName);
-        receivedFileNames.add(fileName);
-        receivedFiles++;
-      }
-    } catch (Exception exception) {
-      CFG.exceptionStack(exception);
-    }
-  }
-
-  public static void readComplete(SteamID sender, ByteBuffer buffer) {
-    try {
-      if (!isSnapshotSenderTrusted(sender)) {
-        return;
-      }
-      String saveKey = normalize(M_Helper.readStringFromBuffer(buffer));
-      if (!isSafeSaveKey(saveKey) || !saveKey.equals(incomingSaveKey) || expectedFiles <= 0 || receivedFiles != expectedFiles || !incomingFiles.isEmpty() || !receivedFileNames.contains("Details.json")) {
-        return;
-      }
-      ensureSaveListed(saveKey);
-      clearIncomingSnapshotState();
-      LoadSaveFlow.beginMultiplayerJoin(saveKey);
-      SteamMultiManager.markHotJoinSnapshotReady(saveKey);
-      Game.menuManager.setViewIDWithoutAnimation(View.LOAD_SAVED_GAME);
-    } catch (Exception exception) {
-      CFG.exceptionStack(exception);
-    }
-  }
-}
+/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\M_HotJoinSnapshot.class
+ * Java compiler version: 26 (70.0)
+ * JD-Core Version:       1.1.3
+ */

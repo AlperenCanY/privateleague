@@ -1,54 +1,54 @@
 /*     */ package aoc.kingdoms.lukasz.jakowski;
-/*     */ 
 /*     */ import aoc.kingdoms.lukasz.map.map.MapMode;
 /*     */ import aoc.kingdoms.lukasz.map.navy.NavalArmyManager;
 /*     */ import aoc.kingdoms.lukasz.map.province.ProvinceBorderManager;
 /*     */ import aoc.kingdoms.lukasz.map.province.ProvinceTouchExtraAction;
 /*     */ import aoc.kingdoms.lukasz.menusInGame.Province.InGame_ProvinceArmy;
+/*     */ import aoc.kingdoms.lukasz.textures.Images;
 /*     */ 
 /*     */ public class GameActiveProvince {
-/*     */   public final void actionUp_setActiveProvinceID(int nPosX, int nPosY, int nPointer, int button) {
-/*  10 */     if (!Game.mapScale.getScaleMode() && Game.mapTouchManager.actionDownPosX + CFG.PADDING * CFG.DENSITY > nPosX && Game.mapTouchManager.actionDownPosX - CFG.PADDING * CFG.DENSITY < nPosX && Game.mapTouchManager.actionDownPosY + CFG.PADDING * CFG.DENSITY > nPosY && Game.mapTouchManager.actionDownPosY - CFG.PADDING * CFG.DENSITY < nPosY) {
-/*  11 */       actionUp_setActiveProvinceID2(nPosX, nPosY, nPointer, button);
+/*     */   public final void actionUp_setActiveProvinceID(int paramInt1, int paramInt2, int paramInt3, int paramInt4) {
+/*  11 */     if (!Game.mapScale.getScaleMode() && Game.mapTouchManager.actionDownPosX + CFG.PADDING * CFG.DENSITY > paramInt1 && Game.mapTouchManager.actionDownPosX - CFG.PADDING * CFG.DENSITY < paramInt1 && Game.mapTouchManager.actionDownPosY + CFG.PADDING * CFG.DENSITY > paramInt2 && Game.mapTouchManager.actionDownPosY - CFG.PADDING * CFG.DENSITY < paramInt2) {
+/*  12 */       actionUp_setActiveProvinceID2(paramInt1, paramInt2, paramInt3, paramInt4);
 /*     */       
-/*  13 */       if (!CFG.brushTool) {
-/*  14 */         ((MapMode)Game.mapModes.lMapModes.get(Game.mapModes.iActiveMapModeID)).playSFX_ProvinceClick();
+/*  14 */       if (!CFG.brushTool) {
+/*  15 */         ((MapMode)Game.mapModes.lMapModes.get(Game.mapModes.iActiveMapModeID)).playSFX_ProvinceClick();
 /*     */       }
 /*     */       
 /*     */       try {
-/*  18 */         ProvinceTouchExtraAction.actionUp_SetActiveProvinceID_ExtraAction.extraAction(nPosX, nPosY, nPointer, button);
-/*  19 */       } catch (Exception ex) {
-/*  20 */         CFG.exceptionStack(ex);
+/*  19 */         ProvinceTouchExtraAction.actionUp_SetActiveProvinceID_ExtraAction.extraAction(paramInt1, paramInt2, paramInt3, paramInt4);
+/*  20 */       } catch (Exception exception) {
+/*  21 */         CFG.exceptionStack(exception);
 /*     */       } 
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   private final void actionUp_setActiveProvinceID2(int nPosX, int nPosY, int nPointer, int button) {
-/*  26 */     nPosX = (int)(nPosX / Game.mapScale.getCurrentScale());
-/*  27 */     nPosY = (int)(nPosY / Game.mapScale.getCurrentScale());
+/*     */   private final void actionUp_setActiveProvinceID2(int paramInt1, int paramInt2, int paramInt3, int paramInt4) {
+/*  27 */     paramInt1 = (int)(paramInt1 / Game.mapScale.getCurrentScale());
+/*  28 */     paramInt2 = (int)(paramInt2 / Game.mapScale.getCurrentScale());
 /*     */ 
 /*     */     
-/*  30 */     if (Game.regroupArmyMode) {
-/*  31 */       int i; int tPosX; for (i = 0, tPosX = 0; i < Game.getProvincesSize(); i++) {
-/*  32 */         tPosX = (int)Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - nPosX)));
+/*  31 */     if (Game.regroupArmyMode) {
+/*  32 */       byte b; int i; for (b = 0, i = 0; b < Game.getProvincesSize(); b++) {
+/*  33 */         i = (int)Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - paramInt1)));
 /*     */         
-/*  34 */         if (Game.getProvince(i).getMinX() <= tPosX && Game.getProvince(i).getMaxX() >= tPosX && Game.getProvince(i).getMinY() <= -Game.mapCoords.getPosY() + nPosY && Game.getProvince(i).getMaxY() >= -Game.mapCoords.getPosY() + nPosY && 
-/*  35 */           Game.pathContains(i, tPosX, -Game.mapCoords.getPosY() + nPosY)) {
-/*  36 */           Game.regroupArmy_AddProvince(i);
+/*  35 */         if (Game.getProvince(b).getMinX() <= i && Game.getProvince(b).getMaxX() >= i && Game.getProvince(b).getMinY() <= -Game.mapCoords.getPosY() + paramInt2 && Game.getProvince(b).getMaxY() >= -Game.mapCoords.getPosY() + paramInt2 && 
+/*  36 */           Game.pathContains(b, i, -Game.mapCoords.getPosY() + paramInt2)) {
+/*  37 */           Game.regroupArmy_AddProvince(b);
 /*     */ 
 /*     */           
 /*     */           return;
 /*     */         } 
 /*     */       } 
 /*     */       
-/*  43 */       if (Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - nPosX))) + (-Game.MAX_BELOW_ZERO_POINT_X * Game.mapBG.iMapScale) / Game.mapScale.getCurrentScale() > Game.mapBG.getWidth()) {
-/*  44 */         for (i = 0, tPosX = 0; i < Game.getProvincesSize(); i++) {
-/*  45 */           if (Game.getProvince(i).getBelowZero()) {
-/*  46 */             tPosX = (int)Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - nPosX)));
+/*  44 */       if (Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - paramInt1))) + (-Game.MAX_BELOW_ZERO_POINT_X * Game.mapBG.iMapScale) / Game.mapScale.getCurrentScale() > Game.mapBG.getWidth()) {
+/*  45 */         for (b = 0, i = 0; b < Game.getProvincesSize(); b++) {
+/*  46 */           if (Game.getProvince(b).getBelowZero()) {
+/*  47 */             i = (int)Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - paramInt1)));
 /*     */             
-/*  48 */             if (Game.getProvince(i).getMinX() <= tPosX - Game.mapBG.getWidth() && Game.getProvince(i).getMaxX() >= tPosX - Game.mapBG.getWidth() && Game.getProvince(i).getMinY() <= -Game.mapCoords.getPosY() + nPosY && Game.getProvince(i).getMaxY() >= -Game.mapCoords.getPosY() + nPosY && 
-/*  49 */               Game.pathContains(i, tPosX - Game.mapBG.getWidth(), -Game.mapCoords.getPosY() + nPosY)) {
-/*  50 */               Game.regroupArmy_AddProvince(i);
+/*  49 */             if (Game.getProvince(b).getMinX() <= i - Game.mapBG.getWidth() && Game.getProvince(b).getMaxX() >= i - Game.mapBG.getWidth() && Game.getProvince(b).getMinY() <= -Game.mapCoords.getPosY() + paramInt2 && Game.getProvince(b).getMaxY() >= -Game.mapCoords.getPosY() + paramInt2 && 
+/*  50 */               Game.pathContains(b, i - Game.mapBG.getWidth(), -Game.mapCoords.getPosY() + paramInt2)) {
+/*  51 */               Game.regroupArmy_AddProvince(b);
 /*     */ 
 /*     */ 
 /*     */               
@@ -57,27 +57,27 @@
 /*     */           } 
 /*     */         } 
 /*     */       }
-/*  59 */     } else if (Game.invasionArmyMode) {
-/*  60 */       int i; int tPosX; for (i = 0, tPosX = 0; i < Game.getProvincesSize(); i++) {
-/*  61 */         tPosX = (int)Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - nPosX)));
+/*  60 */     } else if (Game.invasionArmyMode) {
+/*  61 */       byte b; int i; for (b = 0, i = 0; b < Game.getProvincesSize(); b++) {
+/*  62 */         i = (int)Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - paramInt1)));
 /*     */         
-/*  63 */         if (Game.getProvince(i).getMinX() <= tPosX && Game.getProvince(i).getMaxX() >= tPosX && Game.getProvince(i).getMinY() <= -Game.mapCoords.getPosY() + nPosY && Game.getProvince(i).getMaxY() >= -Game.mapCoords.getPosY() + nPosY && 
-/*  64 */           Game.pathContains(i, tPosX, -Game.mapCoords.getPosY() + nPosY)) {
-/*  65 */           Game.invasionArmy_AddProvince(i);
+/*  64 */         if (Game.getProvince(b).getMinX() <= i && Game.getProvince(b).getMaxX() >= i && Game.getProvince(b).getMinY() <= -Game.mapCoords.getPosY() + paramInt2 && Game.getProvince(b).getMaxY() >= -Game.mapCoords.getPosY() + paramInt2 && 
+/*  65 */           Game.pathContains(b, i, -Game.mapCoords.getPosY() + paramInt2)) {
+/*  66 */           Game.invasionArmy_AddProvince(b);
 /*     */ 
 /*     */           
 /*     */           return;
 /*     */         } 
 /*     */       } 
 /*     */       
-/*  72 */       if (Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - nPosX))) + (-Game.MAX_BELOW_ZERO_POINT_X * Game.mapBG.iMapScale) / Game.mapScale.getCurrentScale() > Game.mapBG.getWidth()) {
-/*  73 */         for (i = 0, tPosX = 0; i < Game.getProvincesSize(); i++) {
-/*  74 */           if (Game.getProvince(i).getBelowZero()) {
-/*  75 */             tPosX = (int)Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - nPosX)));
+/*  73 */       if (Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - paramInt1))) + (-Game.MAX_BELOW_ZERO_POINT_X * Game.mapBG.iMapScale) / Game.mapScale.getCurrentScale() > Game.mapBG.getWidth()) {
+/*  74 */         for (b = 0, i = 0; b < Game.getProvincesSize(); b++) {
+/*  75 */           if (Game.getProvince(b).getBelowZero()) {
+/*  76 */             i = (int)Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - paramInt1)));
 /*     */             
-/*  77 */             if (Game.getProvince(i).getMinX() <= tPosX - Game.mapBG.getWidth() && Game.getProvince(i).getMaxX() >= tPosX - Game.mapBG.getWidth() && Game.getProvince(i).getMinY() <= -Game.mapCoords.getPosY() + nPosY && Game.getProvince(i).getMaxY() >= -Game.mapCoords.getPosY() + nPosY && 
-/*  78 */               Game.pathContains(i, tPosX - Game.mapBG.getWidth(), -Game.mapCoords.getPosY() + nPosY)) {
-/*  79 */               Game.invasionArmy_AddProvince(i);
+/*  78 */             if (Game.getProvince(b).getMinX() <= i - Game.mapBG.getWidth() && Game.getProvince(b).getMaxX() >= i - Game.mapBG.getWidth() && Game.getProvince(b).getMinY() <= -Game.mapCoords.getPosY() + paramInt2 && Game.getProvince(b).getMaxY() >= -Game.mapCoords.getPosY() + paramInt2 && 
+/*  79 */               Game.pathContains(b, i - Game.mapBG.getWidth(), -Game.mapCoords.getPosY() + paramInt2)) {
+/*  80 */               Game.invasionArmy_AddProvince(b);
 /*     */ 
 /*     */               
 /*     */               return;
@@ -86,29 +86,29 @@
 /*     */         } 
 /*     */       }
 /*     */     } else {
-/*  88 */       if (Game.chooseProvinceMode) {
-/*  89 */         Game.chooseProvinceMode = false;
-/*  90 */         InGame_ProvinceArmy.chooseProvinceExtraY = 0;
-/*     */         int j, k;
-/*  92 */         for (j = 0, k = 0; j < Game.getProvincesSize(); j++) {
-/*  93 */           k = (int)Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - nPosX)));
+/*  89 */       if (Game.chooseProvinceMode) {
+/*  90 */         Game.chooseProvinceMode = false;
+/*  91 */         InGame_ProvinceArmy.chooseProvinceExtraY = 0; byte b1;
+/*     */         int j;
+/*  93 */         for (b1 = 0, j = 0; b1 < Game.getProvincesSize(); b1++) {
+/*  94 */           j = (int)Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - paramInt1)));
 /*     */           
-/*  95 */           if (Game.getProvince(j).getMinX() <= k && Game.getProvince(j).getMaxX() >= k && Game.getProvince(j).getMinY() <= -Game.mapCoords.getPosY() + nPosY && Game.getProvince(j).getMaxY() >= -Game.mapCoords.getPosY() + nPosY && 
-/*  96 */             Game.pathContains(j, k, -Game.mapCoords.getPosY() + nPosY)) {
-/*  97 */             moveActiveArmiesToProvinceID(j);
+/*  96 */           if (Game.getProvince(b1).getMinX() <= j && Game.getProvince(b1).getMaxX() >= j && Game.getProvince(b1).getMinY() <= -Game.mapCoords.getPosY() + paramInt2 && Game.getProvince(b1).getMaxY() >= -Game.mapCoords.getPosY() + paramInt2 && 
+/*  97 */             Game.pathContains(b1, j, -Game.mapCoords.getPosY() + paramInt2)) {
+/*  98 */             moveActiveArmiesToProvinceID(b1);
 /*     */             
 /*     */             return;
 /*     */           } 
 /*     */         } 
 /*     */         
-/* 103 */         if (Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - nPosX))) + (-Game.MAX_BELOW_ZERO_POINT_X * Game.mapBG.iMapScale) / Game.mapScale.getCurrentScale() > Game.mapBG.getWidth()) {
-/* 104 */           for (j = 0, k = 0; j < Game.getProvincesSize(); j++) {
-/* 105 */             if (Game.getProvince(j).getBelowZero()) {
-/* 106 */               k = (int)Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - nPosX)));
+/* 104 */         if (Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - paramInt1))) + (-Game.MAX_BELOW_ZERO_POINT_X * Game.mapBG.iMapScale) / Game.mapScale.getCurrentScale() > Game.mapBG.getWidth()) {
+/* 105 */           for (b1 = 0, j = 0; b1 < Game.getProvincesSize(); b1++) {
+/* 106 */             if (Game.getProvince(b1).getBelowZero()) {
+/* 107 */               j = (int)Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - paramInt1)));
 /*     */               
-/* 108 */               if (Game.getProvince(j).getMinX() <= k - Game.mapBG.getWidth() && Game.getProvince(j).getMaxX() >= k - Game.mapBG.getWidth() && Game.getProvince(j).getMinY() <= -Game.mapCoords.getPosY() + nPosY && Game.getProvince(j).getMaxY() >= -Game.mapCoords.getPosY() + nPosY && 
-/* 109 */                 Game.pathContains(j, k - Game.mapBG.getWidth(), -Game.mapCoords.getPosY() + nPosY)) {
-/* 110 */                 moveActiveArmiesToProvinceID(j);
+/* 109 */               if (Game.getProvince(b1).getMinX() <= j - Game.mapBG.getWidth() && Game.getProvince(b1).getMaxX() >= j - Game.mapBG.getWidth() && Game.getProvince(b1).getMinY() <= -Game.mapCoords.getPosY() + paramInt2 && Game.getProvince(b1).getMaxY() >= -Game.mapCoords.getPosY() + paramInt2 && 
+/* 110 */                 Game.pathContains(b1, j - Game.mapBG.getWidth(), -Game.mapCoords.getPosY() + paramInt2)) {
+/* 111 */                 moveActiveArmiesToProvinceID(b1);
 /*     */                 
 /*     */                 return;
 /*     */               } 
@@ -117,18 +117,18 @@
 /*     */         }
 /*     */         return;
 /*     */       } 
+/*     */       byte b;
 /*     */       int i;
-/*     */       int tPosX;
-/* 121 */       for (i = 0, tPosX = 0; i < Game.getProvincesSize(); i++) {
-/* 122 */         tPosX = (int)Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - nPosX)));
+/* 122 */       for (b = 0, i = 0; b < Game.getProvincesSize(); b++) {
+/* 123 */         i = (int)Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - paramInt1)));
 /*     */         
-/* 124 */         if (Game.getProvince(i).getMinX() <= tPosX && Game.getProvince(i).getMaxX() >= tPosX && Game.getProvince(i).getMinY() <= -Game.mapCoords.getPosY() + nPosY && Game.getProvince(i).getMaxY() >= -Game.mapCoords.getPosY() + nPosY && 
-/* 125 */           Game.pathContains(i, tPosX, -Game.mapCoords.getPosY() + nPosY)) {
-/* 126 */           if (i != Game.iActiveProvince) {
-/* 127 */             resetLastActiveProvince();
-/* 128 */             setActiveProvinceID(i);
+/* 125 */         if (Game.getProvince(b).getMinX() <= i && Game.getProvince(b).getMaxX() >= i && Game.getProvince(b).getMinY() <= -Game.mapCoords.getPosY() + paramInt2 && Game.getProvince(b).getMaxY() >= -Game.mapCoords.getPosY() + paramInt2 && 
+/* 126 */           Game.pathContains(b, i, -Game.mapCoords.getPosY() + paramInt2)) {
+/* 127 */           if (b != Game.iActiveProvince) {
+/* 128 */             resetLastActiveProvince();
+/* 129 */             setActiveProvinceID(b);
 /*     */           } else {
-/* 130 */             Game.iOldActiveProvinceID = Game.iActiveProvince;
+/* 131 */             Game.iOldActiveProvinceID = Game.iActiveProvince;
 /*     */           } 
 /*     */ 
 /*     */           
@@ -136,18 +136,18 @@
 /*     */         } 
 /*     */       } 
 /*     */       
-/* 138 */       if (Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - nPosX))) + (-Game.MAX_BELOW_ZERO_POINT_X * Game.mapBG.iMapScale) / Game.mapScale.getCurrentScale() > Game.mapBG.getWidth()) {
-/* 139 */         for (i = 0, tPosX = 0; i < Game.getProvincesSize(); i++) {
-/* 140 */           if (Game.getProvince(i).getBelowZero()) {
-/* 141 */             tPosX = (int)Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - nPosX)));
+/* 139 */       if (Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - paramInt1))) + (-Game.MAX_BELOW_ZERO_POINT_X * Game.mapBG.iMapScale) / Game.mapScale.getCurrentScale() > Game.mapBG.getWidth()) {
+/* 140 */         for (b = 0, i = 0; b < Game.getProvincesSize(); b++) {
+/* 141 */           if (Game.getProvince(b).getBelowZero()) {
+/* 142 */             i = (int)Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - paramInt1)));
 /*     */             
-/* 143 */             if (Game.getProvince(i).getMinX() <= tPosX - Game.mapBG.getWidth() && Game.getProvince(i).getMaxX() >= tPosX - Game.mapBG.getWidth() && Game.getProvince(i).getMinY() <= -Game.mapCoords.getPosY() + nPosY && Game.getProvince(i).getMaxY() >= -Game.mapCoords.getPosY() + nPosY && 
-/* 144 */               Game.pathContains(i, tPosX - Game.mapBG.getWidth(), -Game.mapCoords.getPosY() + nPosY)) {
-/* 145 */               if (i != Game.iActiveProvince) {
-/* 146 */                 resetLastActiveProvince();
-/* 147 */                 setActiveProvinceID(i);
+/* 144 */             if (Game.getProvince(b).getMinX() <= i - Game.mapBG.getWidth() && Game.getProvince(b).getMaxX() >= i - Game.mapBG.getWidth() && Game.getProvince(b).getMinY() <= -Game.mapCoords.getPosY() + paramInt2 && Game.getProvince(b).getMaxY() >= -Game.mapCoords.getPosY() + paramInt2 && 
+/* 145 */               Game.pathContains(b, i - Game.mapBG.getWidth(), -Game.mapCoords.getPosY() + paramInt2)) {
+/* 146 */               if (b != Game.iActiveProvince) {
+/* 147 */                 resetLastActiveProvince();
+/* 148 */                 setActiveProvinceID(b);
 /*     */               } else {
-/* 149 */                 Game.iOldActiveProvinceID = Game.iActiveProvince;
+/* 150 */                 Game.iOldActiveProvinceID = Game.iActiveProvince;
 /*     */               } 
 /*     */               return;
 /*     */             } 
@@ -159,174 +159,174 @@
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public final void moveActiveArmiesToProvinceID(int toProvinceID) {
-/* 162 */     for (int i = 0, extraArmyY = 0; i < Game.activeArmySize; i++) {
-/* 163 */       if (toProvinceID != ((Game.HoveredArmy)Game.activeArmy.get(i)).iProvinceID) {
-/* 164 */         if (NavalArmyManager.isNavalArmyDivision(((Game.HoveredArmy)Game.activeArmy.get(i)).iProvinceID, ((Game.HoveredArmy)Game.activeArmy.get(i)).key) && !NavalArmyManager.isCoastalOrSeaProvince(toProvinceID)) {
-/* 165 */           if (((Game.HoveredArmy)Game.activeArmy.get(i)).iCivID == Game.player.iCivID) {
-/* 166 */             Game.menuManager.addToast_Error(Game.lang.get("ChooseAProvince") + ": " + Game.lang.get("PortCity"), aoc.kingdoms.lukasz.textures.Images.provinces);
+/*     */   public final void moveActiveArmiesToProvinceID(int paramInt) {
+/* 163 */     for (byte b1 = 0, b2 = 0; b1 < Game.activeArmySize; b1++) {
+/* 164 */       if (paramInt != ((Game.HoveredArmy)Game.activeArmy.get(b1)).iProvinceID) {
+/* 165 */         if (NavalArmyManager.isNavalArmyDivision(((Game.HoveredArmy)Game.activeArmy.get(b1)).iProvinceID, ((Game.HoveredArmy)Game.activeArmy.get(b1)).key) && !NavalArmyManager.isCoastalOrSeaProvince(paramInt)) {
+/* 166 */           if (((Game.HoveredArmy)Game.activeArmy.get(b1)).iCivID == Game.player.iCivID) {
+/* 167 */             Game.menuManager.addToast_Error(Game.lang.get("ChooseAProvince") + ": " + Game.lang.get("ChooseAProvince"), Images.provinces);
 /*     */           }
-/*     */           continue;
-/*     */         } 
-/* 164 */         extraArmyY = 0;
-/*     */         
-/* 166 */         for (int j = 0; j < i; j++) {
-/* 167 */           if (((Game.HoveredArmy)Game.activeArmy.get(j)).iProvinceID == ((Game.HoveredArmy)Game.activeArmy.get(i)).iProvinceID) {
-/* 168 */             extraArmyY++;
+/*     */         } else {
+/*     */           
+/* 171 */           b2 = 0;
+/*     */           
+/* 173 */           for (byte b = 0; b < b1; b++) {
+/* 174 */             if (((Game.HoveredArmy)Game.activeArmy.get(b)).iProvinceID == ((Game.HoveredArmy)Game.activeArmy.get(b1)).iProvinceID) {
+/* 175 */               b2++;
+/*     */             }
+/*     */           } 
+/*     */           
+/* 179 */           Game.player.playerData.invasion.removeInvasion(((Game.HoveredArmy)Game.activeArmy.get(b1)).key);
+/*     */           
+/* 181 */           if (((Game.HoveredArmy)Game.activeArmy.get(b1)).iCivID == Game.player.iCivID) {
+/* 182 */             Game.getCiv(((Game.HoveredArmy)Game.activeArmy.get(b1)).iCivID).newMove(((Game.HoveredArmy)Game.activeArmy.get(b1)).iProvinceID, paramInt, ((Game.HoveredArmy)Game.activeArmy.get(b1)).key, b2, false);
+/*     */           }
+/*     */           
+/* 185 */           Game.soundsManager.playMove();
+/*     */           
+/* 187 */           if (Game.menuManager.getVisibleInGame_ProvinceArmy()) {
+/* 188 */             Game.menuManager.rebuildInGame_ProvinceArmy(true, true);
 /*     */           }
 /*     */         } 
-/*     */         
-/* 172 */         Game.player.playerData.invasion.removeInvasion(((Game.HoveredArmy)Game.activeArmy.get(i)).key);
-/*     */         
-/* 174 */         if (((Game.HoveredArmy)Game.activeArmy.get(i)).iCivID == Game.player.iCivID) {
-/* 175 */           Game.getCiv(((Game.HoveredArmy)Game.activeArmy.get(i)).iCivID).newMove(((Game.HoveredArmy)Game.activeArmy.get(i)).iProvinceID, toProvinceID, ((Game.HoveredArmy)Game.activeArmy.get(i)).key, extraArmyY, false);
-/*     */         }
-/*     */         
-/* 178 */         Game.soundsManager.playMove();
-/*     */         
-/* 180 */         if (Game.menuManager.getVisibleInGame_ProvinceArmy()) {
-/* 181 */           Game.menuManager.rebuildInGame_ProvinceArmy(true, true);
-/*     */         }
 /*     */       } else {
+/* 192 */         Game.player.playerData.invasion.removeInvasion(((Game.HoveredArmy)Game.activeArmy.get(b1)).key);
 /*     */         
-/* 185 */         Game.player.playerData.invasion.removeInvasion(((Game.HoveredArmy)Game.activeArmy.get(i)).key);
+/* 194 */         Game.getCiv(((Game.HoveredArmy)Game.activeArmy.get(b1)).iCivID).cancelMove(((Game.HoveredArmy)Game.activeArmy.get(b1)).key);
 /*     */         
-/* 187 */         Game.getCiv(((Game.HoveredArmy)Game.activeArmy.get(i)).iCivID).cancelMove(((Game.HoveredArmy)Game.activeArmy.get(i)).key);
-/*     */         
-/* 189 */         if (Game.menuManager.getVisibleInGame_ProvinceArmy()) {
-/* 190 */           Game.menuManager.rebuildInGame_ProvinceArmy(true, true);
+/* 196 */         if (Game.menuManager.getVisibleInGame_ProvinceArmy()) {
+/* 197 */           Game.menuManager.rebuildInGame_ProvinceArmy(true, true);
 /*     */         }
 /*     */       } 
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public final int mouseOverProvinceID(int nPosX, int nPosY) {
-/* 197 */     nPosX = (int)(nPosX / Game.mapScale.getCurrentScale());
-/* 198 */     nPosY = (int)(nPosY / Game.mapScale.getCurrentScale());
-/*     */     
-/*     */     int i, tPosX;
-/* 201 */     for (i = 0, tPosX = 0; i < Game.getProvincesSize(); i++) {
-/* 202 */       tPosX = (int)Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - nPosX)));
+/*     */   public final int mouseOverProvinceID(int paramInt1, int paramInt2) {
+/* 204 */     paramInt1 = (int)(paramInt1 / Game.mapScale.getCurrentScale());
+/* 205 */     paramInt2 = (int)(paramInt2 / Game.mapScale.getCurrentScale());
+/*     */     byte b;
+/*     */     int i;
+/* 208 */     for (b = 0, i = 0; b < Game.getProvincesSize(); b++) {
+/* 209 */       i = (int)Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - paramInt1)));
 /*     */       
-/* 204 */       if (Game.getProvince(i).getMinX() <= tPosX && Game.getProvince(i).getMaxX() >= tPosX && Game.getProvince(i).getMinY() <= -Game.mapCoords.getPosY() + nPosY && Game.getProvince(i).getMaxY() >= -Game.mapCoords.getPosY() + nPosY && 
-/* 205 */         Game.pathContains(i, tPosX, -Game.mapCoords.getPosY() + nPosY)) {
-/* 206 */         return i;
+/* 211 */       if (Game.getProvince(b).getMinX() <= i && Game.getProvince(b).getMaxX() >= i && Game.getProvince(b).getMinY() <= -Game.mapCoords.getPosY() + paramInt2 && Game.getProvince(b).getMaxY() >= -Game.mapCoords.getPosY() + paramInt2 && 
+/* 212 */         Game.pathContains(b, i, -Game.mapCoords.getPosY() + paramInt2)) {
+/* 213 */         return b;
 /*     */       }
 /*     */     } 
 /*     */ 
 /*     */     
-/* 211 */     if (Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - nPosX))) + (-Game.MAX_BELOW_ZERO_POINT_X * Game.mapBG.iMapScale) / Game.mapScale.getCurrentScale() > Game.mapBG.getWidth()) {
-/* 212 */       for (i = 0, tPosX = 0; i < Game.getProvincesSize(); i++) {
-/* 213 */         if (Game.getProvince(i).getBelowZero()) {
-/* 214 */           tPosX = (int)Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - nPosX)));
+/* 218 */     if (Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - paramInt1))) + (-Game.MAX_BELOW_ZERO_POINT_X * Game.mapBG.iMapScale) / Game.mapScale.getCurrentScale() > Game.mapBG.getWidth()) {
+/* 219 */       for (b = 0, i = 0; b < Game.getProvincesSize(); b++) {
+/* 220 */         if (Game.getProvince(b).getBelowZero()) {
+/* 221 */           i = (int)Math.abs(Game.checkPosOfClickX((Game.mapCoords.getPosX() - paramInt1)));
 /*     */           
-/* 216 */           if (Game.getProvince(i).getMinX() <= tPosX - Game.mapBG.getWidth() && Game.getProvince(i).getMaxX() >= tPosX - Game.mapBG.getWidth() && Game.getProvince(i).getMinY() <= -Game.mapCoords.getPosY() + nPosY && Game.getProvince(i).getMaxY() >= -Game.mapCoords.getPosY() + nPosY && 
-/* 217 */             Game.pathContains(i, tPosX - Game.mapBG.getWidth(), -Game.mapCoords.getPosY() + nPosY)) {
-/* 218 */             return i;
+/* 223 */           if (Game.getProvince(b).getMinX() <= i - Game.mapBG.getWidth() && Game.getProvince(b).getMaxX() >= i - Game.mapBG.getWidth() && Game.getProvince(b).getMinY() <= -Game.mapCoords.getPosY() + paramInt2 && Game.getProvince(b).getMaxY() >= -Game.mapCoords.getPosY() + paramInt2 && 
+/* 224 */             Game.pathContains(b, i - Game.mapBG.getWidth(), -Game.mapCoords.getPosY() + paramInt2)) {
+/* 225 */             return b;
 /*     */           }
 /*     */         } 
 /*     */       } 
 /*     */     }
 /*     */ 
 /*     */     
-/* 225 */     return -1;
+/* 232 */     return -1;
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public final void setActiveProvinceID(int nActiveProvinceID) {
+/*     */   public final void setActiveProvinceID(int paramInt) {
 /*     */     try {
-/* 233 */       Game.iOldActiveProvinceID = Game.iActiveProvince;
+/* 240 */       Game.iOldActiveProvinceID = Game.iActiveProvince;
 /*     */       
-/* 235 */       Game.setActiveProvinceID(nActiveProvinceID);
-/* 236 */       Game.activeProvince_Animation_Data.resetAnimationData();
+/* 242 */       Game.setActiveProvinceID(paramInt);
+/* 243 */       Game.activeProvince_Animation_Data.resetAnimationData();
 /*     */       
-/* 238 */       Game.clearActiveArmy();
+/* 245 */       Game.clearActiveArmy();
 /*     */ 
 /*     */       
-/* 241 */       if (nActiveProvinceID >= 0 && 
-/* 242 */         Game.getProvince(nActiveProvinceID).getSeaProvince()) {
+/* 248 */       if (paramInt >= 0 && 
+/* 249 */         Game.getProvince(paramInt).getSeaProvince()) {
 /*     */ 
 /*     */         
-/* 245 */         for (int i = 0; i < Game.getProvince(nActiveProvinceID).getArmySize(); i++) {
-/* 246 */           if ((Game.getProvince(nActiveProvinceID).getArmy(i)).civID == Game.player.iCivID) {
-/* 247 */             Game.HoveredArmy nHA = new Game.HoveredArmy();
+/* 252 */         for (byte b = 0; b < Game.getProvince(paramInt).getArmySize(); b++) {
+/* 253 */           if ((Game.getProvince(paramInt).getArmy(b)).civID == Game.player.iCivID) {
+/* 254 */             Game.HoveredArmy hoveredArmy = new Game.HoveredArmy();
 /*     */             
-/* 249 */             nHA.iProvinceID = nActiveProvinceID;
-/* 250 */             nHA.key = (Game.getProvince(nActiveProvinceID).getArmy(i)).key;
-/* 251 */             nHA.iArmyID = i;
-/* 252 */             nHA.iCivID = (Game.getProvince(nActiveProvinceID).getArmy(i)).civID;
+/* 256 */             hoveredArmy.iProvinceID = paramInt;
+/* 257 */             hoveredArmy.key = (Game.getProvince(paramInt).getArmy(b)).key;
+/* 258 */             hoveredArmy.iArmyID = b;
+/* 259 */             hoveredArmy.iCivID = (Game.getProvince(paramInt).getArmy(b)).civID;
 /*     */             
-/* 254 */             Game.addActiveArmy(nHA);
+/* 261 */             Game.addActiveArmy(hoveredArmy);
 /*     */           } 
 /*     */         } 
 /*     */ 
 /*     */         
-/* 259 */         if (Game.activeArmySize > 0) {
-/* 260 */           Game.setActiveProvinceID(-1);
+/* 266 */         if (Game.activeArmySize > 0) {
+/* 267 */           Game.setActiveProvinceID(-1);
 /*     */           
-/* 262 */           Game.menuManager.rebuildInGame_ProvinceArmy();
+/* 269 */           Game.menuManager.rebuildInGame_ProvinceArmy();
 /*     */           
 /*     */           return;
 /*     */         } 
 /*     */       } 
 /*     */       
-/* 268 */       ProvinceBorderManager.action.setProvinceID(Game.iActiveProvince);
+/* 275 */       ProvinceBorderManager.action.setProvinceID(Game.iActiveProvince);
 /*     */     }
-/* 270 */     catch (NullPointerException ex) {
-/* 271 */       CFG.exceptionStack(ex);
+/* 277 */     catch (NullPointerException nullPointerException) {
+/* 278 */       CFG.exceptionStack(nullPointerException);
 /*     */     } 
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */   
 /*     */   public final void resetLastActiveProvince() {
-/* 278 */     ProvinceBorderManager.action.resetProvinceID();
+/* 285 */     ProvinceBorderManager.action.resetProvinceID();
 /*     */   }
 /*     */   
-/*     */   public final void setProvinceID_PPM(int nPosX, int nPosY) {
-/* 282 */     Game.animationManager.clickAnimation(nPosX, nPosY);
+/*     */   public final void setProvinceID_PPM(int paramInt1, int paramInt2) {
+/* 289 */     Game.animationManager.clickAnimation(paramInt1, paramInt2);
 /*     */     
-/* 284 */     int nNewChosenProvinceID = Game.setProvinceID_HoverAProvince((int)(nPosX / Game.mapScale.getCurrentScale()), (int)(nPosY / Game.mapScale.getCurrentScale()));
+/* 291 */     int i = Game.setProvinceID_HoverAProvince((int)(paramInt1 / Game.mapScale.getCurrentScale()), (int)(paramInt2 / Game.mapScale.getCurrentScale()));
 /*     */     
-/* 286 */     if (nNewChosenProvinceID >= 0)
-/* 287 */       if (Game.regroupArmyMode) {
-/* 288 */         Game.regroupArmy_RemoveProvince(nNewChosenProvinceID);
+/* 293 */     if (i >= 0)
+/* 294 */       if (Game.regroupArmyMode) {
+/* 295 */         Game.regroupArmy_RemoveProvince(i);
 /*     */       }
-/* 290 */       else if (Game.invasionArmyMode) {
-/* 291 */         Game.invasionArmy_RemoveProvince(nNewChosenProvinceID);
+/* 297 */       else if (Game.invasionArmyMode) {
+/* 298 */         Game.invasionArmy_RemoveProvince(i);
 /*     */       } else {
 /*     */         
-/* 294 */         for (int i = 0, extraArmyY = 0; i < Game.activeArmySize; i++) {
-/* 295 */           if (nNewChosenProvinceID != ((Game.HoveredArmy)Game.activeArmy.get(i)).iProvinceID) {
-/* 296 */             extraArmyY = 0;
+/* 301 */         for (byte b1 = 0, b2 = 0; b1 < Game.activeArmySize; b1++) {
+/* 302 */           if (i != ((Game.HoveredArmy)Game.activeArmy.get(b1)).iProvinceID) {
+/* 303 */             b2 = 0;
 /*     */             
-/* 298 */             for (int j = 0; j < i; j++) {
-/* 299 */               if (((Game.HoveredArmy)Game.activeArmy.get(j)).iProvinceID == ((Game.HoveredArmy)Game.activeArmy.get(i)).iProvinceID) {
-/* 300 */                 extraArmyY++;
+/* 305 */             for (byte b = 0; b < b1; b++) {
+/* 306 */               if (((Game.HoveredArmy)Game.activeArmy.get(b)).iProvinceID == ((Game.HoveredArmy)Game.activeArmy.get(b1)).iProvinceID) {
+/* 307 */                 b2++;
 /*     */               }
 /*     */             } 
 /*     */             
-/* 304 */             Game.player.playerData.invasion.removeInvasion(((Game.HoveredArmy)Game.activeArmy.get(i)).key);
+/* 311 */             Game.player.playerData.invasion.removeInvasion(((Game.HoveredArmy)Game.activeArmy.get(b1)).key);
 /*     */             
-/* 306 */             if (((Game.HoveredArmy)Game.activeArmy.get(i)).iCivID == Game.player.iCivID) {
-/* 307 */               Game.getCiv(((Game.HoveredArmy)Game.activeArmy.get(i)).iCivID).newMove(((Game.HoveredArmy)Game.activeArmy.get(i)).iProvinceID, nNewChosenProvinceID, ((Game.HoveredArmy)Game.activeArmy.get(i)).key, extraArmyY, false);
+/* 313 */             if (((Game.HoveredArmy)Game.activeArmy.get(b1)).iCivID == Game.player.iCivID) {
+/* 314 */               Game.getCiv(((Game.HoveredArmy)Game.activeArmy.get(b1)).iCivID).newMove(((Game.HoveredArmy)Game.activeArmy.get(b1)).iProvinceID, i, ((Game.HoveredArmy)Game.activeArmy.get(b1)).key, b2, false);
 /*     */             }
 /*     */             
-/* 310 */             Game.soundsManager.playMove();
+/* 317 */             Game.soundsManager.playMove();
 /*     */             
-/* 312 */             if (Game.menuManager.getVisibleInGame_ProvinceArmy()) {
-/* 313 */               Game.menuManager.rebuildInGame_ProvinceArmy(true, true);
+/* 319 */             if (Game.menuManager.getVisibleInGame_ProvinceArmy()) {
+/* 320 */               Game.menuManager.rebuildInGame_ProvinceArmy(true, true);
 /*     */             }
 /*     */           } else {
 /*     */             
-/* 317 */             Game.player.playerData.invasion.removeInvasion(((Game.HoveredArmy)Game.activeArmy.get(i)).key);
+/* 324 */             Game.player.playerData.invasion.removeInvasion(((Game.HoveredArmy)Game.activeArmy.get(b1)).key);
 /*     */             
-/* 319 */             Game.getCiv(((Game.HoveredArmy)Game.activeArmy.get(i)).iCivID).cancelMove(((Game.HoveredArmy)Game.activeArmy.get(i)).key);
+/* 326 */             Game.getCiv(((Game.HoveredArmy)Game.activeArmy.get(b1)).iCivID).cancelMove(((Game.HoveredArmy)Game.activeArmy.get(b1)).key);
 /*     */             
-/* 321 */             if (Game.menuManager.getVisibleInGame_ProvinceArmy())
-/* 322 */               Game.menuManager.rebuildInGame_ProvinceArmy(true, true); 
+/* 328 */             if (Game.menuManager.getVisibleInGame_ProvinceArmy())
+/* 329 */               Game.menuManager.rebuildInGame_ProvinceArmy(true, true); 
 /*     */           } 
 /*     */         } 
 /*     */       }  
@@ -334,7 +334,7 @@
 /*     */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\jakowski\GameActiveProvince.class
- * Java compiler version: 8 (52.0)
+/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\jakowski\GameActiveProvince.class
+ * Java compiler version: 23 (67.0)
  * JD-Core Version:       1.1.3
  */

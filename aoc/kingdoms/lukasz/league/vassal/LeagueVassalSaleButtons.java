@@ -1,27 +1,33 @@
-package aoc.kingdoms.lukasz.league.vassal;
+/*    */ package aoc.kingdoms.lukasz.league.vassal;
+/*    */ import aoc.kingdoms.lukasz.jakowski.CFG;
+/*    */ import aoc.kingdoms.lukasz.jakowski.Game;
+/*    */ import aoc.kingdoms.lukasz.menu_element.MenuElement;
+/*    */ import aoc.kingdoms.lukasz.menusInGame.Civ.InGame_Civ;
+/*    */ import java.util.List;
+/*    */ 
+/*    */ public class LeagueVassalSaleButtons {
+/*    */   public static void inject(List<MenuElement> paramList, int paramInt1, int paramInt2) {
+/*    */     try {
+/* 11 */       int i = Game.player.iCivID;
+/* 12 */       int j = InGame_Civ.iActiveCivID;
+/* 13 */       if (paramList == null || i <= 0 || j <= 0 || i == j) {
+/*    */         return;
+/*    */       }
+/* 16 */       if (Game.getCiv(j).getPuppetOfCivID() == i) {
+/* 17 */         paramList.add(new LeagueVassalAnnexButton(i, j, paramInt1, paramInt2));
+/*    */       }
+/* 19 */       if ((Game.getCiv(i)).diplomacy.iVassalsSize > 0) {
+/* 20 */         paramList.add(new LeagueVassalSelectButton(i, paramInt1, paramInt2));
+/* 21 */         paramList.add(new LeagueVassalSellButton(i, j, paramInt1, paramInt2));
+/*    */       } 
+/* 23 */     } catch (Exception exception) {
+/* 24 */       CFG.exceptionStack(exception);
+/*    */     } 
+/*    */   }
+/*    */ }
 
-import aoc.kingdoms.lukasz.jakowski.Game;
-import aoc.kingdoms.lukasz.menu_element.MenuElement;
-import aoc.kingdoms.lukasz.menusInGame.Civ.InGame_Civ;
-import java.util.List;
 
-public class LeagueVassalSaleButtons {
-  public static void inject(List<MenuElement> buttons, int width, int height) {
-    try {
-      int sellerCivID = Game.player.iCivID;
-      int buyerCivID = InGame_Civ.iActiveCivID;
-      if (buttons == null || sellerCivID <= 0 || buyerCivID <= 0 || sellerCivID == buyerCivID) {
-        return;
-      }
-      if (Game.getCiv(buyerCivID).getPuppetOfCivID() == sellerCivID) {
-        buttons.add(new LeagueVassalAnnexButton(sellerCivID, buyerCivID, width, height));
-      }
-      if (Game.getCiv(sellerCivID).diplomacy.iVassalsSize > 0) {
-        buttons.add(new LeagueVassalSelectButton(sellerCivID, width, height));
-        buttons.add(new LeagueVassalSellButton(sellerCivID, buyerCivID, width, height));
-      }
-    } catch (Exception ex) {
-      aoc.kingdoms.lukasz.jakowski.CFG.exceptionStack(ex);
-    }
-  }
-}
+/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\league\vassal\LeagueVassalSaleButtons.class
+ * Java compiler version: 26 (70.0)
+ * JD-Core Version:       1.1.3
+ */

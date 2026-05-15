@@ -17,194 +17,194 @@
 /*     */ 
 /*     */ public class M_Ruler
 /*     */ {
-/*     */   public static void serializeData(int civID, Ruler ruler) {
+/*     */   public static void serializeData(int paramInt, Ruler paramRuler) {
 /*     */     try {
-/*  20 */       if (ruler == null) {
+/*  22 */       if (paramRuler == null) {
 /*     */         return;
 /*     */       }
-/*  23 */       if (ruler.rulerBonuses == null) {
-/*  24 */         ruler.rulerBonuses = new CivilizationBonuses();
+/*  25 */       if (paramRuler.rulerBonuses == null) {
+/*  26 */         paramRuler.rulerBonuses = new CivilizationBonuses();
 /*     */       }
 /*     */       
-/*  24 */       ByteBuffer buffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE);
+/*  29 */       ByteBuffer byteBuffer1 = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE);
 /*     */       
-/*  26 */       buffer.putInt(M_MessageType.RULER.ordinal());
+/*  31 */       byteBuffer1.putInt(M_MessageType.RULER.ordinal());
 /*     */       
-/*  28 */       buffer.putInt(civID);
+/*  33 */       byteBuffer1.putInt(paramInt);
 /*     */       
-/*  30 */       M_Helper.writeStringToBuffer(buffer, ruler.Name);
-/*  31 */       M_Helper.writeStringToBuffer(buffer, ruler.ImageID);
-/*  32 */       M_Helper.putBoolean(buffer, ruler.kingImage);
+/*  35 */       M_Helper.writeStringToBuffer(byteBuffer1, paramRuler.Name);
+/*  36 */       M_Helper.writeStringToBuffer(byteBuffer1, paramRuler.ImageID);
+/*  37 */       M_Helper.putBoolean(byteBuffer1, paramRuler.kingImage);
 /*     */       
-/*  34 */       buffer.putInt(ruler.BornDay);
-/*  35 */       buffer.putInt(ruler.BornMonth);
-/*  36 */       buffer.putInt(ruler.BornYear);
+/*  39 */       byteBuffer1.putInt(paramRuler.BornDay);
+/*  40 */       byteBuffer1.putInt(paramRuler.BornMonth);
+/*  41 */       byteBuffer1.putInt(paramRuler.BornYear);
 /*     */       
-/*  38 */       M_Helper.putBoolean(buffer, ruler.isRandom);
+/*  43 */       M_Helper.putBoolean(byteBuffer1, paramRuler.isRandom);
 /*     */       
-/*  40 */       ByteBuffer bufferBonuses = M_CivilizationBonuses.serializeBonuses(ruler.rulerBonuses);
+/*  45 */       ByteBuffer byteBuffer2 = M_CivilizationBonuses.serializeBonuses(paramRuler.rulerBonuses);
 /*     */       
-/*  42 */       buffer.put(bufferBonuses);
+/*  47 */       byteBuffer1.put(byteBuffer2);
 /*     */       
-/*  44 */       buffer.flip();
-/*  45 */       SteamMultiManager.sendDataToPlayers(buffer);
-/*  46 */     } catch (Exception ex) {
-/*  47 */       CFG.exceptionStack(ex);
+/*  49 */       byteBuffer1.flip();
+/*  50 */       SteamMultiManager.sendDataToPlayers(byteBuffer1);
+/*  51 */     } catch (Exception exception) {
+/*  52 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public static ByteBuffer serializeRuler(int civID, Ruler ruler) {
-/*  52 */     ByteBuffer buffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE);
+/*     */   public static ByteBuffer serializeRuler(int paramInt, Ruler paramRuler) {
+/*  57 */     ByteBuffer byteBuffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE);
 /*     */     
 /*     */     try {
-/*  55 */       if (ruler == null) {
-/*  56 */         return null;
+/*  60 */       if (paramRuler == null) {
+/*  61 */         return null;
 /*     */       }
-/*  58 */       if (ruler.rulerBonuses == null) {
-/*  59 */         ruler.rulerBonuses = new CivilizationBonuses();
+/*  63 */       if (paramRuler.rulerBonuses == null) {
+/*  64 */         paramRuler.rulerBonuses = new CivilizationBonuses();
 /*     */       }
 /*     */       
-/*  59 */       buffer.putInt(civID);
+/*  67 */       byteBuffer.putInt(paramInt);
 /*     */       
-/*  61 */       M_Helper.writeStringToBuffer(buffer, ruler.Name);
-/*  62 */       M_Helper.writeStringToBuffer(buffer, ruler.ImageID);
-/*  63 */       M_Helper.putBoolean(buffer, ruler.kingImage);
+/*  69 */       M_Helper.writeStringToBuffer(byteBuffer, paramRuler.Name);
+/*  70 */       M_Helper.writeStringToBuffer(byteBuffer, paramRuler.ImageID);
+/*  71 */       M_Helper.putBoolean(byteBuffer, paramRuler.kingImage);
 /*     */       
-/*  65 */       buffer.putInt(ruler.BornDay);
-/*  66 */       buffer.putInt(ruler.BornMonth);
-/*  67 */       buffer.putInt(ruler.BornYear);
+/*  73 */       byteBuffer.putInt(paramRuler.BornDay);
+/*  74 */       byteBuffer.putInt(paramRuler.BornMonth);
+/*  75 */       byteBuffer.putInt(paramRuler.BornYear);
 /*     */       
-/*  69 */       M_Helper.putBoolean(buffer, ruler.isRandom);
+/*  77 */       M_Helper.putBoolean(byteBuffer, paramRuler.isRandom);
 /*     */       
-/*  71 */       ByteBuffer bufferBonuses = M_CivilizationBonuses.serializeBonuses(ruler.rulerBonuses);
+/*  79 */       ByteBuffer byteBuffer1 = M_CivilizationBonuses.serializeBonuses(paramRuler.rulerBonuses);
 /*     */       
-/*  73 */       buffer.put(bufferBonuses);
+/*  81 */       byteBuffer.put(byteBuffer1);
 /*     */       
-/*  75 */       buffer.limit(buffer.position());
-/*  76 */       buffer.position(0);
+/*  83 */       byteBuffer.limit(byteBuffer.position());
+/*  84 */       byteBuffer.position(0);
 /*     */       
-/*  78 */       return buffer;
-/*  79 */     } catch (Exception ex) {
-/*  80 */       CFG.exceptionStack(ex);
-/*  81 */       return null;
+/*  86 */       return byteBuffer;
+/*  87 */     } catch (Exception exception) {
+/*  88 */       CFG.exceptionStack(exception);
+/*  89 */       return null;
 /*     */     } 
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public static void readRulerData(ByteBuffer buffer) {
+/*     */   public static void readRulerData(ByteBuffer paramByteBuffer) {
 /*     */     try {
-/*  90 */       Ruler ruler = new Ruler();
+/*  98 */       Ruler ruler = new Ruler();
 /*     */       
-/*  92 */       int civID = buffer.getInt();
+/* 100 */       int i = paramByteBuffer.getInt();
 /*     */       
-/*  94 */       ruler.Name = M_Helper.readStringFromBuffer(buffer);
-/*  95 */       ruler.ImageID = M_Helper.readStringFromBuffer(buffer);
-/*  96 */       ruler.kingImage = M_Helper.readBoolean(buffer);
+/* 102 */       ruler.Name = M_Helper.readStringFromBuffer(paramByteBuffer);
+/* 103 */       ruler.ImageID = M_Helper.readStringFromBuffer(paramByteBuffer);
+/* 104 */       ruler.kingImage = M_Helper.readBoolean(paramByteBuffer);
 /*     */       
-/*  98 */       ruler.BornDay = buffer.getInt();
-/*  99 */       ruler.BornMonth = buffer.getInt();
-/* 100 */       ruler.BornYear = buffer.getInt();
+/* 106 */       ruler.BornDay = paramByteBuffer.getInt();
+/* 107 */       ruler.BornMonth = paramByteBuffer.getInt();
+/* 108 */       ruler.BornYear = paramByteBuffer.getInt();
 /*     */       
-/* 102 */       ruler.isRandom = M_Helper.readBoolean(buffer);
+/* 110 */       ruler.isRandom = M_Helper.readBoolean(paramByteBuffer);
 /*     */       
-/* 104 */       ruler.rulerBonuses = M_CivilizationBonuses.deserializeBonuses(buffer);
+/* 112 */       ruler.rulerBonuses = M_CivilizationBonuses.deserializeBonuses(paramByteBuffer);
 /*     */       
-/* 106 */       LeaderPortraitSafe.ensureRuler(civID);
-/* 107 */       if (ruler.rulerBonuses == null) {
-/* 108 */         ruler.rulerBonuses = new CivilizationBonuses();
+/* 114 */       LeaderPortraitSafe.ensureRuler(i);
+/* 115 */       if (ruler.rulerBonuses == null) {
+/* 116 */         ruler.rulerBonuses = new CivilizationBonuses();
 /*     */       }
-/* 109 */       if ((Game.getCiv(civID)).ruler != null) {
-/* 110 */         (Game.getCiv(civID)).ruler.updateCivBonuses(civID, -1);
+/* 118 */       if ((Game.getCiv(i)).ruler != null) {
+/* 119 */         (Game.getCiv(i)).ruler.updateCivBonuses(i, -1);
 /*     */       }
-/* 111 */       (Game.getCiv(civID)).ruler = ruler;
-/* 112 */       (Game.getCiv(civID)).ruler.updateCivBonuses(civID, 1);
-/* 109 */     } catch (Exception ex) {
-/* 110 */       CFG.exceptionStack(ex);
+/* 121 */       (Game.getCiv(i)).ruler = ruler;
+/* 122 */       (Game.getCiv(i)).ruler.updateCivBonuses(i, 1);
+/* 123 */     } catch (Exception exception) {
+/* 124 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */   
 /*     */   public static void serializeRulers() {
-/* 117 */     ByteBuffer buffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE_LARGE);
+/* 131 */     ByteBuffer byteBuffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE_LARGE);
 /*     */ 
 /*     */     
-/* 120 */     buffer.putInt(M_MessageType.RULERS_LARGE.ordinal());
+/* 134 */     byteBuffer.putInt(M_MessageType.RULERS_LARGE.ordinal());
 /*     */     
-/* 122 */     int added = 0;
+/* 136 */     byte b1 = 0;
 /*     */     
-/* 124 */     for (int i = 0; i < Game.getCivsSize(); i++) {
-/* 125 */       ByteBuffer rulerBuffer = serializeRuler(i, (Game.getCiv(i)).ruler);
+/* 138 */     for (byte b2 = 0; b2 < Game.getCivsSize(); b2++) {
+/* 139 */       ByteBuffer byteBuffer1 = serializeRuler(b2, (Game.getCiv(b2)).ruler);
 /*     */       
-/* 127 */       if (rulerBuffer != null) {
+/* 141 */       if (byteBuffer1 != null) {
 /*     */ 
 /*     */ 
 /*     */ 
 /*     */         
-/* 132 */         if (buffer.position() + rulerBuffer.limit() >= buffer.capacity()) {
+/* 146 */         if (byteBuffer.position() + byteBuffer1.limit() >= byteBuffer.capacity()) {
 /*     */           
-/* 134 */           buffer.flip();
-/* 135 */           SteamMultiManager.sendDataToPlayers_Large(buffer);
+/* 148 */           byteBuffer.flip();
+/* 149 */           SteamMultiManager.sendDataToPlayers_Large(byteBuffer);
 /*     */ 
 /*     */           
-/* 138 */           added = 0;
-/* 139 */           buffer.clear();
-/* 140 */           buffer.putInt(M_MessageType.RULERS_LARGE.ordinal());
+/* 152 */           b1 = 0;
+/* 153 */           byteBuffer.clear();
+/* 154 */           byteBuffer.putInt(M_MessageType.RULERS_LARGE.ordinal());
 /*     */         } 
 /*     */         
-/* 143 */         buffer.put(rulerBuffer);
-/* 144 */         added++;
+/* 157 */         byteBuffer.put(byteBuffer1);
+/* 158 */         b1++;
 /*     */       } 
 /*     */     } 
 /*     */     
-/* 148 */     if (added > 0 && buffer.position() > 0) {
-/* 149 */       buffer.flip();
-/* 150 */       SteamMultiManager.sendDataToPlayers_Large(buffer);
+/* 162 */     if (b1 > 0 && byteBuffer.position() > 0) {
+/* 163 */       byteBuffer.flip();
+/* 164 */       SteamMultiManager.sendDataToPlayers_Large(byteBuffer);
 /*     */     } 
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public static void reaRulersData(ByteBuffer buffer) {
+/*     */   public static void reaRulersData(ByteBuffer paramByteBuffer) {
 /*     */     try {
-/* 159 */       while (buffer.hasRemaining()) {
-/* 160 */         Ruler ruler = new Ruler();
+/* 173 */       while (paramByteBuffer.hasRemaining()) {
+/* 174 */         Ruler ruler = new Ruler();
 /*     */         
-/* 162 */         int civID = buffer.getInt();
+/* 176 */         int i = paramByteBuffer.getInt();
 /*     */         
-/* 164 */         ruler.Name = M_Helper.readStringFromBuffer(buffer);
-/* 165 */         ruler.ImageID = M_Helper.readStringFromBuffer(buffer);
-/* 166 */         ruler.kingImage = M_Helper.readBoolean(buffer);
+/* 178 */         ruler.Name = M_Helper.readStringFromBuffer(paramByteBuffer);
+/* 179 */         ruler.ImageID = M_Helper.readStringFromBuffer(paramByteBuffer);
+/* 180 */         ruler.kingImage = M_Helper.readBoolean(paramByteBuffer);
 /*     */         
-/* 168 */         ruler.BornDay = buffer.getInt();
-/* 169 */         ruler.BornMonth = buffer.getInt();
-/* 170 */         ruler.BornYear = buffer.getInt();
+/* 182 */         ruler.BornDay = paramByteBuffer.getInt();
+/* 183 */         ruler.BornMonth = paramByteBuffer.getInt();
+/* 184 */         ruler.BornYear = paramByteBuffer.getInt();
 /*     */         
-/* 172 */         ruler.isRandom = M_Helper.readBoolean(buffer);
+/* 186 */         ruler.isRandom = M_Helper.readBoolean(paramByteBuffer);
 /*     */         
-/* 174 */         ruler.rulerBonuses = M_CivilizationBonuses.deserializeBonuses(buffer);
+/* 188 */         ruler.rulerBonuses = M_CivilizationBonuses.deserializeBonuses(paramByteBuffer);
 /*     */         
-/* 176 */         LeaderPortraitSafe.ensureRuler(civID);
-/* 177 */         if (ruler.rulerBonuses == null) {
-/* 178 */           ruler.rulerBonuses = new CivilizationBonuses();
+/* 190 */         LeaderPortraitSafe.ensureRuler(i);
+/* 191 */         if (ruler.rulerBonuses == null) {
+/* 192 */           ruler.rulerBonuses = new CivilizationBonuses();
 /*     */         }
-/* 179 */         if ((Game.getCiv(civID)).ruler != null) {
-/* 180 */           (Game.getCiv(civID)).ruler.updateCivBonuses(civID, -1);
+/* 194 */         if ((Game.getCiv(i)).ruler != null) {
+/* 195 */           (Game.getCiv(i)).ruler.updateCivBonuses(i, -1);
 /*     */         }
-/* 181 */         (Game.getCiv(civID)).ruler = ruler;
-/* 182 */         (Game.getCiv(civID)).ruler.updateCivBonuses(civID, 1);
+/* 197 */         (Game.getCiv(i)).ruler = ruler;
+/* 198 */         (Game.getCiv(i)).ruler.updateCivBonuses(i, 1);
 /*     */       } 
-/* 180 */     } catch (Exception ex) {
-/* 181 */       CFG.exceptionStack(ex);
+/* 200 */     } catch (Exception exception) {
+/* 201 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\Civilization\M_Ruler.class
+/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\Civilization\M_Ruler.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

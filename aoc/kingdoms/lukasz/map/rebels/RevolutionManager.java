@@ -48,13 +48,13 @@
 /*     */ 
 /*     */ 
 /*     */ 
+/*     */ 
 /*     */   
 /*     */   public final void update() {
-/*     */     try {
-/*  54 */       moveArmies();
-/*  55 */     } catch (Exception ex) {
-/*  56 */       CFG.exceptionStack(ex);
-/*     */     } 
+/*  54 */     HappinessAI.update(); try { moveArmies(); }
+/*  55 */     catch (Exception ex)
+/*  56 */     { CFG.exceptionStack(ex); }
+/*     */ 
 /*     */     
 /*     */     try {
 /*  60 */       startRevolution();
@@ -801,7 +801,7 @@
 /*     */   }
 /*     */   
 /*     */   public float getDecreaseRevolutionaryRisk_CostLegacy(int nProvinceID) {
-/* 804 */     return Math.max(0.0F, GameValues.province.UNREST_DECREASE_COST_LEGACY * Game.getProvince(nProvinceID).getRevulutionaryRisk());
+/* 804 */     return Math.max(0.0F, 0.0F * Game.getProvince(nProvinceID).getRevulutionaryRisk());
 /*     */   }
 /*     */   
 /*     */   public boolean decreaseRevolutionaryRisk(int civID, int provinceID) {
@@ -817,21 +817,21 @@
 /* 817 */       return false;
 /*     */     }
 /*     */     
-/* 820 */     if ((Game.getCiv(civID)).fLegacy < GameValues.province.UNREST_DECREASE_COST_LEGACY) {
+/* 820 */     if ((Game.getCiv(civID)).fLegacy < 0.0F) {
 /* 821 */       return false;
 /*     */     }
 /*     */     
 /* 824 */     float possibleToDecrease = Game.getProvince(provinceID).getRevulutionaryRisk();
 /*     */     
 /* 826 */     possibleToDecrease = Math.min(possibleToDecrease, (Game.getCiv(civID)).fGold / GameValues.province.UNREST_DECREASE_COST_GOLD);
-/* 827 */     possibleToDecrease = Math.min(possibleToDecrease, (Game.getCiv(civID)).fLegacy / GameValues.province.UNREST_DECREASE_COST_LEGACY);
+/* 827 */     0.0F; possibleToDecrease = Math.min(possibleToDecrease, Float.MAX_VALUE);
 /*     */ 
 /*     */     
 /* 830 */     if (possibleToDecrease > 0.0F) {
 /* 831 */       Game.getProvince(provinceID).setRevulutionaryRisk(Game.getProvince(provinceID).getRevulutionaryRisk() - possibleToDecrease);
 /*     */       
 /* 833 */       (Game.getCiv(civID)).fGold -= possibleToDecrease * GameValues.province.UNREST_DECREASE_COST_GOLD;
-/* 834 */       (Game.getCiv(civID)).fLegacy -= possibleToDecrease * GameValues.province.UNREST_DECREASE_COST_LEGACY;
+/* 834 */       (Game.getCiv(civID)).fLegacy -= possibleToDecrease * 0.0F;
 /*     */       
 /* 836 */       if (SteamMultiManager.isHost()) {
 /* 837 */         M_DecreaseRevolutionaryRisk.serializeCommand(provinceID, possibleToDecrease);
@@ -850,7 +850,7 @@
 /* 850 */       Game.getProvince(provinceID).setRevulutionaryRisk(Game.getProvince(provinceID).getRevulutionaryRisk() - decreaseValue);
 /*     */       
 /* 852 */       (Game.getCiv(civID)).fGold -= decreaseValue * GameValues.province.UNREST_DECREASE_COST_GOLD;
-/* 853 */       (Game.getCiv(civID)).fLegacy -= decreaseValue * GameValues.province.UNREST_DECREASE_COST_LEGACY;
+/* 853 */       (Game.getCiv(civID)).fLegacy -= decreaseValue * 0.0F;
 /*     */     } 
 /*     */   }
 /*     */ 
@@ -903,7 +903,7 @@
 /*     */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\map\rebels\RevolutionManager.class
+/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\map\rebels\RevolutionManager.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

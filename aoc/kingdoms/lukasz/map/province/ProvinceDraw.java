@@ -15,7 +15,6 @@
 /*      */ import aoc.kingdoms.lukasz.map.army.ArmyManager;
 /*      */ import aoc.kingdoms.lukasz.map.army.ArmyRecruit;
 /*      */ import aoc.kingdoms.lukasz.map.civilization.Civilization;
-/*      */ import aoc.kingdoms.lukasz.map.diplomacy.Diplomacy;
 /*      */ import aoc.kingdoms.lukasz.map.diplomacy.DiplomacyManager;
 /*      */ import aoc.kingdoms.lukasz.map.diplomacy.Vassal;
 /*      */ import aoc.kingdoms.lukasz.map.map.Continents;
@@ -60,6 +59,7 @@
 /*      */ import java.util.List;
 /*      */ import java.util.Map;
 /*      */ import space.earlygrey.shapedrawer.JoinType;
+/*      */ 
 /*      */ 
 /*      */ 
 /*      */ 
@@ -169,61 +169,61 @@
 /*      */ 
 /*      */ 
 /*      */   
-/*      */   public static final void drawProvinces(SpriteBatch oSB) {
+/*      */   public static final void drawProvinces(SpriteBatch paramSpriteBatch) {
 /*      */     try {
 /*  174 */       Game.updateProvincesInView();
-/*  175 */     } catch (Exception ex) {
-/*  176 */       CFG.exceptionStack(ex);
+/*  175 */     } catch (Exception exception) {
+/*  176 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */ 
 /*      */ 
 /*      */ 
 /*      */     
-/*  182 */     oSB.setShader(Renderer.shaderDefaultProvince);
+/*  182 */     paramSpriteBatch.setShader(Renderer.shaderDefaultProvince);
 /*      */     
 /*      */     try {
 /*  185 */       MapModeManager.updateAlpha();
-/*  186 */       drawProvinces.draw(oSB);
-/*  187 */     } catch (Exception ex) {
-/*  188 */       CFG.exceptionStack(ex);
+/*  186 */       drawProvinces.draw(paramSpriteBatch);
+/*  187 */     } catch (Exception exception) {
+/*  188 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */     
-/*  191 */     oSB.setShader(Renderer.shaderDefault);
+/*  191 */     paramSpriteBatch.setShader(Renderer.shaderDefault);
 /*      */ 
 /*      */ 
 /*      */     
-/*  195 */     oSB.setColor(Color.WHITE);
+/*  195 */     paramSpriteBatch.setColor(Color.WHITE);
 /*      */   }
 /*      */   
-/*      */   public static final void drawProvinces_Settings(SpriteBatch oSB) {
-/*  199 */     long time = System.nanoTime();
+/*      */   public static final void drawProvinces_Settings(SpriteBatch paramSpriteBatch) {
+/*  199 */     long l = System.nanoTime();
 /*      */     
 /*      */     try {
 /*  202 */       Game.updateProvincesInView();
-/*  203 */     } catch (Exception ex) {
-/*  204 */       CFG.exceptionStack(ex);
+/*  203 */     } catch (Exception exception) {
+/*  204 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */     
 /*  207 */     if (Settings_Menu.updateTimes) {
-/*  208 */       Settings_Menu.provinceInView_Time = System.nanoTime() - time;
-/*  209 */       time = System.nanoTime();
+/*  208 */       Settings_Menu.provinceInView_Time = System.nanoTime() - l;
+/*  209 */       l = System.nanoTime();
 /*      */     } 
 /*      */     
-/*  212 */     oSB.setShader(Renderer.shaderDefaultProvince);
+/*  212 */     paramSpriteBatch.setShader(Renderer.shaderDefaultProvince);
 /*      */     
 /*      */     try {
 /*  215 */       MapModeManager.updateAlpha();
-/*  216 */       drawProvinces.draw(oSB);
-/*  217 */     } catch (Exception ex) {
-/*  218 */       CFG.exceptionStack(ex);
+/*  216 */       drawProvinces.draw(paramSpriteBatch);
+/*  217 */     } catch (Exception exception) {
+/*  218 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */     
-/*  221 */     oSB.setShader(Renderer.shaderDefault);
+/*  221 */     paramSpriteBatch.setShader(Renderer.shaderDefault);
 /*      */     
 /*  223 */     if (Settings_Menu.updateTimes) {
-/*  224 */       Settings_Menu.drawProvinces_Time = System.nanoTime() - time;
+/*  224 */       Settings_Menu.drawProvinces_Time = System.nanoTime() - l;
 /*      */     }
-/*  226 */     oSB.setColor(Color.WHITE);
+/*  226 */     paramSpriteBatch.setColor(Color.WHITE);
 /*      */   }
 /*      */   
 /*      */   public static final void updateDrawProvinces() {
@@ -980,107 +980,107 @@
 /*      */     } 
 /*      */   }
 /*      */   
-/*      */   public static final void drawRecruitingArmyPlayer(SpriteBatch oSB) {
-/*  984 */     Civilization civPlayer = Game.getCiv(Game.player.iCivID);
-/*  985 */     Image progressBarFrame = ImageManager.getImage(Images.progressBarFrame);
-/*  986 */     Image progressBarFrameMask = ImageManager.getImage(Images.progressBarFrameMask);
-/*  987 */     Image unitsFrameMap = ImageManager.getImage(Images.unitsFrameMap);
+/*      */   public static final void drawRecruitingArmyPlayer(SpriteBatch paramSpriteBatch) {
+/*  984 */     Civilization civilization = Game.getCiv(Game.player.iCivID);
+/*  985 */     Image image1 = ImageManager.getImage(Images.progressBarFrame);
+/*  986 */     Image image2 = ImageManager.getImage(Images.progressBarFrameMask);
+/*  987 */     Image image3 = ImageManager.getImage(Images.unitsFrameMap);
 /*      */     
-/*  989 */     for (int i = 0; i < civPlayer.getArmyRecruitSize(); i++) {
-/*  990 */       for (int j = 0; j < ((ArrayList)civPlayer.lArmyRecruit.get(i)).size() && j < 1; j++) {
-/*  991 */         ArmyRecruit armyRecruit = ((ArrayList<ArmyRecruit>)civPlayer.lArmyRecruit.get(i)).get(j);
+/*  989 */     for (byte b = 0; b < civilization.getArmyRecruitSize(); b++) {
+/*  990 */       for (byte b1 = 0; b1 < ((ArrayList)civilization.lArmyRecruit.get(b)).size() && b1 < 1; b1++) {
+/*  991 */         ArmyRecruit armyRecruit = ((ArrayList<ArmyRecruit>)civilization.lArmyRecruit.get(b)).get(b1);
 /*      */         
 /*  993 */         Province province = Game.getProvince(armyRecruit.provinceID);
 /*      */         
 /*  995 */         if (province.getDrawProvince()) {
-/*  996 */           int extraY = (province.iBuildingsConstructionSize > 0) ? 1 : 0;
+/*  996 */           byte b2 = (province.iBuildingsConstructionSize > 0) ? 1 : 0;
 /*      */ 
 /*      */           
 /*  999 */           if (province.wonderConstruction != null) {
-/* 1000 */             extraY++;
+/* 1000 */             b2++;
 /*      */           }
 /*      */           
-/* 1003 */           oSB.setShader(Renderer.shaderAlpha);
+/* 1003 */           paramSpriteBatch.setShader(Renderer.shaderAlpha);
 /*      */           
 /* 1005 */           ((Image)ArmyManager.armyImages.get(((ArmyManager.Data_Army)((ArrayList)ArmyManager.lArmy.get(armyRecruit.unitID)).get(armyRecruit.armyID)).ImageID)).getTexture().bind(1);
 /* 1006 */           Gdx.gl.glActiveTexture(33984);
 /*      */           
-/* 1008 */           ImageManager.getImage(Images.unitsFrameMapMask).draw(oSB, 
-/* 1009 */               (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (unitsFrameMap.getWidth() / 2)), 
-/* 1010 */               (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - (unitsFrameMap.getHeight() * (j + extraY + 1)) - (1 * j)));
+/* 1008 */           ImageManager.getImage(Images.unitsFrameMapMask).draw(paramSpriteBatch, 
+/* 1009 */               (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (image3.getWidth() / 2)), 
+/* 1010 */               (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - (image3.getHeight() * (b1 + b2 + 1)) - (1 * b1)));
 /*      */           
-/* 1012 */           oSB.flush();
-/* 1013 */           oSB.setShader(Renderer.shaderDefault);
+/* 1012 */           paramSpriteBatch.flush();
+/* 1013 */           paramSpriteBatch.setShader(Renderer.shaderDefault);
 /*      */           
-/* 1015 */           unitsFrameMap.draw(oSB, 
-/* 1016 */               (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (unitsFrameMap.getWidth() / 2)), 
-/* 1017 */               (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - (unitsFrameMap.getHeight() * (j + extraY + 1)) - (1 * j)));
+/* 1015 */           image3.draw(paramSpriteBatch, 
+/* 1016 */               (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (image3.getWidth() / 2)), 
+/* 1017 */               (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - (image3.getHeight() * (b1 + b2 + 1)) - (1 * b1)));
 /*      */           
-/* 1019 */           int tCenterX = (progressBarFrame.getWidth() - progressBarFrameMask.getWidth()) / 2;
-/* 1020 */           int tCenterY = (progressBarFrame.getHeight() - progressBarFrameMask.getHeight()) / 2;
+/* 1019 */           int i = (image1.getWidth() - image2.getWidth()) / 2;
+/* 1020 */           int j = (image1.getHeight() - image2.getHeight()) / 2;
 /*      */           
-/* 1022 */           oSB.setColor(new Color(progressBarBG));
-/* 1023 */           progressBarFrameMask.draw(oSB, tCenterX + 
-/* 1024 */               (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (unitsFrameMap.getWidth() / 2)), tCenterY + 
-/* 1025 */               (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - (unitsFrameMap.getHeight() * (j + extraY + 1)) - (1 * j) + unitsFrameMap.getHeight() - progressBarFrame.getHeight()));
+/* 1022 */           paramSpriteBatch.setColor(new Color(progressBarBG));
+/* 1023 */           image2.draw(paramSpriteBatch, i + 
+/* 1024 */               (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (image3.getWidth() / 2)), j + 
+/* 1025 */               (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - (image3.getHeight() * (b1 + b2 + 1)) - (1 * b1) + image3.getHeight() - image1.getHeight()));
 /*      */           
-/* 1027 */           oSB.setColor(progressBar);
-/* 1028 */           progressBarFrameMask.draw(oSB, tCenterX + 
-/* 1029 */               (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (unitsFrameMap.getWidth() / 2)), tCenterY + 
-/* 1030 */               (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - (unitsFrameMap.getHeight() * (j + extraY + 1)) - (1 * j) + unitsFrameMap.getHeight() - progressBarFrame.getHeight()), 
-/* 1031 */               (int)Math.max(1.0F, progressBarFrameMask.getWidth() * (((ArmyManager.Data_Army)((ArrayList)ArmyManager.lArmy.get(armyRecruit.unitID)).get(armyRecruit.armyID)).RecruitmentTime - armyRecruit.timeLeft) / ((ArmyManager.Data_Army)((ArrayList)ArmyManager.lArmy.get(armyRecruit.unitID)).get(armyRecruit.armyID)).RecruitmentTime), progressBarFrameMask
+/* 1027 */           paramSpriteBatch.setColor(progressBar);
+/* 1028 */           image2.draw(paramSpriteBatch, i + 
+/* 1029 */               (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (image3.getWidth() / 2)), j + 
+/* 1030 */               (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - (image3.getHeight() * (b1 + b2 + 1)) - (1 * b1) + image3.getHeight() - image1.getHeight()), 
+/* 1031 */               (int)Math.max(1.0F, (image2.getWidth() * (((ArmyManager.Data_Army)((ArrayList)ArmyManager.lArmy.get(armyRecruit.unitID)).get(armyRecruit.armyID)).RecruitmentTime - armyRecruit.timeLeft) / ((ArmyManager.Data_Army)((ArrayList)ArmyManager.lArmy.get(armyRecruit.unitID)).get(armyRecruit.armyID)).RecruitmentTime)), image2
 /* 1032 */               .getHeight());
 /*      */           
-/* 1034 */           oSB.setColor(Color.WHITE);
+/* 1034 */           paramSpriteBatch.setColor(Color.WHITE);
 /*      */           
-/* 1036 */           progressBarFrame.draw(oSB, 
-/* 1037 */               (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (unitsFrameMap.getWidth() / 2)), 
-/* 1038 */               (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - (unitsFrameMap.getHeight() * (j + extraY + 1)) - (1 * j) + unitsFrameMap.getHeight() - progressBarFrame.getHeight()));
+/* 1036 */           image1.draw(paramSpriteBatch, 
+/* 1037 */               (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (image3.getWidth() / 2)), 
+/* 1038 */               (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - (image3.getHeight() * (b1 + b2 + 1)) - (1 * b1) + image3.getHeight() - image1.getHeight()));
 /*      */         } 
 /*      */       } 
 /*      */     } 
 /*      */   }
 /*      */   
-/*      */   public static final void drawWondersConstruction(SpriteBatch oSB) {
+/*      */   public static final void drawWondersConstruction(SpriteBatch paramSpriteBatch) {
 /*      */     try {
-/* 1046 */       for (int i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
-/* 1047 */         if ((Game.getProvince(Game.getProvinceInViewID(i))).wonderConstruction != null) {
-/* 1048 */           oSB.setShader(Renderer.shaderAlpha);
+/* 1046 */       for (byte b = 0; b < Game.NUM_OF_PROVINCES_IN_VIEW; b++) {
+/* 1047 */         if ((Game.getProvince(Game.getProvinceInViewID(b))).wonderConstruction != null) {
+/* 1048 */           paramSpriteBatch.setShader(Renderer.shaderAlpha);
 /*      */           
-/* 1050 */           ((Image)WondersManager.wonderImages.get(((WondersManager.Wonders)WondersManager.wonders.get((Game.getProvince(Game.getProvinceInViewID(i))).wonderID)).ImageID)).getTexture().bind(1);
+/* 1050 */           ((Image)WondersManager.wonderImages.get(((WondersManager.Wonders)WondersManager.wonders.get((Game.getProvince(Game.getProvinceInViewID(b))).wonderID)).ImageID)).getTexture().bind(1);
 /* 1051 */           Gdx.gl.glActiveTexture(33984);
 /*      */           
-/* 1053 */           ImageManager.getImage(Images.unitsFrameMapMask).draw(oSB, 
-/* 1054 */               (int)((Game.getProvince(Game.getProvinceInViewID(i)).getTranslateProvincePosX() + (Game.getProvince(Game.getProvinceInViewID(i))).iCenterShiftX) * Game.mapScale.getCurrentScale() - (ImageManager.getImage(Images.unitsFrameMap).getWidth() / 2)), 
-/* 1055 */               (int)((Game.mapCoords.getPosY() + (Game.getProvince(Game.getProvinceInViewID(i))).iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - ImageManager.getImage(Images.unitsFrameMap).getHeight()));
+/* 1053 */           ImageManager.getImage(Images.unitsFrameMapMask).draw(paramSpriteBatch, 
+/* 1054 */               (int)((Game.getProvince(Game.getProvinceInViewID(b)).getTranslateProvincePosX() + (Game.getProvince(Game.getProvinceInViewID(b))).iCenterShiftX) * Game.mapScale.getCurrentScale() - (ImageManager.getImage(Images.unitsFrameMap).getWidth() / 2)), 
+/* 1055 */               (int)((Game.mapCoords.getPosY() + (Game.getProvince(Game.getProvinceInViewID(b))).iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - ImageManager.getImage(Images.unitsFrameMap).getHeight()));
 /*      */           
-/* 1057 */           oSB.flush();
-/* 1058 */           oSB.setShader(Renderer.shaderDefault);
+/* 1057 */           paramSpriteBatch.flush();
+/* 1058 */           paramSpriteBatch.setShader(Renderer.shaderDefault);
 /*      */           
-/* 1060 */           ImageManager.getImage(Images.unitsFrameMap).draw(oSB, 
-/* 1061 */               (int)((Game.getProvince(Game.getProvinceInViewID(i)).getTranslateProvincePosX() + (Game.getProvince(Game.getProvinceInViewID(i))).iCenterShiftX) * Game.mapScale.getCurrentScale() - (ImageManager.getImage(Images.unitsFrameMap).getWidth() / 2)), 
-/* 1062 */               (int)((Game.mapCoords.getPosY() + (Game.getProvince(Game.getProvinceInViewID(i))).iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - ImageManager.getImage(Images.unitsFrameMap).getHeight()));
+/* 1060 */           ImageManager.getImage(Images.unitsFrameMap).draw(paramSpriteBatch, 
+/* 1061 */               (int)((Game.getProvince(Game.getProvinceInViewID(b)).getTranslateProvincePosX() + (Game.getProvince(Game.getProvinceInViewID(b))).iCenterShiftX) * Game.mapScale.getCurrentScale() - (ImageManager.getImage(Images.unitsFrameMap).getWidth() / 2)), 
+/* 1062 */               (int)((Game.mapCoords.getPosY() + (Game.getProvince(Game.getProvinceInViewID(b))).iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - ImageManager.getImage(Images.unitsFrameMap).getHeight()));
 /*      */           
-/* 1064 */           int tCenterX = (ImageManager.getImage(Images.progressBarFrame).getWidth() - ImageManager.getImage(Images.progressBarFrameMask).getWidth()) / 2;
-/* 1065 */           int tCenterY = (ImageManager.getImage(Images.progressBarFrame).getHeight() - ImageManager.getImage(Images.progressBarFrameMask).getHeight()) / 2;
+/* 1064 */           int i = (ImageManager.getImage(Images.progressBarFrame).getWidth() - ImageManager.getImage(Images.progressBarFrameMask).getWidth()) / 2;
+/* 1065 */           int j = (ImageManager.getImage(Images.progressBarFrame).getHeight() - ImageManager.getImage(Images.progressBarFrameMask).getHeight()) / 2;
 /*      */           
-/* 1067 */           oSB.setColor(new Color(progressBarBG));
-/* 1068 */           ImageManager.getImage(Images.progressBarFrameMask).draw(oSB, tCenterX + 
-/* 1069 */               (int)((Game.getProvince(Game.getProvinceInViewID(i)).getTranslateProvincePosX() + (Game.getProvince(Game.getProvinceInViewID(i))).iCenterShiftX) * Game.mapScale.getCurrentScale() - (ImageManager.getImage(Images.unitsFrameMap).getWidth() / 2)), tCenterY + 
-/* 1070 */               (int)((Game.mapCoords.getPosY() + (Game.getProvince(Game.getProvinceInViewID(i))).iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - ImageManager.getImage(Images.unitsFrameMap).getHeight() + ImageManager.getImage(Images.unitsFrameMap).getHeight() - ImageManager.getImage(Images.progressBarFrame).getHeight()));
+/* 1067 */           paramSpriteBatch.setColor(new Color(progressBarBG));
+/* 1068 */           ImageManager.getImage(Images.progressBarFrameMask).draw(paramSpriteBatch, i + 
+/* 1069 */               (int)((Game.getProvince(Game.getProvinceInViewID(b)).getTranslateProvincePosX() + (Game.getProvince(Game.getProvinceInViewID(b))).iCenterShiftX) * Game.mapScale.getCurrentScale() - (ImageManager.getImage(Images.unitsFrameMap).getWidth() / 2)), j + 
+/* 1070 */               (int)((Game.mapCoords.getPosY() + (Game.getProvince(Game.getProvinceInViewID(b))).iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - ImageManager.getImage(Images.unitsFrameMap).getHeight() + ImageManager.getImage(Images.unitsFrameMap).getHeight() - ImageManager.getImage(Images.progressBarFrame).getHeight()));
 /*      */           
-/* 1072 */           oSB.setColor(progressBar);
-/* 1073 */           ImageManager.getImage(Images.progressBarFrameMask).draw(oSB, tCenterX + 
-/* 1074 */               (int)((Game.getProvince(Game.getProvinceInViewID(i)).getTranslateProvincePosX() + (Game.getProvince(Game.getProvinceInViewID(i))).iCenterShiftX) * Game.mapScale.getCurrentScale() - (ImageManager.getImage(Images.unitsFrameMap).getWidth() / 2)), tCenterY + 
-/* 1075 */               (int)((Game.mapCoords.getPosY() + (Game.getProvince(Game.getProvinceInViewID(i))).iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - ImageManager.getImage(Images.unitsFrameMap).getHeight() + ImageManager.getImage(Images.unitsFrameMap).getHeight() - ImageManager.getImage(Images.progressBarFrame).getHeight()), 
-/* 1076 */               (int)(ImageManager.getImage(Images.progressBarFrameMask).getWidth() * (1.0F - (Game.getProvince(Game.getProvinceInViewID(i))).wonderConstruction.daysLeft / (Game.getProvince(Game.getProvinceInViewID(i))).wonderConstruction.investTime)), 
+/* 1072 */           paramSpriteBatch.setColor(progressBar);
+/* 1073 */           ImageManager.getImage(Images.progressBarFrameMask).draw(paramSpriteBatch, i + 
+/* 1074 */               (int)((Game.getProvince(Game.getProvinceInViewID(b)).getTranslateProvincePosX() + (Game.getProvince(Game.getProvinceInViewID(b))).iCenterShiftX) * Game.mapScale.getCurrentScale() - (ImageManager.getImage(Images.unitsFrameMap).getWidth() / 2)), j + 
+/* 1075 */               (int)((Game.mapCoords.getPosY() + (Game.getProvince(Game.getProvinceInViewID(b))).iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - ImageManager.getImage(Images.unitsFrameMap).getHeight() + ImageManager.getImage(Images.unitsFrameMap).getHeight() - ImageManager.getImage(Images.progressBarFrame).getHeight()), 
+/* 1076 */               (int)(ImageManager.getImage(Images.progressBarFrameMask).getWidth() * (1.0F - ((Game.getProvince(Game.getProvinceInViewID(b))).wonderConstruction.daysLeft / (Game.getProvince(Game.getProvinceInViewID(b))).wonderConstruction.investTime))), 
 /* 1077 */               ImageManager.getImage(Images.progressBarFrameMask).getHeight());
 /*      */           
-/* 1079 */           oSB.setColor(Color.WHITE);
+/* 1079 */           paramSpriteBatch.setColor(Color.WHITE);
 /*      */           
-/* 1081 */           ImageManager.getImage(Images.progressBarFrame).draw(oSB, 
-/* 1082 */               (int)((Game.getProvince(Game.getProvinceInViewID(i)).getTranslateProvincePosX() + (Game.getProvince(Game.getProvinceInViewID(i))).iCenterShiftX) * Game.mapScale.getCurrentScale() - (ImageManager.getImage(Images.unitsFrameMap).getWidth() / 2)), 
-/* 1083 */               (int)((Game.mapCoords.getPosY() + (Game.getProvince(Game.getProvinceInViewID(i))).iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - ImageManager.getImage(Images.unitsFrameMap).getHeight() + ImageManager.getImage(Images.unitsFrameMap).getHeight() - ImageManager.getImage(Images.progressBarFrame).getHeight()));
+/* 1081 */           ImageManager.getImage(Images.progressBarFrame).draw(paramSpriteBatch, 
+/* 1082 */               (int)((Game.getProvince(Game.getProvinceInViewID(b)).getTranslateProvincePosX() + (Game.getProvince(Game.getProvinceInViewID(b))).iCenterShiftX) * Game.mapScale.getCurrentScale() - (ImageManager.getImage(Images.unitsFrameMap).getWidth() / 2)), 
+/* 1083 */               (int)((Game.mapCoords.getPosY() + (Game.getProvince(Game.getProvinceInViewID(b))).iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - ImageManager.getImage(Images.unitsFrameMap).getHeight() + ImageManager.getImage(Images.unitsFrameMap).getHeight() - ImageManager.getImage(Images.progressBarFrame).getHeight()));
 /*      */         }
 /*      */       
 /*      */       } 
@@ -1089,56 +1089,56 @@
 /*      */ 
 /*      */ 
 /*      */   
-/*      */   public static final void drawBuildingsInConstruction(SpriteBatch oSB) {
+/*      */   public static final void drawBuildingsInConstruction(SpriteBatch paramSpriteBatch) {
 /*      */     try {
 /* 1094 */       if (Game.FOG_OF_WAR) {
-/* 1095 */         for (int i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
+/* 1095 */         for (byte b = 0; b < Game.NUM_OF_PROVINCES_IN_VIEW; b++) {
 /*      */           try {
-/* 1097 */             Province province = Game.getProvince(Game.getProvinceInViewID(i));
+/* 1097 */             Province province = Game.getProvince(Game.getProvinceInViewID(b));
 /*      */             
 /* 1099 */             if (province.getCivID() == Game.player.iCivID && province.iBuildingsConstructionSize > 0) {
-/* 1100 */               int extraY = (province.wonderConstruction != null) ? 1 : 0;
+/* 1100 */               byte b1 = (province.wonderConstruction != null) ? 1 : 0;
 /*      */               
-/* 1102 */               Image unitsFrame = ImageManager.getImage(Images.unitsFrameMap);
-/* 1103 */               Image progressBarFrame = ImageManager.getImage(Images.progressBarFrame);
-/* 1104 */               Image progressBarFrameMask = ImageManager.getImage(Images.progressBarFrameMask);
+/* 1102 */               Image image1 = ImageManager.getImage(Images.unitsFrameMap);
+/* 1103 */               Image image2 = ImageManager.getImage(Images.progressBarFrame);
+/* 1104 */               Image image3 = ImageManager.getImage(Images.progressBarFrameMask);
 /*      */               
-/* 1106 */               oSB.setShader(Renderer.shaderAlpha);
+/* 1106 */               paramSpriteBatch.setShader(Renderer.shaderAlpha);
 /*      */               
 /* 1108 */               ((Image)BuildingsManager.buildingImages.get(((BuildingsManager.Buildings)BuildingsManager.buildings.get(province.getBuildingsConstruction(0).getBuilding())).ImageID[province.getBuildingsConstruction(0).getBuildingID()])).getTexture().bind(1);
 /* 1109 */               Gdx.gl.glActiveTexture(33984);
 /*      */               
-/* 1111 */               ImageManager.getImage(Images.unitsFrameMapMask).draw(oSB, 
-/* 1112 */                   (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (unitsFrame.getWidth() / 2)), 
-/* 1113 */                   (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - unitsFrame.getHeight() - (unitsFrame.getHeight() * extraY)));
+/* 1111 */               ImageManager.getImage(Images.unitsFrameMapMask).draw(paramSpriteBatch, 
+/* 1112 */                   (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (image1.getWidth() / 2)), 
+/* 1113 */                   (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - image1.getHeight() - (image1.getHeight() * b1)));
 /*      */               
-/* 1115 */               oSB.flush();
-/* 1116 */               oSB.setShader(Renderer.shaderDefault);
+/* 1115 */               paramSpriteBatch.flush();
+/* 1116 */               paramSpriteBatch.setShader(Renderer.shaderDefault);
 /*      */               
-/* 1118 */               unitsFrame.draw(oSB, 
-/* 1119 */                   (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (unitsFrame.getWidth() / 2)), 
-/* 1120 */                   (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - unitsFrame.getHeight() - (unitsFrame.getHeight() * extraY)));
+/* 1118 */               image1.draw(paramSpriteBatch, 
+/* 1119 */                   (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (image1.getWidth() / 2)), 
+/* 1120 */                   (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - image1.getHeight() - (image1.getHeight() * b1)));
 /*      */               
-/* 1122 */               int tCenterX = (progressBarFrame.getWidth() - progressBarFrameMask.getWidth()) / 2;
-/* 1123 */               int tCenterY = (progressBarFrame.getHeight() - progressBarFrameMask.getHeight()) / 2;
+/* 1122 */               int i = (image2.getWidth() - image3.getWidth()) / 2;
+/* 1123 */               int j = (image2.getHeight() - image3.getHeight()) / 2;
 /*      */               
-/* 1125 */               oSB.setColor(new Color(progressBarBG));
-/* 1126 */               progressBarFrameMask.draw(oSB, tCenterX + 
-/* 1127 */                   (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (unitsFrame.getWidth() / 2)), tCenterY + 
-/* 1128 */                   (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - unitsFrame.getHeight() + unitsFrame.getHeight() - progressBarFrame.getHeight() - (unitsFrame.getHeight() * extraY)));
+/* 1125 */               paramSpriteBatch.setColor(new Color(progressBarBG));
+/* 1126 */               image3.draw(paramSpriteBatch, i + 
+/* 1127 */                   (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (image1.getWidth() / 2)), j + 
+/* 1128 */                   (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - image1.getHeight() + image1.getHeight() - image2.getHeight() - (image1.getHeight() * b1)));
 /*      */               
-/* 1130 */               oSB.setColor(progressBar);
-/* 1131 */               progressBarFrameMask.draw(oSB, tCenterX + 
-/* 1132 */                   (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (unitsFrame.getWidth() / 2)), tCenterY + 
-/* 1133 */                   (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - unitsFrame.getHeight() + unitsFrame.getHeight() - progressBarFrame.getHeight() - (unitsFrame.getHeight() * extraY)), 
-/* 1134 */                   (int)(progressBarFrameMask.getWidth() * (1.0F - province.getBuildingsConstruction(0).getConstructionTimeLeft() / province.getBuildingsConstruction(0).getConstructionTime())), progressBarFrameMask
+/* 1130 */               paramSpriteBatch.setColor(progressBar);
+/* 1131 */               image3.draw(paramSpriteBatch, i + 
+/* 1132 */                   (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (image1.getWidth() / 2)), j + 
+/* 1133 */                   (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - image1.getHeight() + image1.getHeight() - image2.getHeight() - (image1.getHeight() * b1)), 
+/* 1134 */                   (int)(image3.getWidth() * (1.0F - (province.getBuildingsConstruction(0).getConstructionTimeLeft() / province.getBuildingsConstruction(0).getConstructionTime()))), image3
 /* 1135 */                   .getHeight());
 /*      */               
-/* 1137 */               oSB.setColor(Color.WHITE);
+/* 1137 */               paramSpriteBatch.setColor(Color.WHITE);
 /*      */               
-/* 1139 */               progressBarFrame.draw(oSB, 
-/* 1140 */                   (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (unitsFrame.getWidth() / 2)), 
-/* 1141 */                   (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - unitsFrame.getHeight() + unitsFrame.getHeight() - progressBarFrame.getHeight() - (unitsFrame.getHeight() * extraY)));
+/* 1139 */               image2.draw(paramSpriteBatch, 
+/* 1140 */                   (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (image1.getWidth() / 2)), 
+/* 1141 */                   (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - image1.getHeight() + image1.getHeight() - image2.getHeight() - (image1.getHeight() * b1)));
 /*      */             }
 /*      */           
 /* 1144 */           } catch (Exception exception) {}
@@ -1147,52 +1147,52 @@
 /*      */       }
 /*      */       else {
 /*      */         
-/* 1150 */         for (int i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
+/* 1150 */         for (byte b = 0; b < Game.NUM_OF_PROVINCES_IN_VIEW; b++) {
 /*      */           try {
-/* 1152 */             Province province = Game.getProvince(Game.getProvinceInViewID(i));
+/* 1152 */             Province province = Game.getProvince(Game.getProvinceInViewID(b));
 /*      */             
 /* 1154 */             if (province.iBuildingsConstructionSize > 0) {
-/* 1155 */               int extraY = (province.wonderConstruction != null) ? 1 : 0;
-/* 1156 */               Image unitsFrame = ImageManager.getImage(Images.unitsFrameMap);
-/* 1157 */               Image progressBarFrame = ImageManager.getImage(Images.progressBarFrame);
-/* 1158 */               Image progressBarFrameMask = ImageManager.getImage(Images.progressBarFrameMask);
+/* 1155 */               byte b1 = (province.wonderConstruction != null) ? 1 : 0;
+/* 1156 */               Image image1 = ImageManager.getImage(Images.unitsFrameMap);
+/* 1157 */               Image image2 = ImageManager.getImage(Images.progressBarFrame);
+/* 1158 */               Image image3 = ImageManager.getImage(Images.progressBarFrameMask);
 /*      */               
-/* 1160 */               oSB.setShader(Renderer.shaderAlpha);
+/* 1160 */               paramSpriteBatch.setShader(Renderer.shaderAlpha);
 /*      */               
 /* 1162 */               ((Image)BuildingsManager.buildingImages.get(((BuildingsManager.Buildings)BuildingsManager.buildings.get(province.getBuildingsConstruction(0).getBuilding())).ImageID[province.getBuildingsConstruction(0).getBuildingID()])).getTexture().bind(1);
 /* 1163 */               Gdx.gl.glActiveTexture(33984);
 /*      */               
-/* 1165 */               ImageManager.getImage(Images.unitsFrameMapMask).draw(oSB, 
-/* 1166 */                   (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (unitsFrame.getWidth() / 2)), 
-/* 1167 */                   (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - unitsFrame.getHeight() - (unitsFrame.getHeight() * extraY)));
+/* 1165 */               ImageManager.getImage(Images.unitsFrameMapMask).draw(paramSpriteBatch, 
+/* 1166 */                   (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (image1.getWidth() / 2)), 
+/* 1167 */                   (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - image1.getHeight() - (image1.getHeight() * b1)));
 /*      */               
-/* 1169 */               oSB.flush();
-/* 1170 */               oSB.setShader(Renderer.shaderDefault);
+/* 1169 */               paramSpriteBatch.flush();
+/* 1170 */               paramSpriteBatch.setShader(Renderer.shaderDefault);
 /*      */               
-/* 1172 */               unitsFrame.draw(oSB, 
-/* 1173 */                   (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (unitsFrame.getWidth() / 2)), 
-/* 1174 */                   (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - unitsFrame.getHeight() - (unitsFrame.getHeight() * extraY)));
+/* 1172 */               image1.draw(paramSpriteBatch, 
+/* 1173 */                   (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (image1.getWidth() / 2)), 
+/* 1174 */                   (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - image1.getHeight() - (image1.getHeight() * b1)));
 /*      */               
-/* 1176 */               int tCenterX = (progressBarFrame.getWidth() - progressBarFrameMask.getWidth()) / 2;
-/* 1177 */               int tCenterY = (progressBarFrame.getHeight() - progressBarFrameMask.getHeight()) / 2;
+/* 1176 */               int i = (image2.getWidth() - image3.getWidth()) / 2;
+/* 1177 */               int j = (image2.getHeight() - image3.getHeight()) / 2;
 /*      */               
-/* 1179 */               oSB.setColor(new Color(progressBarBG));
-/* 1180 */               progressBarFrameMask.draw(oSB, tCenterX + 
-/* 1181 */                   (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (unitsFrame.getWidth() / 2)), tCenterY + 
-/* 1182 */                   (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - unitsFrame.getHeight() + unitsFrame.getHeight() - progressBarFrame.getHeight() - (unitsFrame.getHeight() * extraY)));
+/* 1179 */               paramSpriteBatch.setColor(new Color(progressBarBG));
+/* 1180 */               image3.draw(paramSpriteBatch, i + 
+/* 1181 */                   (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (image1.getWidth() / 2)), j + 
+/* 1182 */                   (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - image1.getHeight() + image1.getHeight() - image2.getHeight() - (image1.getHeight() * b1)));
 /*      */               
-/* 1184 */               oSB.setColor(progressBar);
-/* 1185 */               progressBarFrameMask.draw(oSB, tCenterX + 
-/* 1186 */                   (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (unitsFrame.getWidth() / 2)), tCenterY + 
-/* 1187 */                   (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - unitsFrame.getHeight() + unitsFrame.getHeight() - progressBarFrame.getHeight() - (unitsFrame.getHeight() * extraY)), 
-/* 1188 */                   (int)(progressBarFrameMask.getWidth() * (1.0F - province.getBuildingsConstruction(0).getConstructionTimeLeft() / province.getBuildingsConstruction(0).getConstructionTime())), progressBarFrameMask
+/* 1184 */               paramSpriteBatch.setColor(progressBar);
+/* 1185 */               image3.draw(paramSpriteBatch, i + 
+/* 1186 */                   (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (image1.getWidth() / 2)), j + 
+/* 1187 */                   (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - image1.getHeight() + image1.getHeight() - image2.getHeight() - (image1.getHeight() * b1)), 
+/* 1188 */                   (int)(image3.getWidth() * (1.0F - (province.getBuildingsConstruction(0).getConstructionTimeLeft() / province.getBuildingsConstruction(0).getConstructionTime()))), image3
 /* 1189 */                   .getHeight());
 /*      */               
-/* 1191 */               oSB.setColor(Color.WHITE);
+/* 1191 */               paramSpriteBatch.setColor(Color.WHITE);
 /*      */               
-/* 1193 */               progressBarFrame.draw(oSB, 
-/* 1194 */                   (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (unitsFrame.getWidth() / 2)), 
-/* 1195 */                   (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - unitsFrame.getHeight() + unitsFrame.getHeight() - progressBarFrame.getHeight() - (unitsFrame.getHeight() * extraY)));
+/* 1193 */               image2.draw(paramSpriteBatch, 
+/* 1194 */                   (int)((province.getTranslateProvincePosX() + province.iCenterShiftX) * Game.mapScale.getCurrentScale() - (image1.getWidth() / 2)), 
+/* 1195 */                   (int)((Game.mapCoords.getPosY() + province.iCenterShiftY) * Game.mapScale.getCurrentScale() - (ProvinceDrawArmy.getArmyHeight() / 2) - image1.getHeight() + image1.getHeight() - image2.getHeight() - (image1.getHeight() * b1)));
 /*      */             }
 /*      */           
 /* 1198 */           } catch (Exception exception) {}
@@ -1235,18 +1235,18 @@
 /*      */ 
 /*      */ 
 /*      */   
-/*      */   public static final void drawProvinces_StandardFog2(SpriteBatch oSB) {
-/* 1239 */     float fProvinceAlpha = getLandProvinces_Alpha();
-/*      */     int i;
-/* 1241 */     for (i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
-/* 1242 */       if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() != 0) {
-/* 1243 */         Game.getProvince(Game.getProvinceInViewID(i)).drawLandProvince_Fog(oSB, fProvinceAlpha);
+/*      */   public static final void drawProvinces_StandardFog2(SpriteBatch paramSpriteBatch) {
+/* 1239 */     float f = getLandProvinces_Alpha();
+/*      */     byte b;
+/* 1241 */     for (b = 0; b < Game.NUM_OF_PROVINCES_IN_VIEW; b++) {
+/* 1242 */       if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() != 0) {
+/* 1243 */         Game.getProvince(Game.getProvinceInViewID(b)).drawLandProvince_Fog(paramSpriteBatch, f);
 /*      */       }
 /*      */     } 
 /*      */     
-/* 1247 */     for (i = 0; i < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; i++) {
-/* 1248 */       if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() != 0) {
-/* 1249 */         Game.getProvince(Game.getExtraProvinceInViewID(i)).drawLandProvince_Fog(oSB, fProvinceAlpha);
+/* 1247 */     for (b = 0; b < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; b++) {
+/* 1248 */       if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() != 0) {
+/* 1249 */         Game.getProvince(Game.getExtraProvinceInViewID(b)).drawLandProvince_Fog(paramSpriteBatch, f);
 /*      */       }
 /*      */     } 
 /*      */   }
@@ -1257,120 +1257,120 @@
 /*      */ 
 /*      */ 
 /*      */   
-/*      */   public static final void drawProvinces_Standard(SpriteBatch oSB) {
-/* 1261 */     drawProvinces_Standard_InvasionArmy(oSB);
+/*      */   public static final void drawProvinces_Standard(SpriteBatch paramSpriteBatch) {
+/* 1261 */     drawProvinces_Standard_InvasionArmy(paramSpriteBatch);
 /*      */     
 /*      */     try {
-/* 1264 */       drawWastelandProvinces(oSB);
+/* 1264 */       drawWastelandProvinces(paramSpriteBatch);
 /*      */       
-/* 1266 */       drawProvinces_Standard_LandProvinces(oSB, getLandProvinces_Alpha());
+/* 1266 */       drawProvinces_Standard_LandProvinces(paramSpriteBatch, getLandProvinces_Alpha());
 /*      */ 
 /*      */       
-/* 1269 */       drawOccupiedProvinces(oSB);
-/* 1270 */     } catch (Exception ex) {
-/* 1271 */       CFG.exceptionStack(ex);
+/* 1269 */       drawOccupiedProvinces(paramSpriteBatch);
+/* 1270 */     } catch (Exception exception) {
+/* 1271 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */     
-/* 1274 */     drawProvinces_Standard_RegroupArmy(oSB);
+/* 1274 */     drawProvinces_Standard_RegroupArmy(paramSpriteBatch);
 /*      */   }
 /*      */   
-/*      */   public static final void drawProvinces_Standard_FBO(SpriteBatch oSB) {
-/* 1278 */     drawProvinces_Standard_InvasionArmy(oSB);
+/*      */   public static final void drawProvinces_Standard_FBO(SpriteBatch paramSpriteBatch) {
+/* 1278 */     drawProvinces_Standard_InvasionArmy(paramSpriteBatch);
 /*      */     
 /*      */     try {
-/* 1281 */       drawWastelandProvinces(oSB);
+/* 1281 */       drawWastelandProvinces(paramSpriteBatch);
 /*      */ 
 /*      */       
-/* 1284 */       drawProvinces_Standard_LandProvinces_FBO(oSB);
+/* 1284 */       drawProvinces_Standard_LandProvinces_FBO(paramSpriteBatch);
 /*      */     
 /*      */     }
-/* 1287 */     catch (Exception ex) {
-/* 1288 */       CFG.exceptionStack(ex);
+/* 1287 */     catch (Exception exception) {
+/* 1288 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */     
-/* 1291 */     drawProvinces_Standard_RegroupArmy(oSB);
+/* 1291 */     drawProvinces_Standard_RegroupArmy(paramSpriteBatch);
 /*      */   }
 /*      */   
-/*      */   public static final void drawProvinces_Standard_InGame(SpriteBatch oSB) {
-/* 1295 */     drawProvinces_Standard_InvasionArmy(oSB);
+/*      */   public static final void drawProvinces_Standard_InGame(SpriteBatch paramSpriteBatch) {
+/* 1295 */     drawProvinces_Standard_InvasionArmy(paramSpriteBatch);
 /*      */     
 /*      */     try {
-/* 1298 */       drawWastelandProvinces(oSB);
+/* 1298 */       drawWastelandProvinces(paramSpriteBatch);
 /*      */       
-/* 1300 */       drawProvinces_Standard_LandProvinces_InGame(oSB, getLandProvinces_Alpha());
+/* 1300 */       drawProvinces_Standard_LandProvinces_InGame(paramSpriteBatch, getLandProvinces_Alpha());
 /*      */ 
 /*      */       
-/* 1303 */       drawOccupiedProvinces(oSB);
-/* 1304 */     } catch (Exception ex) {
-/* 1305 */       CFG.exceptionStack(ex);
+/* 1303 */       drawOccupiedProvinces(paramSpriteBatch);
+/* 1304 */     } catch (Exception exception) {
+/* 1305 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */     
-/* 1308 */     drawProvinces_Standard_RegroupArmy(oSB);
+/* 1308 */     drawProvinces_Standard_RegroupArmy(paramSpriteBatch);
 /*      */   }
 /*      */   
-/*      */   public static final void drawProvinces_Standard_FBO_InGame(SpriteBatch oSB) {
-/* 1312 */     drawProvinces_Standard_InvasionArmy(oSB);
+/*      */   public static final void drawProvinces_Standard_FBO_InGame(SpriteBatch paramSpriteBatch) {
+/* 1312 */     drawProvinces_Standard_InvasionArmy(paramSpriteBatch);
 /*      */     
 /*      */     try {
-/* 1315 */       drawWastelandProvinces(oSB);
+/* 1315 */       drawWastelandProvinces(paramSpriteBatch);
 /*      */ 
 /*      */       
-/* 1318 */       drawProvinces_Standard_LandProvinces_FBO(oSB);
+/* 1318 */       drawProvinces_Standard_LandProvinces_FBO(paramSpriteBatch);
 /*      */     
 /*      */     }
-/* 1321 */     catch (Exception ex) {
-/* 1322 */       CFG.exceptionStack(ex);
+/* 1321 */     catch (Exception exception) {
+/* 1322 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */     
-/* 1325 */     drawProvinces_Standard_RegroupArmy(oSB);
+/* 1325 */     drawProvinces_Standard_RegroupArmy(paramSpriteBatch);
 /*      */   }
 /*      */ 
 /*      */ 
 /*      */   
-/*      */   public static final void drawProvinces_Standard_RegroupArmy(SpriteBatch oSB) {
+/*      */   public static final void drawProvinces_Standard_RegroupArmy(SpriteBatch paramSpriteBatch) {
 /*      */     try {
 /* 1332 */       if (Game.regroupArmyMode) {
-/* 1333 */         oSB.setColor(new Color(1.0F, 1.0F, 1.0F, Game.selectedProvinces_Animation_Data.fAlpha / 255.0F));
+/* 1333 */         paramSpriteBatch.setColor(new Color(1.0F, 1.0F, 1.0F, Game.selectedProvinces_Animation_Data.fAlpha / 255.0F));
 /*      */         
-/* 1335 */         for (int i = 0; i < Game.iRegroupArmyProvincesSize; i++) {
-/* 1336 */           if (Game.getProvince(((Integer)Game.regroupArmyProvinces.get(i)).intValue()).getDrawProvince()) {
-/* 1337 */             Game.getProvince(((Integer)Game.regroupArmyProvinces.get(i)).intValue()).drawLandProvince(oSB);
+/* 1335 */         for (byte b = 0; b < Game.iRegroupArmyProvincesSize; b++) {
+/* 1336 */           if (Game.getProvince(((Integer)Game.regroupArmyProvinces.get(b)).intValue()).getDrawProvince()) {
+/* 1337 */             Game.getProvince(((Integer)Game.regroupArmyProvinces.get(b)).intValue()).drawLandProvince(paramSpriteBatch);
 /*      */           }
 /*      */         } 
 /*      */       } 
-/* 1341 */     } catch (Exception ex) {
-/* 1342 */       CFG.exceptionStack(ex);
+/* 1341 */     } catch (Exception exception) {
+/* 1342 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
-/*      */   public static final void drawProvinces_Standard_InvasionArmy(SpriteBatch oSB) {
+/*      */   public static final void drawProvinces_Standard_InvasionArmy(SpriteBatch paramSpriteBatch) {
 /* 1347 */     if (Game.invasionArmyMode) {
 /*      */       try {
 /* 1349 */         if (Game.player.playerData.invasion.invasionsSize > 0) {
-/* 1350 */           oSB.setColor(new Color(1.0F, 1.0F, 1.0F, Game.settingsManager.PROVINCE_ALPHA / 2.0F + Game.selectedProvinces_Animation_Data.fAlpha / 255.0F));
+/* 1350 */           paramSpriteBatch.setColor(new Color(1.0F, 1.0F, 1.0F, Game.settingsManager.PROVINCE_ALPHA / 2.0F + Game.selectedProvinces_Animation_Data.fAlpha / 255.0F));
 /*      */           
-/* 1352 */           for (int i = 0; i < Game.player.playerData.invasion.invasionsSize; i++) {
-/* 1353 */             for (int j = 0, jSize = ((ArmyInvasion)Game.player.playerData.invasion.invasions.get(i)).lProvinces.size(); j < jSize; j++) {
-/* 1354 */               if (Game.getProvince(((Integer)((ArmyInvasion)Game.player.playerData.invasion.invasions.get(i)).lProvinces.get(j)).intValue()).getDrawProvince()) {
-/* 1355 */                 Game.getProvince(((Integer)((ArmyInvasion)Game.player.playerData.invasion.invasions.get(i)).lProvinces.get(j)).intValue()).drawLandProvince(oSB);
+/* 1352 */           for (byte b = 0; b < Game.player.playerData.invasion.invasionsSize; b++) {
+/* 1353 */             byte b1; int i; for (b1 = 0, i = ((ArmyInvasion)Game.player.playerData.invasion.invasions.get(b)).lProvinces.size(); b1 < i; b1++) {
+/* 1354 */               if (Game.getProvince(((Integer)((ArmyInvasion)Game.player.playerData.invasion.invasions.get(b)).lProvinces.get(b1)).intValue()).getDrawProvince()) {
+/* 1355 */                 Game.getProvince(((Integer)((ArmyInvasion)Game.player.playerData.invasion.invasions.get(b)).lProvinces.get(b1)).intValue()).drawLandProvince(paramSpriteBatch);
 /*      */               }
 /*      */             } 
 /*      */           } 
 /*      */         } 
-/* 1360 */       } catch (Exception ex) {
-/* 1361 */         CFG.exceptionStack(ex);
+/* 1360 */       } catch (Exception exception) {
+/* 1361 */         CFG.exceptionStack(exception);
 /*      */       } 
 /*      */       
 /*      */       try {
-/* 1365 */         oSB.setColor(new Color(1.0F, 1.0F, 1.0F, Game.settingsManager.PROVINCE_ALPHA + Game.selectedProvinces_Animation_Data.fAlpha / 255.0F));
+/* 1365 */         paramSpriteBatch.setColor(new Color(1.0F, 1.0F, 1.0F, Game.settingsManager.PROVINCE_ALPHA + Game.selectedProvinces_Animation_Data.fAlpha / 255.0F));
 /*      */         
-/* 1367 */         for (int i = 0; i < Game.invasionArmyProvincesSize; i++) {
-/* 1368 */           if (Game.getProvince(((Integer)Game.invasionArmyProvinces.get(i)).intValue()).getDrawProvince()) {
-/* 1369 */             Game.getProvince(((Integer)Game.invasionArmyProvinces.get(i)).intValue()).drawLandProvince(oSB);
+/* 1367 */         for (byte b = 0; b < Game.invasionArmyProvincesSize; b++) {
+/* 1368 */           if (Game.getProvince(((Integer)Game.invasionArmyProvinces.get(b)).intValue()).getDrawProvince()) {
+/* 1369 */             Game.getProvince(((Integer)Game.invasionArmyProvinces.get(b)).intValue()).drawLandProvince(paramSpriteBatch);
 /*      */           }
 /*      */         } 
-/* 1372 */       } catch (Exception ex) {
-/* 1373 */         CFG.exceptionStack(ex);
+/* 1372 */       } catch (Exception exception) {
+/* 1373 */         CFG.exceptionStack(exception);
 /*      */       } 
 /*      */     } 
 /*      */   }
@@ -1380,37 +1380,37 @@
 /*      */   public static final float getLandProvinces_Alpha() {
 /* 1381 */     return getProvinceAlpha() * MapModeManager.fAlphaAnimation;
 /*      */   }
-/*      */   public static final void drawProvinces_Standard_LandProvinces(SpriteBatch oSB, float fProvinceAlpha) {
-/*      */     int i;
-/* 1385 */     for (i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
-/* 1386 */       if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() != 0) {
-/* 1387 */         Game.getProvince(Game.getProvinceInViewID(i)).drawLandProvince(oSB, fProvinceAlpha);
+/*      */   public static final void drawProvinces_Standard_LandProvinces(SpriteBatch paramSpriteBatch, float paramFloat) {
+/*      */     byte b;
+/* 1385 */     for (b = 0; b < Game.NUM_OF_PROVINCES_IN_VIEW; b++) {
+/* 1386 */       if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() != 0) {
+/* 1387 */         Game.getProvince(Game.getProvinceInViewID(b)).drawLandProvince(paramSpriteBatch, paramFloat);
 /*      */       }
 /*      */     } 
 /*      */     
-/* 1391 */     for (i = 0; i < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; i++) {
-/* 1392 */       if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() != 0) {
-/* 1393 */         Game.getProvince(Game.getExtraProvinceInViewID(i)).drawLandProvince(oSB, fProvinceAlpha);
+/* 1391 */     for (b = 0; b < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; b++) {
+/* 1392 */       if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() != 0) {
+/* 1393 */         Game.getProvince(Game.getExtraProvinceInViewID(b)).drawLandProvince(paramSpriteBatch, paramFloat);
 /*      */       }
 /*      */     } 
 /*      */   }
 /*      */   
-/*      */   public static final void drawProvinces_Standard_LandProvinces_InGame(SpriteBatch oSB, float fProvinceAlpha) {
+/*      */   public static final void drawProvinces_Standard_LandProvinces_InGame(SpriteBatch paramSpriteBatch, float paramFloat) {
 /* 1399 */     if (Game.mapScale.getCurrentScale() >= Game.DRAW_CIV_NAMES_START_DRAWING_MAP_SCALE) {
-/* 1400 */       int i; for (i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
-/* 1401 */         if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() != 0) {
-/* 1402 */           (Game.getProvince(Game.getProvinceInViewID(i))).fog_drawLandProvince.drawLandProvinceFog(oSB, fProvinceAlpha);
+/* 1400 */       byte b; for (b = 0; b < Game.NUM_OF_PROVINCES_IN_VIEW; b++) {
+/* 1401 */         if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() != 0) {
+/* 1402 */           (Game.getProvince(Game.getProvinceInViewID(b))).fog_drawLandProvince.drawLandProvinceFog(paramSpriteBatch, paramFloat);
 /*      */         }
 /*      */       } 
 /*      */       
-/* 1406 */       for (i = 0; i < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; i++) {
-/* 1407 */         if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() != 0) {
-/* 1408 */           (Game.getProvince(Game.getExtraProvinceInViewID(i))).fog_drawLandProvince.drawLandProvinceFog(oSB, fProvinceAlpha);
+/* 1406 */       for (b = 0; b < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; b++) {
+/* 1407 */         if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() != 0) {
+/* 1408 */           (Game.getProvince(Game.getExtraProvinceInViewID(b))).fog_drawLandProvince.drawLandProvinceFog(paramSpriteBatch, paramFloat);
 /*      */         }
 /*      */       } 
 /*      */     } else {
 /*      */       
-/* 1413 */       drawProvinces_Standard_LandProvinces(oSB, fProvinceAlpha);
+/* 1413 */       drawProvinces_Standard_LandProvinces(paramSpriteBatch, paramFloat);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -1428,7 +1428,7 @@
 /*      */ 
 /*      */ 
 /*      */   
-/*      */   public static final void drawProvinces_Standard_LandProvinces_FBO(SpriteBatch oSB) {
+/*      */   public static final void drawProvinces_Standard_LandProvinces_FBO(SpriteBatch paramSpriteBatch) {
 /*      */     try {
 /* 1433 */       if (FBOProvincesBG.textureProvince_PBG != null) {
 /* 1434 */         if (FBOProvincesBG.lastPosX != Game.mapCoords.getPosX() || FBOProvincesBG.lastPosY != Game.mapCoords.getPosY()) {
@@ -1438,7 +1438,7 @@
 /* 1438 */           FBOProvincesBG.disposeProvincesTexture();
 /* 1439 */           FBOProvincesBG.disposeProvincesFBO();
 /*      */           
-/* 1441 */           drawProvinces_Standard_LandProvinces_InGame(oSB, getLandProvinces_Alpha());
+/* 1441 */           drawProvinces_Standard_LandProvinces_InGame(paramSpriteBatch, getLandProvinces_Alpha());
 /*      */         } 
 /*      */       } else {
 /*      */         
@@ -1447,7 +1447,7 @@
 /* 1447 */         if (FBOProvincesBG.fboNumToGenerate_PB >= GameValues.value.FBO_NUM_TO_GENERATE_PB) {
 /* 1448 */           FBOProvincesBG.fboNumToGenerate_PB = 0;
 /*      */           
-/* 1450 */           oSB.end();
+/* 1450 */           paramSpriteBatch.end();
 /*      */           
 /* 1452 */           FBOProvincesBG.disposeProvincesFBO();
 /* 1453 */           FBOProvincesBG.disposeProvincesTexture();
@@ -1457,11 +1457,11 @@
 /* 1457 */           FBOProvincesBG.textureProvince_PBG = new Texture(CFG.GAME_WIDTH, CFG.GAME_HEIGHT, Pixmap.Format.RGBA8888);
 /*      */           
 /* 1459 */           FBOProvincesBG.fboProvince_PBG.begin();
-/* 1460 */           oSB.begin();
+/* 1460 */           paramSpriteBatch.begin();
 /*      */           
-/* 1462 */           drawProvinces_Standard_LandProvinces_InGame(oSB, 1.0F);
+/* 1462 */           drawProvinces_Standard_LandProvinces_InGame(paramSpriteBatch, 1.0F);
 /*      */           
-/* 1464 */           oSB.end();
+/* 1464 */           paramSpriteBatch.end();
 /* 1465 */           FBOProvincesBG.fboProvince_PBG.end();
 /*      */           
 /* 1467 */           FBOProvincesBG.textureProvince_PBG = (Texture)FBOProvincesBG.fboProvince_PBG.getColorBufferTexture();
@@ -1469,18 +1469,18 @@
 /* 1469 */           FBOProvincesBG.fboPosX = Game.mapCoords.getPosX();
 /* 1470 */           FBOProvincesBG.fboPosY = Game.mapCoords.getPosY();
 /*      */           
-/* 1472 */           oSB.begin();
+/* 1472 */           paramSpriteBatch.begin();
 /*      */           
 /* 1474 */           if (FBOProvincesBG.textureProvince_PBG != null);
 /*      */         
 /*      */         }
 /*      */         else {
 /*      */           
-/* 1479 */           drawProvinces_Standard_LandProvinces_InGame(oSB, getLandProvinces_Alpha());
+/* 1479 */           drawProvinces_Standard_LandProvinces_InGame(paramSpriteBatch, getLandProvinces_Alpha());
 /*      */         } 
 /*      */       } 
-/* 1482 */     } catch (Exception ex) {
-/* 1483 */       CFG.exceptionStack(ex);
+/* 1482 */     } catch (Exception exception) {
+/* 1483 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
@@ -1506,727 +1506,727 @@
 /*      */ 
 /*      */ 
 /*      */   
-/*      */   public static final void drawProvinces_Diplomacy(SpriteBatch oSB) {
-/* 1510 */     float fProvinceAlpha2 = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
+/*      */   public static final void drawProvinces_Diplomacy(SpriteBatch paramSpriteBatch) {
+/* 1510 */     float f = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
 /*      */     
 /* 1512 */     if (InGame.ONLY_MAP_MODE) {
-/* 1513 */       int i; for (i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
-/* 1514 */         if (Game.getCiv(Game.getProvince(Game.getProvinceInViewID(i)).getCivID()).getPuppetOfCivID() == MapModeManager.diplomacyActiveCivID) {
-/* 1515 */           Game.getProvince(Game.getProvinceInViewID(i)).drawLandProvince(oSB, fProvinceAlpha2);
+/* 1513 */       byte b; for (b = 0; b < Game.NUM_OF_PROVINCES_IN_VIEW; b++) {
+/* 1514 */         if (Game.getCiv(Game.getProvince(Game.getProvinceInViewID(b)).getCivID()).getPuppetOfCivID() == MapModeManager.diplomacyActiveCivID) {
+/* 1515 */           Game.getProvince(Game.getProvinceInViewID(b)).drawLandProvince(paramSpriteBatch, f);
 /*      */         }
 /*      */       } 
 /*      */       
-/* 1519 */       for (i = 0; i < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; i++) {
-/* 1520 */         if (Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID()).getPuppetOfCivID() == MapModeManager.diplomacyActiveCivID) {
-/* 1521 */           Game.getProvince(Game.getExtraProvinceInViewID(i)).drawLandProvince(oSB, fProvinceAlpha2);
+/* 1519 */       for (b = 0; b < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; b++) {
+/* 1520 */         if (Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID()).getPuppetOfCivID() == MapModeManager.diplomacyActiveCivID) {
+/* 1521 */           Game.getProvince(Game.getExtraProvinceInViewID(b)).drawLandProvince(paramSpriteBatch, f);
 /*      */         }
 /*      */       } 
 /*      */     } else {
 /*      */       
-/* 1526 */       drawWastelandProvinces(oSB);
-/*      */       int i;
-/* 1528 */       for (i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
-/* 1529 */         if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() > 0) {
-/* 1530 */           oSB.setColor(new Color((Game.getProvince(Game.getProvinceInViewID(i))).provinceColor.r, (Game.getProvince(Game.getProvinceInViewID(i))).provinceColor.g, (Game.getProvince(Game.getProvinceInViewID(i))).provinceColor.b, fProvinceAlpha2 * (Game.getProvince(Game.getProvinceInViewID(i))).provinceColor.a));
-/* 1531 */           Game.getProvince(Game.getProvinceInViewID(i)).drawLandProvince(oSB);
+/* 1526 */       drawWastelandProvinces(paramSpriteBatch);
+/*      */       byte b;
+/* 1528 */       for (b = 0; b < Game.NUM_OF_PROVINCES_IN_VIEW; b++) {
+/* 1529 */         if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() > 0) {
+/* 1530 */           paramSpriteBatch.setColor(new Color((Game.getProvince(Game.getProvinceInViewID(b))).provinceColor.r, (Game.getProvince(Game.getProvinceInViewID(b))).provinceColor.g, (Game.getProvince(Game.getProvinceInViewID(b))).provinceColor.b, f * (Game.getProvince(Game.getProvinceInViewID(b))).provinceColor.a));
+/* 1531 */           Game.getProvince(Game.getProvinceInViewID(b)).drawLandProvince(paramSpriteBatch);
 /*      */         } 
 /*      */       } 
 /*      */       
-/* 1535 */       for (i = 0; i < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; i++) {
-/* 1536 */         if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() > 0) {
-/* 1537 */           oSB.setColor(new Color((Game.getProvince(Game.getExtraProvinceInViewID(i))).provinceColor.r, (Game.getProvince(Game.getExtraProvinceInViewID(i))).provinceColor.g, (Game.getProvince(Game.getExtraProvinceInViewID(i))).provinceColor.b, fProvinceAlpha2 * (Game.getProvince(Game.getExtraProvinceInViewID(i))).provinceColor.a));
-/* 1538 */           Game.getProvince(Game.getExtraProvinceInViewID(i)).drawLandProvince(oSB);
+/* 1535 */       for (b = 0; b < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; b++) {
+/* 1536 */         if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() > 0) {
+/* 1537 */           paramSpriteBatch.setColor(new Color((Game.getProvince(Game.getExtraProvinceInViewID(b))).provinceColor.r, (Game.getProvince(Game.getExtraProvinceInViewID(b))).provinceColor.g, (Game.getProvince(Game.getExtraProvinceInViewID(b))).provinceColor.b, f * (Game.getProvince(Game.getExtraProvinceInViewID(b))).provinceColor.a));
+/* 1538 */           Game.getProvince(Game.getExtraProvinceInViewID(b)).drawLandProvince(paramSpriteBatch);
 /*      */         } 
 /*      */       } 
 /*      */       
-/* 1542 */       drawOccupiedProvinces(oSB);
+/* 1542 */       drawOccupiedProvinces(paramSpriteBatch);
 /*      */     } 
 /*      */   }
 /*      */   
-/*      */   public static final void drawProvinces_Diplomacy_Hover(SpriteBatch oSB) {
-/* 1547 */     float fProvinceAlpha = getProvinceAlpha(Colors.PROVINCE_ALPHA_POPULATION) * MapModeManager.fAlphaAnimation;
-/* 1548 */     float fProvinceAlpha2 = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
+/*      */   public static final void drawProvinces_Diplomacy_Hover(SpriteBatch paramSpriteBatch) {
+/* 1547 */     float f1 = getProvinceAlpha(Colors.PROVINCE_ALPHA_POPULATION) * MapModeManager.fAlphaAnimation;
+/* 1548 */     float f2 = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
 /*      */     
-/* 1550 */     drawWastelandProvinces(oSB);
-/*      */     int i;
-/* 1552 */     for (i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
-/* 1553 */       if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() > 0) {
-/* 1554 */         if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() == MapModeManager.diplomacyActiveCivID) {
-/* 1555 */           oSB.setColor(new Color((Game.getProvince(Game.getProvinceInViewID(i))).provinceColor.r, (Game.getProvince(Game.getProvinceInViewID(i))).provinceColor.g, (Game.getProvince(Game.getProvinceInViewID(i))).provinceColor.b, fProvinceAlpha));
+/* 1550 */     drawWastelandProvinces(paramSpriteBatch);
+/*      */     byte b;
+/* 1552 */     for (b = 0; b < Game.NUM_OF_PROVINCES_IN_VIEW; b++) {
+/* 1553 */       if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() > 0) {
+/* 1554 */         if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() == MapModeManager.diplomacyActiveCivID) {
+/* 1555 */           paramSpriteBatch.setColor(new Color((Game.getProvince(Game.getProvinceInViewID(b))).provinceColor.r, (Game.getProvince(Game.getProvinceInViewID(b))).provinceColor.g, (Game.getProvince(Game.getProvinceInViewID(b))).provinceColor.b, f1));
 /*      */         } else {
-/* 1557 */           oSB.setColor(new Color((Game.getProvince(Game.getProvinceInViewID(i))).provinceColor.r, (Game.getProvince(Game.getProvinceInViewID(i))).provinceColor.g, (Game.getProvince(Game.getProvinceInViewID(i))).provinceColor.b, fProvinceAlpha2 * (Game.getProvince(Game.getProvinceInViewID(i))).provinceColor.a));
+/* 1557 */           paramSpriteBatch.setColor(new Color((Game.getProvince(Game.getProvinceInViewID(b))).provinceColor.r, (Game.getProvince(Game.getProvinceInViewID(b))).provinceColor.g, (Game.getProvince(Game.getProvinceInViewID(b))).provinceColor.b, f2 * (Game.getProvince(Game.getProvinceInViewID(b))).provinceColor.a));
 /*      */         } 
-/* 1559 */         Game.getProvince(Game.getProvinceInViewID(i)).drawLandProvince(oSB);
+/* 1559 */         Game.getProvince(Game.getProvinceInViewID(b)).drawLandProvince(paramSpriteBatch);
 /*      */       } 
 /*      */     } 
 /*      */     
-/* 1563 */     for (i = 0; i < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; i++) {
-/* 1564 */       if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() > 0) {
-/* 1565 */         if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() == MapModeManager.diplomacyActiveCivID) {
-/* 1566 */           oSB.setColor(new Color((Game.getProvince(Game.getExtraProvinceInViewID(i))).provinceColor.r, (Game.getProvince(Game.getExtraProvinceInViewID(i))).provinceColor.g, (Game.getProvince(Game.getExtraProvinceInViewID(i))).provinceColor.b, fProvinceAlpha));
+/* 1563 */     for (b = 0; b < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; b++) {
+/* 1564 */       if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() > 0) {
+/* 1565 */         if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() == MapModeManager.diplomacyActiveCivID) {
+/* 1566 */           paramSpriteBatch.setColor(new Color((Game.getProvince(Game.getExtraProvinceInViewID(b))).provinceColor.r, (Game.getProvince(Game.getExtraProvinceInViewID(b))).provinceColor.g, (Game.getProvince(Game.getExtraProvinceInViewID(b))).provinceColor.b, f1));
 /*      */         } else {
-/* 1568 */           oSB.setColor(new Color((Game.getProvince(Game.getExtraProvinceInViewID(i))).provinceColor.r, (Game.getProvince(Game.getExtraProvinceInViewID(i))).provinceColor.g, (Game.getProvince(Game.getExtraProvinceInViewID(i))).provinceColor.b, fProvinceAlpha2 * (Game.getProvince(Game.getExtraProvinceInViewID(i))).provinceColor.a));
+/* 1568 */           paramSpriteBatch.setColor(new Color((Game.getProvince(Game.getExtraProvinceInViewID(b))).provinceColor.r, (Game.getProvince(Game.getExtraProvinceInViewID(b))).provinceColor.g, (Game.getProvince(Game.getExtraProvinceInViewID(b))).provinceColor.b, f2 * (Game.getProvince(Game.getExtraProvinceInViewID(b))).provinceColor.a));
 /*      */         } 
 /*      */         
-/* 1571 */         Game.getProvince(Game.getExtraProvinceInViewID(i)).drawLandProvince(oSB);
+/* 1571 */         Game.getProvince(Game.getExtraProvinceInViewID(b)).drawLandProvince(paramSpriteBatch);
 /*      */       } 
 /*      */     } 
 /*      */     
-/* 1575 */     drawOccupiedProvinces(oSB);
+/* 1575 */     drawOccupiedProvinces(paramSpriteBatch);
 /*      */   }
 /*      */   
-/*      */   public static final void drawProvinces_DiplomacyRelations(SpriteBatch oSB) {
-/* 1579 */     float fProvinceAlpha = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
-/* 1580 */     float fProvinceAlpha2 = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
+/*      */   public static final void drawProvinces_DiplomacyRelations(SpriteBatch paramSpriteBatch) {
+/* 1579 */     float f1 = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
+/* 1580 */     float f2 = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
 /*      */     
-/* 1582 */     drawWastelandProvinces(oSB);
+/* 1582 */     drawWastelandProvinces(paramSpriteBatch);
 /*      */     
-/* 1584 */     int nActiveCivID = InGame_Civ.iActiveCivID;
-/*      */     int i;
-/* 1586 */     for (i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
-/* 1587 */       if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() > 0) {
-/* 1588 */         if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() == nActiveCivID) {
-/* 1589 */           oSB.setColor(Game.getCiv(Game.getProvince(Game.getProvinceInViewID(i)).getCivID()).getColor(fProvinceAlpha));
+/* 1584 */     int i = InGame_Civ.iActiveCivID;
+/*      */     byte b;
+/* 1586 */     for (b = 0; b < Game.NUM_OF_PROVINCES_IN_VIEW; b++) {
+/* 1587 */       if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() > 0) {
+/* 1588 */         if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() == i) {
+/* 1589 */           paramSpriteBatch.setColor(Game.getCiv(Game.getProvince(Game.getProvinceInViewID(b)).getCivID()).getColor(f1));
 /*      */         }
-/* 1591 */         else if (DiplomacyManager.isAtWar(nActiveCivID, Game.getProvince(Game.getProvinceInViewID(i)).getCivID())) {
-/* 1592 */           oSB.setColor(new Color(PROVINCE_DIPLOMACY_AT_WAR.r, PROVINCE_DIPLOMACY_AT_WAR.g, PROVINCE_DIPLOMACY_AT_WAR.b, fProvinceAlpha));
+/* 1591 */         else if (DiplomacyManager.isAtWar(i, Game.getProvince(Game.getProvinceInViewID(b)).getCivID())) {
+/* 1592 */           paramSpriteBatch.setColor(new Color(PROVINCE_DIPLOMACY_AT_WAR.r, PROVINCE_DIPLOMACY_AT_WAR.g, PROVINCE_DIPLOMACY_AT_WAR.b, f1));
 /*      */         
 /*      */         }
 /*      */         else {
 /*      */           
-/* 1597 */           int tempRelation = (int)(Game.getCiv(nActiveCivID)).diplomacy.getRelation(Game.getProvince(Game.getProvinceInViewID(i)).getCivID());
+/* 1597 */           int j = (int)(Game.getCiv(i)).diplomacy.getRelation(Game.getProvince(Game.getProvinceInViewID(b)).getCivID());
 /*      */           
-/* 1599 */           if (tempRelation == 0) {
-/* 1600 */             oSB.setColor(new Color(PROVINCE_DIPLOMACY_NEUTRAL_GREEN.r, PROVINCE_DIPLOMACY_NEUTRAL_GREEN.g, PROVINCE_DIPLOMACY_NEUTRAL_GREEN.b, fProvinceAlpha2 / 3.0F));
+/* 1599 */           if (j == 0) {
+/* 1600 */             paramSpriteBatch.setColor(new Color(PROVINCE_DIPLOMACY_NEUTRAL_GREEN.r, PROVINCE_DIPLOMACY_NEUTRAL_GREEN.g, PROVINCE_DIPLOMACY_NEUTRAL_GREEN.b, f2 / 3.0F));
 /*      */           }
-/* 1602 */           else if (tempRelation > 0) {
-/* 1603 */             oSB.setColor(CFG.getColorStep(PROVINCE_DIPLOMACY_GREEN, PROVINCE_DIPLOMACY_GREEN2, tempRelation, (int)GameValues.diplomacy.DIPLOMACY_RELATIONS_MAX, fProvinceAlpha2));
+/* 1602 */           else if (j > 0) {
+/* 1603 */             paramSpriteBatch.setColor(CFG.getColorStep(PROVINCE_DIPLOMACY_GREEN, PROVINCE_DIPLOMACY_GREEN2, j, (int)GameValues.diplomacy.DIPLOMACY_RELATIONS_MAX, f2));
 /*      */           } else {
 /*      */             
-/* 1606 */             oSB.setColor(CFG.getColorStep(PROVINCE_DIPLOMACY_RED, PROVINCE_DIPLOMACY_RED2, -tempRelation, (int)-GameValues.diplomacy.DIPLOMACY_RELATIONS_MIN, fProvinceAlpha2));
+/* 1606 */             paramSpriteBatch.setColor(CFG.getColorStep(PROVINCE_DIPLOMACY_RED, PROVINCE_DIPLOMACY_RED2, -j, (int)-GameValues.diplomacy.DIPLOMACY_RELATIONS_MIN, f2));
 /*      */           } 
 /*      */         } 
 /*      */         
-/* 1610 */         Game.getProvince(Game.getProvinceInViewID(i)).drawLandProvince(oSB);
+/* 1610 */         Game.getProvince(Game.getProvinceInViewID(b)).drawLandProvince(paramSpriteBatch);
 /*      */       } 
 /*      */     } 
 /*      */     
-/* 1614 */     for (i = 0; i < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; i++) {
-/* 1615 */       if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() > 0) {
-/* 1616 */         if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() == nActiveCivID) {
-/* 1617 */           oSB.setColor(Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID()).getColor(fProvinceAlpha));
+/* 1614 */     for (b = 0; b < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; b++) {
+/* 1615 */       if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() > 0) {
+/* 1616 */         if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() == i) {
+/* 1617 */           paramSpriteBatch.setColor(Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID()).getColor(f1));
 /*      */         }
-/* 1619 */         else if (DiplomacyManager.isAtWar(nActiveCivID, Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID())) {
-/* 1620 */           oSB.setColor(new Color(PROVINCE_DIPLOMACY_AT_WAR.r, PROVINCE_DIPLOMACY_AT_WAR.g, PROVINCE_DIPLOMACY_AT_WAR.b, fProvinceAlpha));
+/* 1619 */         else if (DiplomacyManager.isAtWar(i, Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID())) {
+/* 1620 */           paramSpriteBatch.setColor(new Color(PROVINCE_DIPLOMACY_AT_WAR.r, PROVINCE_DIPLOMACY_AT_WAR.g, PROVINCE_DIPLOMACY_AT_WAR.b, f1));
 /*      */         
 /*      */         }
 /*      */         else {
 /*      */           
-/* 1625 */           int tempRelation = (int)(Game.getCiv(nActiveCivID)).diplomacy.getRelation(Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID());
+/* 1625 */           int j = (int)(Game.getCiv(i)).diplomacy.getRelation(Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID());
 /*      */           
-/* 1627 */           if (tempRelation == 0) {
-/* 1628 */             oSB.setColor(new Color(PROVINCE_DIPLOMACY_NEUTRAL_GREEN.r, PROVINCE_DIPLOMACY_NEUTRAL_GREEN.g, PROVINCE_DIPLOMACY_NEUTRAL_GREEN.b, fProvinceAlpha2 / 3.0F));
+/* 1627 */           if (j == 0) {
+/* 1628 */             paramSpriteBatch.setColor(new Color(PROVINCE_DIPLOMACY_NEUTRAL_GREEN.r, PROVINCE_DIPLOMACY_NEUTRAL_GREEN.g, PROVINCE_DIPLOMACY_NEUTRAL_GREEN.b, f2 / 3.0F));
 /*      */           }
-/* 1630 */           else if (tempRelation > 0) {
-/* 1631 */             oSB.setColor(CFG.getColorStep(PROVINCE_DIPLOMACY_GREEN, PROVINCE_DIPLOMACY_GREEN2, tempRelation, (int)GameValues.diplomacy.DIPLOMACY_RELATIONS_MAX, fProvinceAlpha2));
+/* 1630 */           else if (j > 0) {
+/* 1631 */             paramSpriteBatch.setColor(CFG.getColorStep(PROVINCE_DIPLOMACY_GREEN, PROVINCE_DIPLOMACY_GREEN2, j, (int)GameValues.diplomacy.DIPLOMACY_RELATIONS_MAX, f2));
 /*      */           } else {
 /*      */             
-/* 1634 */             oSB.setColor(CFG.getColorStep(PROVINCE_DIPLOMACY_RED, PROVINCE_DIPLOMACY_RED2, -tempRelation, (int)-GameValues.diplomacy.DIPLOMACY_RELATIONS_MIN, fProvinceAlpha2));
+/* 1634 */             paramSpriteBatch.setColor(CFG.getColorStep(PROVINCE_DIPLOMACY_RED, PROVINCE_DIPLOMACY_RED2, -j, (int)-GameValues.diplomacy.DIPLOMACY_RELATIONS_MIN, f2));
 /*      */           } 
 /*      */         } 
 /*      */         
-/* 1638 */         Game.getProvince(Game.getExtraProvinceInViewID(i)).drawLandProvince(oSB);
+/* 1638 */         Game.getProvince(Game.getExtraProvinceInViewID(b)).drawLandProvince(paramSpriteBatch);
 /*      */       } 
 /*      */     } 
 /*      */     
-/* 1642 */     drawOccupiedProvinces(oSB);
+/* 1642 */     drawOccupiedProvinces(paramSpriteBatch);
 /*      */   }
 /*      */   
-/*      */   public static final void drawProvinces_DeclareWar(SpriteBatch oSB) {
-/* 1646 */     float fProvinceAlpha = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
-/* 1647 */     float fProvinceAlphaGray = getProvinceAlpha() * MapModeManager.fAlphaAnimation * 0.4F;
+/*      */   public static final void drawProvinces_DeclareWar(SpriteBatch paramSpriteBatch) {
+/* 1646 */     float f1 = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
+/* 1647 */     float f2 = getProvinceAlpha() * MapModeManager.fAlphaAnimation * 0.4F;
 /*      */     
-/* 1649 */     drawWastelandProvinces(oSB);
-/*      */     int i;
-/* 1651 */     for (i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
-/* 1652 */       if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() > 0) {
-/* 1653 */         if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() == Game.player.iCivID) {
-/* 1654 */           oSB.setColor(new Color(MapModeManager.PROVINCE_BLUE2.r, MapModeManager.PROVINCE_BLUE2.g, MapModeManager.PROVINCE_BLUE2.b, fProvinceAlpha));
+/* 1649 */     drawWastelandProvinces(paramSpriteBatch);
+/*      */     byte b;
+/* 1651 */     for (b = 0; b < Game.NUM_OF_PROVINCES_IN_VIEW; b++) {
+/* 1652 */       if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() > 0) {
+/* 1653 */         if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() == Game.player.iCivID) {
+/* 1654 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_BLUE2.r, MapModeManager.PROVINCE_BLUE2.g, MapModeManager.PROVINCE_BLUE2.b, f1));
 /*      */         }
-/* 1656 */         else if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() == InGame_DeclareWar.iCivID) {
-/* 1657 */           oSB.setColor(new Color(MapModeManager.PROVINCE_RED2.r, MapModeManager.PROVINCE_RED2.g, MapModeManager.PROVINCE_RED2.b, fProvinceAlpha));
+/* 1656 */         else if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() == InGame_DeclareWar.iCivID) {
+/* 1657 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_RED2.r, MapModeManager.PROVINCE_RED2.g, MapModeManager.PROVINCE_RED2.b, f1));
 /*      */         }
-/* 1659 */         else if ((Game.getCiv(Game.getProvince(Game.getProvinceInViewID(i)).getCivID())).warView_IsAggressor) {
-/* 1660 */           oSB.setColor(new Color(MapModeManager.PROVINCE_BLUE2_ALLY.r, MapModeManager.PROVINCE_BLUE2_ALLY.g, MapModeManager.PROVINCE_BLUE2_ALLY.b, fProvinceAlpha));
+/* 1659 */         else if ((Game.getCiv(Game.getProvince(Game.getProvinceInViewID(b)).getCivID())).warView_IsAggressor) {
+/* 1660 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_BLUE2_ALLY.r, MapModeManager.PROVINCE_BLUE2_ALLY.g, MapModeManager.PROVINCE_BLUE2_ALLY.b, f1));
 /*      */         }
-/* 1662 */         else if ((Game.getCiv(Game.getProvince(Game.getProvinceInViewID(i)).getCivID())).warView_ParticipatesInWar) {
-/* 1663 */           oSB.setColor(new Color(MapModeManager.PROVINCE_RED2_ALLY.r, MapModeManager.PROVINCE_RED2_ALLY.g, MapModeManager.PROVINCE_RED2_ALLY.b, fProvinceAlpha));
+/* 1662 */         else if ((Game.getCiv(Game.getProvince(Game.getProvinceInViewID(b)).getCivID())).warView_ParticipatesInWar) {
+/* 1663 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_RED2_ALLY.r, MapModeManager.PROVINCE_RED2_ALLY.g, MapModeManager.PROVINCE_RED2_ALLY.b, f1));
 /*      */         } else {
 /*      */           
-/* 1666 */           oSB.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, fProvinceAlphaGray));
+/* 1666 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, f2));
 /*      */         } 
 /*      */         
-/* 1669 */         Game.getProvince(Game.getProvinceInViewID(i)).drawLandProvince(oSB);
+/* 1669 */         Game.getProvince(Game.getProvinceInViewID(b)).drawLandProvince(paramSpriteBatch);
 /*      */       } 
 /*      */     } 
 /*      */     
-/* 1673 */     for (i = 0; i < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; i++) {
-/* 1674 */       if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() > 0) {
-/* 1675 */         if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() == Game.player.iCivID) {
-/* 1676 */           oSB.setColor(new Color(MapModeManager.PROVINCE_BLUE2.r, MapModeManager.PROVINCE_BLUE2.g, MapModeManager.PROVINCE_BLUE2.b, fProvinceAlpha));
+/* 1673 */     for (b = 0; b < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; b++) {
+/* 1674 */       if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() > 0) {
+/* 1675 */         if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() == Game.player.iCivID) {
+/* 1676 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_BLUE2.r, MapModeManager.PROVINCE_BLUE2.g, MapModeManager.PROVINCE_BLUE2.b, f1));
 /*      */         }
-/* 1678 */         else if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() == InGame_DeclareWar.iCivID) {
-/* 1679 */           oSB.setColor(new Color(MapModeManager.PROVINCE_RED2.r, MapModeManager.PROVINCE_RED2.g, MapModeManager.PROVINCE_RED2.b, fProvinceAlpha));
+/* 1678 */         else if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() == InGame_DeclareWar.iCivID) {
+/* 1679 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_RED2.r, MapModeManager.PROVINCE_RED2.g, MapModeManager.PROVINCE_RED2.b, f1));
 /*      */         }
-/* 1681 */         else if ((Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID())).warView_IsAggressor) {
-/* 1682 */           oSB.setColor(new Color(MapModeManager.PROVINCE_BLUE2_ALLY.r, MapModeManager.PROVINCE_BLUE2_ALLY.g, MapModeManager.PROVINCE_BLUE2_ALLY.b, fProvinceAlpha));
+/* 1681 */         else if ((Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID())).warView_IsAggressor) {
+/* 1682 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_BLUE2_ALLY.r, MapModeManager.PROVINCE_BLUE2_ALLY.g, MapModeManager.PROVINCE_BLUE2_ALLY.b, f1));
 /*      */         }
-/* 1684 */         else if ((Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID())).warView_ParticipatesInWar) {
-/* 1685 */           oSB.setColor(new Color(MapModeManager.PROVINCE_RED2_ALLY.r, MapModeManager.PROVINCE_RED2_ALLY.g, MapModeManager.PROVINCE_RED2_ALLY.b, fProvinceAlpha));
+/* 1684 */         else if ((Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID())).warView_ParticipatesInWar) {
+/* 1685 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_RED2_ALLY.r, MapModeManager.PROVINCE_RED2_ALLY.g, MapModeManager.PROVINCE_RED2_ALLY.b, f1));
 /*      */         } else {
 /*      */           
-/* 1688 */           oSB.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, fProvinceAlphaGray));
+/* 1688 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, f2));
 /*      */         } 
 /*      */         
-/* 1691 */         Game.getProvince(Game.getExtraProvinceInViewID(i)).drawLandProvinceExtra(oSB);
+/* 1691 */         Game.getProvince(Game.getExtraProvinceInViewID(b)).drawLandProvinceExtra(paramSpriteBatch);
 /*      */       } 
 /*      */     } 
 /*      */     
-/* 1695 */     drawOccupiedProvinces(oSB);
+/* 1695 */     drawOccupiedProvinces(paramSpriteBatch);
 /*      */   }
 /*      */   
-/*      */   public static final void drawProvinces_CurrentWars(SpriteBatch oSB) {
-/* 1699 */     float fProvinceAlpha = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
-/* 1700 */     float fProvinceAlphaGray = getProvinceAlpha() * MapModeManager.fAlphaAnimation * 0.4F;
+/*      */   public static final void drawProvinces_CurrentWars(SpriteBatch paramSpriteBatch) {
+/* 1699 */     float f1 = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
+/* 1700 */     float f2 = getProvinceAlpha() * MapModeManager.fAlphaAnimation * 0.4F;
 /*      */     
-/* 1702 */     drawWastelandProvinces(oSB);
-/*      */     int i;
-/* 1704 */     for (i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
-/* 1705 */       if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() > 0) {
-/* 1706 */         if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() == Game.player.iCivID) {
-/* 1707 */           oSB.setColor(new Color(MapModeManager.PROVINCE_BLUE2.r, MapModeManager.PROVINCE_BLUE2.g, MapModeManager.PROVINCE_BLUE2.b, fProvinceAlpha));
+/* 1702 */     drawWastelandProvinces(paramSpriteBatch);
+/*      */     byte b;
+/* 1704 */     for (b = 0; b < Game.NUM_OF_PROVINCES_IN_VIEW; b++) {
+/* 1705 */       if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() > 0) {
+/* 1706 */         if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() == Game.player.iCivID) {
+/* 1707 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_BLUE2.r, MapModeManager.PROVINCE_BLUE2.g, MapModeManager.PROVINCE_BLUE2.b, f1));
 /*      */         }
-/* 1709 */         else if ((Game.getCiv(Game.getProvince(Game.getProvinceInViewID(i)).getCivID())).diplomacy.isAtWar()) {
-/* 1710 */           oSB.setColor(new Color(MapModeManager.PROVINCE_RED2.r, MapModeManager.PROVINCE_RED2.g, MapModeManager.PROVINCE_RED2.b, fProvinceAlpha));
+/* 1709 */         else if ((Game.getCiv(Game.getProvince(Game.getProvinceInViewID(b)).getCivID())).diplomacy.isAtWar()) {
+/* 1710 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_RED2.r, MapModeManager.PROVINCE_RED2.g, MapModeManager.PROVINCE_RED2.b, f1));
 /*      */         } else {
 /*      */           
-/* 1713 */           oSB.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, fProvinceAlphaGray));
+/* 1713 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, f2));
 /*      */         } 
 /*      */         
-/* 1716 */         Game.getProvince(Game.getProvinceInViewID(i)).drawLandProvince(oSB);
+/* 1716 */         Game.getProvince(Game.getProvinceInViewID(b)).drawLandProvince(paramSpriteBatch);
 /*      */       } 
 /*      */     } 
 /*      */     
-/* 1720 */     for (i = 0; i < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; i++) {
-/* 1721 */       if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() > 0) {
-/* 1722 */         if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() == Game.player.iCivID) {
-/* 1723 */           oSB.setColor(new Color(MapModeManager.PROVINCE_BLUE2.r, MapModeManager.PROVINCE_BLUE2.g, MapModeManager.PROVINCE_BLUE2.b, fProvinceAlpha));
+/* 1720 */     for (b = 0; b < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; b++) {
+/* 1721 */       if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() > 0) {
+/* 1722 */         if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() == Game.player.iCivID) {
+/* 1723 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_BLUE2.r, MapModeManager.PROVINCE_BLUE2.g, MapModeManager.PROVINCE_BLUE2.b, f1));
 /*      */         }
-/* 1725 */         else if ((Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID())).diplomacy.isAtWar()) {
-/* 1726 */           oSB.setColor(new Color(MapModeManager.PROVINCE_RED2.r, MapModeManager.PROVINCE_RED2.g, MapModeManager.PROVINCE_RED2.b, fProvinceAlpha));
+/* 1725 */         else if ((Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID())).diplomacy.isAtWar()) {
+/* 1726 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_RED2.r, MapModeManager.PROVINCE_RED2.g, MapModeManager.PROVINCE_RED2.b, f1));
 /*      */         } else {
 /*      */           
-/* 1729 */           oSB.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, fProvinceAlphaGray));
+/* 1729 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, f2));
 /*      */         } 
 /*      */         
-/* 1732 */         Game.getProvince(Game.getExtraProvinceInViewID(i)).drawLandProvinceExtra(oSB);
+/* 1732 */         Game.getProvince(Game.getExtraProvinceInViewID(b)).drawLandProvinceExtra(paramSpriteBatch);
 /*      */       } 
 /*      */     } 
 /*      */     
-/* 1736 */     drawOccupiedProvinces(oSB);
+/* 1736 */     drawOccupiedProvinces(paramSpriteBatch);
 /*      */   }
 /*      */   
-/*      */   public static final void drawProvinces_Alliances(SpriteBatch oSB) {
-/* 1740 */     float fProvinceAlpha = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
-/* 1741 */     float fProvinceAlphaGray = getProvinceAlpha() * MapModeManager.fAlphaAnimation * 0.4F;
+/*      */   public static final void drawProvinces_Alliances(SpriteBatch paramSpriteBatch) {
+/* 1740 */     float f1 = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
+/* 1741 */     float f2 = getProvinceAlpha() * MapModeManager.fAlphaAnimation * 0.4F;
 /*      */     
-/* 1743 */     drawWastelandProvinces(oSB);
-/*      */     int i;
-/* 1745 */     for (i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
-/* 1746 */       if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() > 0) {
-/* 1747 */         if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() == Game.player.iCivID) {
-/* 1748 */           oSB.setColor(new Color(MapModeManager.PROVINCE_BLUE2.r, MapModeManager.PROVINCE_BLUE2.g, MapModeManager.PROVINCE_BLUE2.b, fProvinceAlpha));
+/* 1743 */     drawWastelandProvinces(paramSpriteBatch);
+/*      */     byte b;
+/* 1745 */     for (b = 0; b < Game.NUM_OF_PROVINCES_IN_VIEW; b++) {
+/* 1746 */       if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() > 0) {
+/* 1747 */         if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() == Game.player.iCivID) {
+/* 1748 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_BLUE2.r, MapModeManager.PROVINCE_BLUE2.g, MapModeManager.PROVINCE_BLUE2.b, f1));
 /*      */         }
-/* 1750 */         else if (!(Game.getCiv(Game.getProvince(Game.getProvinceInViewID(i)).getCivID())).diplomacy.alliance.isEmpty()) {
-/* 1751 */           oSB.setColor(new Color(DiplomacyManager.COLOR_ALLIANCE.r, DiplomacyManager.COLOR_ALLIANCE.g, DiplomacyManager.COLOR_ALLIANCE.b, fProvinceAlpha));
+/* 1750 */         else if (!(Game.getCiv(Game.getProvince(Game.getProvinceInViewID(b)).getCivID())).diplomacy.alliance.isEmpty()) {
+/* 1751 */           paramSpriteBatch.setColor(new Color(DiplomacyManager.COLOR_ALLIANCE.r, DiplomacyManager.COLOR_ALLIANCE.g, DiplomacyManager.COLOR_ALLIANCE.b, f1));
 /*      */         } else {
 /*      */           
-/* 1754 */           oSB.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, fProvinceAlphaGray));
+/* 1754 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, f2));
 /*      */         } 
 /*      */         
-/* 1757 */         Game.getProvince(Game.getProvinceInViewID(i)).drawLandProvince(oSB);
+/* 1757 */         Game.getProvince(Game.getProvinceInViewID(b)).drawLandProvince(paramSpriteBatch);
 /*      */       } 
 /*      */     } 
 /*      */     
-/* 1761 */     for (i = 0; i < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; i++) {
-/* 1762 */       if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() > 0) {
-/* 1763 */         if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() == Game.player.iCivID) {
-/* 1764 */           oSB.setColor(new Color(MapModeManager.PROVINCE_BLUE2.r, MapModeManager.PROVINCE_BLUE2.g, MapModeManager.PROVINCE_BLUE2.b, fProvinceAlpha));
+/* 1761 */     for (b = 0; b < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; b++) {
+/* 1762 */       if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() > 0) {
+/* 1763 */         if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() == Game.player.iCivID) {
+/* 1764 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_BLUE2.r, MapModeManager.PROVINCE_BLUE2.g, MapModeManager.PROVINCE_BLUE2.b, f1));
 /*      */         }
-/* 1766 */         else if (!(Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID())).diplomacy.alliance.isEmpty()) {
-/* 1767 */           oSB.setColor(new Color(DiplomacyManager.COLOR_ALLIANCE.r, DiplomacyManager.COLOR_ALLIANCE.g, DiplomacyManager.COLOR_ALLIANCE.b, fProvinceAlpha));
+/* 1766 */         else if (!(Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID())).diplomacy.alliance.isEmpty()) {
+/* 1767 */           paramSpriteBatch.setColor(new Color(DiplomacyManager.COLOR_ALLIANCE.r, DiplomacyManager.COLOR_ALLIANCE.g, DiplomacyManager.COLOR_ALLIANCE.b, f1));
 /*      */         } else {
 /*      */           
-/* 1770 */           oSB.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, fProvinceAlphaGray));
+/* 1770 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, f2));
 /*      */         } 
 /*      */         
-/* 1773 */         Game.getProvince(Game.getExtraProvinceInViewID(i)).drawLandProvinceExtra(oSB);
+/* 1773 */         Game.getProvince(Game.getExtraProvinceInViewID(b)).drawLandProvinceExtra(paramSpriteBatch);
 /*      */       } 
 /*      */     } 
 /*      */     
-/* 1777 */     drawOccupiedProvinces(oSB);
+/* 1777 */     drawOccupiedProvinces(paramSpriteBatch);
 /*      */   }
 /*      */   
-/*      */   public static final void drawProvinces_DefensivePacts(SpriteBatch oSB) {
-/* 1781 */     float fProvinceAlpha = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
-/* 1782 */     float fProvinceAlphaGray = getProvinceAlpha() * MapModeManager.fAlphaAnimation * 0.4F;
+/*      */   public static final void drawProvinces_DefensivePacts(SpriteBatch paramSpriteBatch) {
+/* 1781 */     float f1 = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
+/* 1782 */     float f2 = getProvinceAlpha() * MapModeManager.fAlphaAnimation * 0.4F;
 /*      */     
-/* 1784 */     drawWastelandProvinces(oSB);
-/*      */     int i;
-/* 1786 */     for (i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
-/* 1787 */       if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() > 0) {
-/* 1788 */         if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() == Game.player.iCivID) {
-/* 1789 */           oSB.setColor(new Color(MapModeManager.PROVINCE_BLUE2.r, MapModeManager.PROVINCE_BLUE2.g, MapModeManager.PROVINCE_BLUE2.b, fProvinceAlpha));
+/* 1784 */     drawWastelandProvinces(paramSpriteBatch);
+/*      */     byte b;
+/* 1786 */     for (b = 0; b < Game.NUM_OF_PROVINCES_IN_VIEW; b++) {
+/* 1787 */       if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() > 0) {
+/* 1788 */         if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() == Game.player.iCivID) {
+/* 1789 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_BLUE2.r, MapModeManager.PROVINCE_BLUE2.g, MapModeManager.PROVINCE_BLUE2.b, f1));
 /*      */         }
-/* 1791 */         else if (!(Game.getCiv(Game.getProvince(Game.getProvinceInViewID(i)).getCivID())).diplomacy.defensivePact.isEmpty()) {
-/* 1792 */           oSB.setColor(new Color(DiplomacyManager.COLOR_DEFENSIVE_PACT.r, DiplomacyManager.COLOR_DEFENSIVE_PACT.g, DiplomacyManager.COLOR_DEFENSIVE_PACT.b, fProvinceAlpha));
+/* 1791 */         else if (!(Game.getCiv(Game.getProvince(Game.getProvinceInViewID(b)).getCivID())).diplomacy.defensivePact.isEmpty()) {
+/* 1792 */           paramSpriteBatch.setColor(new Color(DiplomacyManager.COLOR_DEFENSIVE_PACT.r, DiplomacyManager.COLOR_DEFENSIVE_PACT.g, DiplomacyManager.COLOR_DEFENSIVE_PACT.b, f1));
 /*      */         } else {
 /*      */           
-/* 1795 */           oSB.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, fProvinceAlphaGray));
+/* 1795 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, f2));
 /*      */         } 
 /*      */         
-/* 1798 */         Game.getProvince(Game.getProvinceInViewID(i)).drawLandProvince(oSB);
+/* 1798 */         Game.getProvince(Game.getProvinceInViewID(b)).drawLandProvince(paramSpriteBatch);
 /*      */       } 
 /*      */     } 
 /*      */     
-/* 1802 */     for (i = 0; i < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; i++) {
-/* 1803 */       if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() > 0) {
-/* 1804 */         if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() == Game.player.iCivID) {
-/* 1805 */           oSB.setColor(new Color(MapModeManager.PROVINCE_BLUE2.r, MapModeManager.PROVINCE_BLUE2.g, MapModeManager.PROVINCE_BLUE2.b, fProvinceAlpha));
+/* 1802 */     for (b = 0; b < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; b++) {
+/* 1803 */       if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() > 0) {
+/* 1804 */         if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() == Game.player.iCivID) {
+/* 1805 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_BLUE2.r, MapModeManager.PROVINCE_BLUE2.g, MapModeManager.PROVINCE_BLUE2.b, f1));
 /*      */         }
-/* 1807 */         else if (!(Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID())).diplomacy.defensivePact.isEmpty()) {
-/* 1808 */           oSB.setColor(new Color(DiplomacyManager.COLOR_DEFENSIVE_PACT.r, DiplomacyManager.COLOR_DEFENSIVE_PACT.g, DiplomacyManager.COLOR_DEFENSIVE_PACT.b, fProvinceAlpha));
+/* 1807 */         else if (!(Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID())).diplomacy.defensivePact.isEmpty()) {
+/* 1808 */           paramSpriteBatch.setColor(new Color(DiplomacyManager.COLOR_DEFENSIVE_PACT.r, DiplomacyManager.COLOR_DEFENSIVE_PACT.g, DiplomacyManager.COLOR_DEFENSIVE_PACT.b, f1));
 /*      */         } else {
 /*      */           
-/* 1811 */           oSB.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, fProvinceAlphaGray));
+/* 1811 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, f2));
 /*      */         } 
 /*      */         
-/* 1814 */         Game.getProvince(Game.getExtraProvinceInViewID(i)).drawLandProvinceExtra(oSB);
+/* 1814 */         Game.getProvince(Game.getExtraProvinceInViewID(b)).drawLandProvinceExtra(paramSpriteBatch);
 /*      */       } 
 /*      */     } 
 /*      */     
-/* 1818 */     drawOccupiedProvinces(oSB);
+/* 1818 */     drawOccupiedProvinces(paramSpriteBatch);
 /*      */   }
 /*      */   
-/*      */   public static final void drawProvinces_NonAggressionPacts(SpriteBatch oSB) {
-/* 1822 */     float fProvinceAlpha = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
-/* 1823 */     float fProvinceAlphaGray = getProvinceAlpha() * MapModeManager.fAlphaAnimation * 0.4F;
+/*      */   public static final void drawProvinces_NonAggressionPacts(SpriteBatch paramSpriteBatch) {
+/* 1822 */     float f1 = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
+/* 1823 */     float f2 = getProvinceAlpha() * MapModeManager.fAlphaAnimation * 0.4F;
 /*      */     
-/* 1825 */     drawWastelandProvinces(oSB);
-/*      */     int i;
-/* 1827 */     for (i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
-/* 1828 */       if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() > 0) {
-/* 1829 */         if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() == Game.player.iCivID) {
-/* 1830 */           oSB.setColor(new Color(MapModeManager.PROVINCE_BLUE2.r, MapModeManager.PROVINCE_BLUE2.g, MapModeManager.PROVINCE_BLUE2.b, fProvinceAlpha));
+/* 1825 */     drawWastelandProvinces(paramSpriteBatch);
+/*      */     byte b;
+/* 1827 */     for (b = 0; b < Game.NUM_OF_PROVINCES_IN_VIEW; b++) {
+/* 1828 */       if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() > 0) {
+/* 1829 */         if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() == Game.player.iCivID) {
+/* 1830 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_BLUE2.r, MapModeManager.PROVINCE_BLUE2.g, MapModeManager.PROVINCE_BLUE2.b, f1));
 /*      */         }
-/* 1832 */         else if (!(Game.getCiv(Game.getProvince(Game.getProvinceInViewID(i)).getCivID())).diplomacy.nonAggressionPact.isEmpty()) {
-/* 1833 */           oSB.setColor(new Color(DiplomacyManager.COLOR_NON_AGGRESSION_PACT.r, DiplomacyManager.COLOR_NON_AGGRESSION_PACT.g, DiplomacyManager.COLOR_NON_AGGRESSION_PACT.b, fProvinceAlpha));
+/* 1832 */         else if (!(Game.getCiv(Game.getProvince(Game.getProvinceInViewID(b)).getCivID())).diplomacy.nonAggressionPact.isEmpty()) {
+/* 1833 */           paramSpriteBatch.setColor(new Color(DiplomacyManager.COLOR_NON_AGGRESSION_PACT.r, DiplomacyManager.COLOR_NON_AGGRESSION_PACT.g, DiplomacyManager.COLOR_NON_AGGRESSION_PACT.b, f1));
 /*      */         } else {
 /*      */           
-/* 1836 */           oSB.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, fProvinceAlphaGray));
+/* 1836 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, f2));
 /*      */         } 
 /*      */         
-/* 1839 */         Game.getProvince(Game.getProvinceInViewID(i)).drawLandProvince(oSB);
+/* 1839 */         Game.getProvince(Game.getProvinceInViewID(b)).drawLandProvince(paramSpriteBatch);
 /*      */       } 
 /*      */     } 
 /*      */     
-/* 1843 */     for (i = 0; i < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; i++) {
-/* 1844 */       if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() > 0) {
-/* 1845 */         if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() == Game.player.iCivID) {
-/* 1846 */           oSB.setColor(new Color(MapModeManager.PROVINCE_BLUE2.r, MapModeManager.PROVINCE_BLUE2.g, MapModeManager.PROVINCE_BLUE2.b, fProvinceAlpha));
+/* 1843 */     for (b = 0; b < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; b++) {
+/* 1844 */       if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() > 0) {
+/* 1845 */         if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() == Game.player.iCivID) {
+/* 1846 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_BLUE2.r, MapModeManager.PROVINCE_BLUE2.g, MapModeManager.PROVINCE_BLUE2.b, f1));
 /*      */         }
-/* 1848 */         else if (!(Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID())).diplomacy.nonAggressionPact.isEmpty()) {
-/* 1849 */           oSB.setColor(new Color(DiplomacyManager.COLOR_NON_AGGRESSION_PACT.r, DiplomacyManager.COLOR_NON_AGGRESSION_PACT.g, DiplomacyManager.COLOR_NON_AGGRESSION_PACT.b, fProvinceAlpha));
+/* 1848 */         else if (!(Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID())).diplomacy.nonAggressionPact.isEmpty()) {
+/* 1849 */           paramSpriteBatch.setColor(new Color(DiplomacyManager.COLOR_NON_AGGRESSION_PACT.r, DiplomacyManager.COLOR_NON_AGGRESSION_PACT.g, DiplomacyManager.COLOR_NON_AGGRESSION_PACT.b, f1));
 /*      */         } else {
 /*      */           
-/* 1852 */           oSB.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, fProvinceAlphaGray));
+/* 1852 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, f2));
 /*      */         } 
 /*      */         
-/* 1855 */         Game.getProvince(Game.getExtraProvinceInViewID(i)).drawLandProvinceExtra(oSB);
+/* 1855 */         Game.getProvince(Game.getExtraProvinceInViewID(b)).drawLandProvinceExtra(paramSpriteBatch);
 /*      */       } 
 /*      */     } 
 /*      */     
-/* 1859 */     drawOccupiedProvinces(oSB);
+/* 1859 */     drawOccupiedProvinces(paramSpriteBatch);
 /*      */   }
 /*      */   
-/*      */   public static final void drawProvinces_Nuke(SpriteBatch oSB) {
-/* 1863 */     float fProvinceAlpha = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
-/* 1864 */     float fProvinceAlphaGray = getProvinceAlpha() * MapModeManager.fAlphaAnimation * 0.4F;
+/*      */   public static final void drawProvinces_Nuke(SpriteBatch paramSpriteBatch) {
+/* 1863 */     float f1 = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
+/* 1864 */     float f2 = getProvinceAlpha() * MapModeManager.fAlphaAnimation * 0.4F;
 /*      */     
-/* 1866 */     drawWastelandProvinces(oSB);
-/*      */     int i;
-/* 1868 */     for (i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
-/* 1869 */       if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() > 0) {
-/* 1870 */         if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() == Game.player.iCivID) {
-/* 1871 */           oSB.setColor(new Color(MapModeManager.PROVINCE_BLUE2.r, MapModeManager.PROVINCE_BLUE2.g, MapModeManager.PROVINCE_BLUE2.b, fProvinceAlpha));
+/* 1866 */     drawWastelandProvinces(paramSpriteBatch);
+/*      */     byte b;
+/* 1868 */     for (b = 0; b < Game.NUM_OF_PROVINCES_IN_VIEW; b++) {
+/* 1869 */       if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() > 0) {
+/* 1870 */         if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() == Game.player.iCivID) {
+/* 1871 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_BLUE2.r, MapModeManager.PROVINCE_BLUE2.g, MapModeManager.PROVINCE_BLUE2.b, f1));
 /*      */         }
-/* 1873 */         else if (DiplomacyManager.isAtWar(Game.player.iCivID, Game.getProvince(Game.getProvinceInViewID(i)).getCivID())) {
-/* 1874 */           oSB.setColor(Game.getCiv(Game.getProvince(Game.getProvinceInViewID(i)).getCivID()).getColor(fProvinceAlpha));
+/* 1873 */         else if (DiplomacyManager.isAtWar(Game.player.iCivID, Game.getProvince(Game.getProvinceInViewID(b)).getCivID())) {
+/* 1874 */           paramSpriteBatch.setColor(Game.getCiv(Game.getProvince(Game.getProvinceInViewID(b)).getCivID()).getColor(f1));
 /*      */         } else {
 /*      */           
-/* 1877 */           oSB.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, fProvinceAlphaGray));
+/* 1877 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, f2));
 /*      */         } 
 /*      */         
-/* 1880 */         Game.getProvince(Game.getProvinceInViewID(i)).drawLandProvince(oSB);
+/* 1880 */         Game.getProvince(Game.getProvinceInViewID(b)).drawLandProvince(paramSpriteBatch);
 /*      */       } 
 /*      */     } 
 /*      */     
-/* 1884 */     for (i = 0; i < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; i++) {
-/* 1885 */       if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() > 0) {
-/* 1886 */         if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() == Game.player.iCivID) {
-/* 1887 */           oSB.setColor(new Color(MapModeManager.PROVINCE_BLUE2.r, MapModeManager.PROVINCE_BLUE2.g, MapModeManager.PROVINCE_BLUE2.b, fProvinceAlpha));
+/* 1884 */     for (b = 0; b < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; b++) {
+/* 1885 */       if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() > 0) {
+/* 1886 */         if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() == Game.player.iCivID) {
+/* 1887 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_BLUE2.r, MapModeManager.PROVINCE_BLUE2.g, MapModeManager.PROVINCE_BLUE2.b, f1));
 /*      */         }
-/* 1889 */         else if (DiplomacyManager.isAtWar(Game.player.iCivID, Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID())) {
-/* 1890 */           oSB.setColor(Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID()).getColor(fProvinceAlpha));
+/* 1889 */         else if (DiplomacyManager.isAtWar(Game.player.iCivID, Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID())) {
+/* 1890 */           paramSpriteBatch.setColor(Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID()).getColor(f1));
 /*      */         } else {
 /*      */           
-/* 1893 */           oSB.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, fProvinceAlphaGray));
+/* 1893 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, f2));
 /*      */         } 
 /*      */         
-/* 1896 */         Game.getProvince(Game.getExtraProvinceInViewID(i)).drawLandProvinceExtra(oSB);
+/* 1896 */         Game.getProvince(Game.getExtraProvinceInViewID(b)).drawLandProvinceExtra(paramSpriteBatch);
 /*      */       } 
 /*      */     } 
 /*      */     
-/* 1900 */     drawOccupiedProvinces(oSB);
+/* 1900 */     drawOccupiedProvinces(paramSpriteBatch);
 /*      */   }
 /*      */   
-/*      */   public static final void drawProvinces_Colonize(SpriteBatch oSB) {
-/* 1904 */     float fProvinceAlpha = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
-/* 1905 */     float fProvinceAlphaGray = getProvinceAlpha() * MapModeManager.fAlphaAnimation * 0.4F;
+/*      */   public static final void drawProvinces_Colonize(SpriteBatch paramSpriteBatch) {
+/* 1904 */     float f1 = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
+/* 1905 */     float f2 = getProvinceAlpha() * MapModeManager.fAlphaAnimation * 0.4F;
 /*      */     
-/* 1907 */     drawWastelandProvinces(oSB);
+/* 1907 */     drawWastelandProvinces(paramSpriteBatch);
 /*      */     
 /* 1909 */     if ((Game.getCiv(Game.player.iCivID)).fGold < GameValues.colonization.ALLOW_COLONIZATION_BY_SPENDING_GOLD_COST) {
-/* 1910 */       int i; for (i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
-/* 1911 */         if (Game.getProvince(Game.getProvinceInViewID(i)).getWasteland() < 0) {
-/* 1912 */           if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() > 0) {
-/* 1913 */             oSB.setColor(Game.getCiv(Game.getProvince(Game.getProvinceInViewID(i)).getCivID()).getColor(fProvinceAlpha));
+/* 1910 */       byte b; for (b = 0; b < Game.NUM_OF_PROVINCES_IN_VIEW; b++) {
+/* 1911 */         if (Game.getProvince(Game.getProvinceInViewID(b)).getWasteland() < 0) {
+/* 1912 */           if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() > 0) {
+/* 1913 */             paramSpriteBatch.setColor(Game.getCiv(Game.getProvince(Game.getProvinceInViewID(b)).getCivID()).getColor(f1));
 /*      */           } else {
 /*      */             
-/* 1916 */             oSB.setColor(new Color(MapModeManager.PROVINCE_RED2.r, MapModeManager.PROVINCE_RED2.g, MapModeManager.PROVINCE_RED2.b, fProvinceAlphaGray));
+/* 1916 */             paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_RED2.r, MapModeManager.PROVINCE_RED2.g, MapModeManager.PROVINCE_RED2.b, f2));
 /*      */           } 
 /*      */           
-/* 1919 */           Game.getProvince(Game.getProvinceInViewID(i)).drawLandProvince(oSB);
+/* 1919 */           Game.getProvince(Game.getProvinceInViewID(b)).drawLandProvince(paramSpriteBatch);
 /*      */         } 
 /*      */       } 
 /*      */       
-/* 1923 */       for (i = 0; i < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; i++) {
-/* 1924 */         if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getWasteland() < 0) {
-/* 1925 */           if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() > 0) {
-/* 1926 */             oSB.setColor(Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID()).getColor(fProvinceAlpha));
+/* 1923 */       for (b = 0; b < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; b++) {
+/* 1924 */         if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getWasteland() < 0) {
+/* 1925 */           if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() > 0) {
+/* 1926 */             paramSpriteBatch.setColor(Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID()).getColor(f1));
 /*      */           } else {
 /*      */             
-/* 1929 */             oSB.setColor(new Color(MapModeManager.PROVINCE_RED2.r, MapModeManager.PROVINCE_RED2.g, MapModeManager.PROVINCE_RED2.b, fProvinceAlphaGray));
+/* 1929 */             paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_RED2.r, MapModeManager.PROVINCE_RED2.g, MapModeManager.PROVINCE_RED2.b, f2));
 /*      */           } 
 /*      */           
-/* 1932 */           Game.getProvince(Game.getExtraProvinceInViewID(i)).drawLandProvinceExtra(oSB);
+/* 1932 */           Game.getProvince(Game.getExtraProvinceInViewID(b)).drawLandProvinceExtra(paramSpriteBatch);
 /*      */         } 
 /*      */       } 
 /*      */     } else {
-/*      */       int i;
-/* 1937 */       for (i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
-/* 1938 */         if (Game.getProvince(Game.getProvinceInViewID(i)).getWasteland() < 0) {
-/* 1939 */           if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() > 0) {
-/* 1940 */             oSB.setColor(Game.getCiv(Game.getProvince(Game.getProvinceInViewID(i)).getCivID()).getColor(fProvinceAlpha));
+/*      */       byte b;
+/* 1937 */       for (b = 0; b < Game.NUM_OF_PROVINCES_IN_VIEW; b++) {
+/* 1938 */         if (Game.getProvince(Game.getProvinceInViewID(b)).getWasteland() < 0) {
+/* 1939 */           if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() > 0) {
+/* 1940 */             paramSpriteBatch.setColor(Game.getCiv(Game.getProvince(Game.getProvinceInViewID(b)).getCivID()).getColor(f1));
 /*      */           } else {
 /*      */             
-/* 1943 */             oSB.setColor(new Color(MapModeManager.PROVINCE_GREEN.r, MapModeManager.PROVINCE_GREEN.g, MapModeManager.PROVINCE_GREEN.b, fProvinceAlphaGray));
+/* 1943 */             paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_GREEN.r, MapModeManager.PROVINCE_GREEN.g, MapModeManager.PROVINCE_GREEN.b, f2));
 /*      */           } 
 /*      */           
-/* 1946 */           Game.getProvince(Game.getProvinceInViewID(i)).drawLandProvince(oSB);
+/* 1946 */           Game.getProvince(Game.getProvinceInViewID(b)).drawLandProvince(paramSpriteBatch);
 /*      */         } 
 /*      */       } 
 /*      */       
-/* 1950 */       for (i = 0; i < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; i++) {
-/* 1951 */         if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getWasteland() < 0) {
-/* 1952 */           if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() > 0) {
-/* 1953 */             oSB.setColor(Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID()).getColor(fProvinceAlpha));
+/* 1950 */       for (b = 0; b < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; b++) {
+/* 1951 */         if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getWasteland() < 0) {
+/* 1952 */           if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() > 0) {
+/* 1953 */             paramSpriteBatch.setColor(Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID()).getColor(f1));
 /*      */           } else {
 /*      */             
-/* 1956 */             oSB.setColor(new Color(MapModeManager.PROVINCE_GREEN.r, MapModeManager.PROVINCE_GREEN.g, MapModeManager.PROVINCE_GREEN.b, fProvinceAlphaGray));
+/* 1956 */             paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_GREEN.r, MapModeManager.PROVINCE_GREEN.g, MapModeManager.PROVINCE_GREEN.b, f2));
 /*      */           } 
 /*      */           
-/* 1959 */           Game.getProvince(Game.getExtraProvinceInViewID(i)).drawLandProvinceExtra(oSB);
+/* 1959 */           Game.getProvince(Game.getExtraProvinceInViewID(b)).drawLandProvinceExtra(paramSpriteBatch);
 /*      */         } 
 /*      */       } 
 /*      */     } 
 /*      */ 
 /*      */     
-/* 1965 */     drawOccupiedProvinces(oSB);
+/* 1965 */     drawOccupiedProvinces(paramSpriteBatch);
 /*      */   }
 /*      */   
-/*      */   public static final void drawProvinces_FormCiv(SpriteBatch oSB) {
-/* 1969 */     float fProvinceAlpha = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
-/* 1970 */     float fProvinceAlphaGray = getProvinceAlpha() * MapModeManager.fAlphaAnimation * 0.6F;
+/*      */   public static final void drawProvinces_FormCiv(SpriteBatch paramSpriteBatch) {
+/* 1969 */     float f1 = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
+/* 1970 */     float f2 = getProvinceAlpha() * MapModeManager.fAlphaAnimation * 0.6F;
 /*      */     
-/* 1972 */     drawWastelandProvinces(oSB);
+/* 1972 */     drawWastelandProvinces(paramSpriteBatch);
 /*      */     
 /*      */     try {
 /* 1975 */       if (InGame_FormCiv.formCivID >= 0 && Game.player.formableCivs.size() > InGame_FormCiv.formCivID) {
-/* 1976 */         int i; for (i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
-/* 1977 */           if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() > 0) {
-/* 1978 */             if ((Game.getProvince(Game.getProvinceInViewID(i))).drawInMapMode) {
-/* 1979 */               if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() == Game.player.iCivID) {
-/* 1980 */                 Game.getProvince(Game.getProvinceInViewID(i)).setProvinceColor(oSB, fProvinceAlpha);
+/* 1976 */         byte b; for (b = 0; b < Game.NUM_OF_PROVINCES_IN_VIEW; b++) {
+/* 1977 */           if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() > 0) {
+/* 1978 */             if ((Game.getProvince(Game.getProvinceInViewID(b))).drawInMapMode) {
+/* 1979 */               if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() == Game.player.iCivID) {
+/* 1980 */                 Game.getProvince(Game.getProvinceInViewID(b)).setProvinceColor(paramSpriteBatch, f1);
 /*      */               } else {
 /*      */                 
-/* 1983 */                 oSB.setColor(new Color(MapModeManager.PROVINCE_RED2.r, MapModeManager.PROVINCE_RED2.g, MapModeManager.PROVINCE_RED2.b, fProvinceAlphaGray));
+/* 1983 */                 paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_RED2.r, MapModeManager.PROVINCE_RED2.g, MapModeManager.PROVINCE_RED2.b, f2));
 /*      */               }
 /*      */             
-/* 1986 */             } else if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() == Game.player.iCivID) {
-/* 1987 */               Game.getProvince(Game.getProvinceInViewID(i)).setProvinceColor(oSB, fProvinceAlphaGray);
+/* 1986 */             } else if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() == Game.player.iCivID) {
+/* 1987 */               Game.getProvince(Game.getProvinceInViewID(b)).setProvinceColor(paramSpriteBatch, f2);
 /*      */             } else {
 /*      */               
-/* 1990 */               oSB.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, fProvinceAlphaGray));
+/* 1990 */               paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, f2));
 /*      */             } 
 /*      */             
-/* 1993 */             Game.getProvince(Game.getProvinceInViewID(i)).drawLandProvince(oSB);
+/* 1993 */             Game.getProvince(Game.getProvinceInViewID(b)).drawLandProvince(paramSpriteBatch);
 /*      */           } 
 /*      */         } 
 /*      */         
-/* 1997 */         for (i = 0; i < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; i++) {
-/* 1998 */           if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() > 0) {
-/* 1999 */             if ((Game.getProvince(Game.getExtraProvinceInViewID(i))).drawInMapMode) {
-/* 2000 */               if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() == Game.player.iCivID) {
-/* 2001 */                 Game.getProvince(Game.getExtraProvinceInViewID(i)).setProvinceColor(oSB, fProvinceAlpha);
+/* 1997 */         for (b = 0; b < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; b++) {
+/* 1998 */           if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() > 0) {
+/* 1999 */             if ((Game.getProvince(Game.getExtraProvinceInViewID(b))).drawInMapMode) {
+/* 2000 */               if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() == Game.player.iCivID) {
+/* 2001 */                 Game.getProvince(Game.getExtraProvinceInViewID(b)).setProvinceColor(paramSpriteBatch, f1);
 /*      */               } else {
 /*      */                 
-/* 2004 */                 oSB.setColor(new Color(MapModeManager.PROVINCE_RED2.r, MapModeManager.PROVINCE_RED2.g, MapModeManager.PROVINCE_RED2.b, fProvinceAlphaGray));
+/* 2004 */                 paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_RED2.r, MapModeManager.PROVINCE_RED2.g, MapModeManager.PROVINCE_RED2.b, f2));
 /*      */               }
 /*      */             
-/* 2007 */             } else if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() == Game.player.iCivID) {
-/* 2008 */               Game.getProvince(Game.getExtraProvinceInViewID(i)).setProvinceColor(oSB, fProvinceAlphaGray);
+/* 2007 */             } else if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() == Game.player.iCivID) {
+/* 2008 */               Game.getProvince(Game.getExtraProvinceInViewID(b)).setProvinceColor(paramSpriteBatch, f2);
 /*      */             } else {
 /*      */               
-/* 2011 */               oSB.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, fProvinceAlphaGray));
+/* 2011 */               paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, f2));
 /*      */             } 
 /*      */             
-/* 2014 */             Game.getProvince(Game.getExtraProvinceInViewID(i)).drawLandProvince(oSB);
+/* 2014 */             Game.getProvince(Game.getExtraProvinceInViewID(b)).drawLandProvince(paramSpriteBatch);
 /*      */           } 
 /*      */         } 
 /*      */       } 
-/* 2018 */     } catch (Exception ex) {
-/* 2019 */       CFG.exceptionStack(ex);
+/* 2018 */     } catch (Exception exception) {
+/* 2019 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */     
-/* 2022 */     drawOccupiedProvinces(oSB);
+/* 2022 */     drawOccupiedProvinces(paramSpriteBatch);
 /*      */   }
 /*      */   
-/*      */   public static final void drawProvinces_SpecialAlliance_View(SpriteBatch oSB) {
-/* 2026 */     float fProvinceAlpha = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
-/* 2027 */     float fProvinceAlphaGray = getProvinceAlpha() * MapModeManager.fAlphaAnimation * 0.4F;
+/*      */   public static final void drawProvinces_SpecialAlliance_View(SpriteBatch paramSpriteBatch) {
+/* 2026 */     float f1 = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
+/* 2027 */     float f2 = getProvinceAlpha() * MapModeManager.fAlphaAnimation * 0.4F;
 /*      */     
-/* 2029 */     drawWastelandProvinces(oSB);
-/*      */     int i;
-/* 2031 */     for (i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
-/* 2032 */       if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() > 0) {
-/* 2033 */         if ((Game.getCiv(Game.getProvince(Game.getProvinceInViewID(i)).getCivID())).warView_ParticipatesInWar) {
-/* 2034 */           if ((Game.getCiv(Game.getProvince(Game.getProvinceInViewID(i)).getCivID())).warView_IsAggressor) {
-/* 2035 */             oSB.setColor(new Color(Colors.HOVER_YELLOW.r, Colors.HOVER_YELLOW.g, Colors.HOVER_YELLOW.b, fProvinceAlpha));
+/* 2029 */     drawWastelandProvinces(paramSpriteBatch);
+/*      */     byte b;
+/* 2031 */     for (b = 0; b < Game.NUM_OF_PROVINCES_IN_VIEW; b++) {
+/* 2032 */       if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() > 0) {
+/* 2033 */         if ((Game.getCiv(Game.getProvince(Game.getProvinceInViewID(b)).getCivID())).warView_ParticipatesInWar) {
+/* 2034 */           if ((Game.getCiv(Game.getProvince(Game.getProvinceInViewID(b)).getCivID())).warView_IsAggressor) {
+/* 2035 */             paramSpriteBatch.setColor(new Color(Colors.HOVER_YELLOW.r, Colors.HOVER_YELLOW.g, Colors.HOVER_YELLOW.b, f1));
 /*      */           } else {
 /*      */             
-/* 2038 */             oSB.setColor(new Color(Colors.HOVER_GOLD.r, Colors.HOVER_GOLD.g, Colors.HOVER_GOLD.b, fProvinceAlpha));
+/* 2038 */             paramSpriteBatch.setColor(new Color(Colors.HOVER_GOLD.r, Colors.HOVER_GOLD.g, Colors.HOVER_GOLD.b, f1));
 /*      */           } 
 /*      */         } else {
 /*      */           
-/* 2042 */           oSB.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, fProvinceAlphaGray));
+/* 2042 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, f2));
 /*      */         } 
 /*      */         
-/* 2045 */         Game.getProvince(Game.getProvinceInViewID(i)).drawLandProvince(oSB);
+/* 2045 */         Game.getProvince(Game.getProvinceInViewID(b)).drawLandProvince(paramSpriteBatch);
 /*      */       } 
 /*      */     } 
 /*      */     
-/* 2049 */     for (i = 0; i < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; i++) {
-/* 2050 */       if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() > 0) {
-/* 2051 */         if ((Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID())).warView_ParticipatesInWar) {
-/* 2052 */           if ((Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID())).warView_IsAggressor) {
-/* 2053 */             oSB.setColor(new Color(Colors.HOVER_YELLOW.r, Colors.HOVER_YELLOW.g, Colors.HOVER_YELLOW.b, fProvinceAlpha));
+/* 2049 */     for (b = 0; b < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; b++) {
+/* 2050 */       if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() > 0) {
+/* 2051 */         if ((Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID())).warView_ParticipatesInWar) {
+/* 2052 */           if ((Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID())).warView_IsAggressor) {
+/* 2053 */             paramSpriteBatch.setColor(new Color(Colors.HOVER_YELLOW.r, Colors.HOVER_YELLOW.g, Colors.HOVER_YELLOW.b, f1));
 /*      */           } else {
 /*      */             
-/* 2056 */             oSB.setColor(new Color(Colors.HOVER_GOLD.r, Colors.HOVER_GOLD.g, Colors.HOVER_GOLD.b, fProvinceAlpha));
+/* 2056 */             paramSpriteBatch.setColor(new Color(Colors.HOVER_GOLD.r, Colors.HOVER_GOLD.g, Colors.HOVER_GOLD.b, f1));
 /*      */           } 
 /*      */         } else {
 /*      */           
-/* 2060 */           oSB.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, fProvinceAlphaGray));
+/* 2060 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, f2));
 /*      */         } 
 /*      */         
-/* 2063 */         Game.getProvince(Game.getExtraProvinceInViewID(i)).drawLandProvinceExtra(oSB);
+/* 2063 */         Game.getProvince(Game.getExtraProvinceInViewID(b)).drawLandProvinceExtra(paramSpriteBatch);
 /*      */       } 
 /*      */     } 
 /*      */     
-/* 2067 */     drawOccupiedProvinces(oSB);
+/* 2067 */     drawOccupiedProvinces(paramSpriteBatch);
 /*      */   }
 /*      */   
-/*      */   public static final void drawProvinces_WarView(SpriteBatch oSB) {
-/* 2071 */     float fProvinceAlpha = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
-/* 2072 */     float fProvinceAlphaGray = getProvinceAlpha() * MapModeManager.fAlphaAnimation * 0.4F;
+/*      */   public static final void drawProvinces_WarView(SpriteBatch paramSpriteBatch) {
+/* 2071 */     float f1 = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
+/* 2072 */     float f2 = getProvinceAlpha() * MapModeManager.fAlphaAnimation * 0.4F;
 /*      */     
-/* 2074 */     drawWastelandProvinces(oSB);
-/*      */     int i;
-/* 2076 */     for (i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
-/* 2077 */       if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() > 0) {
-/* 2078 */         if ((Game.getCiv(Game.getProvince(Game.getProvinceInViewID(i)).getCivID())).warView_ParticipatesInWar) {
-/* 2079 */           if ((Game.getCiv(Game.getProvince(Game.getProvinceInViewID(i)).getCivID())).warView_IsAggressor) {
-/* 2080 */             oSB.setColor(new Color(MapModeManager.PROVINCE_BLUE2.r, MapModeManager.PROVINCE_BLUE2.g, MapModeManager.PROVINCE_BLUE2.b, fProvinceAlpha));
+/* 2074 */     drawWastelandProvinces(paramSpriteBatch);
+/*      */     byte b;
+/* 2076 */     for (b = 0; b < Game.NUM_OF_PROVINCES_IN_VIEW; b++) {
+/* 2077 */       if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() > 0) {
+/* 2078 */         if ((Game.getCiv(Game.getProvince(Game.getProvinceInViewID(b)).getCivID())).warView_ParticipatesInWar) {
+/* 2079 */           if ((Game.getCiv(Game.getProvince(Game.getProvinceInViewID(b)).getCivID())).warView_IsAggressor) {
+/* 2080 */             paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_BLUE2.r, MapModeManager.PROVINCE_BLUE2.g, MapModeManager.PROVINCE_BLUE2.b, f1));
 /*      */           } else {
 /*      */             
-/* 2083 */             oSB.setColor(new Color(MapModeManager.PROVINCE_RED2.r, MapModeManager.PROVINCE_RED2.g, MapModeManager.PROVINCE_RED2.b, fProvinceAlpha));
+/* 2083 */             paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_RED2.r, MapModeManager.PROVINCE_RED2.g, MapModeManager.PROVINCE_RED2.b, f1));
 /*      */           } 
 /*      */         } else {
 /*      */           
-/* 2087 */           oSB.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, fProvinceAlphaGray));
+/* 2087 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, f2));
 /*      */         } 
 /*      */         
-/* 2090 */         Game.getProvince(Game.getProvinceInViewID(i)).drawLandProvince(oSB);
+/* 2090 */         Game.getProvince(Game.getProvinceInViewID(b)).drawLandProvince(paramSpriteBatch);
 /*      */       } 
 /*      */     } 
 /*      */     
-/* 2094 */     for (i = 0; i < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; i++) {
-/* 2095 */       if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() > 0) {
-/* 2096 */         if ((Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID())).warView_ParticipatesInWar) {
-/* 2097 */           if ((Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID())).warView_IsAggressor) {
-/* 2098 */             oSB.setColor(new Color(MapModeManager.PROVINCE_BLUE2.r, MapModeManager.PROVINCE_BLUE2.g, MapModeManager.PROVINCE_BLUE2.b, fProvinceAlpha));
+/* 2094 */     for (b = 0; b < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; b++) {
+/* 2095 */       if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() > 0) {
+/* 2096 */         if ((Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID())).warView_ParticipatesInWar) {
+/* 2097 */           if ((Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID())).warView_IsAggressor) {
+/* 2098 */             paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_BLUE2.r, MapModeManager.PROVINCE_BLUE2.g, MapModeManager.PROVINCE_BLUE2.b, f1));
 /*      */           } else {
 /*      */             
-/* 2101 */             oSB.setColor(new Color(MapModeManager.PROVINCE_RED2.r, MapModeManager.PROVINCE_RED2.g, MapModeManager.PROVINCE_RED2.b, fProvinceAlpha));
+/* 2101 */             paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_RED2.r, MapModeManager.PROVINCE_RED2.g, MapModeManager.PROVINCE_RED2.b, f1));
 /*      */           } 
 /*      */         } else {
 /*      */           
-/* 2105 */           oSB.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, fProvinceAlphaGray));
+/* 2105 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, f2));
 /*      */         } 
 /*      */         
-/* 2108 */         Game.getProvince(Game.getExtraProvinceInViewID(i)).drawLandProvinceExtra(oSB);
+/* 2108 */         Game.getProvince(Game.getExtraProvinceInViewID(b)).drawLandProvinceExtra(paramSpriteBatch);
 /*      */       } 
 /*      */     } 
 /*      */     
-/* 2112 */     drawOccupiedProvinces(oSB);
+/* 2112 */     drawOccupiedProvinces(paramSpriteBatch);
 /*      */   }
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
 /*      */   
-/*      */   public static final void drawProvinces_Peace(SpriteBatch oSB) {
-/* 2116 */     float fProvinceAlpha = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
-/* 2117 */     float fProvinceAlphaGray = getProvinceAlpha() * MapModeManager.fAlphaAnimation * 0.4F;
-/*      */     
-/* 2119 */     drawWastelandProvinces(oSB);
+/*      */   public static final void drawProvinces_Peace(SpriteBatch paramSpriteBatch) {
+/*      */     float f1 = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
+/*      */     float f2 = f1 * 0.4F;
+/*      */     drawWastelandProvinces(paramSpriteBatch);
 /*      */     int i;
-/* 2121 */     for (i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
-/* 2122 */       if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() > 0) {
-/* 2123 */         if ((Game.getCiv(Game.getProvince(Game.getProvinceInViewID(i)).getCivID())).warView_ParticipatesInWar) {
-/* 2124 */           if ((Game.getCiv(Game.getProvince(Game.getProvinceInViewID(i)).getCivID())).warView_IsAggressor) {
-/* 2125 */             oSB.setColor(Game.getCiv(Game.getProvince(Game.getProvinceInViewID(i)).getCivID()).getColor(fProvinceAlpha));
-/*      */           
-/*      */           }
-/* 2128 */           else if ((Game.getProvince(Game.getProvinceInViewID(i))).peaceTreatyIsTaken) {
-/* 2129 */             oSB.setColor(Game.getCiv(Math.max(1, (Game.getProvince(Game.getProvinceInViewID(i))).aiPeaceCivID)).getColor(fProvinceAlpha));
+/*      */     for (i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
+/*      */       if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() > 0) {
+/*      */         if ((Game.getProvince(Game.getProvinceInViewID(i))).peaceTreatyIsTaken) {
+/*      */           paramSpriteBatch.setColor(Game.getCiv(Math.max((Game.getProvince(Game.getProvinceInViewID(i))).aiPeaceCivID, 1)).getColor(f1));
+/*      */         } else if ((Game.getCiv(Game.getProvince(Game.getProvinceInViewID(i)).getCivID())).warView_ParticipatesInWar) {
+/*      */           paramSpriteBatch.setColor(Game.getCiv(Game.getProvince(Game.getProvinceInViewID(i)).getCivID()).getColor(f1));
+/*      */         } else {
+/*      */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, f2));
+/*      */         } 
+/*      */         Game.getProvince(Game.getProvinceInViewID(i)).drawLandProvince(paramSpriteBatch);
+/*      */       } 
+/*      */     } 
+/*      */     for (i = 0; i < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; i++) {
+/*      */       if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() > 0) {
+/*      */         if ((Game.getProvince(Game.getExtraProvinceInViewID(i))).peaceTreatyIsTaken) {
+/*      */           paramSpriteBatch.setColor(Game.getCiv(Math.max((Game.getProvince(Game.getExtraProvinceInViewID(i))).aiPeaceCivID, 1)).getColor(f1));
+/*      */         } else if ((Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID())).warView_ParticipatesInWar) {
+/*      */           paramSpriteBatch.setColor(Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID()).getColor(f1));
+/*      */         } else {
+/*      */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, f2));
+/*      */         } 
+/*      */         Game.getProvince(Game.getExtraProvinceInViewID(i)).drawLandProvinceExtra(paramSpriteBatch);
+/*      */       } 
+/*      */     } 
+/*      */     if (Game.player != null && Game.player.peaceTreaty != null) {
+/*      */       for (i = Game.player.peaceTreaty.lProvinces_Liberate.size() - 1; i >= 0; i--) {
+/*      */         if (Game.getProvince(((Integer)Game.player.peaceTreaty.lProvinces_Liberate.get(i)).intValue()).getDrawProvince()) {
+/*      */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, f2));
+/*      */           Game.getProvince(((Integer)Game.player.peaceTreaty.lProvinces_Liberate.get(i)).intValue()).drawLandProvince(paramSpriteBatch);
+/*      */         } 
+/*      */       } 
+/*      */     }
+/*      */   }
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */ 
+/*      */   
+/*      */   public static final void drawProvinces_ReleaseVassal(SpriteBatch paramSpriteBatch) {
+/* 2182 */     float f1 = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
+/* 2183 */     float f2 = getProvinceAlpha() * MapModeManager.fAlphaAnimation * 0.4F;
+/*      */     
+/* 2185 */     drawWastelandProvinces(paramSpriteBatch);
+/*      */     byte b;
+/* 2187 */     for (b = 0; b < Game.NUM_OF_PROVINCES_IN_VIEW; b++) {
+/* 2188 */       if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() > 0) {
+/* 2189 */         if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() == Game.player.iCivID) {
+/* 2190 */           if ((Game.getProvince(Game.getProvinceInViewID(b))).peaceTreatyIsTaken) {
+/* 2191 */             paramSpriteBatch.setColor(Game.getCiv(InGame_ReleaseAVassal.releaseVassalData.iCivID).getColor(f1));
 /*      */           } else {
 /*      */             
-/* 2132 */             oSB.setColor(Game.getCiv(Game.getProvince(Game.getProvinceInViewID(i)).getCivID()).getColor(fProvinceAlpha));
-/*      */           }
-/*      */         
+/* 2194 */             paramSpriteBatch.setColor(Game.getCiv(Game.getProvince(Game.getProvinceInViewID(b)).getCivID()).getColor(f1));
+/*      */           } 
 /*      */         } else {
 /*      */           
-/* 2137 */           oSB.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, fProvinceAlphaGray));
+/* 2198 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, f2));
 /*      */         } 
 /*      */         
-/* 2140 */         Game.getProvince(Game.getProvinceInViewID(i)).drawLandProvince(oSB);
+/* 2201 */         Game.getProvince(Game.getProvinceInViewID(b)).drawLandProvince(paramSpriteBatch);
 /*      */       } 
 /*      */     } 
 /*      */     
-/* 2144 */     for (i = 0; i < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; i++) {
-/* 2145 */       if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() > 0) {
-/* 2146 */         if ((Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID())).warView_ParticipatesInWar) {
-/* 2147 */           if ((Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID())).warView_IsAggressor) {
-/* 2148 */             oSB.setColor(Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID()).getColor(fProvinceAlpha));
-/*      */           
-/*      */           }
-/* 2151 */           else if ((Game.getProvince(Game.getExtraProvinceInViewID(i))).peaceTreatyIsTaken) {
-/* 2152 */             oSB.setColor(Game.getCiv(Math.max(1, (Game.getProvince(Game.getExtraProvinceInViewID(i))).aiPeaceCivID)).getColor(fProvinceAlpha));
+/* 2205 */     for (b = 0; b < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; b++) {
+/* 2206 */       if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() > 0) {
+/* 2207 */         if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() == Game.player.iCivID) {
+/* 2208 */           if ((Game.getProvince(Game.getExtraProvinceInViewID(b))).peaceTreatyIsTaken) {
+/* 2209 */             paramSpriteBatch.setColor(Game.getCiv(InGame_ReleaseAVassal.releaseVassalData.iCivID).getColor(f1));
 /*      */           } else {
 /*      */             
-/* 2155 */             oSB.setColor(Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID()).getColor(fProvinceAlpha));
-/*      */           }
-/*      */         
+/* 2212 */             paramSpriteBatch.setColor(Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID()).getColor(f1));
+/*      */           } 
 /*      */         } else {
 /*      */           
-/* 2160 */           oSB.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, fProvinceAlphaGray));
+/* 2216 */           paramSpriteBatch.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, f2));
 /*      */         } 
 /*      */         
-/* 2163 */         Game.getProvince(Game.getExtraProvinceInViewID(i)).drawLandProvince(oSB);
+/* 2219 */         Game.getProvince(Game.getExtraProvinceInViewID(b)).drawLandProvince(paramSpriteBatch);
 /*      */       } 
-/*      */     } 
-/*      */     
-/*      */     try {
-/* 2168 */       for (i = Game.player.peaceTreaty.lProvinces_Liberate.size() - 1; i >= 0; i--) {
-/* 2169 */         if (Game.getProvince(((Integer)Game.player.peaceTreaty.lProvinces_Liberate.get(i)).intValue()).getDrawProvince()) {
-/* 2170 */           oSB.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, fProvinceAlphaGray));
-/* 2171 */           Game.getProvince(((Integer)Game.player.peaceTreaty.lProvinces_Liberate.get(i)).intValue()).drawLandProvince(oSB);
-/*      */         } 
-/*      */       } 
-/* 2174 */     } catch (Exception ex) {
-/* 2175 */       CFG.exceptionStack(ex);
 /*      */     } 
 /*      */   }
 /*      */ 
 /*      */ 
 /*      */   
-/*      */   public static final void drawProvinces_ReleaseVassal(SpriteBatch oSB) {
-/* 2182 */     float fProvinceAlpha = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
-/* 2183 */     float fProvinceAlphaGray = getProvinceAlpha() * MapModeManager.fAlphaAnimation * 0.4F;
-/*      */     
-/* 2185 */     drawWastelandProvinces(oSB);
-/*      */     int i;
-/* 2187 */     for (i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
-/* 2188 */       if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() > 0) {
-/* 2189 */         if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() == Game.player.iCivID) {
-/* 2190 */           if ((Game.getProvince(Game.getProvinceInViewID(i))).peaceTreatyIsTaken) {
-/* 2191 */             oSB.setColor(Game.getCiv(InGame_ReleaseAVassal.releaseVassalData.iCivID).getColor(fProvinceAlpha));
-/*      */           } else {
-/*      */             
-/* 2194 */             oSB.setColor(Game.getCiv(Game.getProvince(Game.getProvinceInViewID(i)).getCivID()).getColor(fProvinceAlpha));
-/*      */           } 
-/*      */         } else {
-/*      */           
-/* 2198 */           oSB.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, fProvinceAlphaGray));
-/*      */         } 
-/*      */         
-/* 2201 */         Game.getProvince(Game.getProvinceInViewID(i)).drawLandProvince(oSB);
-/*      */       } 
-/*      */     } 
-/*      */     
-/* 2205 */     for (i = 0; i < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; i++) {
-/* 2206 */       if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() > 0) {
-/* 2207 */         if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() == Game.player.iCivID) {
-/* 2208 */           if ((Game.getProvince(Game.getExtraProvinceInViewID(i))).peaceTreatyIsTaken) {
-/* 2209 */             oSB.setColor(Game.getCiv(InGame_ReleaseAVassal.releaseVassalData.iCivID).getColor(fProvinceAlpha));
-/*      */           } else {
-/*      */             
-/* 2212 */             oSB.setColor(Game.getCiv(Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID()).getColor(fProvinceAlpha));
-/*      */           } 
-/*      */         } else {
-/*      */           
-/* 2216 */           oSB.setColor(new Color(MapModeManager.PROVINCE_GRAY.r, MapModeManager.PROVINCE_GRAY.g, MapModeManager.PROVINCE_GRAY.b, fProvinceAlphaGray));
-/*      */         } 
-/*      */         
-/* 2219 */         Game.getProvince(Game.getExtraProvinceInViewID(i)).drawLandProvince(oSB);
-/*      */       } 
-/*      */     } 
-/*      */   }
-/*      */ 
-/*      */ 
-/*      */   
-/*      */   public static final void drawWastelandProvinces(SpriteBatch oSB) {
-/* 2227 */     for (int i = 0; i < Game.NUM_OF_WASTELAND_PROVINCES_IN_VIEW; i++) {
-/* 2228 */       oSB.setColor(getWastelandColor(Game.getProvince(Game.getWastelandProvinceInViewID(i)).getWasteland(), Game.settingsManager.PROVINCE_ALPHA_WASTELAND));
-/* 2229 */       Game.getProvince(Game.getWastelandProvinceInViewID(i)).drawLandProvince(oSB);
+/*      */   public static final void drawWastelandProvinces(SpriteBatch paramSpriteBatch) {
+/* 2227 */     for (byte b = 0; b < Game.NUM_OF_WASTELAND_PROVINCES_IN_VIEW; b++) {
+/* 2228 */       paramSpriteBatch.setColor(getWastelandColor(Game.getProvince(Game.getWastelandProvinceInViewID(b)).getWasteland(), Game.settingsManager.PROVINCE_ALPHA_WASTELAND));
+/* 2229 */       Game.getProvince(Game.getWastelandProvinceInViewID(b)).drawLandProvince(paramSpriteBatch);
 /*      */     } 
 /*      */   }
 /*      */   
@@ -2248,80 +2248,80 @@
 /*      */ 
 /*      */ 
 /*      */   
-/*      */   public static final float getProvinceAlpha(float fAlpha) {
+/*      */   public static final float getProvinceAlpha(float paramFloat) {
 /* 2252 */     if (Game.mapScale.getCurrentScale() > 1.0F) {
-/* 2253 */       return Math.max(0.0F, fAlpha * (1.0F - GameValues.zoom.PROVINCE_ALPHA_ZOOM_IN * Game.mapScale.getCurrentScale() / MapScale.defScales.definedScales[0]));
+/* 2253 */       return Math.max(0.0F, paramFloat * (1.0F - GameValues.zoom.PROVINCE_ALPHA_ZOOM_IN * Game.mapScale.getCurrentScale() / MapScale.defScales.definedScales[0]));
 /*      */     }
 /* 2255 */     if (Game.mapScale.getCurrentScale() == 1.0F) {
-/* 2256 */       return fAlpha;
+/* 2256 */       return paramFloat;
 /*      */     }
 /*      */     
-/* 2259 */     return Math.min(1.0F, fAlpha + (1.0F - fAlpha) * GameValues.zoom.PROVINCE_ALPHA_ZOOM_OUT * (1.0F - Game.mapScale.getCurrentScale()));
+/* 2259 */     return Math.min(1.0F, paramFloat + (1.0F - paramFloat) * GameValues.zoom.PROVINCE_ALPHA_ZOOM_OUT * (1.0F - Game.mapScale.getCurrentScale()));
 /*      */   }
 /*      */ 
 /*      */ 
 /*      */   
-/*      */   public static final void drawOccupiedProvinces(SpriteBatch oSB) {
+/*      */   public static final void drawOccupiedProvinces(SpriteBatch paramSpriteBatch) {
 /* 2265 */     if (CFG.isDesktop() && drawProvincesCiv_HoveredFlagID > 0) {
-/* 2266 */       oSB.setShader(Renderer.shaderDefaultProvince);
+/* 2266 */       paramSpriteBatch.setShader(Renderer.shaderDefaultProvince);
 /*      */       
-/* 2268 */       float fProvinceAlpha = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
-/*      */       int i;
-/* 2270 */       for (i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
-/* 2271 */         if (Game.getProvince(Game.getProvinceInViewID(i)).getCivID() == drawProvincesCiv_HoveredFlagID) {
-/* 2272 */           Game.getProvince(Game.getProvinceInViewID(i)).setProvinceColor(oSB, fProvinceAlpha);
-/* 2273 */           Game.getProvince(Game.getProvinceInViewID(i)).drawLandProvince(oSB);
+/* 2268 */       float f = getProvinceAlpha() * MapModeManager.fAlphaAnimation;
+/*      */       byte b;
+/* 2270 */       for (b = 0; b < Game.NUM_OF_PROVINCES_IN_VIEW; b++) {
+/* 2271 */         if (Game.getProvince(Game.getProvinceInViewID(b)).getCivID() == drawProvincesCiv_HoveredFlagID) {
+/* 2272 */           Game.getProvince(Game.getProvinceInViewID(b)).setProvinceColor(paramSpriteBatch, f);
+/* 2273 */           Game.getProvince(Game.getProvinceInViewID(b)).drawLandProvince(paramSpriteBatch);
 /*      */         } 
 /*      */       } 
 /*      */       
-/* 2277 */       for (i = 0; i < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; i++) {
-/* 2278 */         if (Game.getProvince(Game.getExtraProvinceInViewID(i)).getCivID() == drawProvincesCiv_HoveredFlagID) {
-/* 2279 */           Game.getProvince(Game.getExtraProvinceInViewID(i)).setProvinceColor(oSB, fProvinceAlpha);
-/* 2280 */           Game.getProvince(Game.getExtraProvinceInViewID(i)).drawLandProvinceExtra(oSB);
+/* 2277 */       for (b = 0; b < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; b++) {
+/* 2278 */         if (Game.getProvince(Game.getExtraProvinceInViewID(b)).getCivID() == drawProvincesCiv_HoveredFlagID) {
+/* 2279 */           Game.getProvince(Game.getExtraProvinceInViewID(b)).setProvinceColor(paramSpriteBatch, f);
+/* 2280 */           Game.getProvince(Game.getExtraProvinceInViewID(b)).drawLandProvinceExtra(paramSpriteBatch);
 /*      */         } 
 /*      */       } 
 /*      */       
-/* 2284 */       oSB.setShader(Renderer.shaderDefault);
+/* 2284 */       paramSpriteBatch.setShader(Renderer.shaderDefault);
 /*      */     } 
 /*      */     
 /* 2287 */     if (Game.mapScale.getCurrentScale() >= Game.DRAW_OCCUPIED_PROVINCES_MIN_SCALE) {
-/* 2288 */       drawOccupiedProvinces_Just(oSB);
+/* 2288 */       drawOccupiedProvinces_Just(paramSpriteBatch);
 /*      */     
 /*      */     }
 /* 2291 */     else if (ProvinceDrawArmy.drawOccupiedHideAnimation) {
-/* 2292 */       drawOccupiedProvinces_Just(oSB);
+/* 2292 */       drawOccupiedProvinces_Just(paramSpriteBatch);
 /*      */     } 
 /*      */   }
 /*      */ 
 /*      */ 
 /*      */   
-/*      */   private static final void drawOccupiedProvinces_Just(SpriteBatch oSB) {
-/* 2299 */     float fAlpha = getProvinceAlpha() * (1.0F + Game.settingsManager.PROVINCE_OCCUPIED_ALPHA_EXTRA) * ProvinceDrawArmy.DRAW_OCCUPIED_ALPHA;
+/*      */   private static final void drawOccupiedProvinces_Just(SpriteBatch paramSpriteBatch) {
+/* 2299 */     float f = getProvinceAlpha() * (1.0F + Game.settingsManager.PROVINCE_OCCUPIED_ALPHA_EXTRA) * ProvinceDrawArmy.DRAW_OCCUPIED_ALPHA;
 /*      */     
-/* 2301 */     if (fAlpha > 0.001F) {
-/* 2302 */       oSB.setShader(Renderer.shaderAlpha_Pattern);
-/*      */       int i;
-/* 2304 */       for (i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
-/* 2305 */         if (Game.getProvince(Game.getProvinceInViewID(i)).isOccupied()) {
-/* 2306 */           Game.getProvince(Game.getProvinceInViewID(i)).drawOccupiedProvince(oSB, fAlpha);
+/* 2301 */     if (f > 0.001F) {
+/* 2302 */       paramSpriteBatch.setShader(Renderer.shaderAlpha_Pattern);
+/*      */       byte b;
+/* 2304 */       for (b = 0; b < Game.NUM_OF_PROVINCES_IN_VIEW; b++) {
+/* 2305 */         if (Game.getProvince(Game.getProvinceInViewID(b)).isOccupied()) {
+/* 2306 */           Game.getProvince(Game.getProvinceInViewID(b)).drawOccupiedProvince(paramSpriteBatch, f);
 /*      */         }
 /*      */       } 
 /*      */       
-/* 2310 */       for (i = 0; i < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; i++) {
-/* 2311 */         if (Game.getProvince(Game.getExtraProvinceInViewID(i)).isOccupied()) {
-/* 2312 */           Game.getProvince(Game.getExtraProvinceInViewID(i)).drawOccupiedProvince(oSB, fAlpha);
+/* 2310 */       for (b = 0; b < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; b++) {
+/* 2311 */         if (Game.getProvince(Game.getExtraProvinceInViewID(b)).isOccupied()) {
+/* 2312 */           Game.getProvince(Game.getExtraProvinceInViewID(b)).drawOccupiedProvince(paramSpriteBatch, f);
 /*      */         }
 /*      */       } 
 /*      */       
-/* 2316 */       oSB.setShader(Renderer.shaderDefault);
+/* 2316 */       paramSpriteBatch.setShader(Renderer.shaderDefault);
 /*      */     } 
 /*      */   }
 /*      */   
-/*      */   public static final Color getWastelandColor(int wastelandLevel, float fAlpha) {
+/*      */   public static final Color getWastelandColor(int paramInt, float paramFloat) {
 /* 2321 */     return new Color(
-/* 2322 */         ((Map_Data)Game.map.lMaps.get(Game.map.getActiveMapID())).mapData.WastelandColor[0] - 0.0209F * wastelandLevel, 
-/* 2323 */         ((Map_Data)Game.map.lMaps.get(Game.map.getActiveMapID())).mapData.WastelandColor[1] - 0.0176F * wastelandLevel, 
-/* 2324 */         ((Map_Data)Game.map.lMaps.get(Game.map.getActiveMapID())).mapData.WastelandColor[2] - 0.0148F * wastelandLevel, fAlpha);
+/* 2322 */         ((Map_Data)Game.map.lMaps.get(Game.map.getActiveMapID())).mapData.WastelandColor[0] - 0.0209F * paramInt, 
+/* 2323 */         ((Map_Data)Game.map.lMaps.get(Game.map.getActiveMapID())).mapData.WastelandColor[1] - 0.0176F * paramInt, 
+/* 2324 */         ((Map_Data)Game.map.lMaps.get(Game.map.getActiveMapID())).mapData.WastelandColor[2] - 0.0148F * paramInt, paramFloat);
 /*      */   }
 /*      */ 
 /*      */ 
@@ -2367,130 +2367,130 @@
 /*      */     } 
 /*      */   }
 /*      */   
-/*      */   public static final void drawProvincesBorder(SpriteBatch oSB) {
+/*      */   public static final void drawProvincesBorder(SpriteBatch paramSpriteBatch) {
 /* 2371 */     if (Game.settingsManager.SETTINGS_PROVINCE_BORDER > 0 && Game.mapScale.getCurrentScale() > SettingsProvince.value.DRAW_BORDERS) {
 /* 2372 */       Renderer.oSBBorder.begin();
 /*      */       
 /* 2374 */       drawProvincesBorder_Prepare();
 /*      */       try {
-/*      */         int i;
-/* 2377 */         for (i = 0; i < Game.NUM_OF_WASTELAND_PROVINCES_IN_VIEW; i++) {
-/* 2378 */           Game.getProvince(Game.getWastelandProvinceInViewID(i)).drawProvinceBorder(oSB, lineWidth, joinType);
+/*      */         byte b;
+/* 2377 */         for (b = 0; b < Game.NUM_OF_WASTELAND_PROVINCES_IN_VIEW; b++) {
+/* 2378 */           Game.getProvince(Game.getWastelandProvinceInViewID(b)).drawProvinceBorder(paramSpriteBatch, lineWidth, joinType);
 /*      */         }
 /*      */         
-/* 2381 */         for (i = 0; i < Game.NUM_OF_SEA_PROVINCES_IN_VIEW; i++) {
-/* 2382 */           Game.getProvince(Game.getSeaProvinceInViewID(i)).drawProvinceBorder(oSB, lineWidth, joinType);
+/* 2381 */         for (b = 0; b < Game.NUM_OF_SEA_PROVINCES_IN_VIEW; b++) {
+/* 2382 */           Game.getProvince(Game.getSeaProvinceInViewID(b)).drawProvinceBorder(paramSpriteBatch, lineWidth, joinType);
 /*      */         }
 /*      */         
-/* 2385 */         for (i = 0; i < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; i++) {
-/* 2386 */           Game.getProvince(Game.getExtraProvinceInViewID(i)).drawProvinceBorder(oSB, lineWidth, joinType);
+/* 2385 */         for (b = 0; b < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; b++) {
+/* 2386 */           Game.getProvince(Game.getExtraProvinceInViewID(b)).drawProvinceBorder(paramSpriteBatch, lineWidth, joinType);
 /*      */         }
 /*      */         
-/* 2389 */         for (i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
-/* 2390 */           Game.getProvince(Game.getProvinceInViewID(i)).drawProvinceBorder(oSB, lineWidth, joinType);
+/* 2389 */         for (b = 0; b < Game.NUM_OF_PROVINCES_IN_VIEW; b++) {
+/* 2390 */           Game.getProvince(Game.getProvinceInViewID(b)).drawProvinceBorder(paramSpriteBatch, lineWidth, joinType);
 /*      */         }
-/* 2392 */       } catch (Exception ex) {
-/* 2393 */         CFG.exceptionStack(ex);
+/* 2392 */       } catch (Exception exception) {
+/* 2393 */         CFG.exceptionStack(exception);
 /*      */       } 
 /*      */       
 /* 2396 */       Renderer.oSBBorder.end();
-/* 2397 */       oSB.setColor(Color.WHITE);
+/* 2397 */       paramSpriteBatch.setColor(Color.WHITE);
 /*      */     } 
 /*      */   }
 /*      */ 
 /*      */ 
 /*      */   
-/*      */   protected static final void drawProvincesInMapEditor_Connections(SpriteBatch oSB) {
-/* 2404 */     oSB.setColor(new Color(1.0F, 1.0F, 1.0F, 0.1F)); int i;
-/* 2405 */     for (i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
-/* 2406 */       Game.getProvince(Game.getProvinceInViewID(i)).drawLandProvince(oSB);
+/*      */   protected static final void drawProvincesInMapEditor_Connections(SpriteBatch paramSpriteBatch) {
+/* 2404 */     paramSpriteBatch.setColor(new Color(1.0F, 1.0F, 1.0F, 0.1F)); byte b;
+/* 2405 */     for (b = 0; b < Game.NUM_OF_PROVINCES_IN_VIEW; b++) {
+/* 2406 */       Game.getProvince(Game.getProvinceInViewID(b)).drawLandProvince(paramSpriteBatch);
 /*      */     }
 /*      */     
-/* 2409 */     oSB.setColor(new Color(1.0F, 1.0F, 1.0F, 0.4F));
+/* 2409 */     paramSpriteBatch.setColor(new Color(1.0F, 1.0F, 1.0F, 0.4F));
 /*      */     
-/* 2411 */     for (i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
-/* 2412 */       int j; for (j = 0; j < Game.getProvince(Game.getProvinceInViewID(i)).getProvinceBordersLandByLandSize(); j++) {
-/* 2413 */         drawProvincesInMapEditor_Connections_Line(oSB, Images.pix2, Game.getProvinceInViewID(i), ((ProvinceBorder)Game.getProvince(Game.getProvinceInViewID(i)).getProvinceBordersLandByLand().get(j)).getWithProvinceID());
+/* 2411 */     for (b = 0; b < Game.NUM_OF_PROVINCES_IN_VIEW; b++) {
+/* 2412 */       byte b1; for (b1 = 0; b1 < Game.getProvince(Game.getProvinceInViewID(b)).getProvinceBordersLandByLandSize(); b1++) {
+/* 2413 */         drawProvincesInMapEditor_Connections_Line(paramSpriteBatch, Images.pix2, Game.getProvinceInViewID(b), ((ProvinceBorder)Game.getProvince(Game.getProvinceInViewID(b)).getProvinceBordersLandByLand().get(b1)).getWithProvinceID());
 /*      */       }
 /*      */       
-/* 2416 */       for (j = 0; j < Game.getProvince(Game.getProvinceInViewID(i)).getProvinceBordersLandBySeaSize(); j++) {
-/* 2417 */         drawProvincesInMapEditor_Connections_Line(oSB, Images.line_33, Game.getProvinceInViewID(i), ((ProvinceBorder)Game.getProvince(Game.getProvinceInViewID(i)).getProvinceBordersLandBySea().get(j)).getWithProvinceID());
+/* 2416 */       for (b1 = 0; b1 < Game.getProvince(Game.getProvinceInViewID(b)).getProvinceBordersLandBySeaSize(); b1++) {
+/* 2417 */         drawProvincesInMapEditor_Connections_Line(paramSpriteBatch, Images.line_33, Game.getProvinceInViewID(b), ((ProvinceBorder)Game.getProvince(Game.getProvinceInViewID(b)).getProvinceBordersLandBySea().get(b1)).getWithProvinceID());
 /*      */       }
 /*      */     } 
 /*      */     
-/* 2421 */     for (i = 0; i < Game.NUM_OF_SEA_PROVINCES_IN_VIEW; i++) {
-/* 2422 */       int j; for (j = 0; j < Game.getProvince(Game.getSeaProvinceInViewID(i)).getProvinceBordersLandBySeaSize(); j++) {
-/* 2423 */         drawProvincesInMapEditor_Connections_Line(oSB, Images.line_33, Game.getSeaProvinceInViewID(i), ((ProvinceBorder)Game.getProvince(Game.getSeaProvinceInViewID(i)).getProvinceBordersLandBySea().get(j)).getWithProvinceID());
+/* 2421 */     for (b = 0; b < Game.NUM_OF_SEA_PROVINCES_IN_VIEW; b++) {
+/* 2422 */       byte b1; for (b1 = 0; b1 < Game.getProvince(Game.getSeaProvinceInViewID(b)).getProvinceBordersLandBySeaSize(); b1++) {
+/* 2423 */         drawProvincesInMapEditor_Connections_Line(paramSpriteBatch, Images.line_33, Game.getSeaProvinceInViewID(b), ((ProvinceBorder)Game.getProvince(Game.getSeaProvinceInViewID(b)).getProvinceBordersLandBySea().get(b1)).getWithProvinceID());
 /*      */       }
 /*      */       
-/* 2426 */       oSB.setColor(new Color(1.0F, 1.0F, 1.0F, 0.25F));
+/* 2426 */       paramSpriteBatch.setColor(new Color(1.0F, 1.0F, 1.0F, 0.25F));
 /*      */       
-/* 2428 */       for (j = 0; j < Game.getProvince(Game.getSeaProvinceInViewID(i)).getProvinceBordersSeaBySeaSize(); j++) {
-/* 2429 */         drawProvincesInMapEditor_Connections_Line(oSB, Images.line_33, Game.getSeaProvinceInViewID(i), ((ProvinceBorder)Game.getProvince(Game.getSeaProvinceInViewID(i)).getProvinceBordersSeaBySea().get(j)).getWithProvinceID());
+/* 2428 */       for (b1 = 0; b1 < Game.getProvince(Game.getSeaProvinceInViewID(b)).getProvinceBordersSeaBySeaSize(); b1++) {
+/* 2429 */         drawProvincesInMapEditor_Connections_Line(paramSpriteBatch, Images.line_33, Game.getSeaProvinceInViewID(b), ((ProvinceBorder)Game.getProvince(Game.getSeaProvinceInViewID(b)).getProvinceBordersSeaBySea().get(b1)).getWithProvinceID());
 /*      */       }
 /*      */     } 
 /*      */   }
 /*      */   
-/*      */   private static final void drawProvincesInMapEditor_Connections_Line(SpriteBatch oSB, int nImageID, int fromProvinceID, int toProvinceID) {
-/* 2435 */     if (!Game.getProvince(toProvinceID).getDrawProvince()) {
+/*      */   private static final void drawProvincesInMapEditor_Connections_Line(SpriteBatch paramSpriteBatch, int paramInt1, int paramInt2, int paramInt3) {
+/* 2435 */     if (!Game.getProvince(paramInt3).getDrawProvince()) {
 /*      */       return;
 /*      */     }
 /*      */     
-/* 2439 */     int iWidth = (int)Math.ceil(Math.sqrt((((Game.getProvince(toProvinceID)).iCenterShiftX + Game.getProvince(toProvinceID).getTranslateProvincePosX() - (Game.getProvince(fromProvinceID)).iCenterShiftX + Game.getProvince(fromProvinceID).getTranslateProvincePosX()) * ((Game.getProvince(toProvinceID)).iCenterShiftX + Game.getProvince(toProvinceID).getTranslateProvincePosX() - (Game.getProvince(fromProvinceID)).iCenterShiftX + Game.getProvince(fromProvinceID).getTranslateProvincePosX()) + ((Game.getProvince(fromProvinceID)).iCenterShiftY - (Game.getProvince(toProvinceID)).iCenterShiftY) * ((Game.getProvince(fromProvinceID)).iCenterShiftY - (Game.getProvince(toProvinceID)).iCenterShiftY))));
-/* 2440 */     float fAngle = (float)(Math.atan2(((Game.getProvince(fromProvinceID)).iCenterShiftY - (Game.getProvince(toProvinceID)).iCenterShiftY), (-((Game.getProvince(fromProvinceID)).iCenterShiftX + Game.getProvince(fromProvinceID).getTranslateProvincePosX()) + (Game.getProvince(toProvinceID)).iCenterShiftX + Game.getProvince(toProvinceID).getTranslateProvincePosX())) * 180.0D / Math.PI);
+/* 2439 */     int i = (int)Math.ceil(Math.sqrt((((Game.getProvince(paramInt3)).iCenterShiftX + Game.getProvince(paramInt3).getTranslateProvincePosX() - (Game.getProvince(paramInt2)).iCenterShiftX + Game.getProvince(paramInt2).getTranslateProvincePosX()) * ((Game.getProvince(paramInt3)).iCenterShiftX + Game.getProvince(paramInt3).getTranslateProvincePosX() - (Game.getProvince(paramInt2)).iCenterShiftX + Game.getProvince(paramInt2).getTranslateProvincePosX()) + ((Game.getProvince(paramInt2)).iCenterShiftY - (Game.getProvince(paramInt3)).iCenterShiftY) * ((Game.getProvince(paramInt2)).iCenterShiftY - (Game.getProvince(paramInt3)).iCenterShiftY))));
+/* 2440 */     float f = (float)(Math.atan2(((Game.getProvince(paramInt2)).iCenterShiftY - (Game.getProvince(paramInt3)).iCenterShiftY), (-((Game.getProvince(paramInt2)).iCenterShiftX + Game.getProvince(paramInt2).getTranslateProvincePosX()) + (Game.getProvince(paramInt3)).iCenterShiftX + Game.getProvince(paramInt3).getTranslateProvincePosX())) * 180.0D / Math.PI);
 /*      */     
-/* 2442 */     ImageManager.getImage(nImageID).draw(oSB, 
-/* 2443 */         (Game.getProvince(fromProvinceID)).iCenterShiftX + Game.getProvince(fromProvinceID).getTranslateProvincePosX(), 
-/* 2444 */         (Game.getProvince(fromProvinceID)).iCenterShiftY + Game.mapCoords.getPosY(), iWidth, 
+/* 2442 */     ImageManager.getImage(paramInt1).draw(paramSpriteBatch, 
+/* 2443 */         (Game.getProvince(paramInt2)).iCenterShiftX + Game.getProvince(paramInt2).getTranslateProvincePosX(), 
+/* 2444 */         (Game.getProvince(paramInt2)).iCenterShiftY + Game.mapCoords.getPosY(), i, 
 /*      */ 
 /*      */         
-/* 2447 */         ImageManager.getImage(nImageID).getHeight(), fAngle, 0);
+/* 2447 */         ImageManager.getImage(paramInt1).getHeight(), f, 0);
 /*      */   }
 /*      */ 
 /*      */ 
 /*      */ 
 /*      */ 
 /*      */   
-/*      */   public static final void drawProvinces(SpriteBatch oSB, int nPosX, int nPosY, float scale, int nAlpha) {
-/* 2455 */     for (int i = 0; i < Game.getProvincesSize(); i++) {
-/* 2456 */       if (Game.getProvince(i).getCivID() != 0) {
-/* 2457 */         Game.getProvince(i).draw(oSB, nPosX, nPosY, scale, nAlpha);
+/*      */   public static final void drawProvinces(SpriteBatch paramSpriteBatch, int paramInt1, int paramInt2, float paramFloat, int paramInt3) {
+/* 2455 */     for (byte b = 0; b < Game.getProvincesSize(); b++) {
+/* 2456 */       if (Game.getProvince(b).getCivID() != 0) {
+/* 2457 */         Game.getProvince(b).draw(paramSpriteBatch, paramInt1, paramInt2, paramFloat, paramInt3);
 /*      */       }
-/* 2459 */       else if (Game.getProvince(i).getWasteland() >= 0) {
-/* 2460 */         Game.getProvince(i).drawWasteland(oSB, nPosX, nPosY, scale, nAlpha);
+/* 2459 */       else if (Game.getProvince(b).getWasteland() >= 0) {
+/* 2460 */         Game.getProvince(b).drawWasteland(paramSpriteBatch, paramInt1, paramInt2, paramFloat, paramInt3);
 /*      */       } 
 /*      */     } 
 /*      */     
-/* 2464 */     oSB.setColor(Color.WHITE);
+/* 2464 */     paramSpriteBatch.setColor(Color.WHITE);
 /*      */   }
 /*      */   
-/*      */   public static final void drawProvinces_Minimap(SpriteBatch oSB, int nPosX, int nPosY, float scale, int nAlpha) {
-/* 2468 */     for (int i = 0; i < Game.getProvincesSize(); i++) {
-/* 2469 */       if (Game.getProvince(i).getCivID() != 0) {
-/* 2470 */         Game.getProvince(i).draw(oSB, nPosX, nPosY, scale, nAlpha);
+/*      */   public static final void drawProvinces_Minimap(SpriteBatch paramSpriteBatch, int paramInt1, int paramInt2, float paramFloat, int paramInt3) {
+/* 2468 */     for (byte b = 0; b < Game.getProvincesSize(); b++) {
+/* 2469 */       if (Game.getProvince(b).getCivID() != 0) {
+/* 2470 */         Game.getProvince(b).draw(paramSpriteBatch, paramInt1, paramInt2, paramFloat, paramInt3);
 /*      */       }
 /*      */     } 
 /*      */ 
 /*      */ 
 /*      */ 
 /*      */     
-/* 2477 */     oSB.setColor(Color.WHITE);
+/* 2477 */     paramSpriteBatch.setColor(Color.WHITE);
 /*      */   }
 /*      */ 
 /*      */   
-/*      */   public static final void drawProvinces_FogOfWarDiscovery(SpriteBatch oSB, int nPosX, int nPosY, float scale, int nAlpha) {
-/* 2482 */     for (int i = 0; i < Game.getProvincesSize(); i++) {
-/* 2483 */       if (Game.getProvince(i).getCivID() != 0) {
-/* 2484 */         Game.getProvince(i).draw_FogOfWarDiscovery(oSB, nPosX, nPosY, scale, nAlpha);
+/*      */   public static final void drawProvinces_FogOfWarDiscovery(SpriteBatch paramSpriteBatch, int paramInt1, int paramInt2, float paramFloat, int paramInt3) {
+/* 2482 */     for (byte b = 0; b < Game.getProvincesSize(); b++) {
+/* 2483 */       if (Game.getProvince(b).getCivID() != 0) {
+/* 2484 */         Game.getProvince(b).draw_FogOfWarDiscovery(paramSpriteBatch, paramInt1, paramInt2, paramFloat, paramInt3);
 /*      */       }
-/* 2486 */       else if (Game.getProvince(i).getWasteland() >= 0 && 
-/* 2487 */         CFG.getMetProvince(i)) {
-/* 2488 */         Game.getProvince(i).drawWasteland(oSB, nPosX, nPosY, scale, nAlpha);
+/* 2486 */       else if (Game.getProvince(b).getWasteland() >= 0 && 
+/* 2487 */         CFG.getMetProvince(b)) {
+/* 2488 */         Game.getProvince(b).drawWasteland(paramSpriteBatch, paramInt1, paramInt2, paramFloat, paramInt3);
 /*      */       } 
 /*      */     } 
 /*      */ 
 /*      */     
-/* 2493 */     oSB.setColor(Color.WHITE);
+/* 2493 */     paramSpriteBatch.setColor(Color.WHITE);
 /*      */   }
 /*      */ 
 /*      */ 
@@ -2546,55 +2546,55 @@
 /*      */   
 /*      */   public static final void drawMoveUnits_Just_CheckArmies() {
 /*      */     try {
-/* 2549 */       for (Map.Entry<Integer, Diplomacy.DiplomacyData> entry : (Iterable<Map.Entry<Integer, Diplomacy.DiplomacyData>>)(Game.getCiv(Game.player.iCivID)).diplomacy.alliance.entrySet()) {
-/* 2550 */         int civID = ((Integer)entry.getKey()).intValue();
+/* 2549 */       for (Map.Entry entry : (Game.getCiv(Game.player.iCivID)).diplomacy.alliance.entrySet()) {
+/* 2550 */         int j = ((Integer)entry.getKey()).intValue();
 /*      */         
-/* 2552 */         if (Game.getCiv(civID).getPuppetOfCivID() != Game.player.iCivID) {
-/* 2553 */           for (int k = Game.getCiv(civID).getMoveUnitsSize() - 1; k >= 0; k--) {
-/* 2554 */             if (Game.getProvince(Game.getCiv(civID).getMoveUnits(k).getFromProvinceID()).getArmy((Game.getCiv(civID).getMoveUnits(k)).key) == null) {
-/* 2555 */               Game.getCiv(civID).removeMove(k);
+/* 2552 */         if (Game.getCiv(j).getPuppetOfCivID() != Game.player.iCivID) {
+/* 2553 */           for (int k = Game.getCiv(j).getMoveUnitsSize() - 1; k >= 0; k--) {
+/* 2554 */             if (Game.getProvince(Game.getCiv(j).getMoveUnits(k).getFromProvinceID()).getArmy((Game.getCiv(j).getMoveUnits(k)).key) == null) {
+/* 2555 */               Game.getCiv(j).removeMove(k);
 /*      */             }
 /*      */           } 
 /*      */         }
 /*      */       } 
-/*      */       
-/* 2561 */       for (int i = 0; i < (Game.getCiv(Game.player.iCivID)).diplomacy.iVassalsSize; i++) {
-/* 2562 */         int civID = ((Vassal)(Game.getCiv(Game.player.iCivID)).diplomacy.lVassals.get(i)).c;
+/*      */       int i;
+/* 2561 */       for (i = 0; i < (Game.getCiv(Game.player.iCivID)).diplomacy.iVassalsSize; i++) {
+/* 2562 */         int j = ((Vassal)(Game.getCiv(Game.player.iCivID)).diplomacy.lVassals.get(i)).c;
 /*      */         
-/* 2564 */         for (int k = Game.getCiv(civID).getMoveUnitsSize() - 1; k >= 0; k--) {
-/* 2565 */           if (Game.getProvince(Game.getCiv(civID).getMoveUnits(k).getFromProvinceID()).getArmy((Game.getCiv(civID).getMoveUnits(k)).key) == null) {
-/* 2566 */             Game.getCiv(civID).removeMove(k);
+/* 2564 */         for (int k = Game.getCiv(j).getMoveUnitsSize() - 1; k >= 0; k--) {
+/* 2565 */           if (Game.getProvince(Game.getCiv(j).getMoveUnits(k).getFromProvinceID()).getArmy((Game.getCiv(j).getMoveUnits(k)).key) == null) {
+/* 2566 */             Game.getCiv(j).removeMove(k);
 /*      */           }
 /*      */         } 
 /*      */       } 
 /*      */       
-/* 2571 */       for (int j = Game.getCiv(Game.player.iCivID).getMoveUnitsSize() - 1; j >= 0; j--) {
-/* 2572 */         if (Game.getProvince(Game.getCiv(Game.player.iCivID).getMoveUnits(j).getFromProvinceID()).getArmy((Game.getCiv(Game.player.iCivID).getMoveUnits(j)).key) == null) {
-/* 2573 */           Game.getCiv(Game.player.iCivID).removeMove(j);
+/* 2571 */       for (i = Game.getCiv(Game.player.iCivID).getMoveUnitsSize() - 1; i >= 0; i--) {
+/* 2572 */         if (Game.getProvince(Game.getCiv(Game.player.iCivID).getMoveUnits(i).getFromProvinceID()).getArmy((Game.getCiv(Game.player.iCivID).getMoveUnits(i)).key) == null) {
+/* 2573 */           Game.getCiv(Game.player.iCivID).removeMove(i);
 /* 2574 */           CFG.LOG("REMOVED");
 /*      */         } 
 /*      */       } 
-/* 2577 */     } catch (Exception ex) {
-/* 2578 */       CFG.exceptionStack(ex);
+/* 2577 */     } catch (Exception exception) {
+/* 2578 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
-/*      */   public static final void drawMoveUnits_Just(SpriteBatch oSB, float nScale) {
-/* 2583 */     oSB.setColor(Color.WHITE);
+/*      */   public static final void drawMoveUnits_Just(SpriteBatch paramSpriteBatch, float paramFloat) {
+/* 2583 */     paramSpriteBatch.setColor(Color.WHITE);
 /*      */     
-/* 2585 */     boolean drawn = false;
+/* 2585 */     boolean bool = false;
 /*      */     
 /*      */     try {
 /* 2588 */       if (++FRAME_ID >= 14400) {
 /* 2589 */         FRAME_ID = 0;
 /* 2590 */         drawMoveUnits_Just_CheckArmies();
 /*      */       } 
-/*      */       
-/* 2593 */       for (int i = 1; i < Game.getCivsSize(); i++) {
-/* 2594 */         if (Game.getCiv(i).getMoveUnitsSize() > 0) {
-/* 2595 */           for (int k = 0; k < Game.getCiv(i).getMoveUnitsSize(); k++) {
+/*      */       byte b;
+/* 2593 */       for (b = 1; b < Game.getCivsSize(); b++) {
+/* 2594 */         if (Game.getCiv(b).getMoveUnitsSize() > 0) {
+/* 2595 */           for (byte b1 = 0; b1 < Game.getCiv(b).getMoveUnitsSize(); b1++) {
 /*      */             try {
-/* 2597 */               Game.getCiv(i).getMoveUnits(k).update();
+/* 2597 */               Game.getCiv(b).getMoveUnits(b1).update();
 /* 2598 */             } catch (Exception exception) {}
 /*      */           } 
 /*      */         }
@@ -2602,9 +2602,9 @@
 /*      */ 
 /*      */ 
 /*      */       
-/* 2605 */       for (int j = 0; j < Game.revolutionMoveUnits.iMoveUnitsSize; j++) {
+/* 2605 */       for (b = 0; b < Game.revolutionMoveUnits.iMoveUnitsSize; b++) {
 /*      */         try {
-/* 2607 */           ((MoveUnits)Game.revolutionMoveUnits.lMoveUnits.get(j)).update();
+/* 2607 */           ((MoveUnits)Game.revolutionMoveUnits.lMoveUnits.get(b)).update();
 /* 2608 */         } catch (Exception exception) {}
 /*      */       } 
 /*      */ 
@@ -2613,14 +2613,14 @@
 /*      */ 
 /*      */       
 /*      */       try {
-/* 2616 */         for (Map.Entry<Integer, Diplomacy.DiplomacyData> entry : (Iterable<Map.Entry<Integer, Diplomacy.DiplomacyData>>)(Game.getCiv(Game.player.iCivID)).diplomacy.alliance.entrySet()) {
-/* 2617 */           int civID = ((Integer)entry.getKey()).intValue();
+/* 2616 */         for (Map.Entry entry : (Game.getCiv(Game.player.iCivID)).diplomacy.alliance.entrySet()) {
+/* 2617 */           int i = ((Integer)entry.getKey()).intValue();
 /*      */           
-/* 2619 */           if (Game.getCiv(civID).getPuppetOfCivID() != Game.player.iCivID) {
-/* 2620 */             for (int n = 0; n < Game.getCiv(civID).getMoveUnitsSize(); n++) {
+/* 2619 */           if (Game.getCiv(i).getPuppetOfCivID() != Game.player.iCivID) {
+/* 2620 */             for (byte b1 = 0; b1 < Game.getCiv(i).getMoveUnitsSize(); b1++) {
 /*      */               try {
-/* 2622 */                 Game.getCiv(civID).getMoveUnits(n).draw_Ally(oSB, nScale);
-/* 2623 */                 drawn = true;
+/* 2622 */                 Game.getCiv(i).getMoveUnits(b1).draw_Ally(paramSpriteBatch, paramFloat);
+/* 2623 */                 bool = true;
 /* 2624 */               } catch (Exception exception) {}
 /*      */             } 
 /*      */           }
@@ -2628,23 +2628,23 @@
 /*      */ 
 /*      */ 
 /*      */         
-/* 2631 */         for (int m = 0; m < (Game.getCiv(Game.player.iCivID)).diplomacy.iVassalsSize; m++) {
-/* 2632 */           int civID = ((Vassal)(Game.getCiv(Game.player.iCivID)).diplomacy.lVassals.get(m)).c;
+/* 2631 */         for (b = 0; b < (Game.getCiv(Game.player.iCivID)).diplomacy.iVassalsSize; b++) {
+/* 2632 */           int i = ((Vassal)(Game.getCiv(Game.player.iCivID)).diplomacy.lVassals.get(b)).c;
 /*      */           
-/* 2634 */           for (int n = 0; n < Game.getCiv(civID).getMoveUnitsSize(); n++) {
+/* 2634 */           for (byte b1 = 0; b1 < Game.getCiv(i).getMoveUnitsSize(); b1++) {
 /*      */             try {
-/* 2636 */               Game.getCiv(civID).getMoveUnits(n).draw_Ally(oSB, nScale);
-/* 2637 */               drawn = true;
+/* 2636 */               Game.getCiv(i).getMoveUnits(b1).draw_Ally(paramSpriteBatch, paramFloat);
+/* 2637 */               bool = true;
 /* 2638 */             } catch (Exception exception) {}
 /*      */           } 
 /*      */         } 
 /*      */ 
 /*      */ 
 /*      */         
-/* 2644 */         for (int k = 0; k < Game.getCiv(Game.player.iCivID).getMoveUnitsSize(); k++) {
+/* 2644 */         for (b = 0; b < Game.getCiv(Game.player.iCivID).getMoveUnitsSize(); b++) {
 /*      */           try {
-/* 2646 */             Game.getCiv(Game.player.iCivID).getMoveUnits(k).draw(oSB, nScale);
-/* 2647 */             drawn = true;
+/* 2646 */             Game.getCiv(Game.player.iCivID).getMoveUnits(b).draw(paramSpriteBatch, paramFloat);
+/* 2647 */             bool = true;
 /* 2648 */           } catch (Exception exception) {}
 /*      */         }
 /*      */       
@@ -2656,12 +2656,12 @@
 /*      */ 
 /*      */ 
 /*      */     
-/* 2659 */     if (drawn) {
+/* 2659 */     if (bool) {
 /*      */       try {
 /* 2661 */         Renderer.oSBBorder.end();
 /* 2662 */         Renderer.oSBBorder.begin();
-/* 2663 */       } catch (Exception ex) {
-/* 2664 */         CFG.exceptionStack(ex);
+/* 2663 */       } catch (Exception exception) {
+/* 2664 */         CFG.exceptionStack(exception);
 /*      */       } 
 /*      */     }
 /*      */   }
@@ -2671,45 +2671,45 @@
 /* 2671 */   public static List<MoveUnits_BiggestCities_Siege> siegeLines = new ArrayList<>();
 /* 2672 */   public static int iSiegeLinesSize = 0;
 /*      */   
-/*      */   public static final void buildSiegeLines(int provinceID) {
+/*      */   public static final void buildSiegeLines(int paramInt) {
 /* 2675 */     clearSiegeLines();
 /*      */     
-/* 2677 */     Province province = Game.getProvince(provinceID);
+/* 2677 */     Province province = Game.getProvince(paramInt);
 /*      */     
-/* 2679 */     for (int i = 0; i < province.getNeighboringProvincesSize(); i++) {
-/* 2680 */       if (province.getCivID() == Game.getProvince(province.getNeighboringProvinces(i)).getCivID() && Game.getProvince(province.getNeighboringProvinces(i)).getFortLevel() == 0) {
-/* 2681 */         MoveUnits_BiggestCities_Siege nLine = new MoveUnits_BiggestCities_Siege(province.getCivID(), provinceID, province.getNeighboringProvinces(i));
+/* 2679 */     for (byte b = 0; b < province.getNeighboringProvincesSize(); b++) {
+/* 2680 */       if (province.getCivID() == Game.getProvince(province.getNeighboringProvinces(b)).getCivID() && Game.getProvince(province.getNeighboringProvinces(b)).getFortLevel() == 0) {
+/* 2681 */         MoveUnits_BiggestCities_Siege moveUnits_BiggestCities_Siege = new MoveUnits_BiggestCities_Siege(province.getCivID(), paramInt, province.getNeighboringProvinces(b));
 /*      */         
-/* 2683 */         siegeLines.add(nLine);
+/* 2683 */         siegeLines.add(moveUnits_BiggestCities_Siege);
 /*      */       } 
 /*      */     } 
 /*      */     
 /* 2687 */     iSiegeLinesSize = siegeLines.size();
 /*      */   }
 /*      */   
-/*      */   public static final void drawSiegeLines_Just(SpriteBatch oSB, float nScale) {
-/* 2691 */     if (iSiegeLinesSize > 0 && 
-/* 2692 */       Game.mapScale.getCurrentScale() > Game.DRAW_INNER_BORDERS) {
+/*      */   public static final void drawSiegeLines_Just(SpriteBatch paramSpriteBatch, float paramFloat) {
+/* 2691 */     if (iSiegeLinesSize > 0 && Game.mapScale
+/* 2692 */       .getCurrentScale() > Game.DRAW_INNER_BORDERS) {
 /*      */       try {
-/* 2694 */         oSB.setColor(Color.WHITE);
+/* 2694 */         paramSpriteBatch.setColor(Color.WHITE);
 /*      */ 
 /*      */ 
 /*      */         
-/*      */         int j;
+/*      */         byte b;
 /*      */ 
 /*      */         
-/* 2701 */         for (j = 0; j < iSiegeLinesSize; j++) {
+/* 2701 */         for (b = 0; b < iSiegeLinesSize; b++) {
 /*      */           try {
-/* 2703 */             ((MoveUnits_BiggestCities_Siege)siegeLines.get(j)).update();
+/* 2703 */             ((MoveUnits_BiggestCities_Siege)siegeLines.get(b)).update();
 /* 2704 */           } catch (Exception exception) {}
 /*      */         } 
 /*      */ 
 /*      */ 
 /*      */         
 /*      */         try {
-/* 2710 */           for (j = 0; j < iSiegeLinesSize; j++) {
+/* 2710 */           for (b = 0; b < iSiegeLinesSize; b++) {
 /*      */             try {
-/* 2712 */               ((MoveUnits_BiggestCities_Siege)siegeLines.get(j)).draw(oSB, nScale);
+/* 2712 */               ((MoveUnits_BiggestCities_Siege)siegeLines.get(b)).draw(paramSpriteBatch, paramFloat);
 /* 2713 */             } catch (Exception exception) {}
 /*      */           }
 /*      */         
@@ -2724,8 +2724,8 @@
 /*      */       try {
 /* 2725 */         Renderer.oSBBorder.end();
 /* 2726 */         Renderer.oSBBorder.begin();
-/* 2727 */       } catch (Exception ex) {
-/* 2728 */         CFG.exceptionStack(ex);
+/* 2727 */       } catch (Exception exception) {
+/* 2728 */         CFG.exceptionStack(exception);
 /*      */       } 
 /*      */     } 
 /*      */   }
@@ -2743,11 +2743,11 @@
 /*      */ 
 /*      */ 
 /*      */   
-/*      */   public static final void buildBiggestCitiesLines(int iCivID) {
-/* 2747 */     final List<Integer> lCiv = new ArrayList<>();
-/* 2748 */     lCiv.add(Integer.valueOf(iCivID));
+/*      */   public static final void buildBiggestCitiesLines(int paramInt) {
+/* 2747 */     final ArrayList<Integer> lCiv = new ArrayList();
+/* 2748 */     arrayList.add(Integer.valueOf(paramInt));
 /*      */     
-/* 2750 */     Game.gameThreadUpdate.addSimpleTask(new Game.SimpleTask("buildBiggestCitiesLines" + iCivID)
+/* 2750 */     Game.gameThreadUpdate.addSimpleTask(new Game.SimpleTask("buildBiggestCitiesLines" + paramInt)
 /*      */         {
 /*      */           public void update() {
 /* 2753 */             ProvinceDraw.buildBiggestCitiesLines(lCiv);
@@ -2759,58 +2759,58 @@
 /*      */         });
 /*      */   }
 /*      */   
-/*      */   public static final void buildBiggestCitiesLines(List<Integer> iCivID) {
+/*      */   public static final void buildBiggestCitiesLines(List<Integer> paramList) {
 /* 2763 */     biggestCitiesLines.clear();
-/* 2764 */     iBiggestCitiesLinesSize = 0;
-/*      */     
-/* 2766 */     for (int k = 0, kSize = iCivID.size(); k < kSize; k++) {
-/* 2767 */       if (Game.getCiv(((Integer)iCivID.get(k)).intValue()).getNumOfProvinces() > 1 && Game.getCiv(((Integer)iCivID.get(k)).intValue()).getCapitalProvinceID() >= 0) {
-/* 2768 */         int numOfLines = Math.min(GameValues.diplomacy.DIPLOMACY_VIEW_BIGGEST_CITIES_LINES_MAX, Math.min(Math.max(GameValues.diplomacy.DIPLOMACY_VIEW_BIGGEST_CITIES_LINES_MIN, (int)(Game.getCiv(((Integer)iCivID.get(k)).intValue()).getNumOfProvinces() * GameValues.diplomacy.DIPLOMACY_VIEW_BIGGEST_CITIES_LINES_PERC_OF_PROVINCES)), Game.getCiv(((Integer)iCivID.get(k)).intValue()).getNumOfProvinces() - 1));
+/* 2764 */     iBiggestCitiesLinesSize = 0; byte b;
+/*      */     int i;
+/* 2766 */     for (b = 0, i = paramList.size(); b < i; b++) {
+/* 2767 */       if (Game.getCiv(((Integer)paramList.get(b)).intValue()).getNumOfProvinces() > 1 && Game.getCiv(((Integer)paramList.get(b)).intValue()).getCapitalProvinceID() >= 0) {
+/* 2768 */         int j = Math.min(GameValues.diplomacy.DIPLOMACY_VIEW_BIGGEST_CITIES_LINES_MAX, Math.min(Math.max(GameValues.diplomacy.DIPLOMACY_VIEW_BIGGEST_CITIES_LINES_MIN, (int)(Game.getCiv(((Integer)paramList.get(b)).intValue()).getNumOfProvinces() * GameValues.diplomacy.DIPLOMACY_VIEW_BIGGEST_CITIES_LINES_PERC_OF_PROVINCES)), Game.getCiv(((Integer)paramList.get(b)).intValue()).getNumOfProvinces() - 1));
 /*      */         
-/* 2770 */         List<Integer> tProvinces = new ArrayList<>();
-/*      */         int i;
-/* 2772 */         for (i = 0; i < Game.getCiv(((Integer)iCivID.get(k)).intValue()).getNumOfProvinces(); i++) {
-/* 2773 */           if (Game.getCiv(((Integer)iCivID.get(k)).intValue()).getProvinceID(i) != Game.getCiv(((Integer)iCivID.get(k)).intValue()).getCapitalProvinceID()) {
-/* 2774 */             tProvinces.add(Integer.valueOf(Game.getCiv(((Integer)iCivID.get(k)).intValue()).getProvinceID(i)));
+/* 2770 */         ArrayList<Integer> arrayList = new ArrayList();
+/*      */         byte b1;
+/* 2772 */         for (b1 = 0; b1 < Game.getCiv(((Integer)paramList.get(b)).intValue()).getNumOfProvinces(); b1++) {
+/* 2773 */           if (Game.getCiv(((Integer)paramList.get(b)).intValue()).getProvinceID(b1) != Game.getCiv(((Integer)paramList.get(b)).intValue()).getCapitalProvinceID()) {
+/* 2774 */             arrayList.add(Integer.valueOf(Game.getCiv(((Integer)paramList.get(b)).intValue()).getProvinceID(b1)));
 /*      */           }
 /*      */         } 
 /*      */         
-/* 2778 */         for (i = 0; i < numOfLines && i < tProvinces.size(); i++) {
-/* 2779 */           int bestID = 0;
-/*      */           
-/* 2781 */           for (int j = 1, jSize = tProvinces.size(); j < jSize; j++) {
-/* 2782 */             if (Game.getProvince(((Integer)tProvinces.get(bestID)).intValue()).getPopulationTotal() < Game.getProvince(((Integer)tProvinces.get(j)).intValue()).getPopulationTotal()) {
-/* 2783 */               bestID = j;
+/* 2778 */         for (b1 = 0; b1 < j && b1 < arrayList.size(); b1++) {
+/* 2779 */           byte b2 = 0; byte b3;
+/*      */           int k;
+/* 2781 */           for (b3 = 1, k = arrayList.size(); b3 < k; b3++) {
+/* 2782 */             if (Game.getProvince(((Integer)arrayList.get(b2)).intValue()).getPopulationTotal() < Game.getProvince(((Integer)arrayList.get(b3)).intValue()).getPopulationTotal()) {
+/* 2783 */               b2 = b3;
 /*      */             }
 /*      */           } 
 /*      */           
 /*      */           try {
-/* 2788 */             MoveUnits_BiggestCities nLine = new MoveUnits_BiggestCities(((Integer)iCivID.get(k)).intValue(), Game.getCiv(((Integer)iCivID.get(k)).intValue()).getCapitalProvinceID(), ((Integer)tProvinces.get(bestID)).intValue());
+/* 2788 */             MoveUnits_BiggestCities moveUnits_BiggestCities = new MoveUnits_BiggestCities(((Integer)paramList.get(b)).intValue(), Game.getCiv(((Integer)paramList.get(b)).intValue()).getCapitalProvinceID(), ((Integer)arrayList.get(b2)).intValue());
 /*      */             
-/* 2790 */             if (nLine.iRouteSize > 0) {
-/* 2791 */               biggestCitiesLines.add(nLine);
+/* 2790 */             if (moveUnits_BiggestCities.iRouteSize > 0) {
+/* 2791 */               biggestCitiesLines.add(moveUnits_BiggestCities);
 /*      */             } else {
-/* 2793 */               i--;
+/* 2793 */               b1--;
 /*      */             } 
-/* 2795 */           } catch (Exception ex) {
-/* 2796 */             CFG.exceptionStack(ex);
+/* 2795 */           } catch (Exception exception) {
+/* 2796 */             CFG.exceptionStack(exception);
 /*      */           } 
-/* 2798 */           tProvinces.remove(bestID);
+/* 2798 */           arrayList.remove(b2);
 /*      */         } 
 /*      */ 
 /*      */         
-/* 2802 */         tProvinces.clear();
+/* 2802 */         arrayList.clear();
 /*      */       } 
 /*      */     } 
 /*      */     
 /* 2806 */     iBiggestCitiesLinesSize = biggestCitiesLines.size();
 /*      */   }
 /*      */   
-/*      */   public static final void buildBiggestCitiesLines_Province(int iProvinceA, int iProvinceB) {
+/*      */   public static final void buildBiggestCitiesLines_Province(int paramInt1, int paramInt2) {
 /* 2810 */     biggestCitiesLines.clear();
 /* 2811 */     iBiggestCitiesLinesSize = 0;
 /*      */     
-/* 2813 */     MoveUnits_BiggestCities nLine = new MoveUnits_BiggestCities(Game.getProvince(iProvinceA).getCivID(), iProvinceA, iProvinceB)
+/* 2813 */     MoveUnits_BiggestCities moveUnits_BiggestCities = new MoveUnits_BiggestCities(Game.getProvince(paramInt1).getCivID(), paramInt1, paramInt2)
 /*      */       {
 /*      */         public boolean isFriendlyProvince(int nCivID, int toProvinceID) {
 /* 2816 */           return true;
@@ -2826,31 +2826,31 @@
 /*      */         }
 /*      */       };
 /*      */     
-/* 2829 */     if (nLine.iRouteSize > 0) {
-/* 2830 */       biggestCitiesLines.add(nLine);
+/* 2829 */     if (moveUnits_BiggestCities.iRouteSize > 0) {
+/* 2830 */       biggestCitiesLines.add(moveUnits_BiggestCities);
 /*      */     }
 /*      */     
 /* 2833 */     iBiggestCitiesLinesSize = biggestCitiesLines.size();
 /*      */   }
 /*      */   
-/*      */   public static final void drawBiggestCitiesLines_Just(SpriteBatch oSB, float nScale) {
-/* 2837 */     if (iBiggestCitiesLinesSize > 0 && 
-/* 2838 */       Game.mapScale.getCurrentScale() > Game.DRAW_INNER_BORDERS) {
+/*      */   public static final void drawBiggestCitiesLines_Just(SpriteBatch paramSpriteBatch, float paramFloat) {
+/* 2837 */     if (iBiggestCitiesLinesSize > 0 && Game.mapScale
+/* 2838 */       .getCurrentScale() > Game.DRAW_INNER_BORDERS) {
 /*      */       try {
-/* 2840 */         oSB.setColor(Color.WHITE);
-/*      */         int j;
-/* 2842 */         for (j = 0; j < iBiggestCitiesLinesSize; j++) {
+/* 2840 */         paramSpriteBatch.setColor(Color.WHITE);
+/*      */         byte b;
+/* 2842 */         for (b = 0; b < iBiggestCitiesLinesSize; b++) {
 /*      */           try {
-/* 2844 */             ((MoveUnits_BiggestCities)biggestCitiesLines.get(j)).update();
+/* 2844 */             ((MoveUnits_BiggestCities)biggestCitiesLines.get(b)).update();
 /* 2845 */           } catch (Exception exception) {}
 /*      */         } 
 /*      */ 
 /*      */ 
 /*      */         
 /*      */         try {
-/* 2851 */           for (j = 0; j < iBiggestCitiesLinesSize; j++) {
+/* 2851 */           for (b = 0; b < iBiggestCitiesLinesSize; b++) {
 /*      */             try {
-/* 2853 */               ((MoveUnits_BiggestCities)biggestCitiesLines.get(j)).draw(oSB, nScale);
+/* 2853 */               ((MoveUnits_BiggestCities)biggestCitiesLines.get(b)).draw(paramSpriteBatch, paramFloat);
 /* 2854 */             } catch (Exception exception) {}
 /*      */           }
 /*      */         
@@ -2865,8 +2865,8 @@
 /*      */       try {
 /* 2866 */         Renderer.oSBBorder.end();
 /* 2867 */         Renderer.oSBBorder.begin();
-/* 2868 */       } catch (Exception ex) {
-/* 2869 */         CFG.exceptionStack(ex);
+/* 2868 */       } catch (Exception exception) {
+/* 2869 */         CFG.exceptionStack(exception);
 /*      */       } 
 /*      */     } 
 /*      */   }
@@ -2882,20 +2882,20 @@
 /* 2882 */   public static List<MoveUnits_BiggestCities> diplomacyLines = new ArrayList<>();
 /* 2883 */   public static int iDiplomacyLinesSize = 0;
 /*      */   
-/*      */   public static final void addDiplomacyLines(int iProvinceA, int iProvinceB, Color nColor) {
+/*      */   public static final void addDiplomacyLines(int paramInt1, int paramInt2, Color paramColor) {
 /*      */     try {
-/* 2887 */       if (iProvinceA < 0 || iProvinceB < 0) {
+/* 2887 */       if (paramInt1 < 0 || paramInt2 < 0) {
 /*      */         return;
 /*      */       }
 /*      */       
-/* 2891 */       if ((Game.getProvince(iProvinceA).getDrawProvince() || Game.getProvince(iProvinceB).getDrawProvince()) && Game.mapScale.getCurrentScale() > Game.DRAW_INNER_BORDERS) {
+/* 2891 */       if ((Game.getProvince(paramInt1).getDrawProvince() || Game.getProvince(paramInt2).getDrawProvince()) && Game.mapScale.getCurrentScale() > Game.DRAW_INNER_BORDERS) {
 /* 2892 */         for (int i = diplomacyLines.size() - 1; i >= 0; i--) {
-/* 2893 */           if (((MoveUnits_BiggestCities)diplomacyLines.get(i)).getFromProvinceID() == iProvinceA && ((MoveUnits_BiggestCities)diplomacyLines.get(i)).getToProvinceLastID() == iProvinceB) {
+/* 2893 */           if (((MoveUnits_BiggestCities)diplomacyLines.get(i)).getFromProvinceID() == paramInt1 && ((MoveUnits_BiggestCities)diplomacyLines.get(i)).getToProvinceLastID() == paramInt2) {
 /*      */             return;
 /*      */           }
 /*      */         } 
 /*      */         
-/* 2898 */         MoveUnits_BiggestCities_Diplomacy moveUnits_BiggestCities_Diplomacy = new MoveUnits_BiggestCities_Diplomacy(Game.getProvince(iProvinceA).getCivID(), iProvinceA, iProvinceB, nColor)
+/* 2898 */         MoveUnits_BiggestCities_Diplomacy moveUnits_BiggestCities_Diplomacy = new MoveUnits_BiggestCities_Diplomacy(Game.getProvince(paramInt1).getCivID(), paramInt1, paramInt2, paramColor)
 /*      */           {
 /*      */             public boolean isFriendlyProvince(int nCivID, int toProvinceID) {
 /* 2901 */               return true;
@@ -2917,51 +2917,51 @@
 /*      */         
 /* 2918 */         iDiplomacyLinesSize = diplomacyLines.size();
 /*      */       } 
-/* 2920 */     } catch (Exception ex) {
-/* 2921 */       CFG.exceptionStack(ex);
+/* 2920 */     } catch (Exception exception) {
+/* 2921 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
-/*      */   public static final void drawDiplomacyLines_Just(SpriteBatch oSB, float nScale) {
+/*      */   public static final void drawDiplomacyLines_Just(SpriteBatch paramSpriteBatch, float paramFloat) {
 /* 2926 */     if (iDiplomacyLinesSize > 0) {
 /*      */       
 /*      */       try {
-/* 2929 */         oSB.setColor(Color.WHITE);
+/* 2929 */         paramSpriteBatch.setColor(Color.WHITE);
 /* 2930 */         Renderer.oSBBorder.begin();
-/*      */         int j;
-/* 2932 */         for (j = iDiplomacyLinesSize - 1; j >= 0; j--) {
+/*      */         int i;
+/* 2932 */         for (i = iDiplomacyLinesSize - 1; i >= 0; i--) {
 /*      */           try {
-/* 2934 */             ((MoveUnits_BiggestCities)diplomacyLines.get(j)).update();
-/* 2935 */           } catch (Exception ex) {
-/* 2936 */             diplomacyLines.remove(j);
-/* 2937 */             CFG.exceptionStack(ex);
+/* 2934 */             ((MoveUnits_BiggestCities)diplomacyLines.get(i)).update();
+/* 2935 */           } catch (Exception exception) {
+/* 2936 */             diplomacyLines.remove(i);
+/* 2937 */             CFG.exceptionStack(exception);
 /*      */           } 
 /*      */         } 
 /*      */         
 /*      */         try {
-/* 2942 */           for (j = iDiplomacyLinesSize - 1; j >= 0; j--) {
+/* 2942 */           for (i = iDiplomacyLinesSize - 1; i >= 0; i--) {
 /*      */             try {
-/* 2944 */               if (((MoveUnits_BiggestCities)diplomacyLines.get(j)).draw2(oSB, nScale)) {
-/* 2945 */                 diplomacyLines.remove(j);
+/* 2944 */               if (((MoveUnits_BiggestCities)diplomacyLines.get(i)).draw2(paramSpriteBatch, paramFloat)) {
+/* 2945 */                 diplomacyLines.remove(i);
 /*      */               }
-/* 2947 */             } catch (Exception ex) {
-/* 2948 */               diplomacyLines.remove(j);
-/* 2949 */               CFG.exceptionStack(ex);
+/* 2947 */             } catch (Exception exception) {
+/* 2948 */               diplomacyLines.remove(i);
+/* 2949 */               CFG.exceptionStack(exception);
 /*      */             } 
 /*      */           } 
 /*      */           
 /* 2953 */           iDiplomacyLinesSize = diplomacyLines.size();
-/* 2954 */         } catch (Exception ex) {
-/* 2955 */           CFG.exceptionStack(ex);
+/* 2954 */         } catch (Exception exception) {
+/* 2955 */           CFG.exceptionStack(exception);
 /*      */         } 
-/* 2957 */       } catch (Exception ex) {
-/* 2958 */         CFG.exceptionStack(ex);
+/* 2957 */       } catch (Exception exception) {
+/* 2958 */         CFG.exceptionStack(exception);
 /*      */       } 
 /*      */       
 /*      */       try {
 /* 2962 */         Renderer.oSBBorder.end();
-/* 2963 */       } catch (Exception ex) {
-/* 2964 */         CFG.exceptionStack(ex);
+/* 2963 */       } catch (Exception exception) {
+/* 2964 */         CFG.exceptionStack(exception);
 /*      */       } 
 /*      */     } 
 /*      */   }
@@ -2977,75 +2977,75 @@
 /* 2977 */   public static List<ProvinceAnimationDot> provinceDots = new ArrayList<>();
 /* 2978 */   public static int iProvinceDotsSize = 0;
 /*      */   
-/*      */   public static final void addProvinceDot(int iProvinceA, Color nColor) {
+/*      */   public static final void addProvinceDot(int paramInt, Color paramColor) {
 /*      */     try {
 /* 2982 */       for (int i = provinceDots.size() - 1; i >= 0; i--) {
-/* 2983 */         if (((ProvinceAnimationDot)provinceDots.get(i)).iProvinceID == iProvinceA && ((ProvinceAnimationDot)provinceDots.get(i)).fPerc > 0.9F) {
+/* 2983 */         if (((ProvinceAnimationDot)provinceDots.get(i)).iProvinceID == paramInt && ((ProvinceAnimationDot)provinceDots.get(i)).fPerc > 0.9F) {
 /*      */           return;
 /*      */         }
 /*      */       } 
 /*      */       
-/* 2988 */       provinceDots.add(new ProvinceAnimationDot(iProvinceA, nColor));
+/* 2988 */       provinceDots.add(new ProvinceAnimationDot(paramInt, paramColor));
 /* 2989 */       iProvinceDotsSize = provinceDots.size();
-/* 2990 */     } catch (Exception ex) {
-/* 2991 */       CFG.exceptionStack(ex);
+/* 2990 */     } catch (Exception exception) {
+/* 2991 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */ 
 /*      */ 
 /*      */   
-/*      */   public static final void addProvinceDot_Economy(int iProvinceID) {
-/* 2998 */     addProvinceDot(iProvinceID, Colors.COLOR_TEXT_ECONOMY);
+/*      */   public static final void addProvinceDot_Economy(int paramInt) {
+/* 2998 */     addProvinceDot(paramInt, Colors.COLOR_TEXT_ECONOMY);
 /*      */   }
 /*      */   
-/*      */   public static final void addProvinceDot_TaxEfficiency(int iProvinceID) {
-/* 3002 */     addProvinceDot(iProvinceID, Colors.HOVER_YELLOW);
+/*      */   public static final void addProvinceDot_TaxEfficiency(int paramInt) {
+/* 3002 */     addProvinceDot(paramInt, Colors.HOVER_YELLOW);
 /*      */   }
 /*      */   
-/*      */   public static final void addProvinceDot_Manpower(int iProvinceID) {
-/* 3006 */     addProvinceDot(iProvinceID, Game.getCiv(Game.getProvince(iProvinceID).getCivID()).getColor(1.0F));
+/*      */   public static final void addProvinceDot_Manpower(int paramInt) {
+/* 3006 */     addProvinceDot(paramInt, Game.getCiv(Game.getProvince(paramInt).getCivID()).getColor(1.0F));
 /*      */   }
 /*      */   
-/*      */   public static final void addProvinceDot_GrowthRate(int iProvinceID) {
-/* 3010 */     addProvinceDot(iProvinceID, Colors.COLOR_POPULATION);
+/*      */   public static final void addProvinceDot_GrowthRate(int paramInt) {
+/* 3010 */     addProvinceDot(paramInt, Colors.COLOR_POPULATION);
 /*      */   }
 /*      */   
-/*      */   public static final void addProvinceDot_Infrastructure(int iProvinceID) {
-/* 3014 */     addProvinceDot(iProvinceID, Colors.HOVER_LEFT);
+/*      */   public static final void addProvinceDot_Infrastructure(int paramInt) {
+/* 3014 */     addProvinceDot(paramInt, Colors.HOVER_LEFT);
 /*      */   }
 /*      */ 
 /*      */ 
 /*      */   
-/*      */   public static final void drawProvinceDots_Just(SpriteBatch oSB, float nScale) {
-/* 3020 */     if (iProvinceDotsSize > 0 && 
-/* 3021 */       Game.mapScale.getCurrentScale() > Game.DRAW_INNER_BORDERS) {
+/*      */   public static final void drawProvinceDots_Just(SpriteBatch paramSpriteBatch, float paramFloat) {
+/* 3020 */     if (iProvinceDotsSize > 0 && Game.mapScale
+/* 3021 */       .getCurrentScale() > Game.DRAW_INNER_BORDERS) {
 /*      */       try {
-/* 3023 */         oSB.setColor(Color.WHITE);
+/* 3023 */         paramSpriteBatch.setColor(Color.WHITE);
 /* 3024 */         Renderer.oSBBorder.begin();
 /*      */         
 /*      */         try {
-/* 3027 */           for (int j = iProvinceDotsSize - 1; j >= 0; j--) {
+/* 3027 */           for (int i = iProvinceDotsSize - 1; i >= 0; i--) {
 /*      */             try {
-/* 3029 */               if (((ProvinceAnimationDot)provinceDots.get(j)).draw(oSB, nScale)) {
-/* 3030 */                 provinceDots.remove(j);
+/* 3029 */               if (((ProvinceAnimationDot)provinceDots.get(i)).draw(paramSpriteBatch, paramFloat)) {
+/* 3030 */                 provinceDots.remove(i);
 /*      */               }
-/* 3032 */             } catch (Exception ex) {
-/* 3033 */               CFG.exceptionStack(ex);
+/* 3032 */             } catch (Exception exception) {
+/* 3033 */               CFG.exceptionStack(exception);
 /*      */             } 
 /*      */           } 
 /*      */           
 /* 3037 */           iProvinceDotsSize = provinceDots.size();
-/* 3038 */         } catch (Exception ex) {
-/* 3039 */           CFG.exceptionStack(ex);
+/* 3038 */         } catch (Exception exception) {
+/* 3039 */           CFG.exceptionStack(exception);
 /*      */         } 
-/* 3041 */       } catch (Exception ex) {
-/* 3042 */         CFG.exceptionStack(ex);
+/* 3041 */       } catch (Exception exception) {
+/* 3042 */         CFG.exceptionStack(exception);
 /*      */       } 
 /*      */       
 /*      */       try {
 /* 3046 */         Renderer.oSBBorder.end();
-/* 3047 */       } catch (Exception ex) {
-/* 3048 */         CFG.exceptionStack(ex);
+/* 3047 */       } catch (Exception exception) {
+/* 3048 */         CFG.exceptionStack(exception);
 /*      */       } 
 /*      */     } 
 /*      */   }
@@ -3058,49 +3058,49 @@
 /*      */ 
 /*      */ 
 /*      */   
-/*      */   public static void drawReligionConversion(SpriteBatch oSB) {
+/*      */   public static void drawReligionConversion(SpriteBatch paramSpriteBatch) {
 /* 3062 */     if (Game.mapScale.getCurrentScale() >= Game.DRAW_ARMY_MIN_SCALE) {
-/* 3063 */       drawReligionConversion(oSB, ProvinceDrawArmy.DRAW_ARMY_ALPHA);
+/* 3063 */       drawReligionConversion(paramSpriteBatch, ProvinceDrawArmy.DRAW_ARMY_ALPHA);
 /*      */     
 /*      */     }
 /* 3066 */     else if (Game.mapTouchManager.selectMode) {
-/* 3067 */       drawReligionConversion(oSB, 1.0F);
+/* 3067 */       drawReligionConversion(paramSpriteBatch, 1.0F);
 /*      */     }
 /* 3069 */     else if (ProvinceDrawArmy.drawHideAnimation && Game.mapScale.getCurrentScale() >= ProvinceDrawArmy.DRAW_ARMY_MIN_SCALE_ANIMATION) {
-/* 3070 */       drawReligionConversion(oSB, ProvinceDrawArmy.DRAW_ARMY_ALPHA);
+/* 3070 */       drawReligionConversion(paramSpriteBatch, ProvinceDrawArmy.DRAW_ARMY_ALPHA);
 /*      */     } 
 /*      */   }
 /*      */ 
 /*      */   
-/*      */   public static final void drawReligionConversion(SpriteBatch oSB, float fAlpha) {
+/*      */   public static final void drawReligionConversion(SpriteBatch paramSpriteBatch, float paramFloat) {
 /*      */     try {
 /* 3077 */       if ((Game.getCiv(Game.player.iCivID)).convertReligion.provincesSize > 0) {
-/* 3078 */         int iW = ((Image)Game.religionManager.religionImages.get(Game.getCiv(Game.player.iCivID).getReligionID())).getWidth();
-/* 3079 */         int iH = ((Image)Game.religionManager.religionImages.get(Game.getCiv(Game.player.iCivID).getReligionID())).getHeight();
+/* 3078 */         int i = ((Image)Game.religionManager.religionImages.get(Game.getCiv(Game.player.iCivID).getReligionID())).getWidth();
+/* 3079 */         int j = ((Image)Game.religionManager.religionImages.get(Game.getCiv(Game.player.iCivID).getReligionID())).getHeight();
 /*      */         
-/* 3081 */         oSB.setColor(new Color(1.0F, 1.0F, 1.0F, fAlpha));
+/* 3081 */         paramSpriteBatch.setColor(new Color(1.0F, 1.0F, 1.0F, paramFloat));
 /*      */         
-/* 3083 */         for (int i = 0; i < (Game.getCiv(Game.player.iCivID)).convertReligion.provincesSize; i++) {
-/* 3084 */           if (Game.getProvince(((Integer)(Game.getCiv(Game.player.iCivID)).convertReligion.provinces.get(i)).intValue()).getDrawProvince()) {
-/* 3085 */             drawReligionConversion(oSB, fAlpha, ((Integer)(Game.getCiv(Game.player.iCivID)).convertReligion.provinces.get(i)).intValue(), iW, iH);
+/* 3083 */         for (byte b = 0; b < (Game.getCiv(Game.player.iCivID)).convertReligion.provincesSize; b++) {
+/* 3084 */           if (Game.getProvince(((Integer)(Game.getCiv(Game.player.iCivID)).convertReligion.provinces.get(b)).intValue()).getDrawProvince()) {
+/* 3085 */             drawReligionConversion(paramSpriteBatch, paramFloat, ((Integer)(Game.getCiv(Game.player.iCivID)).convertReligion.provinces.get(b)).intValue(), i, j);
 /*      */           }
 /*      */         } 
 /*      */       } 
-/* 3089 */     } catch (Exception ex) {
-/* 3090 */       CFG.exceptionStack(ex);
+/* 3089 */     } catch (Exception exception) {
+/* 3090 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */     
-/* 3093 */     oSB.setColor(Color.WHITE);
+/* 3093 */     paramSpriteBatch.setColor(Color.WHITE);
 /*      */   }
 /*      */   
-/*      */   private static final void drawReligionConversion(SpriteBatch oSB, float fAlpha, int provinceID, int iW, int iH) {
+/*      */   private static final void drawReligionConversion(SpriteBatch paramSpriteBatch, float paramFloat, int paramInt1, int paramInt2, int paramInt3) {
 /*      */     try {
-/* 3098 */       int iPosX = (int)((((Game.getProvince(provinceID).getCitiesSize() > 0) ? Game.getProvince(provinceID).getCity(0).getPosX() : (Game.getProvince(provinceID)).iCenterShiftX) + Game.getProvince(provinceID).getTranslateProvincePosX()) * Game.mapScale.getCurrentScale()) - iW / 2;
-/* 3099 */       int iPosY = (int)((((Game.getProvince(provinceID).getCitiesSize() > 0) ? Game.getProvince(provinceID).getCity(0).getPosY() : (Game.getProvince(provinceID)).iCenterShiftY) + Game.mapCoords.getPosY()) * Game.mapScale.getCurrentScale() - (iH / 2));
+/* 3098 */       int i = (int)((((Game.getProvince(paramInt1).getCitiesSize() > 0) ? Game.getProvince(paramInt1).getCity(0).getPosX() : (Game.getProvince(paramInt1)).iCenterShiftX) + Game.getProvince(paramInt1).getTranslateProvincePosX()) * Game.mapScale.getCurrentScale()) - paramInt2 / 2;
+/* 3099 */       int j = (int)((((Game.getProvince(paramInt1).getCitiesSize() > 0) ? Game.getProvince(paramInt1).getCity(0).getPosY() : (Game.getProvince(paramInt1)).iCenterShiftY) + Game.mapCoords.getPosY()) * Game.mapScale.getCurrentScale() - (paramInt3 / 2));
 /*      */       
-/* 3101 */       ((Image)Game.religionManager.religionImages.get(Game.getCiv(Game.player.iCivID).getReligionID())).draw(oSB, iPosX, iPosY, iW, iH);
-/* 3102 */     } catch (Exception ex) {
-/* 3103 */       CFG.exceptionStack(ex);
+/* 3101 */       ((Image)Game.religionManager.religionImages.get(Game.getCiv(Game.player.iCivID).getReligionID())).draw(paramSpriteBatch, i, j, paramInt2, paramInt3);
+/* 3102 */     } catch (Exception exception) {
+/* 3103 */       CFG.exceptionStack(exception);
 /*      */     } 
 /*      */   }
 /*      */   
@@ -3114,7 +3114,7 @@
 /*      */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\map\province\ProvinceDraw.class
+/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\map\province\ProvinceDraw.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

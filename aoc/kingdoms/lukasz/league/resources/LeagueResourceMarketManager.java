@@ -1,357 +1,363 @@
-package aoc.kingdoms.lukasz.league.resources;
+/*     */ package aoc.kingdoms.lukasz.league.resources;
+/*     */ 
+/*     */ import aoc.kingdoms.lukasz.jakowski.CFG;
+/*     */ import aoc.kingdoms.lukasz.jakowski.Game;
+/*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
+/*     */ import aoc.kingdoms.lukasz.league.oil.LeagueOilManager;
+/*     */ import aoc.kingdoms.lukasz.map.civilization.Civilization;
+/*     */ import java.util.ArrayList;
+/*     */ import java.util.Iterator;
+/*     */ import java.util.LinkedHashMap;
+/*     */ import java.util.List;
+/*     */ import java.util.Map;
+/*     */ 
+/*     */ public final class LeagueResourceMarketManager
+/*     */ {
+/*     */   public static final String HIDDEN_PREFIX = "[AOH3_RESOURCE_MARKET];";
+/*  17 */   private static final Map<Integer, Offer> offers = new LinkedHashMap<>();
+/*  18 */   private static final List<Contract> contracts = new ArrayList<>();
+/*     */ 
+/*     */   
+/*     */   public static final class Offer
+/*     */   {
+/*     */     public final int sellerCivID;
+/*     */     public int quantity;
+/*     */     public int oilPerMonth;
+/*     */     public int goldPerMonth;
+/*     */     
+/*     */     public Offer(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
+/*  29 */       this.sellerCivID = param1Int1;
+/*  30 */       this.quantity = Math.max(1, param1Int2);
+/*  31 */       this.oilPerMonth = Math.max(1, param1Int3);
+/*  32 */       this.goldPerMonth = Math.max(1, param1Int4);
+/*     */     }
+/*     */   }
+/*     */   
+/*     */   public static final class Contract {
+/*     */     public final int sellerCivID;
+/*     */     public final int buyerCivID;
+/*     */     public final int oilPerMonth;
+/*     */     public final int goldPerMonth;
+/*     */     
+/*     */     public Contract(int param1Int1, int param1Int2, int param1Int3, int param1Int4) {
+/*  43 */       this.sellerCivID = param1Int1;
+/*  44 */       this.buyerCivID = param1Int2;
+/*  45 */       this.oilPerMonth = Math.max(1, param1Int3);
+/*  46 */       this.goldPerMonth = Math.max(1, param1Int4);
+/*     */     }
+/*     */   }
+/*     */   
+/*     */   public static void clearData() {
+/*  51 */     offers.clear();
+/*  52 */     contracts.clear();
+/*     */   }
+/*     */   
+/*     */   public static Offer getOffer(int paramInt) {
+/*  56 */     return offers.get(Integer.valueOf(paramInt));
+/*     */   }
+/*     */   
+/*     */   public static List<Offer> getOffers() {
+/*  60 */     return new ArrayList<>(offers.values());
+/*     */   }
+/*     */   
+/*     */   public static List<Contract> getContracts() {
+/*  64 */     return new ArrayList<>(contracts);
+/*     */   }
+/*     */   
+/*     */   public static List<Contract> getContractsForBuyer(int paramInt) {
+/*  68 */     ArrayList<Contract> arrayList = new ArrayList();
+/*  69 */     for (byte b = 0; b < contracts.size(); b++) {
+/*  70 */       Contract contract = contracts.get(b);
+/*  71 */       if (contract.buyerCivID == paramInt) {
+/*  72 */         arrayList.add(contract);
+/*     */       }
+/*     */     } 
+/*  75 */     return arrayList;
+/*     */   }
+/*     */   
+/*     */   public static List<Contract> getContractsForSeller(int paramInt) {
+/*  79 */     ArrayList<Contract> arrayList = new ArrayList();
+/*  80 */     for (byte b = 0; b < contracts.size(); b++) {
+/*  81 */       Contract contract = contracts.get(b);
+/*  82 */       if (contract.sellerCivID == paramInt) {
+/*  83 */         arrayList.add(contract);
+/*     */       }
+/*     */     } 
+/*  86 */     return arrayList;
+/*     */   }
+/*     */   
+/*     */   public static Contract getContract(int paramInt1, int paramInt2) {
+/*  90 */     for (byte b = 0; b < contracts.size(); b++) {
+/*  91 */       Contract contract = contracts.get(b);
+/*  92 */       if (contract.buyerCivID == paramInt1 && contract.sellerCivID == paramInt2) {
+/*  93 */         return contract;
+/*     */       }
+/*     */     } 
+/*  96 */     return null;
+/*     */   }
+/*     */   
+/*     */   public static int getMonthlyOilDelta(int paramInt) {
+/* 100 */     int i = 0;
+/* 101 */     for (byte b = 0; b < contracts.size(); b++) {
+/* 102 */       Contract contract = contracts.get(b);
+/* 103 */       if (contract.sellerCivID == paramInt) {
+/* 104 */         i -= contract.oilPerMonth;
+/*     */       }
+/* 106 */       if (contract.buyerCivID == paramInt) {
+/* 107 */         i += contract.oilPerMonth;
+/*     */       }
+/*     */     } 
+/* 110 */     return i;
+/*     */   }
+/*     */   
+/*     */   public static int getReservedOilFromOffers(int paramInt) {
+/* 114 */     Offer offer = getOffer(paramInt);
+/* 115 */     if (offer == null) {
+/* 116 */       return 0;
+/*     */     }
+/* 118 */     return offer.quantity * offer.oilPerMonth;
+/*     */   }
+/*     */   
+/*     */   public static int getCommittedOilFromContracts(int paramInt) {
+/* 122 */     int i = 0;
+/* 123 */     for (byte b = 0; b < contracts.size(); b++) {
+/* 124 */       Contract contract = contracts.get(b);
+/* 125 */       if (contract.sellerCivID == paramInt) {
+/* 126 */         i += contract.oilPerMonth;
+/*     */       }
+/*     */     } 
+/* 129 */     return i;
+/*     */   }
+/*     */   
+/*     */   private static int getMarketOilCapacity(int paramInt) {
+/* 133 */     int i = Math.max(0, LeagueOilManager.getMonthlyOilFromBuildings(paramInt));
+/*     */     try {
+/* 135 */       for (byte b = 0; b < Game.getCivsSize(); b++) {
+/* 136 */         if (b != paramInt) {
+/*     */ 
+/*     */           
+/* 139 */           if (LeagueOilManager.isOilSiphonActive(b, paramInt)) {
+/* 140 */             return 0;
+/*     */           }
+/* 142 */           if (LeagueOilManager.isOilSiphonActive(paramInt, b))
+/* 143 */             i += Math.max(0, LeagueOilManager.getMonthlyOilFromBuildings(b)); 
+/*     */         } 
+/*     */       } 
+/* 146 */     } catch (Exception exception) {
+/* 147 */       CFG.exceptionStack(exception);
+/*     */     } 
+/* 149 */     return i;
+/*     */   }
+/*     */   
+/*     */   public static float getNetMonthlyIncome(int paramInt) {
+/*     */     try {
+/* 154 */       Civilization civilization = Game.getCiv(paramInt);
+/* 155 */       return (civilization == null) ? 0.0F : civilization.getBalance();
+/* 156 */     } catch (Exception exception) {
+/* 157 */       CFG.exceptionStack(exception);
+/* 158 */       return 0.0F;
+/*     */     } 
+/*     */   }
+/*     */   
+/*     */   public static boolean canPublishOffer(int paramInt1, int paramInt2, int paramInt3, int paramInt4) {
+/* 163 */     if (paramInt1 < 0 || paramInt1 >= Game.getCivsSize()) {
+/* 164 */       return false;
+/*     */     }
+/* 166 */     if (paramInt2 <= 0 || paramInt3 <= 0 || paramInt4 <= 0) {
+/* 167 */       return false;
+/*     */     }
+/*     */     
+/* 170 */     int i = getMarketOilCapacity(paramInt1);
+/* 171 */     int j = getCommittedOilFromContracts(paramInt1);
+/* 172 */     return (i >= j + paramInt2 * paramInt3);
+/*     */   }
+/*     */   
+/*     */   public static boolean canBuyOffer(int paramInt1, int paramInt2) {
+/* 176 */     Offer offer = getOffer(paramInt2);
+/* 177 */     if (offer == null || offer.quantity <= 0) {
+/* 178 */       return false;
+/*     */     }
+/* 180 */     if (paramInt1 == paramInt2 || getContract(paramInt1, paramInt2) != null) {
+/* 181 */       return false;
+/*     */     }
+/*     */     
+/* 184 */     float f = getNetMonthlyIncome(paramInt1) - offer.goldPerMonth;
+/* 185 */     return (f >= 0.0F);
+/*     */   }
+/*     */   
+/*     */   public static boolean publishOfferLocal(int paramInt1, int paramInt2, int paramInt3) {
+/* 189 */     return publishOfferLocal(paramInt1, 1, paramInt2, paramInt3);
+/*     */   }
+/*     */   
+/*     */   public static boolean publishOfferLocal(int paramInt1, int paramInt2, int paramInt3, int paramInt4) {
+/* 193 */     if (paramInt2 <= 0 || paramInt3 <= 0 || paramInt4 <= 0) {
+/* 194 */       withdrawOfferLocal(paramInt1);
+/* 195 */       return true;
+/*     */     } 
+/* 197 */     if (!canPublishOffer(paramInt1, paramInt2, paramInt3, paramInt4)) {
+/* 198 */       return false;
+/*     */     }
+/*     */     
+/* 201 */     applyOffer(paramInt1, paramInt2, paramInt3, paramInt4);
+/* 202 */     sendHiddenCommand("OFFER;" + paramInt1 + ";" + paramInt2 + ";" + paramInt3 + ";" + paramInt4);
+/* 203 */     return true;
+/*     */   }
+/*     */   
+/*     */   public static boolean withdrawOfferLocal(int paramInt) {
+/* 207 */     offers.remove(Integer.valueOf(paramInt));
+/* 208 */     sendHiddenCommand("CLEAR;" + paramInt);
+/* 209 */     return true;
+/*     */   }
+/*     */   
+/*     */   public static boolean buyOfferLocal(int paramInt1, int paramInt2) {
+/* 213 */     if (!canBuyOffer(paramInt1, paramInt2)) {
+/* 214 */       return false;
+/*     */     }
+/*     */     
+/* 217 */     if (!acceptOffer(paramInt2, paramInt1)) {
+/* 218 */       return false;
+/*     */     }
+/*     */     
+/* 221 */     sendHiddenCommand("BUY;" + paramInt1 + ";" + paramInt2);
+/* 222 */     return true;
+/*     */   }
+/*     */   
+/*     */   public static boolean stopPurchaseLocal(int paramInt1, int paramInt2) {
+/* 226 */     if (!removeContract(paramInt2, paramInt1)) {
+/* 227 */       return false;
+/*     */     }
+/*     */     
+/* 230 */     sendHiddenCommand("STOP;" + paramInt1 + ";" + paramInt2);
+/* 231 */     return true;
+/*     */   }
+/*     */   
+/*     */   public static boolean handleHiddenCommand(String paramString) {
+/*     */     try {
+/* 236 */       if (paramString == null) {
+/* 237 */         return false;
+/*     */       }
+/* 239 */       if (!paramString.startsWith("[AOH3_RESOURCE_MARKET];")) {
+/* 240 */         int i = paramString.indexOf("[AOH3_RESOURCE_MARKET];");
+/* 241 */         if (i <= 0 || paramString.charAt(i - 1) != ';') {
+/* 242 */           return false;
+/*     */         }
+/* 244 */         paramString = paramString.substring(i);
+/*     */       } 
+/*     */       
+/* 247 */       String str1 = paramString.substring("[AOH3_RESOURCE_MARKET];".length());
+/* 248 */       String[] arrayOfString = str1.split(";");
+/* 249 */       if (arrayOfString.length < 2) {
+/* 250 */         return true;
+/*     */       }
+/*     */       
+/* 253 */       String str2 = arrayOfString[0].trim();
+/* 254 */       if ("OFFER".equals(str2) && arrayOfString.length >= 5) {
+/* 255 */         int i = Integer.parseInt(arrayOfString[1].trim());
+/* 256 */         if (i != Game.player.iCivID) {
+/* 257 */           applyOffer(i, 
+/*     */               
+/* 259 */               Integer.parseInt(arrayOfString[2].trim()), 
+/* 260 */               Integer.parseInt(arrayOfString[3].trim()), 
+/* 261 */               Integer.parseInt(arrayOfString[4].trim()));
+/*     */         }
+/* 263 */         return true;
+/*     */       } 
+/* 265 */       if ("CLEAR".equals(str2) && arrayOfString.length >= 2) {
+/* 266 */         int i = Integer.parseInt(arrayOfString[1].trim());
+/* 267 */         if (i != Game.player.iCivID) {
+/* 268 */           offers.remove(Integer.valueOf(i));
+/*     */         }
+/* 270 */         return true;
+/*     */       } 
+/* 272 */       if ("BUY".equals(str2) && arrayOfString.length >= 3) {
+/* 273 */         int i = Integer.parseInt(arrayOfString[1].trim());
+/* 274 */         int j = Integer.parseInt(arrayOfString[2].trim());
+/* 275 */         if (i != Game.player.iCivID) {
+/* 276 */           acceptOffer(j, i);
+/*     */         }
+/* 278 */         return true;
+/*     */       } 
+/* 280 */       if ("STOP".equals(str2) && arrayOfString.length >= 3) {
+/* 281 */         int i = Integer.parseInt(arrayOfString[1].trim());
+/* 282 */         int j = Integer.parseInt(arrayOfString[2].trim());
+/* 283 */         if (i != Game.player.iCivID) {
+/* 284 */           removeContract(j, i);
+/*     */         }
+/* 286 */         return true;
+/*     */       } 
+/* 288 */     } catch (Exception exception) {
+/* 289 */       CFG.exceptionStack(exception);
+/* 290 */       return true;
+/*     */     } 
+/*     */     
+/* 293 */     return false;
+/*     */   }
+/*     */   
+/*     */   private static void applyOffer(int paramInt1, int paramInt2, int paramInt3, int paramInt4) {
+/* 297 */     offers.put(Integer.valueOf(paramInt1), new Offer(paramInt1, paramInt2, paramInt3, paramInt4));
+/*     */   }
+/*     */   
+/*     */   private static boolean acceptOffer(int paramInt1, int paramInt2) {
+/* 301 */     Offer offer = getOffer(paramInt1);
+/* 302 */     if (offer == null || offer.quantity <= 0 || getContract(paramInt2, paramInt1) != null) {
+/* 303 */       return false;
+/*     */     }
+/*     */     
+/* 306 */     if (!canPublishOffer(paramInt1, offer.quantity, offer.oilPerMonth, offer.goldPerMonth)) {
+/* 307 */       offers.remove(Integer.valueOf(paramInt1));
+/* 308 */       return false;
+/*     */     } 
+/*     */     
+/* 311 */     adjustMonthlyIncome(paramInt1, offer.goldPerMonth);
+/* 312 */     adjustMonthlyIncome(paramInt2, -offer.goldPerMonth);
+/* 313 */     contracts.add(new Contract(paramInt1, paramInt2, offer.oilPerMonth, offer.goldPerMonth));
+/*     */     
+/* 315 */     offer.quantity--;
+/* 316 */     if (offer.quantity <= 0) {
+/* 317 */       offers.remove(Integer.valueOf(paramInt1));
+/*     */     }
+/* 319 */     return true;
+/*     */   }
+/*     */   
+/*     */   private static boolean removeContract(int paramInt1, int paramInt2) {
+/* 323 */     Iterator<Contract> iterator = contracts.iterator();
+/* 324 */     while (iterator.hasNext()) {
+/* 325 */       Contract contract = iterator.next();
+/* 326 */       if (contract.sellerCivID == paramInt1 && contract.buyerCivID == paramInt2) {
+/* 327 */         adjustMonthlyIncome(paramInt1, -contract.goldPerMonth);
+/* 328 */         adjustMonthlyIncome(paramInt2, contract.goldPerMonth);
+/* 329 */         iterator.remove();
+/* 330 */         return true;
+/*     */       } 
+/*     */     } 
+/* 333 */     return false;
+/*     */   }
+/*     */   
+/*     */   private static void adjustMonthlyIncome(int paramInt1, int paramInt2) {
+/*     */     try {
+/* 338 */       Civilization civilization = Game.getCiv(paramInt1);
+/* 339 */       if (civilization != null) {
+/* 340 */         civilization.civBonuses.MonthlyIncome += paramInt2;
+/*     */       }
+/* 342 */     } catch (Exception exception) {
+/* 343 */       CFG.exceptionStack(exception);
+/*     */     } 
+/*     */   }
+/*     */   
+/*     */   private static void sendHiddenCommand(String paramString) {
+/*     */     try {
+/* 349 */       if (SteamMultiManager.lobbyData != null && SteamMultiManager.lobbyData.lobbyID != null) {
+/* 350 */         SteamMultiManager.sendLobbyMessage3(SteamMultiManager.lobbyData.lobbyID, "[AOH3_RESOURCE_MARKET];" + paramString);
+/*     */       }
+/*     */     }
+/* 353 */     catch (Exception exception) {
+/* 354 */       CFG.exceptionStack(exception);
+/*     */     } 
+/*     */   }
+/*     */ }
 
-import aoc.kingdoms.lukasz.jakowski.CFG;
-import aoc.kingdoms.lukasz.jakowski.Game;
-import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
-import aoc.kingdoms.lukasz.league.oil.LeagueOilManager;
-import aoc.kingdoms.lukasz.map.civilization.Civilization;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
 
-public final class LeagueResourceMarketManager {
-  public static final String HIDDEN_PREFIX = "[AOH3_RESOURCE_MARKET];";
-
-  private static final Map<Integer, Offer> offers = new LinkedHashMap<>();
-  private static final List<Contract> contracts = new ArrayList<>();
-
-  private LeagueResourceMarketManager() {}
-
-  public static final class Offer {
-    public final int sellerCivID;
-    public int quantity;
-    public int oilPerMonth;
-    public int goldPerMonth;
-
-    public Offer(int sellerCivID, int quantity, int oilPerMonth, int goldPerMonth) {
-      this.sellerCivID = sellerCivID;
-      this.quantity = Math.max(1, quantity);
-      this.oilPerMonth = Math.max(1, oilPerMonth);
-      this.goldPerMonth = Math.max(1, goldPerMonth);
-    }
-  }
-
-  public static final class Contract {
-    public final int sellerCivID;
-    public final int buyerCivID;
-    public final int oilPerMonth;
-    public final int goldPerMonth;
-
-    public Contract(int sellerCivID, int buyerCivID, int oilPerMonth, int goldPerMonth) {
-      this.sellerCivID = sellerCivID;
-      this.buyerCivID = buyerCivID;
-      this.oilPerMonth = Math.max(1, oilPerMonth);
-      this.goldPerMonth = Math.max(1, goldPerMonth);
-    }
-  }
-
-  public static void clearData() {
-    offers.clear();
-    contracts.clear();
-  }
-
-  public static Offer getOffer(int sellerCivID) {
-    return offers.get(Integer.valueOf(sellerCivID));
-  }
-
-  public static List<Offer> getOffers() {
-    return new ArrayList<>(offers.values());
-  }
-
-  public static List<Contract> getContracts() {
-    return new ArrayList<>(contracts);
-  }
-
-  public static List<Contract> getContractsForBuyer(int buyerCivID) {
-    List<Contract> result = new ArrayList<>();
-    for (int i = 0; i < contracts.size(); i++) {
-      Contract contract = contracts.get(i);
-      if (contract.buyerCivID == buyerCivID) {
-        result.add(contract);
-      }
-    }
-    return result;
-  }
-
-  public static List<Contract> getContractsForSeller(int sellerCivID) {
-    List<Contract> result = new ArrayList<>();
-    for (int i = 0; i < contracts.size(); i++) {
-      Contract contract = contracts.get(i);
-      if (contract.sellerCivID == sellerCivID) {
-        result.add(contract);
-      }
-    }
-    return result;
-  }
-
-  public static Contract getContract(int buyerCivID, int sellerCivID) {
-    for (int i = 0; i < contracts.size(); i++) {
-      Contract contract = contracts.get(i);
-      if (contract.buyerCivID == buyerCivID && contract.sellerCivID == sellerCivID) {
-        return contract;
-      }
-    }
-    return null;
-  }
-
-  public static int getMonthlyOilDelta(int civID) {
-    int delta = 0;
-    for (int i = 0; i < contracts.size(); i++) {
-      Contract contract = contracts.get(i);
-      if (contract.sellerCivID == civID) {
-        delta -= contract.oilPerMonth;
-      }
-      if (contract.buyerCivID == civID) {
-        delta += contract.oilPerMonth;
-      }
-    }
-    return delta;
-  }
-
-  public static int getReservedOilFromOffers(int civID) {
-    Offer offer = getOffer(civID);
-    if (offer == null) {
-      return 0;
-    }
-    return offer.quantity * offer.oilPerMonth;
-  }
-
-  public static int getCommittedOilFromContracts(int civID) {
-    int committed = 0;
-    for (int i = 0; i < contracts.size(); i++) {
-      Contract contract = contracts.get(i);
-      if (contract.sellerCivID == civID) {
-        committed += contract.oilPerMonth;
-      }
-    }
-    return committed;
-  }
-
-  private static int getMarketOilCapacity(int civID) {
-    int total = Math.max(0, LeagueOilManager.getMonthlyOilFromBuildings(civID));
-    try {
-      for (int otherCivID = 0; otherCivID < Game.getCivsSize(); otherCivID++) {
-        if (otherCivID == civID) {
-          continue;
-        }
-        if (LeagueOilManager.isOilSiphonActive(otherCivID, civID)) {
-          return 0;
-        }
-        if (LeagueOilManager.isOilSiphonActive(civID, otherCivID)) {
-          total += Math.max(0, LeagueOilManager.getMonthlyOilFromBuildings(otherCivID));
-        }
-      }
-    } catch (Exception ex) {
-      CFG.exceptionStack(ex);
-    }
-    return total;
-  }
-
-  public static float getNetMonthlyIncome(int civID) {
-    try {
-      Civilization civ = Game.getCiv(civID);
-      return (civ == null) ? 0.0F : civ.getBalance();
-    } catch (Exception ex) {
-      CFG.exceptionStack(ex);
-      return 0.0F;
-    }
-  }
-
-  public static boolean canPublishOffer(int sellerCivID, int quantity, int oilPerMonth, int goldPerMonth) {
-    if (sellerCivID < 0 || sellerCivID >= Game.getCivsSize()) {
-      return false;
-    }
-    if (quantity <= 0 || oilPerMonth <= 0 || goldPerMonth <= 0) {
-      return false;
-    }
-
-    int monthlyOil = getMarketOilCapacity(sellerCivID);
-    int activeContracts = getCommittedOilFromContracts(sellerCivID);
-    return monthlyOil >= activeContracts + quantity * oilPerMonth;
-  }
-
-  public static boolean canBuyOffer(int buyerCivID, int sellerCivID) {
-    Offer offer = getOffer(sellerCivID);
-    if (offer == null || offer.quantity <= 0) {
-      return false;
-    }
-    if (buyerCivID == sellerCivID || getContract(buyerCivID, sellerCivID) != null) {
-      return false;
-    }
-
-    float projectedIncome = getNetMonthlyIncome(buyerCivID) - offer.goldPerMonth;
-    return (projectedIncome >= 0.0F);
-  }
-
-  public static boolean publishOfferLocal(int sellerCivID, int oilPerMonth, int goldPerMonth) {
-    return publishOfferLocal(sellerCivID, 1, oilPerMonth, goldPerMonth);
-  }
-
-  public static boolean publishOfferLocal(int sellerCivID, int quantity, int oilPerMonth, int goldPerMonth) {
-    if (quantity <= 0 || oilPerMonth <= 0 || goldPerMonth <= 0) {
-      withdrawOfferLocal(sellerCivID);
-      return true;
-    }
-    if (!canPublishOffer(sellerCivID, quantity, oilPerMonth, goldPerMonth)) {
-      return false;
-    }
-
-    applyOffer(sellerCivID, quantity, oilPerMonth, goldPerMonth);
-    sendHiddenCommand("OFFER;" + sellerCivID + ";" + quantity + ";" + oilPerMonth + ";" + goldPerMonth);
-    return true;
-  }
-
-  public static boolean withdrawOfferLocal(int sellerCivID) {
-    offers.remove(Integer.valueOf(sellerCivID));
-    sendHiddenCommand("CLEAR;" + sellerCivID);
-    return true;
-  }
-
-  public static boolean buyOfferLocal(int buyerCivID, int sellerCivID) {
-    if (!canBuyOffer(buyerCivID, sellerCivID)) {
-      return false;
-    }
-
-    if (!acceptOffer(sellerCivID, buyerCivID)) {
-      return false;
-    }
-
-    sendHiddenCommand("BUY;" + buyerCivID + ";" + sellerCivID);
-    return true;
-  }
-
-  public static boolean stopPurchaseLocal(int buyerCivID, int sellerCivID) {
-    if (!removeContract(sellerCivID, buyerCivID)) {
-      return false;
-    }
-
-    sendHiddenCommand("STOP;" + buyerCivID + ";" + sellerCivID);
-    return true;
-  }
-
-  public static boolean handleHiddenCommand(String command) {
-    try {
-      if (command == null) {
-        return false;
-      }
-      if (!command.startsWith(HIDDEN_PREFIX)) {
-        int hiddenIndex = command.indexOf(HIDDEN_PREFIX);
-        if (hiddenIndex <= 0 || command.charAt(hiddenIndex - 1) != ';') {
-          return false;
-        }
-        command = command.substring(hiddenIndex);
-      }
-
-      String payload = command.substring(HIDDEN_PREFIX.length());
-      String[] data = payload.split(";");
-      if (data.length < 2) {
-        return true;
-      }
-
-      String type = data[0].trim();
-      if ("OFFER".equals(type) && data.length >= 5) {
-        int sellerCivID = Integer.parseInt(data[1].trim());
-        if (sellerCivID != Game.player.iCivID) {
-          applyOffer(
-              sellerCivID,
-              Integer.parseInt(data[2].trim()),
-              Integer.parseInt(data[3].trim()),
-              Integer.parseInt(data[4].trim()));
-        }
-        return true;
-      }
-      if ("CLEAR".equals(type) && data.length >= 2) {
-        int sellerCivID = Integer.parseInt(data[1].trim());
-        if (sellerCivID != Game.player.iCivID) {
-          offers.remove(Integer.valueOf(sellerCivID));
-        }
-        return true;
-      }
-      if ("BUY".equals(type) && data.length >= 3) {
-        int buyerCivID = Integer.parseInt(data[1].trim());
-        int sellerCivID = Integer.parseInt(data[2].trim());
-        if (buyerCivID != Game.player.iCivID) {
-          acceptOffer(sellerCivID, buyerCivID);
-        }
-        return true;
-      }
-      if ("STOP".equals(type) && data.length >= 3) {
-        int buyerCivID = Integer.parseInt(data[1].trim());
-        int sellerCivID = Integer.parseInt(data[2].trim());
-        if (buyerCivID != Game.player.iCivID) {
-          removeContract(sellerCivID, buyerCivID);
-        }
-        return true;
-      }
-    } catch (Exception ex) {
-      CFG.exceptionStack(ex);
-      return true;
-    }
-
-    return false;
-  }
-
-  private static void applyOffer(int sellerCivID, int quantity, int oilPerMonth, int goldPerMonth) {
-    offers.put(Integer.valueOf(sellerCivID), new Offer(sellerCivID, quantity, oilPerMonth, goldPerMonth));
-  }
-
-  private static boolean acceptOffer(int sellerCivID, int buyerCivID) {
-    Offer offer = getOffer(sellerCivID);
-    if (offer == null || offer.quantity <= 0 || getContract(buyerCivID, sellerCivID) != null) {
-      return false;
-    }
-
-    if (!canPublishOffer(sellerCivID, offer.quantity, offer.oilPerMonth, offer.goldPerMonth)) {
-      offers.remove(Integer.valueOf(sellerCivID));
-      return false;
-    }
-
-    adjustMonthlyIncome(sellerCivID, offer.goldPerMonth);
-    adjustMonthlyIncome(buyerCivID, -offer.goldPerMonth);
-    contracts.add(new Contract(sellerCivID, buyerCivID, offer.oilPerMonth, offer.goldPerMonth));
-
-    offer.quantity--;
-    if (offer.quantity <= 0) {
-      offers.remove(Integer.valueOf(sellerCivID));
-    }
-    return true;
-  }
-
-  private static boolean removeContract(int sellerCivID, int buyerCivID) {
-    Iterator<Contract> iterator = contracts.iterator();
-    while (iterator.hasNext()) {
-      Contract contract = iterator.next();
-      if (contract.sellerCivID == sellerCivID && contract.buyerCivID == buyerCivID) {
-        adjustMonthlyIncome(sellerCivID, -contract.goldPerMonth);
-        adjustMonthlyIncome(buyerCivID, contract.goldPerMonth);
-        iterator.remove();
-        return true;
-      }
-    }
-    return false;
-  }
-
-  private static void adjustMonthlyIncome(int civID, int goldDelta) {
-    try {
-      Civilization civ = Game.getCiv(civID);
-      if (civ != null) {
-        civ.civBonuses.MonthlyIncome += goldDelta;
-      }
-    } catch (Exception ex) {
-      CFG.exceptionStack(ex);
-    }
-  }
-
-  private static void sendHiddenCommand(String payload) {
-    try {
-      if (SteamMultiManager.lobbyData != null && SteamMultiManager.lobbyData.lobbyID != null) {
-        SteamMultiManager.sendLobbyMessage3(
-            SteamMultiManager.lobbyData.lobbyID, HIDDEN_PREFIX + payload);
-      }
-    } catch (Exception ex) {
-      CFG.exceptionStack(ex);
-    }
-  }
-}
+/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\league\resources\LeagueResourceMarketManager.class
+ * Java compiler version: 26 (70.0)
+ * JD-Core Version:       1.1.3
+ */

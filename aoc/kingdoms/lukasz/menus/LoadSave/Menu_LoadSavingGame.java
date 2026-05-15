@@ -8,7 +8,6 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
 /*     */ import aoc.kingdoms.lukasz.menu.Menu;
 /*     */ import aoc.kingdoms.lukasz.menu.View;
-/*     */ import aoc.kingdoms.lukasz.menu_element.MenuElement;
 /*     */ import aoc.kingdoms.lukasz.menu_element.Status;
 /*     */ import aoc.kingdoms.lukasz.menus.InitGame;
 /*     */ import aoc.kingdoms.lukasz.textures.ImageManager;
@@ -17,19 +16,20 @@
 /*     */ import com.badlogic.gdx.graphics.Color;
 /*     */ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 /*     */ import java.util.ArrayList;
-/*     */ import java.util.List;
+/*     */ 
+/*     */ 
 /*     */ 
 /*     */ 
 /*     */ 
 /*     */ public class Menu_LoadSavingGame
 /*     */   extends Menu
 /*     */ {
-/*  26 */   public int iStepID = 0;
-/*  27 */   public int iNumOfSteps = 200;
+/*  27 */   public int iStepID = 0;
+/*  28 */   public int iNumOfSteps = 200;
 /*     */   
-/*  29 */   public static int SAVE_FILE_ID = 0;
+/*  30 */   public static int SAVE_FILE_ID = 0;
 /*     */   
-/*  31 */   public static View goToMenu = View.IN_GAME;
+/*  32 */   public static View goToMenu = View.IN_GAME;
 /*     */ 
 /*     */ 
 /*     */ 
@@ -41,424 +41,424 @@
 /*     */ 
 /*     */   
 /*     */   public Menu_LoadSavingGame() {
-/*  43 */     this.loadingName = "";
-/*     */     this.iStepID = 0;
-/*     */     List<MenuElement> menuElements = new ArrayList<>();
-/*     */     initMenu(null, 0, 0, CFG.GAME_WIDTH, CFG.GAME_HEIGHT, menuElements, true);
-/*     */     setLoadText(Game.lang.get("Saving") + " #1");
-/*     */   } public void draw(SpriteBatch oSB, int iTranslateX, int iTranslateY, boolean menuIsActive, Status titleStatus) {
-/*  49 */     loadAction();
-/*  50 */     if (InitGame.background != null) {
-/*  51 */       oSB.setColor(new Color(0.047058824F, 0.047058824F, 0.047058824F, 1.0F));
-/*  52 */       Images.pix.draw(oSB, iTranslateX, iTranslateY, CFG.GAME_WIDTH, CFG.GAME_HEIGHT);
+/*  44 */     this.loadingName = "";
+/*  45 */     this.iStepID = 0;
+/*  46 */     ArrayList arrayList = new ArrayList();
+/*  47 */     initMenu(null, 0, 0, CFG.GAME_WIDTH, CFG.GAME_HEIGHT, arrayList, true);
+/*  48 */     setLoadText(Game.lang.get("Saving") + " #1");
+/*     */   } public void draw(SpriteBatch paramSpriteBatch, int paramInt1, int paramInt2, boolean paramBoolean, Status paramStatus) {
+/*  50 */     loadAction();
+/*  51 */     if (InitGame.background != null) {
+/*  52 */       paramSpriteBatch.setColor(new Color(0.047058824F, 0.047058824F, 0.047058824F, 1.0F));
+/*  53 */       Images.pix.draw(paramSpriteBatch, paramInt1, paramInt2, CFG.GAME_WIDTH, CFG.GAME_HEIGHT);
 /*     */       
-/*  54 */       oSB.setColor(new Color(1.0F, 1.0F, 1.0F, this.iStepID / this.iNumOfSteps * 0.25F));
-/*  55 */       InitGame.background.draw(oSB, iTranslateX + (CFG.GAME_WIDTH - InitGame.backgroundWidth) / 2, iTranslateY + (CFG.GAME_HEIGHT - InitGame.backgroundHeight) / 2, InitGame.backgroundWidth, InitGame.backgroundHeight);
+/*  55 */       paramSpriteBatch.setColor(new Color(1.0F, 1.0F, 1.0F, (this.iStepID / this.iNumOfSteps) * 0.25F));
+/*  56 */       InitGame.background.draw(paramSpriteBatch, paramInt1 + (CFG.GAME_WIDTH - InitGame.backgroundWidth) / 2, paramInt2 + (CFG.GAME_HEIGHT - InitGame.backgroundHeight) / 2, InitGame.backgroundWidth, InitGame.backgroundHeight);
 /*     */ 
 /*     */       
-/*  58 */       oSB.setColor(new Color(1.0F, 1.0F, 1.0F, 0.95F + this.iStepID / this.iNumOfSteps * 0.05F));
+/*  59 */       paramSpriteBatch.setColor(new Color(1.0F, 1.0F, 1.0F, 0.95F + (this.iStepID / this.iNumOfSteps) * 0.05F));
 /*     */       
-/*  60 */       oSB.setShader(Renderer.shaderAlpha);
+/*  61 */       paramSpriteBatch.setShader(Renderer.shaderAlpha);
 /*     */       
-/*  62 */       InitGame.background.getTexture().bind(1);
-/*  63 */       Gdx.gl.glActiveTexture(33984);
+/*  63 */       InitGame.background.getTexture().bind(1);
+/*  64 */       Gdx.gl.glActiveTexture(33984);
 /*     */       
-/*  65 */       Images.gradientXY.draw(oSB, getPosX() + (CFG.GAME_WIDTH - InitGame.backgroundWidth) / 2 + iTranslateX, getPosY() + (CFG.GAME_HEIGHT - InitGame.backgroundHeight) / 2 + iTranslateY, InitGame.backgroundWidth, InitGame.backgroundHeight);
+/*  66 */       Images.gradientXY.draw(paramSpriteBatch, getPosX() + (CFG.GAME_WIDTH - InitGame.backgroundWidth) / 2 + paramInt1, getPosY() + (CFG.GAME_HEIGHT - InitGame.backgroundHeight) / 2 + paramInt2, InitGame.backgroundWidth, InitGame.backgroundHeight);
 /*     */       
-/*  67 */       oSB.flush();
-/*  68 */       oSB.setShader(Renderer.shaderDefault);
+/*  68 */       paramSpriteBatch.flush();
+/*  69 */       paramSpriteBatch.setShader(Renderer.shaderDefault);
 /*     */       
-/*  70 */       oSB.setColor(Color.WHITE);
+/*  71 */       paramSpriteBatch.setColor(Color.WHITE);
 /*     */     } 
 /*     */     
-/*  73 */     oSB.setColor(new Color(0.0F, 0.0F, 0.0F, 0.6F));
-/*  74 */     ImageManager.getImage(Images.gradientVertical).draw(oSB, iTranslateX, iTranslateY, CFG.GAME_WIDTH, CFG.PADDING * 3);
-/*  75 */     ImageManager.getImage(Images.gradientVertical).draw(oSB, iTranslateX, CFG.GAME_HEIGHT - CFG.PADDING * 3 + iTranslateY, CFG.GAME_WIDTH, CFG.PADDING * 3, false, true);
-/*  76 */     oSB.setColor(Color.WHITE);
+/*  74 */     paramSpriteBatch.setColor(new Color(0.0F, 0.0F, 0.0F, 0.6F));
+/*  75 */     ImageManager.getImage(Images.gradientVertical).draw(paramSpriteBatch, paramInt1, paramInt2, CFG.GAME_WIDTH, CFG.PADDING * 3);
+/*  76 */     ImageManager.getImage(Images.gradientVertical).draw(paramSpriteBatch, paramInt1, CFG.GAME_HEIGHT - CFG.PADDING * 3 + paramInt2, CFG.GAME_WIDTH, CFG.PADDING * 3, false, true);
+/*  77 */     paramSpriteBatch.setColor(Color.WHITE);
 /*     */     
-/*  78 */     super.draw(oSB, iTranslateX, iTranslateY, menuIsActive, titleStatus);
+/*  79 */     super.draw(paramSpriteBatch, paramInt1, paramInt2, paramBoolean, paramStatus);
 /*     */     
-/*  80 */     Renderer.drawLoading(oSB, iTranslateX, iTranslateY, 0.12F + 0.88F * this.iStepID / this.iNumOfSteps);
+/*  81 */     Renderer.drawLoading(paramSpriteBatch, paramInt1, paramInt2, 0.12F + 0.88F * this.iStepID / this.iNumOfSteps);
 /*     */     
-/*  82 */     Renderer.drawTextWithShadow(oSB, CFG.FONT_REGULAR_SMALL, this.loadingName, iTranslateX + CFG.PADDING * 4, iTranslateY + CFG.PADDING * 4, new Color(1.0F, 1.0F, 1.0F, 0.15F));
+/*  83 */     Renderer.drawTextWithShadow(paramSpriteBatch, CFG.FONT_REGULAR_SMALL, this.loadingName, paramInt1 + CFG.PADDING * 4, paramInt2 + CFG.PADDING * 4, new Color(1.0F, 1.0F, 1.0F, 0.15F));
 /*     */   }
 /*     */   
-/*     */   public void setLoadText(String sText) {
-/*  86 */     this.loadingName = sText;
+/*     */   public void setLoadText(String paramString) {
+/*  87 */     this.loadingName = paramString;
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */   
 /*     */   public final void loadAction() {
 /*     */     try {
-/*  93 */       setLoadText(Game.lang.get("Saving") + " #" + (this.iStepID + 2));
+/*  94 */       setLoadText(Game.lang.get("Saving") + " #" + Game.lang.get("Saving"));
 /*     */       
-/*  95 */       switch (this.iStepID) {
+/*  96 */       switch (this.iStepID) {
 /*     */         case 0:
-/*  97 */           SAVE_FILE_ID = 0;
+/*  98 */           SAVE_FILE_ID = 0;
 /*     */           
-/*  99 */           SaveGameManager.Save_1();
+/* 100 */           SaveGameManager.Save_1();
 /*     */           break;
 /*     */         
 /*     */         case 2:
-/* 103 */           SaveGameManager.Save_Provinces_Data();
+/* 104 */           SaveGameManager.Save_Provinces_Data();
 /*     */           break;
 /*     */         
 /*     */         case 5:
-/* 107 */           SaveGameManager.Save_Provinces_Data2();
+/* 108 */           SaveGameManager.Save_Provinces_Data2();
 /*     */           break;
 /*     */         
 /*     */         case 9:
-/* 111 */           SaveGameManager.Save_Provinces_Data3();
+/* 112 */           SaveGameManager.Save_Provinces_Data3();
 /*     */           break;
 /*     */         
 /*     */         case 12:
-/* 115 */           SaveGameManager.Save_Provinces_Data4();
+/* 116 */           SaveGameManager.Save_Provinces_Data4();
 /*     */           break;
 /*     */         
 /*     */         case 16:
-/* 119 */           SaveGameManager.Save_Provinces_Data5();
+/* 120 */           SaveGameManager.Save_Provinces_Data5();
 /*     */           break;
 /*     */         
 /*     */         case 20:
-/* 123 */           SaveGameManager.Save_Provinces_Data6();
+/* 124 */           SaveGameManager.Save_Provinces_Data6();
 /*     */           break;
 /*     */         
 /*     */         case 24:
-/* 127 */           SaveGameManager.Save_Provinces_Data7();
+/* 128 */           SaveGameManager.Save_Provinces_Data7();
 /*     */           break;
 /*     */         
 /*     */         case 28:
-/* 131 */           SaveGameManager.Save_Provinces_Data8();
+/* 132 */           SaveGameManager.Save_Provinces_Data8();
 /*     */           break;
 /*     */         
 /*     */         case 32:
-/* 135 */           SaveGameManager.Save_Provinces_Data9();
+/* 136 */           SaveGameManager.Save_Provinces_Data9();
 /*     */           break;
 /*     */         
 /*     */         case 35:
-/* 139 */           SaveGameManager.Save_Provinces_Data_Population();
+/* 140 */           SaveGameManager.Save_Provinces_Data_Population();
 /*     */           break;
 /*     */         
 /*     */         case 40:
-/* 143 */           SaveGameManager.Save_Provinces_Data_ConstructionBuilding();
+/* 144 */           SaveGameManager.Save_Provinces_Data_ConstructionBuilding();
 /*     */           break;
 /*     */         
 /*     */         case 42:
-/* 147 */           SAVE_FILE_ID = 0;
+/* 148 */           SAVE_FILE_ID = 0;
 /*     */           break;
 /*     */         
 /*     */         case 43:
-/* 151 */           if (SAVE_FILE_ID * GameValues.value.SAVE_PROVINCES_BUILDINGS_PER_FILE < Game.getProvincesSize()) {
-/* 152 */             SaveGameManager.Save_Provinces_Data_Buildings(SAVE_FILE_ID++);
+/* 152 */           if (SAVE_FILE_ID * GameValues.value.SAVE_PROVINCES_BUILDINGS_PER_FILE < Game.getProvincesSize()) {
+/* 153 */             SaveGameManager.Save_Provinces_Data_Buildings(SAVE_FILE_ID++);
 /*     */             return;
 /*     */           } 
 /*     */           break;
 /*     */         
 /*     */         case 44:
-/* 158 */           SAVE_FILE_ID = 0;
+/* 159 */           SAVE_FILE_ID = 0;
 /*     */           break;
 /*     */         
 /*     */         case 46:
-/* 162 */           SaveGameManager.saveGuarantee();
+/* 163 */           SaveGameManager.saveGuarantee();
 /*     */           break;
 /*     */         
 /*     */         case 48:
-/* 166 */           SaveGameManager.saveAlliances();
+/* 167 */           SaveGameManager.saveAlliances();
 /*     */           break;
 /*     */         
 /*     */         case 50:
-/* 170 */           SaveGameManager.saveRivals();
+/* 171 */           SaveGameManager.saveRivals();
 /*     */           break;
 /*     */         
 /*     */         case 53:
-/* 174 */           SaveGameManager.saveRelationsImprove();
+/* 175 */           SaveGameManager.saveRelationsImprove();
 /*     */           break;
 /*     */         
 /*     */         case 55:
-/* 178 */           SaveGameManager.saveRelationsDamage();
+/* 179 */           SaveGameManager.saveRelationsDamage();
 /*     */           break;
 /*     */         
 /*     */         case 57:
-/* 182 */           SaveGameManager.saveDefensive();
+/* 183 */           SaveGameManager.saveDefensive();
 /*     */           break;
 /*     */         
 /*     */         case 59:
-/* 186 */           SaveGameManager.saveMilitaryAccess();
+/* 187 */           SaveGameManager.saveMilitaryAccess();
 /*     */           break;
 /*     */         
 /*     */         case 61:
-/* 190 */           SaveGameManager.saveNonAggression();
+/* 191 */           SaveGameManager.saveNonAggression();
 /*     */           break;
 /*     */         
 /*     */         case 63:
-/* 194 */           SaveGameManager.saveTruces();
+/* 195 */           SaveGameManager.saveTruces();
 /*     */           break;
 /*     */         
 /*     */         case 65:
-/* 198 */           SaveGameManager.saveRelations();
+/* 199 */           SaveGameManager.saveRelations();
 /*     */           break;
 /*     */         
 /*     */         case 69:
-/* 202 */           SaveGameManager.saveRelations2();
+/* 203 */           SaveGameManager.saveRelations2();
 /*     */           break;
 /*     */         
 /*     */         case 73:
-/* 206 */           SaveGameManager.saveWars();
+/* 207 */           SaveGameManager.saveWars();
 /*     */           break;
 /*     */         
 /*     */         case 76:
-/* 210 */           SaveGameManager.Save_Provinces_Data_InvestDaysLeft();
+/* 211 */           SaveGameManager.Save_Provinces_Data_InvestDaysLeft();
 /*     */           break;
 /*     */         
 /*     */         case 79:
-/* 214 */           SaveGameManager.Save_Provinces_Data_InvestTax();
+/* 215 */           SaveGameManager.Save_Provinces_Data_InvestTax();
 /*     */           break;
 /*     */         
 /*     */         case 82:
-/* 218 */           SaveGameManager.Save_Provinces_Data_InvestManpower();
+/* 219 */           SaveGameManager.Save_Provinces_Data_InvestManpower();
 /*     */           break;
 /*     */         
 /*     */         case 85:
-/* 222 */           SaveGameManager.Save_Provinces_Data_InvestGrowthRate();
+/* 223 */           SaveGameManager.Save_Provinces_Data_InvestGrowthRate();
 /*     */           break;
 /*     */         
 /*     */         case 88:
-/* 226 */           SaveGameManager.Save_Provinces_Data_Infrastructure();
+/* 227 */           SaveGameManager.Save_Provinces_Data_Infrastructure();
 /*     */           break;
 /*     */         
 /*     */         case 91:
-/* 230 */           SaveGameManager.Save_Provinces_Data_CoreConstruction();
+/* 231 */           SaveGameManager.Save_Provinces_Data_CoreConstruction();
 /*     */           break;
 /*     */         
 /*     */         case 93:
-/* 234 */           SaveGameManager.Save_Provinces_Data_ReligionConversion();
+/* 235 */           SaveGameManager.Save_Provinces_Data_ReligionConversion();
 /*     */           break;
 /*     */         
 /*     */         case 95:
-/* 238 */           SaveGameManager.Save_Provinces_Data_WondersConstruction();
+/* 239 */           SaveGameManager.Save_Provinces_Data_WondersConstruction();
 /*     */           break;
 /*     */         
 /*     */         case 97:
-/* 242 */           SaveGameManager.Save_Civ_Data_UnlockedTechnologies();
+/* 243 */           SaveGameManager.Save_Civ_Data_UnlockedTechnologies();
 /*     */           break;
 /*     */         
 /*     */         case 101:
-/* 246 */           SaveGameManager.Save_Civ_Data_NukeProduction();
+/* 247 */           SaveGameManager.Save_Civ_Data_NukeProduction();
 /*     */           break;
 /*     */         
 /*     */         case 103:
-/* 250 */           SaveGameManager.Save_Civ_Data_ResearchProgress();
+/* 251 */           SaveGameManager.Save_Civ_Data_ResearchProgress();
 /*     */           break;
 /*     */         
 /*     */         case 106:
-/* 254 */           SaveGameManager.Save_Civ_Data_UnlockedAdvantages();
+/* 255 */           SaveGameManager.Save_Civ_Data_UnlockedAdvantages();
 /*     */           break;
 /*     */         
 /*     */         case 109:
-/* 258 */           SaveGameManager.Save_Civ_Data_Laws();
+/* 259 */           SaveGameManager.Save_Civ_Data_Laws();
 /*     */           break;
 /*     */ 
 /*     */         
 /*     */         case 111:
-/* 263 */           SaveGameManager.Save_Civ_Data_RecruitingArmy();
+/* 264 */           SaveGameManager.Save_Civ_Data_RecruitingArmy();
 /*     */           break;
 /*     */         
 /*     */         case 112:
-/* 267 */           SaveGameManager.Save_Civ_Data_RecruitArmyCreate();
+/* 268 */           SaveGameManager.Save_Civ_Data_RecruitArmyCreate();
 /*     */           break;
 /*     */ 
 /*     */         
 /*     */         case 115:
-/* 272 */           if (SAVE_FILE_ID * GameValues.value.SAVE_PROVINCES_ARMIES_PER_FILE < Game.getProvincesSize()) {
-/* 273 */             SaveGameManager.Save_Provinces_Data_Armies_MoreFiles(SAVE_FILE_ID++);
+/* 273 */           if (SAVE_FILE_ID * GameValues.value.SAVE_PROVINCES_ARMIES_PER_FILE < Game.getProvincesSize()) {
+/* 274 */             SaveGameManager.Save_Provinces_Data_Armies_MoreFiles(SAVE_FILE_ID++);
 /*     */             return;
 /*     */           } 
 /*     */           break;
 /*     */ 
 /*     */         
 /*     */         case 121:
-/* 280 */           SaveGameManager.Save_Map_Data_Plagues();
+/* 281 */           SaveGameManager.Save_Map_Data_Plagues();
 /*     */           break;
 /*     */         
 /*     */         case 123:
-/* 284 */           SaveGameManager.Save_Provinces_Data10();
+/* 285 */           SaveGameManager.Save_Provinces_Data10();
 /*     */           break;
 /*     */         
 /*     */         case 125:
-/* 288 */           SaveGameManager.Save_Provinces_Data_Plagues();
+/* 289 */           SaveGameManager.Save_Provinces_Data_Plagues();
 /*     */           break;
 /*     */         
 /*     */         case 127:
-/* 292 */           SaveGameManager.Save_Civs_Data_Rulers();
+/* 293 */           SaveGameManager.Save_Civs_Data_Rulers();
 /*     */           break;
 /*     */         
 /*     */         case 129:
-/* 296 */           SaveGameManager.Save_Civs_Data_RulersBonuses();
+/* 297 */           SaveGameManager.Save_Civs_Data_RulersBonuses();
 /*     */           break;
 /*     */         
 /*     */         case 132:
-/* 300 */           SaveGameManager.Save_Civs_Data_AdvisorsAdm();
+/* 301 */           SaveGameManager.Save_Civs_Data_AdvisorsAdm();
 /*     */           break;
 /*     */         
 /*     */         case 134:
-/* 304 */           SaveGameManager.Save_Civs_Data_AdvisorsAdmBonuses();
+/* 305 */           SaveGameManager.Save_Civs_Data_AdvisorsAdmBonuses();
 /*     */           break;
 /*     */         
 /*     */         case 136:
-/* 308 */           SaveGameManager.Save_Civs_Data_AdvisorsEconomy();
+/* 309 */           SaveGameManager.Save_Civs_Data_AdvisorsEconomy();
 /*     */           break;
 /*     */         
 /*     */         case 138:
-/* 312 */           SaveGameManager.Save_Civs_Data_AdvisorsEconomyBonuses();
+/* 313 */           SaveGameManager.Save_Civs_Data_AdvisorsEconomyBonuses();
 /*     */           break;
 /*     */         
 /*     */         case 141:
-/* 316 */           SaveGameManager.Save_Civs_Data_AdvisorsInnovation();
+/* 317 */           SaveGameManager.Save_Civs_Data_AdvisorsInnovation();
 /*     */           break;
 /*     */         
 /*     */         case 143:
-/* 320 */           SaveGameManager.Save_Civs_Data_AdvisorsInnovationBonuses();
+/* 321 */           SaveGameManager.Save_Civs_Data_AdvisorsInnovationBonuses();
 /*     */           break;
 /*     */         
 /*     */         case 145:
-/* 324 */           SaveGameManager.Save_Civs_Data_AdvisorsMilitary();
+/* 325 */           SaveGameManager.Save_Civs_Data_AdvisorsMilitary();
 /*     */           break;
 /*     */         
 /*     */         case 147:
-/* 328 */           SaveGameManager.Save_Civs_Data_AdvisorsMilitaryBonuses();
+/* 329 */           SaveGameManager.Save_Civs_Data_AdvisorsMilitaryBonuses();
 /*     */           break;
 /*     */         
 /*     */         case 149:
-/* 332 */           SaveGameManager.Save_Civs_Data_GeneralsNotAssigned();
+/* 333 */           SaveGameManager.Save_Civs_Data_GeneralsNotAssigned();
 /*     */           break;
 /*     */         
 /*     */         case 152:
-/* 336 */           SaveGameManager.Save_Civs_Data_TemporaryBonuses();
+/* 337 */           SaveGameManager.Save_Civs_Data_TemporaryBonuses();
 /*     */           break;
 /*     */         
 /*     */         case 155:
-/* 340 */           SaveGameManager.Save_Civs_Data_EventsVariables();
+/* 341 */           SaveGameManager.Save_Civs_Data_EventsVariables();
 /*     */           break;
 /*     */         
 /*     */         case 158:
-/* 344 */           SaveGameManager.Save_Civs_Data_EventsVariables2();
+/* 345 */           SaveGameManager.Save_Civs_Data_EventsVariables2();
 /*     */           break;
 /*     */         
 /*     */         case 160:
-/* 348 */           SaveGameManager.Save_Civs_Data_GoldenAges();
+/* 349 */           SaveGameManager.Save_Civs_Data_GoldenAges();
 /*     */           break;
 /*     */         
 /*     */         case 162:
-/* 352 */           SaveGameManager.Save_Civs_Data_Loans();
+/* 353 */           SaveGameManager.Save_Civs_Data_Loans();
 /*     */           break;
 /*     */         
 /*     */         case 164:
-/* 356 */           SaveGameManager.Save_Civs_Data_Legacies();
+/* 357 */           SaveGameManager.Save_Civs_Data_Legacies();
 /*     */           break;
 /*     */         
 /*     */         case 165:
-/* 360 */           SaveGameManager.Save_Civs_Data_MoveUnits();
+/* 361 */           SaveGameManager.Save_Civs_Data_MoveUnits();
 /*     */           break;
 /*     */         
 /*     */         case 168:
-/* 364 */           SaveGameManager.Save_Civs_Data_EventsData();
+/* 365 */           SaveGameManager.Save_Civs_Data_EventsData();
 /*     */           break;
 /*     */         
 /*     */         case 170:
-/* 368 */           SaveGameManager.Save_Civs_Data_EventsData2();
+/* 369 */           SaveGameManager.Save_Civs_Data_EventsData2();
 /*     */           break;
 /*     */         
 /*     */         case 172:
-/* 372 */           SaveGameManager.Save_Civs_Data_EventsData3();
+/* 373 */           SaveGameManager.Save_Civs_Data_EventsData3();
 /*     */           break;
 /*     */         
 /*     */         case 175:
-/* 376 */           SaveGameManager.Save_Civs_Data();
+/* 377 */           SaveGameManager.Save_Civs_Data();
 /*     */           break;
 /*     */         
 /*     */         case 178:
-/* 380 */           SaveGameManager.Save_Civs_Data2();
+/* 381 */           SaveGameManager.Save_Civs_Data2();
 /*     */           break;
 /*     */         
 /*     */         case 181:
-/* 384 */           SaveGameManager.Save_Civs_Data3();
+/* 385 */           SaveGameManager.Save_Civs_Data3();
 /*     */           break;
 /*     */         
 /*     */         case 183:
-/* 388 */           SaveGameManager.Save_Civs_Data4();
+/* 389 */           SaveGameManager.Save_Civs_Data4();
 /*     */           break;
 /*     */ 
 /*     */         
 /*     */         case 186:
-/* 393 */           SaveGameManager.Save_Player_Data();
+/* 394 */           SaveGameManager.Save_Player_Data();
 /*     */           break;
 /*     */         
 /*     */         case 188:
-/* 397 */           SaveGameManager.Save_Player_Stats();
+/* 398 */           SaveGameManager.Save_Player_Stats();
 /*     */           break;
 /*     */         
 /*     */         case 191:
-/* 401 */           SaveGameManager.Save_Player_Stats2();
+/* 402 */           SaveGameManager.Save_Player_Stats2();
 /*     */           break;
 /*     */         
 /*     */         case 193:
-/* 405 */           SaveGameManager.Save_Player_Stats3();
+/* 406 */           SaveGameManager.Save_Player_Stats3();
 /*     */           break;
 /*     */         
 /*     */         case 195:
-/* 409 */           SaveGameManager.Save_Map_AlliancesSpecial();
+/* 410 */           SaveGameManager.Save_Map_AlliancesSpecial();
 /*     */           break;
 /*     */ 
 /*     */         
 /*     */         case 198:
-/* 414 */           SaveGameManager.Save_Map_Data_Battles();
+/* 415 */           SaveGameManager.Save_Map_Data_Battles();
 /*     */           break;
 /*     */ 
 /*     */         
 /*     */         case 202:
-/* 419 */           SaveGameManager.Save_Rebels_Data_MoveUnits();
+/* 420 */           SaveGameManager.Save_Rebels_Data_MoveUnits();
 /*     */           break;
 /*     */         
 /*     */         case 205:
-/* 423 */           SaveGameManager.Save_Rebels_Data();
+/* 424 */           SaveGameManager.Save_Rebels_Data();
 /*     */           break;
 /*     */ 
 /*     */         
 /*     */         case 208:
-/* 428 */           SaveGameManager.Save_Civs_Data_AI_Merge();
+/* 429 */           SaveGameManager.Save_Civs_Data_AI_Merge();
 /*     */           break;
 /*     */         
 /*     */         case 211:
-/* 432 */           SaveGameManager.Save_Civs_Data_AI_CreateNewArmy();
+/* 433 */           SaveGameManager.Save_Civs_Data_AI_CreateNewArmy();
 /*     */           break;
 /*     */ 
 /*     */         
 /*     */         case 213:
-/* 437 */           SaveGameManager.Save_Civs_Data_AI_Diplomacy();
+/* 438 */           SaveGameManager.Save_Civs_Data_AI_Diplomacy();
 /*     */           break;
 /*     */ 
 /*     */         
 /*     */         case 215:
-/* 442 */           SaveGameManager.Save_Civs_Data_AI_Budget();
+/* 443 */           SaveGameManager.Save_Civs_Data_AI_Budget();
 /*     */           break;
 /*     */ 
 /*     */         
 /*     */         case 218:
-/* 447 */           Game.stats.saveStats();
+/* 448 */           Game.stats.saveStats();
 /*     */           break;
 /*     */ 
 /*     */         
 /*     */         case 221:
-/* 452 */           SaveGameManager.Save_Provinces_Data_Vassals();
+/* 453 */           SaveGameManager.Save_Provinces_Data_Vassals();
 /*     */           break;
 /*     */ 
 /*     */         
 /*     */         case 223:
-/* 457 */           if (SteamMultiManager.hasPendingHotJoinSnapshot()) {
-/* 458 */             SteamMultiManager.finishPendingHotJoinSnapshot();
+/* 458 */           if (SteamMultiManager.hasPendingHotJoinSnapshot()) {
+/* 459 */             SteamMultiManager.finishPendingHotJoinSnapshot();
 /*     */           }
-/* 460 */           Game.menuManager.setViewIDWithoutAnimation(goToMenu);
+/* 461 */           Game.menuManager.setViewIDWithoutAnimation(goToMenu);
 /*     */           break;
 /*     */       } 
 /*     */ 
@@ -467,17 +467,17 @@
 /*     */ 
 /*     */ 
 /*     */     
-/* 466 */     } catch (Exception ex) {
-/* 467 */       CFG.LOG(Game.lang.get("Saving") + ": " + this.iStepID);
-/* 468 */       CFG.exceptionStack(ex);
+/* 470 */     } catch (Exception exception) {
+/* 471 */       CFG.LOG(Game.lang.get("Saving") + ": " + Game.lang.get("Saving"));
+/* 472 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */     
-/* 471 */     this.iStepID++;
+/* 475 */     this.iStepID++;
 /*     */   }
 /*     */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\menus\LoadSave\Menu_LoadSavingGame.class
- * Java compiler version: 8 (52.0)
+/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\menus\LoadSave\Menu_LoadSavingGame.class
+ * Java compiler version: 26 (70.0)
  * JD-Core Version:       1.1.3
  */

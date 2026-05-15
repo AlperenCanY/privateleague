@@ -247,14 +247,14 @@
 /*     */ 
 /*     */   
 /*     */   public static final void deathOfRuler(int iCivID) {
-/* 250 */     if (iCivID == Game.player.iCivID) {
-/* 251 */       Game.player.addNotification(new Notification(Notification.Notification_Type.LEADER_DIED, Game.lang.get("DeathOfALeader") + ": " + (Game.getCiv(iCivID)).ruler.Name, Images.council, Game_Calendar.TURN_ID, Notification.Notification_BG.RED, Game.player.iCivID));
+/* 250 */     HappinessLeaderDeath.apply(SYNTHETIC_LOCAL_VARIABLE_0); if (SYNTHETIC_LOCAL_VARIABLE_0 == Game.player.iCivID) {
+/* 251 */       Game.player.addNotification(new Notification(Notification.Notification_Type.LEADER_DIED, Game.lang.get("DeathOfALeader") + ": " + (Game.getCiv(SYNTHETIC_LOCAL_VARIABLE_0)).ruler.Name, Images.council, Game_Calendar.TURN_ID, Notification.Notification_BG.RED, Game.player.iCivID));
 /*     */ 
 /*     */       
 /* 254 */       InGame_Info.iCivID = Game.player.iCivID;
 /* 255 */       InGame_Info.iCivID2 = 0;
 /*     */       
-/* 257 */       Game.menuManager.rebuildInGame_Info(Game.lang.get("DeathOfALeader"), (Game.getCiv(iCivID)).ruler.Name);
+/* 257 */       Game.menuManager.rebuildInGame_Info(Game.lang.get("DeathOfALeader"), (Game.getCiv(SYNTHETIC_LOCAL_VARIABLE_0)).ruler.Name);
 /* 258 */       InGame_Info.imgID = Images.infoCrown;
 /*     */       
 /* 260 */       Game.addSimpleTask(new Game.SimpleTask("rebuildCourt")
@@ -269,15 +269,15 @@
 /*     */           });
 /*     */     } 
 /*     */     
-/* 272 */     for (int i = 0; i < (Game.getCiv(iCivID)).inAllianceSize; i++) {
-/* 273 */       if (((Alliance)Game.alliancesSpecial.get(((Integer)(Game.getCiv(iCivID)).inAlliance.get(i)).intValue())).iLeaderCivID == iCivID && 
-/* 274 */         ((Alliance)Game.alliancesSpecial.get(((Integer)(Game.getCiv(iCivID)).inAlliance.get(i)).intValue())).typeOfAlliance == 0) {
-/* 275 */         ((Alliance)Game.alliancesSpecial.get(((Integer)(Game.getCiv(iCivID)).inAlliance.get(i)).intValue())).elections();
+/* 272 */     for (int i = 0; i < (Game.getCiv(SYNTHETIC_LOCAL_VARIABLE_0)).inAllianceSize; i++) {
+/* 273 */       if (((Alliance)Game.alliancesSpecial.get(((Integer)(Game.getCiv(SYNTHETIC_LOCAL_VARIABLE_0)).inAlliance.get(i)).intValue())).iLeaderCivID == SYNTHETIC_LOCAL_VARIABLE_0 && 
+/* 274 */         ((Alliance)Game.alliancesSpecial.get(((Integer)(Game.getCiv(SYNTHETIC_LOCAL_VARIABLE_0)).inAlliance.get(i)).intValue())).typeOfAlliance == 0) {
+/* 275 */         ((Alliance)Game.alliancesSpecial.get(((Integer)(Game.getCiv(SYNTHETIC_LOCAL_VARIABLE_0)).inAlliance.get(i)).intValue())).elections();
 /*     */       }
 /*     */     } 
 /*     */ 
 /*     */     
-/* 280 */     Game.addSimpleTask(new Game.SimpleTask("deathOfRuler" + iCivID, iCivID)
+/* 280 */     Game.addSimpleTask(new Game.SimpleTask("deathOfRuler" + SYNTHETIC_LOCAL_VARIABLE_0, SYNTHETIC_LOCAL_VARIABLE_0)
 /*     */         {
 /*     */           public void update() {
 /* 283 */             (Game.getCiv(this.id)).ruler.updateCivBonuses(this.id, -1);
@@ -994,7 +994,7 @@
 /*     */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\map\RulersManager.class
+/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\map\RulersManager.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

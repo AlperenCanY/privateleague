@@ -1,91 +1,97 @@
-package aoc.kingdoms.lukasz.league.oil;
+/*    */ package aoc.kingdoms.lukasz.league.oil;
+/*    */ 
+/*    */ import aoc.kingdoms.lukasz.jakowski.CFG;
+/*    */ import aoc.kingdoms.lukasz.jakowski.Game;
+/*    */ import aoc.kingdoms.lukasz.menu.Menu;
+/*    */ import aoc.kingdoms.lukasz.menu_element.MenuElement;
+/*    */ import java.lang.reflect.Field;
+/*    */ import java.util.List;
+/*    */ 
+/*    */ 
+/*    */ public final class LeagueOilHudInjector
+/*    */ {
+/*    */   public static void ensureHud() {
+/*    */     try {
+/* 15 */       if (Game.menuManager == null || !Game.menuManager.getInGame()) {
+/*    */         return;
+/*    */       }
+/*    */       
+/* 19 */       Menu menu = getInGameMenu();
+/* 20 */       if (menu == null) {
+/*    */         return;
+/*    */       }
+/*    */       
+/* 24 */       List<MenuElement> list = getMenuElements(menu);
+/* 25 */       if (list == null) {
+/*    */         return;
+/*    */       }
+/*    */       
+/* 29 */       for (byte b = 0; b < list.size(); b++) {
+/* 30 */         if (list.get(b) instanceof TextTop_OilHUD) {
+/*    */           return;
+/*    */         }
+/*    */       } 
+/*    */       
+/* 35 */       list.add(new TextTop_OilHUD());
+/* 36 */       setIntField(menu, "iMenuElementsSize", list.size());
+/* 37 */       menu.updateScrollable();
+/* 38 */       menu.updateLanguage();
+/* 39 */     } catch (Exception exception) {
+/* 40 */       CFG.exceptionStack(exception);
+/*    */     } 
+/*    */   }
+/*    */ 
+/*    */   
+/*    */   private static Menu getInGameMenu() throws Exception {
+/* 46 */     Field field = getField(Game.menuManager.getClass(), "menus");
+/* 47 */     List<List> list = (List)field.get(Game.menuManager);
+/* 48 */     int i = getIntField(Game.menuManager, "IN_GAME");
+/* 49 */     if (list == null || i < 0 || i >= list.size()) {
+/* 50 */       return null;
+/*    */     }
+/*    */     
+/* 53 */     List<Menu> list1 = list.get(i);
+/* 54 */     if (list1 == null || list1.isEmpty()) {
+/* 55 */       return null;
+/*    */     }
+/*    */     
+/* 58 */     return list1.get(0);
+/*    */   }
+/*    */ 
+/*    */   
+/*    */   private static List<MenuElement> getMenuElements(Menu paramMenu) throws Exception {
+/* 63 */     Field field = getField(paramMenu.getClass(), "menuElements");
+/* 64 */     return (List<MenuElement>)field.get(paramMenu);
+/*    */   }
+/*    */   
+/*    */   private static int getIntField(Object paramObject, String paramString) throws Exception {
+/* 68 */     Field field = getField(paramObject.getClass(), paramString);
+/* 69 */     return field.getInt(paramObject);
+/*    */   }
+/*    */   
+/*    */   private static void setIntField(Object paramObject, String paramString, int paramInt) throws Exception {
+/* 73 */     Field field = getField(paramObject.getClass(), paramString);
+/* 74 */     field.setInt(paramObject, paramInt);
+/*    */   }
+/*    */   
+/*    */   private static Field getField(Class<?> paramClass, String paramString) throws Exception {
+/* 78 */     Class<?> clazz = paramClass;
+/* 79 */     while (clazz != null) {
+/*    */       try {
+/* 81 */         Field field = clazz.getDeclaredField(paramString);
+/* 82 */         field.setAccessible(true);
+/* 83 */         return field;
+/* 84 */       } catch (NoSuchFieldException noSuchFieldException) {
+/* 85 */         clazz = clazz.getSuperclass();
+/*    */       } 
+/*    */     } 
+/*    */     
+/* 89 */     throw new NoSuchFieldException(paramString);
+/*    */   }
+/*    */ }
 
-import aoc.kingdoms.lukasz.jakowski.CFG;
-import aoc.kingdoms.lukasz.jakowski.Game;
-import aoc.kingdoms.lukasz.menu.Menu;
-import aoc.kingdoms.lukasz.menu_element.MenuElement;
-import java.lang.reflect.Field;
-import java.util.List;
 
-public final class LeagueOilHudInjector {
-  private LeagueOilHudInjector() {}
-
-  public static void ensureHud() {
-    try {
-      if (Game.menuManager == null || !Game.menuManager.getInGame()) {
-        return;
-      }
-
-      Menu inGameMenu = getInGameMenu();
-      if (inGameMenu == null) {
-        return;
-      }
-
-      List<MenuElement> menuElements = getMenuElements(inGameMenu);
-      if (menuElements == null) {
-        return;
-      }
-
-      for (int i = 0; i < menuElements.size(); i++) {
-        if (menuElements.get(i) instanceof TextTop_OilHUD) {
-          return;
-        }
-      }
-
-      menuElements.add(new TextTop_OilHUD());
-      setIntField(inGameMenu, "iMenuElementsSize", menuElements.size());
-      inGameMenu.updateScrollable();
-      inGameMenu.updateLanguage();
-    } catch (Exception exception) {
-      CFG.exceptionStack(exception);
-    }
-  }
-
-  @SuppressWarnings("unchecked")
-  private static Menu getInGameMenu() throws Exception {
-    Field menusField = getField(Game.menuManager.getClass(), "menus");
-    List<List<Menu>> menus = (List<List<Menu>>)menusField.get(Game.menuManager);
-    int inGameIndex = getIntField(Game.menuManager, "IN_GAME");
-    if (menus == null || inGameIndex < 0 || inGameIndex >= menus.size()) {
-      return null;
-    }
-
-    List<Menu> inGameMenus = menus.get(inGameIndex);
-    if (inGameMenus == null || inGameMenus.isEmpty()) {
-      return null;
-    }
-
-    return inGameMenus.get(0);
-  }
-
-  @SuppressWarnings("unchecked")
-  private static List<MenuElement> getMenuElements(Menu menu) throws Exception {
-    Field menuElementsField = getField(menu.getClass(), "menuElements");
-    return (List<MenuElement>)menuElementsField.get(menu);
-  }
-
-  private static int getIntField(Object target, String fieldName) throws Exception {
-    Field field = getField(target.getClass(), fieldName);
-    return field.getInt(target);
-  }
-
-  private static void setIntField(Object target, String fieldName, int value) throws Exception {
-    Field field = getField(target.getClass(), fieldName);
-    field.setInt(target, value);
-  }
-
-  private static Field getField(Class<?> type, String fieldName) throws Exception {
-    Class<?> current = type;
-    while (current != null) {
-      try {
-        Field field = current.getDeclaredField(fieldName);
-        field.setAccessible(true);
-        return field;
-      } catch (NoSuchFieldException noSuchFieldException) {
-        current = current.getSuperclass();
-      }
-    }
-
-    throw new NoSuchFieldException(fieldName);
-  }
-}
+/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\league\oil\LeagueOilHudInjector.class
+ * Java compiler version: 23 (67.0)
+ * JD-Core Version:       1.1.3
+ */

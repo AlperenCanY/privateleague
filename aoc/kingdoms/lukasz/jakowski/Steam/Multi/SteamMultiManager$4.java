@@ -557,31 +557,75 @@
 /*     */ 
 /*     */ 
 /*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
+/*     */ 
 /*     */ class null
 /*     */   implements SteamNetworkingCallback
 /*     */ {
 /*     */   public void onP2PSessionConnectFail(SteamID paramSteamID, SteamNetworking.P2PSessionError paramP2PSessionError) {
-/* 564 */     CFG.LOG("onP2PSessionConnectFail, steamIDRemote: " + String.valueOf(paramSteamID) + ", sessionError: " + paramP2PSessionError.name());
+/* 608 */     CFG.LOG("onP2PSessionConnectFail, steamIDRemote: " + String.valueOf(paramSteamID) + ", sessionError: " + paramP2PSessionError.name());
 /*     */     
-/* 566 */     String str = Game.lang.get("P2PSessionConnectFail") + ": " + Game.lang.get("P2PSessionConnectFail");
+/* 610 */     String str = Game.lang.get("P2PSessionConnectFail") + ": " + Game.lang.get("P2PSessionConnectFail");
 /*     */     
-/* 568 */     SteamMultiManager.addLobbyChatMessage(str);
-/* 569 */     if (Game.menuManager.getInMultiLobby()) {
-/* 570 */       Game.menuManager.rebuildMultiLobby();
+/* 612 */     SteamMultiManager.addLobbyChatMessage(str);
+/* 613 */     if (Game.menuManager.getInMultiLobby()) {
+/* 614 */       Game.menuManager.rebuildMultiLobby();
 /*     */     }
-/* 572 */     else if (Game.menuManager.getInGame() || Game.menuManager.getInGameLegacies()) {
-/* 573 */       Game.player.addNotification(new Notification(Notification.Notification_Type.MULTI_CHAT, str, Images.world, Game_Calendar.TURN_ID, Notification.Notification_BG.NEUTRAL_BG, 0));
+/* 616 */     else if (Game.menuManager.getInGame() || Game.menuManager.getInGameLegacies()) {
+/* 617 */       Game.player.addNotification(new Notification(Notification.Notification_Type.MULTI_CHAT, str, Images.world, Game_Calendar.TURN_ID, Notification.Notification_BG.NEUTRAL_BG, 0));
 /*     */     } 
 /*     */   }
 /*     */ 
 /*     */   
 /*     */   public void onP2PSessionRequest(SteamID paramSteamID) {
-/* 579 */     CFG.LOG("onP2PSessionRequest, steamIDRemote: " + String.valueOf(paramSteamID));
+/* 623 */     CFG.LOG("onP2PSessionRequest, steamIDRemote: " + String.valueOf(paramSteamID));
 /*     */   }
 /*     */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\SteamMultiManager$4.class
- * Java compiler version: 23 (67.0)
+/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\SteamMultiManager$4.class
+ * Java compiler version: 26 (70.0)
  * JD-Core Version:       1.1.3
  */

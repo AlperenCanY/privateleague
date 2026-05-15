@@ -6,8 +6,8 @@
 /*     */ import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
 /*     */ import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
 /*     */ import java.io.BufferedReader;
-/*     */ import java.io.FileWriter;
 /*     */ import java.io.FileReader;
+/*     */ import java.io.FileWriter;
 /*     */ import java.io.IOException;
 /*     */ import java.io.PrintWriter;
 /*     */ import java.text.SimpleDateFormat;
@@ -18,13 +18,13 @@
 /*     */ {
 /*     */   private static boolean crashLogWriting = false;
 /*     */   
-/*     */   public static void main(String[] arg) {
-/*     */     Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
-/*     */       public void uncaughtException(Thread thread, Throwable throwable) {
-/*     */         DesktopLauncher.writeCrashLog("Uncaught exception on thread: " + thread.getName(), throwable);
-/*     */       }
-/*     */     });
-/*  16 */     Lwjgl3ApplicationConfiguration config = new Lwjgl3ApplicationConfiguration();
+/*     */   public static void main(String[] paramArrayOfString) {
+/*  22 */     Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
+/*     */           public void uncaughtException(Thread param1Thread, Throwable param1Throwable) {
+/*  24 */             DesktopLauncher.writeCrashLog("Uncaught exception on thread: " + param1Thread.getName(), param1Throwable);
+/*     */           }
+/*     */         });
+/*  27 */     Lwjgl3ApplicationConfiguration lwjgl3ApplicationConfiguration = new Lwjgl3ApplicationConfiguration();
 /*     */ 
 /*     */ 
 /*     */ 
@@ -45,113 +45,113 @@
 /*     */ 
 /*     */ 
 /*     */     
-/*  37 */     config.setTitle("Age of History 3");
+/*  48 */     lwjgl3ApplicationConfiguration.setTitle("Age of History 3");
 /*     */     
-/*  39 */     config.setWindowIcon(Files.FileType.Internal, new String[] { "gfx/icon/icon_16x16.png" });
-/*  40 */     config.setWindowIcon(Files.FileType.Internal, new String[] { "gfx/icon/icon_32x32.png" });
-/*  41 */     config.setWindowIcon(Files.FileType.Internal, new String[] { "gfx/icon/icon_128x128.png" });
+/*  50 */     lwjgl3ApplicationConfiguration.setWindowIcon(Files.FileType.Internal, new String[] { "gfx/icon/icon_16x16.png" });
+/*  51 */     lwjgl3ApplicationConfiguration.setWindowIcon(Files.FileType.Internal, new String[] { "gfx/icon/icon_32x32.png" });
+/*  52 */     lwjgl3ApplicationConfiguration.setWindowIcon(Files.FileType.Internal, new String[] { "gfx/icon/icon_128x128.png" });
 /*     */     
-/*  43 */     config.setResizable(false);
+/*  54 */     lwjgl3ApplicationConfiguration.setResizable(false);
 /*     */     
-/*  45 */     int tWidth = -1;
-/*  46 */     int tHeight = -1;
-/*  47 */     boolean fullScreenMode = false;
+/*  56 */     int i = -1;
+/*  57 */     int j = -1;
+/*  58 */     boolean bool1 = false;
 /*     */     
-/*  49 */     int tSamples = -1;
-/*  50 */     boolean tVSync = true;
+/*  60 */     int k = -1;
+/*  61 */     boolean bool2 = true;
 /*     */     
 /*     */     try {
-/*  53 */       FileReader fr = new FileReader("settings/Config.txt");
-/*  54 */       BufferedReader bfr = new BufferedReader(fr);
-/*  55 */       String sLine = "";
+/*  64 */       FileReader fileReader = new FileReader("settings/Config.txt");
+/*  65 */       BufferedReader bufferedReader = new BufferedReader(fileReader);
+/*  66 */       String str = "";
 /*     */       
-/*  57 */       while ((sLine = bfr.readLine()) != null) {
-/*  58 */         String[] tempR = sLine.replace(";", "").split("=");
+/*  68 */       while ((str = bufferedReader.readLine()) != null) {
+/*  69 */         String[] arrayOfString = str.replace(";", "").split("=");
 /*     */         try {
-/*  60 */           if (tempR[0].equals("FULLSCREEN")) {
-/*  61 */             fullScreenMode = Boolean.parseBoolean(tempR[1]); continue;
+/*  71 */           if (arrayOfString[0].equals("FULLSCREEN")) {
+/*  72 */             bool1 = Boolean.parseBoolean(arrayOfString[1]); continue;
 /*     */           } 
-/*  63 */           if (tempR[0].equals("WIDTH")) {
-/*  64 */             tWidth = Integer.parseInt(tempR[1]); continue;
+/*  74 */           if (arrayOfString[0].equals("WIDTH")) {
+/*  75 */             i = Integer.parseInt(arrayOfString[1]); continue;
 /*     */           } 
-/*  66 */           if (tempR[0].equals("HEIGHT")) {
-/*  67 */             tHeight = Integer.parseInt(tempR[1]); continue;
+/*  77 */           if (arrayOfString[0].equals("HEIGHT")) {
+/*  78 */             j = Integer.parseInt(arrayOfString[1]); continue;
 /*     */           } 
-/*  69 */           if (tempR[0].equals("ANTIALIASING")) {
-/*  70 */             tSamples = Integer.parseInt(tempR[1]); continue;
+/*  80 */           if (arrayOfString[0].equals("ANTIALIASING")) {
+/*  81 */             k = Integer.parseInt(arrayOfString[1]); continue;
 /*     */           } 
-/*  72 */           if (tempR[0].equals("VSYNC")) {
-/*  73 */             tVSync = Boolean.parseBoolean(tempR[1]);
+/*  83 */           if (arrayOfString[0].equals("VSYNC")) {
+/*  84 */             bool2 = Boolean.parseBoolean(arrayOfString[1]);
 /*     */           }
-/*  75 */         } catch (Exception ex) {
-/*  76 */           tWidth = -1;
-/*  77 */           tHeight = -1;
-/*  78 */           fullScreenMode = true;
+/*  86 */         } catch (Exception exception) {
+/*  87 */           i = -1;
+/*  88 */           j = -1;
+/*  89 */           bool1 = true;
 /*     */           
-/*  80 */           tSamples = -1;
-/*  81 */           tVSync = true;
+/*  91 */           k = -1;
+/*  92 */           bool2 = true;
 /*     */           
 /*     */           break;
 /*     */         } 
 /*     */       } 
-/*  86 */       fr.close();
-/*  87 */       fr = null;
-/*  88 */       bfr = null;
-/*  89 */     } catch (IOException iOException) {}
+/*  97 */       fileReader.close();
+/*  98 */       fileReader = null;
+/*  99 */       bufferedReader = null;
+/* 100 */     } catch (IOException iOException) {}
 /*     */ 
 /*     */ 
 /*     */     
-/*  93 */     if (tWidth < 0 && tHeight < 0) {
-/*  94 */       config.setFullscreenMode(Lwjgl3ApplicationConfiguration.getDisplayMode());
+/* 104 */     if (i < 0 && j < 0) {
+/* 105 */       lwjgl3ApplicationConfiguration.setFullscreenMode(Lwjgl3ApplicationConfiguration.getDisplayMode());
 /*     */     } else {
 /*     */       
-/*  97 */       config.setWindowedMode(tWidth, tHeight);
+/* 108 */       lwjgl3ApplicationConfiguration.setWindowedMode(i, j);
 /*     */       
-/*  99 */       if (fullScreenMode) {
-/* 100 */         config.setFullscreenMode(Lwjgl3ApplicationConfiguration.getDisplayMode());
+/* 110 */       if (bool1) {
+/* 111 */         lwjgl3ApplicationConfiguration.setFullscreenMode(Lwjgl3ApplicationConfiguration.getDisplayMode());
 /*     */       }
 /*     */     } 
 /*     */     
-/* 104 */     config.useVsync(tVSync);
+/* 115 */     lwjgl3ApplicationConfiguration.useVsync(bool2);
 /*     */     
-/* 106 */     config.setAudioConfig(32, 512, 18);
+/* 117 */     lwjgl3ApplicationConfiguration.setAudioConfig(32, 512, 18);
 /*     */     
 /*     */     try {
-/* 108 */       new Lwjgl3Application((ApplicationListener)new AA_Game(), config);
-/*     */     } catch (Throwable throwable) {
-/*     */       writeCrashLog("Fatal crash in main thread", throwable);
-/*     */       throw throwable;
+/* 120 */       new Lwjgl3Application((ApplicationListener)new AA_Game(), lwjgl3ApplicationConfiguration);
+/* 121 */     } catch (Throwable throwable) {
+/* 122 */       writeCrashLog("Fatal crash in main thread", throwable);
+/* 123 */       throw throwable;
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   private static synchronized void writeCrashLog(String context, Throwable throwable) {
-/*     */     if (crashLogWriting) {
+/*     */   private static synchronized void writeCrashLog(String paramString, Throwable paramThrowable) {
+/* 128 */     if (crashLogWriting) {
 /*     */       return;
 /*     */     }
-/*     */     crashLogWriting = true;
-/*     */     PrintWriter writer = null;
-/*     */     try {
-/*     */       writer = new PrintWriter(new FileWriter("league_crash.txt", false));
-/*     */       writer.println("League crash report");
-/*     */       writer.println("Time: " + (new SimpleDateFormat("yyyy-MM-dd HH:mm:ss")).format(new Date()));
-/*     */       writer.println("Context: " + context);
-/*     */       writer.println("Java: " + System.getProperty("java.version"));
-/*     */       writer.println("OS: " + System.getProperty("os.name") + " " + System.getProperty("os.version") + " " + System.getProperty("os.arch"));
-/*     */       writer.println("Working directory: " + System.getProperty("user.dir"));
-/*     */       writer.println();
-/*     */       throwable.printStackTrace(writer);
-/*     */     } catch (Throwable ignored) {
-/*     */     } finally {
-/*     */       if (writer != null) {
-/*     */         writer.close();
+/* 131 */     crashLogWriting = true;
+/* 132 */     PrintWriter printWriter = null;
+/*     */     
+/* 134 */     try { printWriter = new PrintWriter(new FileWriter("league_crash.txt", false));
+/* 135 */       printWriter.println("League crash report");
+/* 136 */       printWriter.println("Time: " + (new SimpleDateFormat("yyyy-MM-dd HH:mm:ss")).format(new Date()));
+/* 137 */       printWriter.println("Context: " + paramString);
+/* 138 */       printWriter.println("Java: " + System.getProperty("java.version"));
+/* 139 */       printWriter.println("OS: " + System.getProperty("os.name") + " " + System.getProperty("os.version") + " " + System.getProperty("os.arch"));
+/* 140 */       printWriter.println("Working directory: " + System.getProperty("user.dir"));
+/* 141 */       printWriter.println();
+/* 142 */       paramThrowable.printStackTrace(printWriter); }
+/* 143 */     catch (Throwable throwable) {  }
+/*     */     finally
+/* 145 */     { if (printWriter != null) {
+/* 146 */         printWriter.close();
 /*     */       }
-/*     */       crashLogWriting = false;
-/*     */     } 
+/* 148 */       crashLogWriting = false; }
+/*     */   
 /*     */   }
 /*     */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\jakowski\desktop\DesktopLauncher.class
+/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\jakowski\desktop\DesktopLauncher.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

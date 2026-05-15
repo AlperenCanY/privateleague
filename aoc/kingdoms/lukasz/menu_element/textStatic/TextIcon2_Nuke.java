@@ -1,19 +1,25 @@
-package aoc.kingdoms.lukasz.menu_element.textStatic;
+/*    */ package aoc.kingdoms.lukasz.menu_element.textStatic;
+/*    */ 
+/*    */ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+/*    */ 
+/*    */ public class TextIcon2_Nuke extends TextIcon2 {
+/*    */   public TextIcon2_Nuke(String paramString, int paramInt1, int paramInt2, int paramInt3, int paramInt4, int paramInt5) {
+/*  7 */     super(paramString, paramInt1, paramInt2, paramInt3, paramInt4, paramInt5);
+/*  8 */     setClickable(false);
+/*  9 */     setVisible(false);
+/* 10 */     setWidth(0);
+/* 11 */     setHeight(0);
+/*    */   }
+/*    */   
+/*    */   public void draw(SpriteBatch paramSpriteBatch, int paramInt1, int paramInt2, boolean paramBoolean1, boolean paramBoolean2) {}
+/*    */   
+/*    */   public boolean canBeHovered() {
+/* 17 */     return false;
+/*    */   }
+/*    */ }
 
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
-public class TextIcon2_Nuke extends TextIcon2 {
-  public TextIcon2_Nuke(String sText, int imageID, int nPosX, int nPosY, int nWidth, int nHeight) {
-    super(sText, imageID, nPosX, nPosY, nWidth, nHeight);
-    setClickable(false);
-    setVisible(false);
-    setWidth(0);
-    setHeight(0);
-  }
-
-  public void draw(SpriteBatch oSB, int iTranslateX, int iTranslateY, boolean isActive, boolean scrollableY) {}
-
-  public boolean canBeHovered() {
-    return false;
-  }
-}
+/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\menu_element\textStatic\TextIcon2_Nuke.class
+ * Java compiler version: 26 (70.0)
+ * JD-Core Version:       1.1.3
+ */
