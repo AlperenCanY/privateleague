@@ -20,14 +20,14 @@
 /*     */     
 /*     */     public int iCost;
 /*     */     
-/*     */     public void addArmy(int iUnitID, int iArmyID) {
-/*  24 */       this.iUnitID.add(Integer.valueOf(iUnitID));
-/*  25 */       this.iArmyID.add(Integer.valueOf(iArmyID));
+/*     */     public void addArmy(int param1Int1, int param1Int2) {
+/*  24 */       this.iUnitID.add(Integer.valueOf(param1Int1));
+/*  25 */       this.iArmyID.add(Integer.valueOf(param1Int2));
 /*     */     }
 /*     */     
-/*     */     public void buildCost(int civID) {
+/*     */     public void buildCost(int param1Int) {
 /*  29 */       for (int i = this.iUnitID.size() - 1; i >= 0; i--) {
-/*  30 */         this.iCost += ArmyManager.getRecruitmentCost(civID, -1, ((Integer)this.iUnitID.get(i)).intValue(), ((Integer)this.iArmyID.get(i)).intValue(), ArmyManager.getRecruitmentCost_Regiments(civID) + i);
+/*  30 */         this.iCost += ArmyManager.getRecruitmentCost(param1Int, -1, ((Integer)this.iUnitID.get(i)).intValue(), ((Integer)this.iArmyID.get(i)).intValue(), ArmyManager.getRecruitmentCost_Regiments(param1Int) + i);
 /*     */       }
 /*     */       
 /*  33 */       this.iCost = (int)(this.iCost * GameValues.army.MERCENARIES_COST_EXTRA_PER_REGIMENT);
@@ -38,123 +38,123 @@
 /*     */     public int iUnitID;
 /*     */     public int iArmyID;
 /*     */     
-/*     */     public BestArmy(int iUnitID, int iArmyID) {
-/*  42 */       this.iUnitID = iUnitID;
-/*  43 */       this.iArmyID = iArmyID;
+/*     */     public BestArmy(int param1Int1, int param1Int2) {
+/*  42 */       this.iUnitID = param1Int1;
+/*  43 */       this.iArmyID = param1Int2;
 /*     */     }
 /*     */   }
 /*     */ 
 /*     */   
-/*     */   public static List<MercenaryArmy> getMercenaryArmies(int civID) {
-/*  49 */     List<MercenaryArmy> out = new ArrayList<>();
+/*     */   public static List<MercenaryArmy> getMercenaryArmies(int paramInt) {
+/*  49 */     ArrayList<MercenaryArmy> arrayList = new ArrayList();
 /*     */     
-/*  51 */     int width = BattleManager.getBattleWidth(civID);
+/*  51 */     int i = BattleManager.getBattleWidth(paramInt);
 /*     */     
-/*  53 */     if (width > 3) {
-/*  54 */       for (int a = 0; a < GameValues.army.MERCENARIES_LIMIT_TO_CHOOSE_FROM; a++) {
-/*  55 */         List<BestArmy> bestUnits = new ArrayList<>();
+/*  53 */     if (i > 3) {
+/*  54 */       for (byte b = 0; b < GameValues.army.MERCENARIES_LIMIT_TO_CHOOSE_FROM; b++) {
+/*  55 */         ArrayList<BestArmy> arrayList1 = new ArrayList();
 /*  56 */         MercenaryArmy mercenaryArmy = new MercenaryArmy();
 /*     */         
-/*  58 */         int limit = (int)Math.max(2.0F, width * (a + 1.0F) / GameValues.army.MERCENARIES_LIMIT_TO_CHOOSE_FROM);
-/*  59 */         int random = 0;
+/*  58 */         int j = (int)Math.max(2.0F, i * (b + 1.0F) / GameValues.army.MERCENARIES_LIMIT_TO_CHOOSE_FROM);
+/*  59 */         int k = 0;
 /*     */         
-/*  61 */         List<MercenaryArmy> tempMercenary = new ArrayList<>();
+/*  61 */         ArrayList<MercenaryArmy> arrayList2 = new ArrayList();
 /*     */         
-/*     */         int i;
+/*     */         byte b1;
 /*     */         
-/*  65 */         for (i = 0; i < (Game.getCiv(civID)).unitsBest.size(); i++) {
-/*  66 */           if ((((ArmyManager.Data_UnitTypes)ArmyManager.lUnitsTypes.get(((TechnologyTree.Unit)(Game.getCiv(civID)).unitsBest.get(i)).unitID)).Line == 0 || ((ArmyManager.Data_UnitTypes)ArmyManager.lUnitsTypes.get(((TechnologyTree.Unit)(Game.getCiv(civID)).unitsBest.get(i)).unitID)).Line == 1) && 
-/*  67 */             !((ArmyManager.Data_Army)((ArrayList)ArmyManager.lArmy.get(((TechnologyTree.Unit)(Game.getCiv(civID)).unitsBest.get(i)).unitID)).get(((TechnologyTree.Unit)(Game.getCiv(civID)).unitsBest.get(i)).armyID)).isSettler)
+/*  65 */         for (b1 = 0; b1 < (Game.getCiv(paramInt)).unitsBest.size(); b1++) {
+/*  66 */           if ((((ArmyManager.Data_UnitTypes)ArmyManager.lUnitsTypes.get(((TechnologyTree.Unit)(Game.getCiv(paramInt)).unitsBest.get(b1)).unitID)).Line == 0 || ((ArmyManager.Data_UnitTypes)ArmyManager.lUnitsTypes.get(((TechnologyTree.Unit)(Game.getCiv(paramInt)).unitsBest.get(b1)).unitID)).Line == 1) && 
+/*  67 */             !((ArmyManager.Data_Army)((ArrayList)ArmyManager.lArmy.get(((TechnologyTree.Unit)(Game.getCiv(paramInt)).unitsBest.get(b1)).unitID)).get(((TechnologyTree.Unit)(Game.getCiv(paramInt)).unitsBest.get(b1)).armyID)).isSettler)
 /*     */           {
-/*  69 */             bestUnits.add(new BestArmy(((TechnologyTree.Unit)(Game.getCiv(civID)).unitsBest.get(i)).unitID, ((TechnologyTree.Unit)(Game.getCiv(civID)).unitsBest.get(i)).armyID));
+/*  69 */             arrayList1.add(new BestArmy(((TechnologyTree.Unit)(Game.getCiv(paramInt)).unitsBest.get(b1)).unitID, ((TechnologyTree.Unit)(Game.getCiv(paramInt)).unitsBest.get(b1)).armyID));
 /*     */           }
 /*     */         } 
 /*     */         
-/*  73 */         if (bestUnits.size() > 0) {
-/*  74 */           for (i = 0; i < bestUnits.size(); i++) {
-/*  75 */             tempMercenary.add(new MercenaryArmy());
+/*  73 */         if (arrayList1.size() > 0) {
+/*  74 */           for (b1 = 0; b1 < arrayList1.size(); b1++) {
+/*  75 */             arrayList2.add(new MercenaryArmy());
 /*     */           }
 /*     */           
-/*  78 */           for (i = 0; i < limit; i++) {
-/*  79 */             random = Game.oR.nextInt(bestUnits.size());
-/*  80 */             ((MercenaryArmy)tempMercenary.get(random)).addArmy(((BestArmy)bestUnits.get(random)).iUnitID, ((BestArmy)bestUnits.get(random)).iArmyID);
+/*  78 */           for (b1 = 0; b1 < j; b1++) {
+/*  79 */             k = Game.oR.nextInt(arrayList1.size());
+/*  80 */             ((MercenaryArmy)arrayList2.get(k)).addArmy(((BestArmy)arrayList1.get(k)).iUnitID, ((BestArmy)arrayList1.get(k)).iArmyID);
 /*     */           } 
 /*     */           
-/*  83 */           for (i = 0; i < tempMercenary.size(); i++) {
-/*  84 */             for (int j = 0; j < ((MercenaryArmy)tempMercenary.get(i)).iUnitID.size(); j++) {
-/*  85 */               mercenaryArmy.addArmy(((Integer)((MercenaryArmy)tempMercenary.get(i)).iUnitID.get(j)).intValue(), ((Integer)((MercenaryArmy)tempMercenary.get(i)).iArmyID.get(j)).intValue());
+/*  83 */           for (b1 = 0; b1 < arrayList2.size(); b1++) {
+/*  84 */             for (byte b2 = 0; b2 < ((MercenaryArmy)arrayList2.get(b1)).iUnitID.size(); b2++) {
+/*  85 */               mercenaryArmy.addArmy(((Integer)((MercenaryArmy)arrayList2.get(b1)).iUnitID.get(b2)).intValue(), ((Integer)((MercenaryArmy)arrayList2.get(b1)).iArmyID.get(b2)).intValue());
 /*     */             }
 /*     */           } 
 /*     */         } 
 /*     */ 
 /*     */         
-/*  91 */         tempMercenary.clear();
-/*  92 */         bestUnits.clear();
+/*  91 */         arrayList2.clear();
+/*  92 */         arrayList1.clear();
 /*     */ 
 /*     */ 
 /*     */         
-/*  96 */         for (i = 0; i < (Game.getCiv(civID)).unitsBest.size(); i++) {
-/*  97 */           if (((ArmyManager.Data_UnitTypes)ArmyManager.lUnitsTypes.get(((TechnologyTree.Unit)(Game.getCiv(civID)).unitsBest.get(i)).unitID)).Line == 2 && !((ArmyManager.Data_Army)((ArrayList)ArmyManager.lArmy.get(((TechnologyTree.Unit)(Game.getCiv(civID)).unitsBest.get(i)).unitID)).get(((TechnologyTree.Unit)(Game.getCiv(civID)).unitsBest.get(i)).armyID)).isSettler) {
-/*  98 */             bestUnits.add(new BestArmy(((TechnologyTree.Unit)(Game.getCiv(civID)).unitsBest.get(i)).unitID, ((TechnologyTree.Unit)(Game.getCiv(civID)).unitsBest.get(i)).armyID));
+/*  96 */         for (b1 = 0; b1 < (Game.getCiv(paramInt)).unitsBest.size(); b1++) {
+/*  97 */           if (((ArmyManager.Data_UnitTypes)ArmyManager.lUnitsTypes.get(((TechnologyTree.Unit)(Game.getCiv(paramInt)).unitsBest.get(b1)).unitID)).Line == 2 && !((ArmyManager.Data_Army)((ArrayList)ArmyManager.lArmy.get(((TechnologyTree.Unit)(Game.getCiv(paramInt)).unitsBest.get(b1)).unitID)).get(((TechnologyTree.Unit)(Game.getCiv(paramInt)).unitsBest.get(b1)).armyID)).isSettler) {
+/*  98 */             arrayList1.add(new BestArmy(((TechnologyTree.Unit)(Game.getCiv(paramInt)).unitsBest.get(b1)).unitID, ((TechnologyTree.Unit)(Game.getCiv(paramInt)).unitsBest.get(b1)).armyID));
 /*     */           }
 /*     */         } 
 /*     */         
-/* 102 */         if (bestUnits.size() > 0) {
-/* 103 */           for (i = 0; i < bestUnits.size(); i++) {
-/* 104 */             tempMercenary.add(new MercenaryArmy());
+/* 102 */         if (arrayList1.size() > 0) {
+/* 103 */           for (b1 = 0; b1 < arrayList1.size(); b1++) {
+/* 104 */             arrayList2.add(new MercenaryArmy());
 /*     */           }
 /*     */           
-/* 107 */           for (i = 0; i < limit; i++) {
-/* 108 */             random = Game.oR.nextInt(bestUnits.size());
-/* 109 */             ((MercenaryArmy)tempMercenary.get(random)).addArmy(((BestArmy)bestUnits.get(random)).iUnitID, ((BestArmy)bestUnits.get(random)).iArmyID);
+/* 107 */           for (b1 = 0; b1 < j; b1++) {
+/* 108 */             k = Game.oR.nextInt(arrayList1.size());
+/* 109 */             ((MercenaryArmy)arrayList2.get(k)).addArmy(((BestArmy)arrayList1.get(k)).iUnitID, ((BestArmy)arrayList1.get(k)).iArmyID);
 /*     */           } 
 /*     */           
-/* 112 */           for (i = 0; i < tempMercenary.size(); i++) {
-/* 113 */             for (int j = 0; j < ((MercenaryArmy)tempMercenary.get(i)).iUnitID.size(); j++) {
-/* 114 */               mercenaryArmy.addArmy(((Integer)((MercenaryArmy)tempMercenary.get(i)).iUnitID.get(j)).intValue(), ((Integer)((MercenaryArmy)tempMercenary.get(i)).iArmyID.get(j)).intValue());
+/* 112 */           for (b1 = 0; b1 < arrayList2.size(); b1++) {
+/* 113 */             for (byte b2 = 0; b2 < ((MercenaryArmy)arrayList2.get(b1)).iUnitID.size(); b2++) {
+/* 114 */               mercenaryArmy.addArmy(((Integer)((MercenaryArmy)arrayList2.get(b1)).iUnitID.get(b2)).intValue(), ((Integer)((MercenaryArmy)arrayList2.get(b1)).iArmyID.get(b2)).intValue());
 /*     */             }
 /*     */           } 
 /*     */         } 
 /*     */ 
 /*     */         
-/* 120 */         tempMercenary.clear();
-/* 121 */         bestUnits.clear();
+/* 120 */         arrayList2.clear();
+/* 121 */         arrayList1.clear();
 /*     */         
 /* 123 */         if (mercenaryArmy.iUnitID.size() > 0) {
-/* 124 */           mercenaryArmy.buildCost(civID);
-/* 125 */           out.add(mercenaryArmy);
+/* 124 */           mercenaryArmy.buildCost(paramInt);
+/* 125 */           arrayList.add(mercenaryArmy);
 /*     */         } 
 /*     */       } 
 /*     */     }
 /*     */     
-/* 130 */     return out;
+/* 130 */     return arrayList;
 /*     */   }
 /*     */   
-/*     */   public static final boolean recruitMercenaries(int civID, int provinceID, MercenaryArmy mercenaryArmy) {
-/* 134 */     if ((Game.getCiv(civID)).fGold < mercenaryArmy.iCost) {
+/*     */   public static final boolean recruitMercenaries(int paramInt1, int paramInt2, MercenaryArmy paramMercenaryArmy) {
+/* 134 */     if ((Game.getCiv(paramInt1)).fGold < paramMercenaryArmy.iCost) {
 /* 135 */       return false;
 /*     */     }
 /*     */     
-/* 138 */     List<ArmyRegiment> nArmyRegiment = new ArrayList<>();
-/* 139 */     for (int i = 0, iSize = mercenaryArmy.iUnitID.size(); i < iSize; i++) {
-/* 140 */       nArmyRegiment.add(new ArmyRegiment(((Integer)mercenaryArmy.iUnitID.get(i)).intValue(), ((Integer)mercenaryArmy.iArmyID.get(i)).intValue()));
+/* 138 */     ArrayList<ArmyRegiment> arrayList = new ArrayList(); byte b; int i;
+/* 139 */     for (b = 0, i = paramMercenaryArmy.iUnitID.size(); b < i; b++) {
+/* 140 */       arrayList.add(new ArmyRegiment(((Integer)paramMercenaryArmy.iUnitID.get(b)).intValue(), ((Integer)paramMercenaryArmy.iArmyID.get(b)).intValue()));
 /*     */     }
 /*     */     
-/* 143 */     ArmyDivision nArmyDivision = new ArmyDivision(civID, provinceID, nArmyRegiment);
+/* 143 */     ArmyDivision armyDivision = new ArmyDivision(paramInt1, paramInt2, arrayList);
 /*     */     
-/* 145 */     Game.getProvince(provinceID).addArmy(nArmyDivision);
-/* 146 */     (Game.getCiv(civID)).fGold -= mercenaryArmy.iCost;
+/* 145 */     Game.getProvince(paramInt2).addArmy(armyDivision);
+/* 146 */     (Game.getCiv(paramInt1)).fGold -= paramMercenaryArmy.iCost;
 /*     */     
-/* 148 */     M_Army_Add.serializeArmy(nArmyDivision);
-/* 149 */     M_Gold.serializeCommand(civID, -mercenaryArmy.iCost);
+/* 148 */     M_Army_Add.serializeArmy(armyDivision);
+/* 149 */     M_Gold.serializeCommand(paramInt1, -paramMercenaryArmy.iCost);
 /*     */     
-/* 151 */     Game.gameThread.addCivUpdateArmyMaintenance(civID);
+/* 151 */     Game.gameThread.addCivUpdateArmyMaintenance(paramInt1);
 /* 152 */     return true;
 /*     */   }
 /*     */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\map\MercenariesManager.class
+/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\map\MercenariesManager.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

@@ -23,214 +23,214 @@
 /*     */   {
 /*     */     public int civID;
 /*     */     public SteamID playerID;
-/*  22 */     public int inTurnID = 1;
+/*  26 */     public int inTurnID = 1;
 /*     */     
 /*     */     public PlayerCiv() {}
 /*     */     
-/*     */     public PlayerCiv(int civID, SteamID playerID) {
-/*  27 */       this.civID = civID;
-/*  28 */       this.playerID = playerID;
+/*     */     public PlayerCiv(int param1Int, SteamID param1SteamID) {
+/*  31 */       this.civID = param1Int;
+/*  32 */       this.playerID = param1SteamID;
 /*     */       
-/*  30 */       this.inTurnID = M_Players.getTurnSeed();
+/*  34 */       this.inTurnID = M_Players.getTurnSeed();
 /*     */     }
 /*     */   }
 /*     */   
-/*     */   public static PlayerCiv getPlayerBySteamID(SteamID playerID) {
-/*  35 */     for (int i = 0; i < players.size(); i++) {
-/*  36 */       if (((PlayerCiv)players.get(i)).playerID.equals(playerID)) {
-/*  37 */         return players.get(i);
+/*     */   public static PlayerCiv getPlayerBySteamID(SteamID paramSteamID) {
+/*  39 */     for (byte b = 0; b < players.size(); b++) {
+/*  40 */       if (((PlayerCiv)players.get(b)).playerID.equals(paramSteamID)) {
+/*  41 */         return players.get(b);
 /*     */       }
 /*     */     } 
-/*  40 */     return null;
+/*  44 */     return null;
 /*     */   }
 /*     */   
-/*     */   public static PlayerCiv getPlayerBySteamIDString(String playerID) {
-/*  44 */     for (int i = 0; i < players.size(); i++) {
-/*  45 */       if (playerID.equals(((PlayerCiv)players.get(i)).playerID.toString())) {
-/*  46 */         return players.get(i);
+/*     */   public static PlayerCiv getPlayerBySteamIDString(String paramString) {
+/*  48 */     for (byte b = 0; b < players.size(); b++) {
+/*  49 */       if (paramString.equals(((PlayerCiv)players.get(b)).playerID.toString())) {
+/*  50 */         return players.get(b);
 /*     */       }
 /*     */     } 
-/*  49 */     return null;
+/*  53 */     return null;
 /*     */   }
 /*     */   
-/*     */   public static void updatePlayerTurn(SteamID playerID, int turnID) {
-/*  53 */     PlayerCiv player = getPlayerBySteamID(playerID);
-/*  54 */     if (player != null) {
-/*  55 */       player.inTurnID = turnID;
+/*     */   public static void updatePlayerTurn(SteamID paramSteamID, int paramInt) {
+/*  57 */     PlayerCiv playerCiv = getPlayerBySteamID(paramSteamID);
+/*  58 */     if (playerCiv != null) {
+/*  59 */       playerCiv.inTurnID = paramInt;
 /*     */     }
 /*     */   }
 /*     */   
-/*     */   public static void updatePlayerTurn(String playerID, int turnID) {
-/*  60 */     PlayerCiv player = getPlayerBySteamIDString(playerID);
-/*  61 */     if (player != null) {
-/*  62 */       player.inTurnID = turnID;
+/*     */   public static void updatePlayerTurn(String paramString, int paramInt) {
+/*  64 */     PlayerCiv playerCiv = getPlayerBySteamIDString(paramString);
+/*  65 */     if (playerCiv != null) {
+/*  66 */       playerCiv.inTurnID = paramInt;
 /*     */     }
 /*     */   }
 /*     */   
 /*     */   public static void syncLocalTurnRecord() {
-/*  67 */     updatePlayerTurn(SteamMultiManager.playerID, getTurnSeed());
+/*  71 */     updatePlayerTurn(SteamMultiManager.playerID, getTurnSeed());
 /*     */   }
 /*     */   
-/*     */   public static void syncHostShadowTurn(int turnID) {
-/*  71 */     if (SteamMultiManager.lobbyData == null || SteamMultiManager.lobbyData.lobbyID == null || SteamMultiManager.steamMatchmaking == null) {
+/*     */   public static void syncHostShadowTurn(int paramInt) {
+/*  75 */     if (SteamMultiManager.lobbyData == null || SteamMultiManager.lobbyData.lobbyID == null || SteamMultiManager.steamMatchmaking == null) {
 /*     */       return;
 /*     */     }
-/*  74 */     try {
-/*  75 */       SteamID hostID = SteamMultiManager.steamMatchmaking.getLobbyOwner(SteamMultiManager.lobbyData.lobbyID);
-/*  76 */       updatePlayerTurn(hostID, turnID);
-/*  77 */     } catch (Exception ex) {
-/*  78 */       CFG.exceptionStack(ex);
+/*     */     try {
+/*  79 */       SteamID steamID = SteamMultiManager.steamMatchmaking.getLobbyOwner(SteamMultiManager.lobbyData.lobbyID);
+/*  80 */       updatePlayerTurn(steamID, paramInt);
+/*  81 */     } catch (Exception exception) {
+/*  82 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public static void seedAllPlayerTurns(int turnID) {
-/*  83 */     for (int i = 0; i < players.size(); i++) {
-/*  84 */       if (((PlayerCiv)players.get(i)).inTurnID <= 0) {
-/*  85 */         ((PlayerCiv)players.get(i)).inTurnID = turnID;
+/*     */   public static void seedAllPlayerTurns(int paramInt) {
+/*  87 */     for (byte b = 0; b < players.size(); b++) {
+/*  88 */       if (((PlayerCiv)players.get(b)).inTurnID <= 0) {
+/*  89 */         ((PlayerCiv)players.get(b)).inTurnID = paramInt;
 /*     */       }
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public static String playerDate(int civID) {
-/*  35 */     if (civID == Game.player.iCivID) {
-/*  36 */       return "" + Game_Calendar.getCurrentDate();
+/*     */   public static String playerDate(int paramInt) {
+/*  95 */     if (paramInt == Game.player.iCivID) {
+/*  96 */       return "" + Game_Calendar.getCurrentDate();
 /*     */     }
 /*     */     
-/*  39 */     for (int a = 0; a < players.size(); a++) {
-/*  40 */       if (((PlayerCiv)players.get(a)).civID == civID) {
-/*  41 */         return Game_Calendar.getDate_ByTurnID(((PlayerCiv)players.get(a)).inTurnID);
+/*  99 */     for (byte b = 0; b < players.size(); b++) {
+/* 100 */       if (((PlayerCiv)players.get(b)).civID == paramInt) {
+/* 101 */         return Game_Calendar.getDate_ByTurnID(((PlayerCiv)players.get(b)).inTurnID);
 /*     */       }
 /*     */     } 
 /*     */     
-/*  45 */     return "---";
+/* 105 */     return "---";
 /*     */   }
 /*     */   
-/*     */   public static boolean isPlayer(int civID) {
-/*  49 */     for (int a = 0; a < players.size(); a++) {
-/*  50 */       if (((PlayerCiv)players.get(a)).civID == civID) {
-/*  51 */         return true;
+/*     */   public static boolean isPlayer(int paramInt) {
+/* 109 */     for (byte b = 0; b < players.size(); b++) {
+/* 110 */       if (((PlayerCiv)players.get(b)).civID == paramInt) {
+/* 111 */         return true;
 /*     */       }
 /*     */     } 
 /*     */     
-/*  55 */     return false;
+/* 115 */     return false;
 /*     */   }
 /*     */   
-/*     */   public static boolean removePlayer(SteamID playerID) {
+/*     */   public static boolean removePlayer(SteamID paramSteamID) {
 /*     */     try {
-/*     */       for (int a = players.size() - 1; a >= 0; a--) {
-/*     */         if (((PlayerCiv)players.get(a)).playerID.equals(playerID)) {
-/*     */           players.remove(a);
-/*     */           return true;
+/* 120 */       for (int i = players.size() - 1; i >= 0; i--) {
+/* 121 */         if (((PlayerCiv)players.get(i)).playerID.equals(paramSteamID)) {
+/* 122 */           players.remove(i);
+/* 123 */           return true;
 /*     */         } 
 /*     */       } 
-/*     */     } catch (Exception ex) {
-/*     */       CFG.exceptionStack(ex);
+/* 126 */     } catch (Exception exception) {
+/* 127 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */     
-/*     */     return false;
+/* 130 */     return false;
 /*     */   }
 /*     */   
 /*     */   public static void updateHostCiv() {
 /*     */     try {
-/*  60 */       if (SteamMultiManager.lobbyData.gameStarted) {
+/* 135 */       if (SteamMultiManager.lobbyData.gameStarted) {
 /*     */         return;
 /*     */       }
-/*  63 */     } catch (Exception ex) {
-/*  64 */       CFG.exceptionStack(ex);
+/* 138 */     } catch (Exception exception) {
+/* 139 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */     
 /*     */     try {
-/*  68 */       for (int a = 0; a < players.size(); a++) {
-/*  69 */         if (((PlayerCiv)players.get(a)).playerID.equals(SteamMultiManager.playerID)) {
-/*  70 */           ((PlayerCiv)players.get(a)).civID = Game.player.iCivID;
-/*  71 */           ((PlayerCiv)players.get(a)).inTurnID = getTurnSeed();
-/*  71 */           updateCivToAll();
+/* 143 */       for (byte b = 0; b < players.size(); b++) {
+/* 144 */         if (((PlayerCiv)players.get(b)).playerID.equals(SteamMultiManager.playerID)) {
+/* 145 */           ((PlayerCiv)players.get(b)).civID = Game.player.iCivID;
+/* 146 */           ((PlayerCiv)players.get(b)).inTurnID = getTurnSeed();
+/* 147 */           updateCivToAll();
 /*     */           
 /*     */           return;
 /*     */         } 
 /*     */       } 
-/*  76 */       players.add(new PlayerCiv(Game.player.iCivID, SteamMultiManager.playerID));
-/*  77 */       updateCivToAll();
-/*  78 */     } catch (Exception ex) {
-/*  79 */       CFG.exceptionStack(ex);
+/* 152 */       players.add(new PlayerCiv(Game.player.iCivID, SteamMultiManager.playerID));
+/* 153 */       updateCivToAll();
+/* 154 */     } catch (Exception exception) {
+/* 155 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
 /*     */   public static void updateCivToHost() {
 /*     */     try {
-/*  85 */       ByteBuffer buffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE);
+/* 161 */       ByteBuffer byteBuffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE);
 /*     */       
-/*  87 */       buffer.putInt(M_MessageType.NEW_GAME_SELECT_CIV_TO_HOST.ordinal());
-/*  88 */       buffer.putInt(Game.player.iCivID);
-/*  89 */       M_Helper.writeStringToBuffer(buffer, SteamMultiManager.playerID.toString());
+/* 163 */       byteBuffer.putInt(M_MessageType.NEW_GAME_SELECT_CIV_TO_HOST.ordinal());
+/* 164 */       byteBuffer.putInt(Game.player.iCivID);
+/* 165 */       M_Helper.writeStringToBuffer(byteBuffer, SteamMultiManager.playerID.toString());
 /*     */       
-/*  91 */       buffer.flip();
+/* 167 */       byteBuffer.flip();
 /*     */       
-/*  93 */       int numPlayers = SteamMultiManager.steamMatchmaking.getNumLobbyMembers(SteamMultiManager.lobbyData.lobbyID);
+/* 169 */       int i = SteamMultiManager.steamMatchmaking.getNumLobbyMembers(SteamMultiManager.lobbyData.lobbyID);
 /*     */       
-/*  95 */       for (int i = 0; i < numPlayers; i++) {
-/*  96 */         SteamID playerID = SteamMultiManager.steamMatchmaking.getLobbyMemberByIndex(SteamMultiManager.lobbyData.lobbyID, i);
+/* 171 */       for (byte b = 0; b < i; b++) {
+/* 172 */         SteamID steamID = SteamMultiManager.steamMatchmaking.getLobbyMemberByIndex(SteamMultiManager.lobbyData.lobbyID, b);
 /*     */         
-/*  98 */         if (SteamMultiManager.steamMatchmaking.getLobbyOwner(SteamMultiManager.lobbyData.lobbyID).equals(playerID)) {
+/* 174 */         if (SteamMultiManager.steamMatchmaking.getLobbyOwner(SteamMultiManager.lobbyData.lobbyID).equals(steamID)) {
 /*     */           
-/* 100 */           SteamMultiManager.steamNetworking.sendP2PPacket(playerID, buffer, SteamNetworking.P2PSend.Reliable, M_ReadPacket.channelMain);
+/* 176 */           SteamMultiManager.steamNetworking.sendP2PPacket(steamID, byteBuffer, SteamNetworking.P2PSend.Reliable, M_ReadPacket.channelMain);
 /*     */           return;
 /*     */         } 
 /*     */       } 
-/* 104 */     } catch (Exception ex) {
-/* 105 */       CFG.exceptionStack(ex);
+/* 180 */     } catch (Exception exception) {
+/* 181 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public static void readCivToHost(ByteBuffer buffer) {
+/*     */   public static void readCivToHost(ByteBuffer paramByteBuffer) {
 /*     */     try {
-/* 111 */       if (SteamMultiManager.lobbyData.gameStarted) {
+/* 187 */       if (SteamMultiManager.lobbyData.gameStarted) {
 /*     */         return;
 /*     */       }
-/* 114 */     } catch (Exception ex) {
-/* 115 */       CFG.exceptionStack(ex);
+/* 190 */     } catch (Exception exception) {
+/* 191 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */     
 /*     */     try {
-/* 119 */       int civID = buffer.getInt();
-/* 120 */       String sPlayerID = M_Helper.readStringFromBuffer(buffer);
+/* 195 */       int i = paramByteBuffer.getInt();
+/* 196 */       String str = M_Helper.readStringFromBuffer(paramByteBuffer);
 /*     */ 
 /*     */ 
 /*     */       
-/* 124 */       if (civID <= 0) {
-/* 125 */         List<Integer> possibleCivs = new ArrayList<>();
+/* 200 */       if (i <= 0) {
+/* 201 */         ArrayList<Integer> arrayList = new ArrayList();
 /*     */         
-/* 127 */         for (int j = 1; j < Game.getCivsSize(); j++) {
-/* 128 */           if (Game.getCiv(j).getNumOfProvinces() > 0 && (SteamMultiManager.isCoopEnabled() || !isPlayer(j))) {
-/* 129 */             possibleCivs.add(Integer.valueOf(j));
+/* 203 */         for (byte b1 = 1; b1 < Game.getCivsSize(); b1++) {
+/* 204 */           if (Game.getCiv(b1).getNumOfProvinces() > 0 && (SteamMultiManager.isCoopEnabled() || !isPlayer(b1))) {
+/* 205 */             arrayList.add(Integer.valueOf(b1));
 /*     */           }
 /*     */         } 
 /*     */         
-/* 133 */         if (!possibleCivs.isEmpty()) {
-/* 134 */           civID = ((Integer)possibleCivs.get(Game.oR.nextInt(possibleCivs.size()))).intValue();
+/* 209 */         if (!arrayList.isEmpty()) {
+/* 210 */           i = ((Integer)arrayList.get(Game.oR.nextInt(arrayList.size()))).intValue();
 /*     */         }
 /*     */         else {
 /*     */           
-/* 138 */           civID = 0;
+/* 214 */           i = 0;
 /*     */         } 
-/*     */       } else if (!SteamMultiManager.isCoopEnabled()) {
+/* 216 */       } else if (!SteamMultiManager.isCoopEnabled()) {
 /*     */         
-/* 142 */         for (int j = 0; j < players.size(); j++) {
-/* 143 */           if (((PlayerCiv)players.get(j)).civID == civID) {
-/* 144 */             List<Integer> possibleCivs = new ArrayList<>();
+/* 218 */         for (byte b1 = 0; b1 < players.size(); b1++) {
+/* 219 */           if (((PlayerCiv)players.get(b1)).civID == i) {
+/* 220 */             ArrayList<Integer> arrayList = new ArrayList();
 /*     */             
-/* 146 */             for (int k = 1; k < Game.getCivsSize(); k++) {
-/* 147 */               if (Game.getCiv(k).getNumOfProvinces() > 0 && !isPlayer(k)) {
-/* 148 */                 possibleCivs.add(Integer.valueOf(k));
+/* 222 */             for (byte b2 = 1; b2 < Game.getCivsSize(); b2++) {
+/* 223 */               if (Game.getCiv(b2).getNumOfProvinces() > 0 && !isPlayer(b2)) {
+/* 224 */                 arrayList.add(Integer.valueOf(b2));
 /*     */               }
 /*     */             } 
 /*     */             
-/* 152 */             if (!possibleCivs.isEmpty()) {
-/* 153 */               civID = ((Integer)possibleCivs.get(Game.oR.nextInt(possibleCivs.size()))).intValue();
+/* 228 */             if (!arrayList.isEmpty()) {
+/* 229 */               i = ((Integer)arrayList.get(Game.oR.nextInt(arrayList.size()))).intValue();
 /*     */               
 /*     */               break;
 /*     */             } 
-/* 157 */             civID = 0;
+/* 233 */             i = 0;
 /*     */ 
 /*     */             
 /*     */             break;
@@ -238,157 +238,157 @@
 /*     */         } 
 /*     */       } 
 /*     */       
-/* 165 */       int numPlayers = SteamMultiManager.steamMatchmaking.getNumLobbyMembers(SteamMultiManager.lobbyData.lobbyID);
+/* 241 */       int j = SteamMultiManager.steamMatchmaking.getNumLobbyMembers(SteamMultiManager.lobbyData.lobbyID);
 /*     */       
-/* 167 */       for (int i = 0; i < numPlayers; i++) {
-/* 168 */         SteamID playerID = SteamMultiManager.steamMatchmaking.getLobbyMemberByIndex(SteamMultiManager.lobbyData.lobbyID, i);
+/* 243 */       for (byte b = 0; b < j; b++) {
+/* 244 */         SteamID steamID = SteamMultiManager.steamMatchmaking.getLobbyMemberByIndex(SteamMultiManager.lobbyData.lobbyID, b);
 /*     */         
-/* 170 */         if (sPlayerID.equals(playerID.toString())) {
-/* 171 */           for (int a = 0; a < players.size(); a++) {
-/* 172 */             if (((PlayerCiv)players.get(a)).playerID.equals(playerID)) {
-/* 173 */               ((PlayerCiv)players.get(a)).civID = civID;
-/* 174 */               ((PlayerCiv)players.get(a)).inTurnID = getTurnSeed();
-/* 174 */               updateCivToAll();
+/* 246 */         if (str.equals(steamID.toString())) {
+/* 247 */           for (byte b1 = 0; b1 < players.size(); b1++) {
+/* 248 */             if (((PlayerCiv)players.get(b1)).playerID.equals(steamID)) {
+/* 249 */               ((PlayerCiv)players.get(b1)).civID = i;
+/* 250 */               ((PlayerCiv)players.get(b1)).inTurnID = getTurnSeed();
+/* 251 */               updateCivToAll();
 /*     */               
 /*     */               return;
 /*     */             } 
 /*     */           } 
-/* 179 */           players.add(new PlayerCiv(civID, playerID));
-/* 180 */           updateCivToAll();
+/* 256 */           players.add(new PlayerCiv(i, steamID));
+/* 257 */           updateCivToAll();
 /*     */           return;
 /*     */         } 
 /*     */       } 
-/* 184 */     } catch (Exception ex) {
-/* 185 */       CFG.exceptionStack(ex);
+/* 261 */     } catch (Exception exception) {
+/* 262 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */     
-/* 188 */     Game.menuManager.rebuildMultiLobby();
+/* 265 */     Game.menuManager.rebuildMultiLobby();
 /*     */     
-/* 190 */     Game.addSimpleTask(new Game.SimpleTask("rebuildNewGameCiv_MultiLobby")
+/* 267 */     Game.addSimpleTask(new Game.SimpleTask("rebuildNewGameCiv_MultiLobby")
 /*     */         {
 /*     */           public void update() {
-/* 193 */             Game.menuManager.rebuildNewGameCiv_MultiLobby();
+/* 270 */             Game.menuManager.rebuildNewGameCiv_MultiLobby();
 /*     */           }
 /*     */         });
 /*     */   }
 /*     */   
 /*     */   public static void updateCivToAll() {
 /*     */     try {
-/* 200 */       ByteBuffer buffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE);
+/* 277 */       ByteBuffer byteBuffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE);
 /*     */       
-/* 202 */       buffer.putInt(M_MessageType.NEW_GAME_SELECT_CIV_TO_ALL.ordinal());
-/*     */       
-/* 204 */       for (int a = 0; a < players.size(); a++) {
-/* 205 */         buffer.putInt(((PlayerCiv)players.get(a)).civID);
-/* 206 */         M_Helper.writeStringToBuffer(buffer, ((PlayerCiv)players.get(a)).playerID.toString());
+/* 279 */       byteBuffer.putInt(M_MessageType.NEW_GAME_SELECT_CIV_TO_ALL.ordinal());
+/*     */       int i;
+/* 281 */       for (i = 0; i < players.size(); i++) {
+/* 282 */         byteBuffer.putInt(((PlayerCiv)players.get(i)).civID);
+/* 283 */         M_Helper.writeStringToBuffer(byteBuffer, ((PlayerCiv)players.get(i)).playerID.toString());
 /*     */       } 
 /*     */       
-/* 209 */       buffer.flip();
+/* 286 */       byteBuffer.flip();
 /*     */       
-/* 211 */       int numPlayers = SteamMultiManager.steamMatchmaking.getNumLobbyMembers(SteamMultiManager.lobbyData.lobbyID);
+/* 288 */       i = SteamMultiManager.steamMatchmaking.getNumLobbyMembers(SteamMultiManager.lobbyData.lobbyID);
 /*     */       
-/* 213 */       for (int i = 0; i < numPlayers; i++) {
-/* 214 */         SteamID playerID = SteamMultiManager.steamMatchmaking.getLobbyMemberByIndex(SteamMultiManager.lobbyData.lobbyID, i);
+/* 290 */       for (byte b = 0; b < i; b++) {
+/* 291 */         SteamID steamID = SteamMultiManager.steamMatchmaking.getLobbyMemberByIndex(SteamMultiManager.lobbyData.lobbyID, b);
 /*     */         
-/* 216 */         if (!SteamMultiManager.isPlayer(playerID))
+/* 293 */         if (!SteamMultiManager.isPlayer(steamID))
 /*     */         {
-/* 218 */           SteamMultiManager.steamNetworking.sendP2PPacket(playerID, buffer, SteamNetworking.P2PSend.Reliable, M_ReadPacket.channelMain);
+/* 295 */           SteamMultiManager.steamNetworking.sendP2PPacket(steamID, byteBuffer, SteamNetworking.P2PSend.Reliable, M_ReadPacket.channelMain);
 /*     */         }
 /*     */       } 
-/* 221 */     } catch (Exception ex) {
-/* 222 */       CFG.exceptionStack(ex);
+/* 298 */     } catch (Exception exception) {
+/* 299 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */     
-/* 225 */     Game.menuManager.rebuildMultiLobby();
+/* 302 */     Game.menuManager.rebuildMultiLobby();
 /*     */     
-/* 227 */     if (Game.menuManager.getInMultiLobby()) {
-/* 228 */       Game.addSimpleTask(new Game.SimpleTask("rebuildNewGameCiv_MultiLobby")
+/* 304 */     if (Game.menuManager.getInMultiLobby()) {
+/* 305 */       Game.addSimpleTask(new Game.SimpleTask("rebuildNewGameCiv_MultiLobby")
 /*     */           {
 /*     */             public void update() {
-/* 231 */               Game.menuManager.rebuildNewGameCiv_MultiLobby();
+/* 308 */               Game.menuManager.rebuildNewGameCiv_MultiLobby();
 /*     */             }
 /*     */           });
 /*     */     }
 /*     */   }
 /*     */   
-/*     */   public static void readCivToAll(ByteBuffer buffer) {
+/*     */   public static void readCivToAll(ByteBuffer paramByteBuffer) {
 /*     */     try {
-/* 239 */       while (buffer.hasRemaining()) {
-/* 240 */         int civID = buffer.getInt();
-/* 241 */         String sPlayerID = M_Helper.readStringFromBuffer(buffer);
+/* 316 */       while (paramByteBuffer.hasRemaining()) {
+/* 317 */         int i = paramByteBuffer.getInt();
+/* 318 */         String str = M_Helper.readStringFromBuffer(paramByteBuffer);
 /*     */ 
 /*     */ 
 /*     */         
-/* 245 */         int numPlayers = SteamMultiManager.steamMatchmaking.getNumLobbyMembers(SteamMultiManager.lobbyData.lobbyID);
+/* 322 */         int j = SteamMultiManager.steamMatchmaking.getNumLobbyMembers(SteamMultiManager.lobbyData.lobbyID);
 /*     */         
-/* 247 */         for (int i = 0; i < numPlayers; i++) {
-/* 248 */           SteamID playerID = SteamMultiManager.steamMatchmaking.getLobbyMemberByIndex(SteamMultiManager.lobbyData.lobbyID, i);
+/* 324 */         for (byte b = 0; b < j; b++) {
+/* 325 */           SteamID steamID = SteamMultiManager.steamMatchmaking.getLobbyMemberByIndex(SteamMultiManager.lobbyData.lobbyID, b);
 /*     */           
-/* 250 */           if (sPlayerID.equals(playerID.toString())) {
-/* 251 */             boolean updated = false;
+/* 327 */           if (str.equals(steamID.toString())) {
+/* 328 */             boolean bool = false;
 /*     */             
-/* 253 */             for (int a = 0; a < players.size(); a++) {
-/* 254 */               if (((PlayerCiv)players.get(a)).playerID.equals(playerID)) {
-/* 255 */                 ((PlayerCiv)players.get(a)).civID = civID;
-/* 256 */                 if (((PlayerCiv)players.get(a)).inTurnID <= 0) {
-/* 257 */                   ((PlayerCiv)players.get(a)).inTurnID = getTurnSeed();
+/* 330 */             for (byte b1 = 0; b1 < players.size(); b1++) {
+/* 331 */               if (((PlayerCiv)players.get(b1)).playerID.equals(steamID)) {
+/* 332 */                 ((PlayerCiv)players.get(b1)).civID = i;
+/* 333 */                 if (((PlayerCiv)players.get(b1)).inTurnID <= 0) {
+/* 334 */                   ((PlayerCiv)players.get(b1)).inTurnID = getTurnSeed();
 /*     */                 }
 /*     */                 
-/* 260 */                 if (playerID.equals(SteamMultiManager.playerID)) {
-/* 261 */                   updatePlayerCivID(civID);
+/* 337 */                 if (steamID.equals(SteamMultiManager.playerID)) {
+/* 338 */                   updatePlayerCivID(i);
 /*     */                 }
-/* 263 */                 updated = true;
+/* 340 */                 bool = true;
 /*     */                 
 /*     */                 break;
 /*     */               } 
 /*     */             } 
-/* 265 */             if (!updated) {
-/* 266 */               players.add(new PlayerCiv(civID, playerID));
-/* 267 */               if (playerID.equals(SteamMultiManager.playerID)) {
-/* 268 */                 updatePlayerCivID(civID);
+/* 345 */             if (!bool) {
+/* 346 */               players.add(new PlayerCiv(i, steamID));
+/* 347 */               if (steamID.equals(SteamMultiManager.playerID)) {
+/* 348 */                 updatePlayerCivID(i);
 /*     */               }
 /*     */             } 
 /*     */           } 
 /*     */         } 
 /*     */         
-/* 274 */         Game.menuManager.rebuildMultiLobby();
+/* 354 */         Game.menuManager.rebuildMultiLobby();
 /*     */       } 
-/* 276 */     } catch (Exception ex) {
-/* 277 */       CFG.exceptionStack(ex);
+/* 356 */     } catch (Exception exception) {
+/* 357 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */     
-/* 280 */     Game.menuManager.rebuildMultiLobby();
+/* 360 */     Game.menuManager.rebuildMultiLobby();
 /*     */     
-/* 282 */     Game.addSimpleTask(new Game.SimpleTask("rebuildNewGameCiv_MultiLobby")
+/* 362 */     Game.addSimpleTask(new Game.SimpleTask("rebuildNewGameCiv_MultiLobby")
 /*     */         {
 /*     */           public void update() {
-/* 285 */             Game.menuManager.rebuildNewGameCiv_MultiLobby();
+/* 365 */             Game.menuManager.rebuildNewGameCiv_MultiLobby();
 /*     */           }
 /*     */         });
 /*     */   }
 /*     */   
-/*     */   public static void updatePlayerCivID(int civID) {
-/* 291 */     boolean center = (Game.player.iCivID == 0);
+/*     */   public static void updatePlayerCivID(int paramInt) {
+/* 371 */     boolean bool = (Game.player.iCivID == 0) ? true : false;
 /*     */     
-/* 293 */     Game.player.iCivID = civID;
+/* 373 */     Game.player.iCivID = paramInt;
 /*     */     
-/* 295 */     if (center && Game.getCiv(Game.player.iCivID).getCapitalProvinceID() >= 0) {
-/* 296 */       Game.mapCoords.centerToProvinceID(Game.getCiv(Game.player.iCivID).getCapitalProvinceID());
+/* 375 */     if (bool && Game.getCiv(Game.player.iCivID).getCapitalProvinceID() >= 0) {
+/* 376 */       Game.mapCoords.centerToProvinceID(Game.getCiv(Game.player.iCivID).getCapitalProvinceID());
 /*     */     }
 /*     */     
-/* 299 */     Game.menuManager.rebuildMultiLobby();
+/* 379 */     Game.menuManager.rebuildMultiLobby();
 /*     */     
-/* 301 */     Game.addSimpleTask(new Game.SimpleTask("rebuildNewGameCiv_MultiLobby")
+/* 381 */     Game.addSimpleTask(new Game.SimpleTask("rebuildNewGameCiv_MultiLobby")
 /*     */         {
 /*     */           public void update() {
-/* 304 */             Game.menuManager.rebuildNewGameCiv_MultiLobby();
+/* 384 */             Game.menuManager.rebuildNewGameCiv_MultiLobby();
 /*     */           }
 /*     */         });
 /*     */   }
 /*     */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\M_Players.class
+/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\M_Players.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

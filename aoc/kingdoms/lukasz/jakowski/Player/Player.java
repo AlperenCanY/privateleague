@@ -78,44 +78,44 @@
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public final void addActiveEvent(int eventType, int id, int turnsActive) {
+/*     */   public final void addActiveEvent(int paramInt1, int paramInt2, int paramInt3) {
 /*     */     try {
 /*  83 */       for (int i = this.iActiveEventsSize - 1; i >= 0; i--) {
-/*  84 */         if (((PlayerActiveEvent)this.playerData.activeEvents.get(i)).eventType == eventType && ((PlayerActiveEvent)this.playerData.activeEvents.get(i)).id == id) {
+/*  84 */         if (((PlayerActiveEvent)this.playerData.activeEvents.get(i)).eventType == paramInt1 && ((PlayerActiveEvent)this.playerData.activeEvents.get(i)).id == paramInt2) {
 /*     */           return;
 /*     */         }
 /*     */       } 
 /*     */       
-/*  89 */       this.playerData.activeEvents.add(new PlayerActiveEvent(eventType, id, Game_Calendar.TURN_ID + turnsActive));
+/*  89 */       this.playerData.activeEvents.add(new PlayerActiveEvent(paramInt1, paramInt2, Game_Calendar.TURN_ID + paramInt3));
 /*  90 */       this.iActiveEventsSize = this.playerData.activeEvents.size();
-/*  91 */     } catch (Exception ex) {
-/*  92 */       CFG.exceptionStack(ex);
+/*  91 */     } catch (Exception exception) {
+/*  92 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public final void removeActiveEvent(int eventType, int id) {
+/*     */   public final void removeActiveEvent(int paramInt1, int paramInt2) {
 /*     */     try {
 /*  98 */       for (int i = this.iActiveEventsSize - 1; i >= 0; i--) {
-/*  99 */         if (((PlayerActiveEvent)this.playerData.activeEvents.get(i)).eventType == eventType && ((PlayerActiveEvent)this.playerData.activeEvents.get(i)).id == id) {
+/*  99 */         if (((PlayerActiveEvent)this.playerData.activeEvents.get(i)).eventType == paramInt1 && ((PlayerActiveEvent)this.playerData.activeEvents.get(i)).id == paramInt2) {
 /* 100 */           this.playerData.activeEvents.remove(i);
 /* 101 */           this.iActiveEventsSize = this.playerData.activeEvents.size();
 /*     */           return;
 /*     */         } 
 /*     */       } 
-/* 105 */     } catch (Exception ex) {
-/* 106 */       CFG.exceptionStack(ex);
+/* 105 */     } catch (Exception exception) {
+/* 106 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public final void addMessage(PMessage nMessage) {
+/*     */   public final void addMessage(PMessage paramPMessage) {
 /*     */     try {
-/* 114 */       if (nMessage.fromCivID < 0 || Game.getCiv(nMessage.fromCivID).getNumOfProvinces() <= 0) {
+/* 114 */       if (paramPMessage.fromCivID < 0 || Game.getCiv(paramPMessage.fromCivID).getNumOfProvinces() <= 0) {
 /*     */         return;
 /*     */       }
 /*     */       
-/* 118 */       this.messages.add(nMessage);
+/* 118 */       this.messages.add(paramPMessage);
 /* 119 */       this.iMessagesSize = this.messages.size();
 /*     */       
 /* 121 */       Game.addSimpleTask(new Game.SimpleTask("rebuildInGame_MessagesSavePos")
@@ -124,15 +124,15 @@
 /* 124 */               Game.menuManager.rebuildInGame_MessagesSavePos();
 /*     */             }
 /*     */           });
-/* 127 */     } catch (Exception ex) {
-/* 128 */       CFG.exceptionStack(ex);
+/* 127 */     } catch (Exception exception) {
+/* 128 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public final void removeMessage(String key) {
+/*     */   public final void removeMessage(String paramString) {
 /*     */     try {
 /* 134 */       for (int i = this.iMessagesSize - 1; i >= 0; i--) {
-/* 135 */         if (((PMessage)this.messages.get(i)).key.equals(key)) {
+/* 135 */         if (((PMessage)this.messages.get(i)).key.equals(paramString)) {
 /* 136 */           this.messages.remove(i);
 /* 137 */           this.iMessagesSize = this.messages.size();
 /*     */           
@@ -145,34 +145,34 @@
 /*     */           return;
 /*     */         } 
 /*     */       } 
-/* 148 */     } catch (Exception ex) {
-/* 149 */       CFG.exceptionStack(ex);
+/* 148 */     } catch (Exception exception) {
+/* 149 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public PMessage getMessage(String key) {
+/*     */   public PMessage getMessage(String paramString) {
 /*     */     try {
 /* 155 */       for (int i = this.iMessagesSize - 1; i >= 0; i--) {
-/* 156 */         if (((PMessage)this.messages.get(i)).key.equals(key)) {
+/* 156 */         if (((PMessage)this.messages.get(i)).key.equals(paramString)) {
 /* 157 */           return this.messages.get(i);
 /*     */         }
 /*     */       } 
-/* 160 */     } catch (Exception ex) {
-/* 161 */       CFG.exceptionStack(ex);
+/* 160 */     } catch (Exception exception) {
+/* 161 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */     
 /* 164 */     return null;
 /*     */   }
 /*     */   
-/*     */   public MenuElement_Hover getMessage_Hover(String key) {
+/*     */   public MenuElement_Hover getMessage_Hover(String paramString) {
 /*     */     try {
 /* 169 */       for (int i = this.iMessagesSize - 1; i >= 0; i--) {
-/* 170 */         if (((PMessage)this.messages.get(i)).key.equals(key)) {
+/* 170 */         if (((PMessage)this.messages.get(i)).key.equals(paramString)) {
 /* 171 */           return ((PMessage)this.messages.get(i)).buildElementHover();
 /*     */         }
 /*     */       } 
-/* 174 */     } catch (Exception ex) {
-/* 175 */       CFG.exceptionStack(ex);
+/* 174 */     } catch (Exception exception) {
+/* 175 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */     
 /* 178 */     return null;
@@ -195,8 +195,8 @@
 /*     */               });
 /*     */         } 
 /*     */       } 
-/* 198 */     } catch (Exception ex) {
-/* 199 */       CFG.exceptionStack(ex);
+/* 198 */     } catch (Exception exception) {
+/* 199 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
@@ -207,16 +207,16 @@
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public void addNotification(Notification notification) {
-/* 211 */     if (notification.notificationType == Notification.Notification_Type.NEIGHBOR_OR_RIVAL_AT_WAR) {
-/* 212 */       for (int i = 0; i < this.iNotificationsSize; i++) {
-/* 213 */         if (((Notification)this.lNotifications.get(i)).id == notification.id) {
+/*     */   public void addNotification(Notification paramNotification) {
+/* 211 */     if (paramNotification.notificationType == Notification.Notification_Type.NEIGHBOR_OR_RIVAL_AT_WAR) {
+/* 212 */       for (byte b = 0; b < this.iNotificationsSize; b++) {
+/* 213 */         if (((Notification)this.lNotifications.get(b)).id == paramNotification.id) {
 /*     */           return;
 /*     */         }
 /*     */       } 
 /*     */     }
 /*     */     
-/* 219 */     this.lNotifications.add(notification);
+/* 219 */     this.lNotifications.add(paramNotification);
 /* 220 */     this.iNotificationsSize = this.lNotifications.size();
 /*     */     
 /* 222 */     Game.addSimpleTask(new Game.SimpleTask("rebuildNotifications")
@@ -227,12 +227,12 @@
 /*     */         });
 /*     */   }
 /*     */   
-/*     */   public void addNotification_Reinforce(Notification notification) {
-/* 231 */     for (int i = 0; i < this.iNotificationsSize; i++) {
-/* 232 */       if (((Notification)this.lNotifications.get(i)).notificationType == Notification.Notification_Type.REINFORCE_ARMY_COST) {
-/* 233 */         ((Notification)this.lNotifications.get(i)).id += notification.id;
-/* 234 */         float reinforceCost = ((Notification)this.lNotifications.get(i)).id / 100.0F;
-/* 235 */         ((Notification)this.lNotifications.get(i)).sText = Game.lang.get("ReinforceCost") + ": " + CFG.getPrecision2(reinforceCost, (reinforceCost > 99.9F) ? 1 : ((reinforceCost < 0.1F) ? 100 : 10));
+/*     */   public void addNotification_Reinforce(Notification paramNotification) {
+/* 231 */     for (byte b = 0; b < this.iNotificationsSize; b++) {
+/* 232 */       if (((Notification)this.lNotifications.get(b)).notificationType == Notification.Notification_Type.REINFORCE_ARMY_COST) {
+/* 233 */         ((Notification)this.lNotifications.get(b)).id += paramNotification.id;
+/* 234 */         float f = ((Notification)this.lNotifications.get(b)).id / 100.0F;
+/* 235 */         ((Notification)this.lNotifications.get(b)).sText = Game.lang.get("ReinforceCost") + ": " + CFG.getPrecision2(f, (f > 99.9F) ? 1 : ((f < 0.1F) ? 100 : 10));
 /*     */         
 /* 237 */         Game.addSimpleTask(new Game.SimpleTask("rebuildNotifications")
 /*     */             {
@@ -244,7 +244,7 @@
 /*     */         return;
 /*     */       } 
 /*     */     } 
-/* 247 */     this.lNotifications.add(notification);
+/* 247 */     this.lNotifications.add(paramNotification);
 /* 248 */     this.iNotificationsSize = this.lNotifications.size();
 /*     */     
 /* 250 */     Game.addSimpleTask(new Game.SimpleTask("rebuildNotifications")
@@ -255,20 +255,20 @@
 /*     */         });
 /*     */   }
 /*     */   
-/*     */   public void addNotification_Unrest(Notification notification) {
-/* 259 */     int num = 0;
+/*     */   public void addNotification_Unrest(Notification paramNotification) {
+/* 259 */     byte b1 = 0;
 /*     */     
-/* 261 */     for (int i = 0; i < this.iNotificationsSize; i++) {
-/* 262 */       if (((Notification)this.lNotifications.get(i)).notificationType == Notification.Notification_Type.HIGH_UNREST) {
-/* 263 */         num++;
+/* 261 */     for (byte b2 = 0; b2 < this.iNotificationsSize; b2++) {
+/* 262 */       if (((Notification)this.lNotifications.get(b2)).notificationType == Notification.Notification_Type.HIGH_UNREST) {
+/* 263 */         b1++;
 /*     */       }
 /*     */     } 
 /*     */     
-/* 267 */     if (num >= GameValues.rebels.NOTIFICATIONS_UNREST_LIMIT) {
+/* 267 */     if (b1 >= GameValues.rebels.NOTIFICATIONS_UNREST_LIMIT) {
 /*     */       return;
 /*     */     }
 /*     */     
-/* 271 */     this.lNotifications.add(notification);
+/* 271 */     this.lNotifications.add(paramNotification);
 /* 272 */     this.iNotificationsSize = this.lNotifications.size();
 /*     */     
 /* 274 */     Game.addSimpleTask(new Game.SimpleTask("rebuildNotifications")
@@ -279,11 +279,11 @@
 /*     */         });
 /*     */   }
 /*     */   
-/*     */   public void removeNotification(int i) {
+/*     */   public void removeNotification(int paramInt) {
 /*     */     try {
-/* 284 */       switch (((Notification)this.lNotifications.get(i)).notificationType) {
+/* 284 */       switch (((Notification)this.lNotifications.get(paramInt)).notificationType) {
 /*     */         case BATTLE_REPORT:
-/* 286 */           removeReport(((Notification)this.lNotifications.get(i)).key);
+/* 286 */           removeReport(((Notification)this.lNotifications.get(paramInt)).key);
 /*     */           break;
 /*     */       } 
 /*     */ 
@@ -292,7 +292,7 @@
 /*     */ 
 /*     */ 
 /*     */       
-/* 295 */       this.lNotifications.remove(i);
+/* 295 */       this.lNotifications.remove(paramInt);
 /* 296 */       this.iNotificationsSize = this.lNotifications.size();
 /*     */       
 /* 298 */       Game.addSimpleTask(new Game.SimpleTask("rebuildNotifications")
@@ -301,8 +301,8 @@
 /* 301 */               Game.menuManager.rebuildInGame_Notifications();
 /*     */             }
 /*     */           });
-/* 304 */     } catch (Exception ex) {
-/* 305 */       CFG.exceptionStack(ex);
+/* 304 */     } catch (Exception exception) {
+/* 305 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
@@ -313,8 +313,8 @@
 /* 313 */           removeNotification(i);
 /*     */         }
 /*     */       } 
-/* 316 */     } catch (Exception ex) {
-/* 317 */       CFG.exceptionStack(ex);
+/* 316 */     } catch (Exception exception) {
+/* 317 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
@@ -328,15 +328,15 @@
 /* 328 */   public List<BattleReport> lBattleReports = new ArrayList<>();
 /* 329 */   public int iBattleReportsSize = 0;
 /*     */   
-/*     */   public final void addBattleReport(BattleReport battleReport) {
-/* 332 */     this.lBattleReports.add(battleReport);
+/*     */   public final void addBattleReport(BattleReport paramBattleReport) {
+/* 332 */     this.lBattleReports.add(paramBattleReport);
 /* 333 */     this.iBattleReportsSize = this.lBattleReports.size();
 /*     */   }
 /*     */   
-/*     */   public final void removeReport(String key) {
-/* 337 */     for (int i = 0; i < this.iBattleReportsSize; i++) {
-/* 338 */       if (((BattleReport)this.lBattleReports.get(i)).key.equals(key)) {
-/* 339 */         this.lBattleReports.remove(i);
+/*     */   public final void removeReport(String paramString) {
+/* 337 */     for (byte b = 0; b < this.iBattleReportsSize; b++) {
+/* 338 */       if (((BattleReport)this.lBattleReports.get(b)).key.equals(paramString)) {
+/* 339 */         this.lBattleReports.remove(b);
 /* 340 */         this.iBattleReportsSize = this.lBattleReports.size();
 /*     */         return;
 /*     */       } 
@@ -348,9 +348,9 @@
 /* 348 */     this.iBattleReportsSize = 0;
 /*     */   }
 /*     */   
-/*     */   public final int getBattleReportID(String key) {
+/*     */   public final int getBattleReportID(String paramString) {
 /* 352 */     for (int i = this.iBattleReportsSize - 1; i >= 0; i--) {
-/* 353 */       if (((BattleReport)this.lBattleReports.get(i)).key.equals(key)) {
+/* 353 */       if (((BattleReport)this.lBattleReports.get(i)).key.equals(paramString)) {
 /* 354 */         return i;
 /*     */       }
 /*     */     } 
@@ -358,41 +358,40 @@
 /* 358 */     return -1;
 /*     */   }
 /*     */   
-/*     */   public final void initPeaceTreaty_Player(String nWarKey) {
-/* 362 */     for (int i = 0; i < Game.getProvincesSize(); i++) {
-/* 363 */       (Game.getProvince(i)).peaceTreatyIsToTake = false;
-/* 364 */       (Game.getProvince(i)).peaceTreatyIsTaken = false;
-/* 365 */       (Game.getProvince(i)).aiPeaceCivID = Game.getProvince(i).getCivID();
+/*     */   public final void initPeaceTreaty_Player(String paramString) {
+/* 362 */     for (byte b = 0; b < Game.getProvincesSize(); b++) {
+/* 363 */       (Game.getProvince(b)).peaceTreatyIsToTake = false;
+/* 364 */       (Game.getProvince(b)).peaceTreatyIsTaken = false;
+/* 365 */       (Game.getProvince(b)).aiPeaceCivID = Game.getProvince(b).getCivID();
 /*     */     } 
 /*     */     
-/* 367 */     this.peaceTreaty = new PeaceTreaty(this.iCivID, nWarKey, true);
+/* 368 */     this.peaceTreaty = new PeaceTreaty(this.iCivID, paramString, true);
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */   
 /*     */   public final void updateEvents() {
-/* 373 */     for (int i = this.iActiveEventsSize - 1; i >= 0; i--) {
-/* 374 */       if (((PlayerActiveEvent)this.playerData.activeEvents.get(i)).iTurnID + GameValues.events.EVENT_TIME_TO_RESPOND - Game_Calendar.TURN_ID <= 0) {
-/* 375 */         int tEventType = ((PlayerActiveEvent)this.playerData.activeEvents.get(i)).eventType;
-/* 376 */         int tID = ((PlayerActiveEvent)this.playerData.activeEvents.get(i)).id;
+/* 374 */     for (int i = this.iActiveEventsSize - 1; i >= 0; i--) {
+/* 375 */       if (((PlayerActiveEvent)this.playerData.activeEvents.get(i)).iTurnID + GameValues.events.EVENT_TIME_TO_RESPOND - Game_Calendar.TURN_ID <= 0) {
+/* 376 */         int j = ((PlayerActiveEvent)this.playerData.activeEvents.get(i)).eventType;
+/* 377 */         int k = ((PlayerActiveEvent)this.playerData.activeEvents.get(i)).id;
 /*     */         
-/* 378 */         Game.player.playerData.activeEvents.remove(i);
-/* 379 */         this.iActiveEventsSize = this.playerData.activeEvents.size();
+/* 379 */         Game.player.playerData.activeEvents.remove(i);
+/* 380 */         this.iActiveEventsSize = this.playerData.activeEvents.size();
 /*     */         
-/* 381 */         if (tEventType == 999) {
-/* 382 */           MissionTree.takeMissionDecision(Game.player.iCivID, tID, 0);
+/* 382 */         if (j == 999) {
+/* 383 */           MissionTree.takeMissionDecision(Game.player.iCivID, k, 0);
 /*     */         }
-/* 384 */         else if (tEventType == 1000) {
-/* 385 */           MissionTree.takeMissionDecision_Civ(Game.player.iCivID, tID, 0);
+/* 385 */         else if (j == 1000) {
+/* 386 */           MissionTree.takeMissionDecision_Civ(Game.player.iCivID, k, 0);
 /*     */         } else {
 /*     */           
-/* 388 */           EventsManager.takeEventDecision(Game.player.iCivID, tEventType, tID, 0);
+/* 389 */           EventsManager.takeEventDecision(Game.player.iCivID, j, k, 0);
 /*     */         } 
 /*     */         
-/* 391 */         Game.menuManager.setVisibleInGame_Event(false);
+/* 392 */         Game.menuManager.setVisibleInGame_Event(false);
 /*     */         
-/* 393 */         Game.addSimpleTask(new Game.SimpleTask("RebuildInGameRight", tID)
-/*     */             {
+/* 394 */         Game.addSimpleTask(new Game.SimpleTask("RebuildInGameRight", k) {
 /*     */               public void update() {
 /* 396 */                 Game.menuManager.rebuildInGame_Right();
 /*     */                 
@@ -404,96 +403,97 @@
 /*     */       } 
 /*     */     } 
 /*     */   }
+/*     */ 
 /*     */   
 /*     */   public final void clearEvents() {
-/* 408 */     this.playerData.activeEvents.clear();
-/* 409 */     this.iActiveEventsSize = 0;
+/* 409 */     this.playerData.activeEvents.clear();
+/* 410 */     this.iActiveEventsSize = 0;
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public final void actionPinArmy(String key) {
-/* 415 */     if (!addPinArmy(key)) {
-/* 416 */       removePinArmy(key);
+/*     */   public final void actionPinArmy(String paramString) {
+/* 416 */     if (!addPinArmy(paramString)) {
+/* 417 */       removePinArmy(paramString);
 /*     */     }
 /*     */   }
 /*     */   
-/*     */   public final boolean addPinArmy(String key) {
+/*     */   public final boolean addPinArmy(String paramString) {
 /*     */     try {
-/* 422 */       for (int i = this.iPinnedArmiesSize - 1; i >= 0; i--) {
-/* 423 */         if (((String)this.playerData.pinnedArmies.get(i)).equals(key)) {
-/* 424 */           return false;
+/* 423 */       for (int i = this.iPinnedArmiesSize - 1; i >= 0; i--) {
+/* 424 */         if (((String)this.playerData.pinnedArmies.get(i)).equals(paramString)) {
+/* 425 */           return false;
 /*     */         }
 /*     */       } 
 /*     */       
-/* 428 */       this.playerData.pinnedArmies.add(key);
-/* 429 */       this.iPinnedArmiesSize = this.playerData.pinnedArmies.size();
-/* 430 */       return true;
-/* 431 */     } catch (Exception ex) {
-/* 432 */       CFG.exceptionStack(ex);
+/* 429 */       this.playerData.pinnedArmies.add(paramString);
+/* 430 */       this.iPinnedArmiesSize = this.playerData.pinnedArmies.size();
+/* 431 */       return true;
+/* 432 */     } catch (Exception exception) {
+/* 433 */       CFG.exceptionStack(exception);
 /*     */ 
 /*     */       
-/* 435 */       return true;
+/* 436 */       return true;
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public final void removePinArmy(String key) {
+/*     */   public final void removePinArmy(String paramString) {
 /*     */     try {
-/* 441 */       for (int i = this.iPinnedArmiesSize - 1; i >= 0; i--) {
-/* 442 */         if (((String)this.playerData.pinnedArmies.get(i)).equals(key)) {
-/* 443 */           this.playerData.pinnedArmies.remove(i);
-/* 444 */           this.iPinnedArmiesSize = this.playerData.pinnedArmies.size();
+/* 442 */       for (int i = this.iPinnedArmiesSize - 1; i >= 0; i--) {
+/* 443 */         if (((String)this.playerData.pinnedArmies.get(i)).equals(paramString)) {
+/* 444 */           this.playerData.pinnedArmies.remove(i);
+/* 445 */           this.iPinnedArmiesSize = this.playerData.pinnedArmies.size();
 /*     */           return;
 /*     */         } 
 /*     */       } 
-/* 448 */     } catch (Exception ex) {
-/* 449 */       CFG.exceptionStack(ex);
+/* 449 */     } catch (Exception exception) {
+/* 450 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
 /*     */   public final void clearPinnedArmy() {
-/* 454 */     this.playerData.pinnedArmies.clear();
-/* 455 */     this.iPinnedArmiesSize = 0;
+/* 455 */     this.playerData.pinnedArmies.clear();
+/* 456 */     this.iPinnedArmiesSize = 0;
 /*     */   }
 /*     */   
-/*     */   public boolean isPinned(String key) {
+/*     */   public boolean isPinned(String paramString) {
 /*     */     try {
-/* 460 */       for (int i = this.iPinnedArmiesSize - 1; i >= 0; i--) {
-/* 461 */         if (((String)this.playerData.pinnedArmies.get(i)).equals(key)) {
-/* 462 */           return true;
+/* 461 */       for (int i = this.iPinnedArmiesSize - 1; i >= 0; i--) {
+/* 462 */         if (((String)this.playerData.pinnedArmies.get(i)).equals(paramString)) {
+/* 463 */           return true;
 /*     */         }
 /*     */       } 
-/* 465 */     } catch (Exception ex) {
-/* 466 */       CFG.exceptionStack(ex);
+/* 466 */     } catch (Exception exception) {
+/* 467 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */     
-/* 469 */     return false;
+/* 470 */     return false;
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */   
 /*     */   public void loadFormableCivs() {
-/* 475 */     clearFormableCivs();
+/* 476 */     clearFormableCivs();
 /*     */     
-/* 477 */     for (int i = 0; i < (Game.getCiv(this.iCivID)).sTagsCanForm.size(); i++) {
-/* 478 */       FormableCivManager.FormableCiv formableCiv = FormableCivManager.getFormableCivilization((Game.getCiv(this.iCivID)).sTagsCanForm.get(i));
+/* 478 */     for (byte b = 0; b < (Game.getCiv(this.iCivID)).sTagsCanForm.size(); b++) {
+/* 479 */       FormableCivManager.FormableCiv formableCiv = FormableCivManager.getFormableCivilization((Game.getCiv(this.iCivID)).sTagsCanForm.get(b));
 /*     */       
-/* 480 */       if (formableCiv == null) {
-/* 481 */         (Game.getCiv(this.iCivID)).sTagsCanForm.remove(i);
+/* 481 */       if (formableCiv == null) {
+/* 482 */         (Game.getCiv(this.iCivID)).sTagsCanForm.remove(b);
 /*     */       } else {
 /*     */         
-/* 484 */         this.formableCivs.add(formableCiv);
+/* 485 */         this.formableCivs.add(formableCiv);
 /*     */       } 
 /*     */     } 
 /*     */   }
 /*     */   
 /*     */   public void clearFormableCivs() {
-/* 490 */     this.formableCivs.clear();
+/* 491 */     this.formableCivs.clear();
 /*     */   }
 /*     */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\jakowski\Player\Player.class
+/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\jakowski\Player\Player.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

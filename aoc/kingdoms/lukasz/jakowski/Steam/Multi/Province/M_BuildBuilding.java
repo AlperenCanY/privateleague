@@ -5,7 +5,6 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_MessageType;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_ReadPacket;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
-/*     */ import aoc.kingdoms.lukasz.map.BuildingsManager;
 /*     */ import java.nio.ByteBuffer;
 /*     */ import java.util.ArrayList;
 /*     */ import java.util.Collections;
@@ -102,45 +101,16 @@
 /* 101 */         int building = buffer.getInt();
 /* 102 */         int buildingID = buffer.getInt();
 /*     */         
-/* 104 */         if (!isValidBuildCommand(provinceID, building, buildingID)) {
-/*     */           continue;
-/*     */         }
-/*     */         try {
-/* 108 */           Game.getProvince(provinceID).addBuildingConstruction(building, buildingID, true);
-/* 109 */         } catch (Exception ex) {
-/* 110 */           CFG.exceptionStack(ex);
-/*     */         }
+/* 104 */         Game.getProvince(provinceID).addBuildingConstruction(building, buildingID, true);
 /*     */       } 
-/* 113 */     } catch (Exception ex) {
-/* 114 */       CFG.exceptionStack(ex);
-/*     */     } 
-/*     */   }
-/*     */   
-/*     */   private static boolean isValidBuildCommand(int provinceID, int building, int buildingID) {
-/*     */     try {
-/* 119 */       if (provinceID < 0 || provinceID >= Game.getProvincesSize()) {
-/* 120 */         return false;
-/*     */       }
-/* 122 */       if (building < 0 || building >= BuildingsManager.buildings.size()) {
-/* 123 */         return false;
-/*     */       }
-/* 125 */       BuildingsManager.Buildings data = BuildingsManager.buildings.get(building);
-/* 126 */       if (data == null || data.Name == null || buildingID < 0 || buildingID >= data.Name.length) {
-/* 127 */         return false;
-/*     */       }
-/* 129 */       if (data.ImageID != null && buildingID >= data.ImageID.length) {
-/* 130 */         return false;
-/*     */       }
-/* 132 */       return true;
-/* 133 */     } catch (Exception ex) {
-/* 134 */       CFG.exceptionStack(ex);
-/* 135 */       return false;
+/* 106 */     } catch (Exception ex) {
+/* 107 */       CFG.exceptionStack(ex);
 /*     */     } 
 /*     */   }
 /*     */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\Province\M_BuildBuilding.class
+/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\Province\M_BuildBuilding.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

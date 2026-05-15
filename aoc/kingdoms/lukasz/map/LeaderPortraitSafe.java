@@ -1,88 +1,94 @@
-package aoc.kingdoms.lukasz.map;
+/*    */ package aoc.kingdoms.lukasz.map;
+/*    */ 
+/*    */ import aoc.kingdoms.lukasz.jakowski.CFG;
+/*    */ import aoc.kingdoms.lukasz.jakowski.Game;
+/*    */ import aoc.kingdoms.lukasz.jakowski.Game_Calendar;
+/*    */ import aoc.kingdoms.lukasz.map.civilization.CivilizationBonuses;
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ public final class LeaderPortraitSafe
+/*    */ {
+/*    */   public static boolean ensureRuler(int paramInt) {
+/*    */     try {
+/* 14 */       if (paramInt < 0 || paramInt >= Game.getCivsSize() || Game.getCiv(paramInt) == null) {
+/* 15 */         return false;
+/*    */       }
+/*    */       
+/* 18 */       if ((Game.getCiv(paramInt)).ruler == null) {
+/*    */         try {
+/* 20 */           RulersManager.loadRuler(paramInt, Game.getCiv(paramInt).getCivTag(), true);
+/* 21 */         } catch (Throwable throwable) {
+/* 22 */           CFG.exceptionStack(throwable);
+/*    */         } 
+/*    */       }
+/*    */       
+/* 26 */       if ((Game.getCiv(paramInt)).ruler == null) {
+/* 27 */         Ruler ruler = new Ruler();
+/* 28 */         ruler.Name = getFallbackName(paramInt);
+/* 29 */         ruler.ImageID = "0";
+/* 30 */         ruler.kingImage = true;
+/* 31 */         ruler.BornDay = 1;
+/* 32 */         ruler.BornMonth = 1;
+/* 33 */         ruler.BornYear = Game_Calendar.currentYear - 40;
+/* 34 */         ruler.isRandom = true;
+/* 35 */         ruler.rulerBonuses = new CivilizationBonuses();
+/* 36 */         (Game.getCiv(paramInt)).ruler = ruler;
+/*    */       } else {
+/* 38 */         Ruler ruler = (Game.getCiv(paramInt)).ruler;
+/* 39 */         if (ruler.Name == null || ruler.Name.length() == 0) {
+/* 40 */           ruler.Name = getFallbackName(paramInt);
+/*    */         }
+/* 42 */         if (ruler.ImageID == null || ruler.ImageID.length() == 0) {
+/* 43 */           ruler.ImageID = "0";
+/*    */         }
+/* 45 */         if (ruler.BornDay <= 0) {
+/* 46 */           ruler.BornDay = 1;
+/*    */         }
+/* 48 */         if (ruler.BornMonth <= 0) {
+/* 49 */           ruler.BornMonth = 1;
+/*    */         }
+/* 51 */         if (ruler.BornYear == 0) {
+/* 52 */           ruler.BornYear = Game_Calendar.currentYear - 40;
+/*    */         }
+/* 54 */         if (ruler.rulerBonuses == null) {
+/* 55 */           ruler.rulerBonuses = new CivilizationBonuses();
+/*    */         }
+/*    */       } 
+/*    */       
+/* 59 */       return ((Game.getCiv(paramInt)).ruler != null);
+/* 60 */     } catch (Throwable throwable) {
+/* 61 */       CFG.exceptionStack(throwable);
+/* 62 */       return false;
+/*    */     } 
+/*    */   }
+/*    */   
+/*    */   public static String getRulerName(int paramInt) {
+/*    */     try {
+/* 68 */       if (ensureRuler(paramInt) && (Game.getCiv(paramInt)).ruler.Name != null) {
+/* 69 */         return (Game.getCiv(paramInt)).ruler.Name;
+/*    */       }
+/* 71 */     } catch (Throwable throwable) {
+/* 72 */       CFG.exceptionStack(throwable);
+/*    */     } 
+/* 74 */     return getFallbackName(paramInt);
+/*    */   }
+/*    */   
+/*    */   private static String getFallbackName(int paramInt) {
+/*    */     try {
+/* 79 */       String str = Game.getCiv(paramInt).getCivName();
+/* 80 */       if (str != null && str.length() > 0) {
+/* 81 */         return str;
+/*    */       }
+/* 83 */     } catch (Throwable throwable) {
+/* 84 */       CFG.exceptionStack(throwable);
+/*    */     } 
+/* 86 */     return "Leader";
+/*    */   }
+/*    */ }
 
-import aoc.kingdoms.lukasz.jakowski.CFG;
-import aoc.kingdoms.lukasz.jakowski.Game;
-import aoc.kingdoms.lukasz.jakowski.Game_Calendar;
-import aoc.kingdoms.lukasz.map.civilization.CivilizationBonuses;
 
-public final class LeaderPortraitSafe {
-    private LeaderPortraitSafe() {
-    }
-
-    public static boolean ensureRuler(int civID) {
-        try {
-            if (civID < 0 || civID >= Game.getCivsSize() || Game.getCiv(civID) == null) {
-                return false;
-            }
-
-            if (Game.getCiv(civID).ruler == null) {
-                try {
-                    RulersManager.loadRuler(civID, Game.getCiv(civID).getCivTag(), true);
-                } catch (Throwable ex) {
-                    CFG.exceptionStack(ex);
-                }
-            }
-
-            if (Game.getCiv(civID).ruler == null) {
-                Ruler fallback = new Ruler();
-                fallback.Name = getFallbackName(civID);
-                fallback.ImageID = "0";
-                fallback.kingImage = true;
-                fallback.BornDay = 1;
-                fallback.BornMonth = 1;
-                fallback.BornYear = Game_Calendar.currentYear - 40;
-                fallback.isRandom = true;
-                fallback.rulerBonuses = new CivilizationBonuses();
-                Game.getCiv(civID).ruler = fallback;
-            } else {
-                Ruler ruler = Game.getCiv(civID).ruler;
-                if (ruler.Name == null || ruler.Name.length() == 0) {
-                    ruler.Name = getFallbackName(civID);
-                }
-                if (ruler.ImageID == null || ruler.ImageID.length() == 0) {
-                    ruler.ImageID = "0";
-                }
-                if (ruler.BornDay <= 0) {
-                    ruler.BornDay = 1;
-                }
-                if (ruler.BornMonth <= 0) {
-                    ruler.BornMonth = 1;
-                }
-                if (ruler.BornYear == 0) {
-                    ruler.BornYear = Game_Calendar.currentYear - 40;
-                }
-                if (ruler.rulerBonuses == null) {
-                    ruler.rulerBonuses = new CivilizationBonuses();
-                }
-            }
-
-            return Game.getCiv(civID).ruler != null;
-        } catch (Throwable ex) {
-            CFG.exceptionStack(ex);
-            return false;
-        }
-    }
-
-    public static String getRulerName(int civID) {
-        try {
-            if (ensureRuler(civID) && Game.getCiv(civID).ruler.Name != null) {
-                return Game.getCiv(civID).ruler.Name;
-            }
-        } catch (Throwable ex) {
-            CFG.exceptionStack(ex);
-        }
-        return getFallbackName(civID);
-    }
-
-    private static String getFallbackName(int civID) {
-        try {
-            String civName = Game.getCiv(civID).getCivName();
-            if (civName != null && civName.length() > 0) {
-                return civName;
-            }
-        } catch (Throwable ex) {
-            CFG.exceptionStack(ex);
-        }
-        return "Leader";
-    }
-}
+/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\map\LeaderPortraitSafe.class
+ * Java compiler version: 8 (52.0)
+ * JD-Core Version:       1.1.3
+ */

@@ -1,53 +1,59 @@
-package aoc.kingdoms.lukasz.league.vassal;
+/*    */ package aoc.kingdoms.lukasz.league.vassal;
+/*    */ 
+/*    */ import aoc.kingdoms.lukasz.jakowski.CFG;
+/*    */ import aoc.kingdoms.lukasz.jakowski.Game;
+/*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_SellVassal;
+/*    */ import aoc.kingdoms.lukasz.map.diplomacy.Vassal;
+/*    */ import aoc.kingdoms.lukasz.textures.Images;
+/*    */ 
+/*    */ public class LeagueVassalSale {
+/* 10 */   private static int selectedIndex = 0;
+/*    */   
+/*    */   public static int getSelectedVassalCivID(int paramInt) {
+/*    */     try {
+/* 14 */       int i = (Game.getCiv(paramInt)).diplomacy.iVassalsSize;
+/* 15 */       if (i <= 0) {
+/* 16 */         return -1;
+/*    */       }
+/* 18 */       if (selectedIndex < 0) {
+/* 19 */         selectedIndex = 0;
+/*    */       }
+/* 21 */       selectedIndex %= i;
+/* 22 */       return ((Vassal)(Game.getCiv(paramInt)).diplomacy.lVassals.get(selectedIndex)).c;
+/* 23 */     } catch (Exception exception) {
+/* 24 */       CFG.exceptionStack(exception);
+/* 25 */       return -1;
+/*    */     } 
+/*    */   }
+/*    */   
+/*    */   public static String getSelectedVassalName(int paramInt) {
+/* 30 */     int i = getSelectedVassalCivID(paramInt);
+/* 31 */     return (i > 0) ? Game.getCiv(i).getCivName() : "-";
+/*    */   }
+/*    */   
+/*    */   public static void nextVassal(int paramInt) {
+/*    */     try {
+/* 36 */       int i = (Game.getCiv(paramInt)).diplomacy.iVassalsSize;
+/* 37 */       if (i > 0) {
+/* 38 */         selectedIndex = (selectedIndex + 1) % i;
+/*    */       }
+/* 40 */     } catch (Exception exception) {
+/* 41 */       CFG.exceptionStack(exception);
+/*    */     } 
+/*    */   }
+/*    */   
+/*    */   public static boolean requestSellSelectedVassal(int paramInt1, int paramInt2) {
+/* 46 */     int i = getSelectedVassalCivID(paramInt1);
+/* 47 */     if (i <= 0) {
+/* 48 */       Game.menuManager.addToast_Error("Vasal yok", Images.vassal);
+/* 49 */       return false;
+/*    */     } 
+/* 51 */     return M_SellVassal.applySellVassal(paramInt1, paramInt2, i, false);
+/*    */   }
+/*    */ }
 
-import aoc.kingdoms.lukasz.jakowski.CFG;
-import aoc.kingdoms.lukasz.jakowski.Game;
-import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_SellVassal;
-import aoc.kingdoms.lukasz.map.diplomacy.Vassal;
-import aoc.kingdoms.lukasz.textures.Images;
 
-public class LeagueVassalSale {
-  private static int selectedIndex = 0;
-
-  public static int getSelectedVassalCivID(int lordCivID) {
-    try {
-      int size = Game.getCiv(lordCivID).diplomacy.iVassalsSize;
-      if (size <= 0) {
-        return -1;
-      }
-      if (selectedIndex < 0) {
-        selectedIndex = 0;
-      }
-      selectedIndex %= size;
-      return ((Vassal)Game.getCiv(lordCivID).diplomacy.lVassals.get(selectedIndex)).c;
-    } catch (Exception ex) {
-      CFG.exceptionStack(ex);
-      return -1;
-    }
-  }
-
-  public static String getSelectedVassalName(int lordCivID) {
-    int civID = getSelectedVassalCivID(lordCivID);
-    return civID > 0 ? Game.getCiv(civID).getCivName() : "-";
-  }
-
-  public static void nextVassal(int lordCivID) {
-    try {
-      int size = Game.getCiv(lordCivID).diplomacy.iVassalsSize;
-      if (size > 0) {
-        selectedIndex = (selectedIndex + 1) % size;
-      }
-    } catch (Exception ex) {
-      CFG.exceptionStack(ex);
-    }
-  }
-
-  public static boolean requestSellSelectedVassal(int lordCivID, int buyerCivID) {
-    int vassalCivID = getSelectedVassalCivID(lordCivID);
-    if (vassalCivID <= 0) {
-      Game.menuManager.addToast_Error("Vasal yok", Images.vassal);
-      return false;
-    }
-    return M_SellVassal.applySellVassal(lordCivID, buyerCivID, vassalCivID, false);
-  }
-}
+/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\league\vassal\LeagueVassalSale.class
+ * Java compiler version: 26 (70.0)
+ * JD-Core Version:       1.1.3
+ */

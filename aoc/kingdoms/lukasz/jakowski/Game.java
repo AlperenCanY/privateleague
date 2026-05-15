@@ -864,11 +864,10 @@
 /*      */       } 
 /*      */       
 /*  866 */       RendererGame.addNuke(iProvinceID);
-/*  867 */       return 1;
 /*      */     } 
 /*      */ 
 /*      */     
-/*  870 */     return 0;
+/*  870 */     return -1;
 /*      */   }
 /*      */ 
 /*      */ 
@@ -3492,7 +3491,7 @@
 /*      */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\jakowski\Game.class
+/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\jakowski\Game.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

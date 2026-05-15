@@ -9,8 +9,6 @@
 /*     */ import aoc.kingdoms.lukasz.menu_element.Toast;
 /*     */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement;
 /*     */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type;
-/*     */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type_Flag;
-/*     */ import aoc.kingdoms.lukasz.menu_element.menuElementHover.MenuElement_HoverElement_Type_Text;
 /*     */ import aoc.kingdoms.lukasz.textures.ImageManager;
 /*     */ import aoc.kingdoms.lukasz.textures.Images;
 /*     */ import com.badlogic.gdx.Gdx;
@@ -19,16 +17,18 @@
 /*     */ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 /*     */ import java.util.ArrayList;
 /*     */ 
+/*     */ 
+/*     */ 
 /*     */ public class LeagueAssets
 /*     */ {
 /*     */   public static final int TOAST_FONT_ID = 7777;
-/*  22 */   private static int meetingButtonImage = -1;
-/*  23 */   private static int callNotificationImage = -1;
-/*  24 */   private static int oilBarImage = -1;
-/*  25 */   private static Sound meetingSound = null;
-/*     */   private static final int MEETING_LINE_WRAP = 72;
+/*  25 */   private static int meetingButtonImage = -1;
+/*  26 */   private static int callNotificationImage = -1;
+/*  27 */   private static int oilBarImage = -1;
+/*  28 */   private static Sound meetingSound = null;
 /*     */   
-/*  26 */   private static final String[] MEETING_MESSAGES = new String[] { "Ülkeniz ile diplomatik bir görüşme gerçekleştirmek istiyoruz.", "İki devlet arasındaki ilişkileri geliştirmek adına toplantı talep ediyoruz.", "Önemli konuları görüşmek için temsilcilerinizle bir araya gelmek istiyoruz.", "Karşılıklı çıkarlarımız doğrultusunda diplomatik görüşme öneriyoruz.", "Yakın zamanda resmi bir toplantı düzenlemek istiyoruz.", "Bölgesel gelişmeler hakkında görüş alışverişi yapmak istiyoruz.", "Ülkelerimiz arasındaki iş birliğini artırmak amacıyla görüşme talep ediyoruz.", "Diplomatik ilişkiler konusunda müzakere yapmak istiyoruz.", "Barışçıl çözümler adına sizinle görüşmek istiyoruz.", "Hükümetiniz ile resmi temas kurmak adına toplantı talebinde bulunuyoruz." };
+/*     */   private static final int MEETING_LINE_WRAP = 72;
+/*  31 */   private static final String[] MEETING_MESSAGES = new String[] { "Ülkeniz ile diplomatik bir görüşme gerçekleştirmek istiyoruz.", "İki devlet arasındaki ilişkileri geliştirmek adına toplantı talep ediyoruz.", "Önemli konuları görüşmek için temsilcilerinizle bir araya gelmek istiyoruz.", "Karşılıklı çıkarlarımız doğrultusunda diplomatik görüşme öneriyoruz.", "Yakın zamanda resmi bir toplantı düzenlemek istiyoruz.", "Bölgesel gelişmeler hakkında görüş alışverişi yapmak istiyoruz.", "Ülkelerimiz arasındaki iş birliğini artırmak amacıyla görüşme talep ediyoruz.", "Diplomatik ilişkiler konusunda müzakere yapmak istiyoruz.", "Barışçıl çözümler adına sizinle görüşmek istiyoruz.", "Hükümetiniz ile resmi temas kurmak adına toplantı talebinde bulunuyoruz." };
 /*     */ 
 /*     */ 
 /*     */ 
@@ -39,87 +39,87 @@
 /*     */ 
 /*     */   
 /*     */   public static boolean isLeagueToast(int paramInt) {
-/*  37 */     return (paramInt == 7777);
+/*  42 */     return (paramInt == 7777);
 /*     */   }
 /*     */   
 /*     */   public static String getMeetingTitle() {
-/*  41 */     return "Görüşme Talep Et";
+/*  46 */     return "Görüşme Talep Et";
 /*     */   }
 /*     */   
 /*     */   public static String getMeetingMessage(int paramInt) {
-/*  45 */     if (paramInt < 0 || paramInt >= MEETING_MESSAGES.length) {
-/*  46 */       return MEETING_MESSAGES[0];
+/*  50 */     if (paramInt < 0 || paramInt >= MEETING_MESSAGES.length) {
+/*  51 */       return MEETING_MESSAGES[0];
 /*     */     }
-/*  48 */     return MEETING_MESSAGES[paramInt];
+/*  53 */     return MEETING_MESSAGES[paramInt];
 /*     */   }
 /*     */   
 /*     */   public static int getMeetingMessagesSize() {
-/*  52 */     return MEETING_MESSAGES.length;
+/*  57 */     return MEETING_MESSAGES.length;
 /*     */   }
 /*     */   
 /*     */   public static int getMeetingButtonImage() {
-/*  56 */     if (meetingButtonImage < 0) {
-/*  57 */       meetingButtonImage = ImageManager.addImage("ui/league/gorusme.png");
+/*  61 */     if (meetingButtonImage < 0) {
+/*  62 */       meetingButtonImage = ImageManager.addImage("ui/league/gorusme.png");
 /*     */     }
-/*  59 */     return meetingButtonImage;
+/*  64 */     return meetingButtonImage;
 /*     */   }
 /*     */   
 /*     */   public static int getCallNotificationImage() {
-/*  63 */     if (callNotificationImage < 0) {
-/*  64 */       callNotificationImage = ImageManager.addImage("ui/league/cagirma.png");
+/*  68 */     if (callNotificationImage < 0) {
+/*  69 */       callNotificationImage = ImageManager.addImage("ui/league/cagirma.png");
 /*     */     }
-/*  66 */     return callNotificationImage;
+/*  71 */     return callNotificationImage;
 /*     */   }
 /*     */   
 /*     */   public static int getOilBarImage() {
-/*  70 */     if (oilBarImage < 0) {
+/*  75 */     if (oilBarImage < 0) {
 /*     */       try {
-/*  72 */         oilBarImage = ImageManager.addImage("ui/league/oil_bar.png");
-/*  73 */       } catch (Exception exception) {
-/*  74 */         oilBarImage = Images.goods;
+/*  77 */         oilBarImage = ImageManager.addImage("ui/league/oil_bar.png");
+/*  78 */       } catch (Exception exception) {
+/*  79 */         oilBarImage = Images.goods;
 /*     */       } 
 /*     */     }
-/*  77 */     return oilBarImage;
+/*  82 */     return oilBarImage;
 /*     */   }
 /*     */   
 /*     */   public static void playMeetingSound() {
 /*     */     try {
-/*  71 */       if (meetingSound == null) {
-/*  72 */         meetingSound = Gdx.audio.newSound(FileManager.loadFile("ui/league/gorusme.ogg"));
+/*  87 */       if (meetingSound == null) {
+/*  88 */         meetingSound = Gdx.audio.newSound(FileManager.loadFile("ui/league/gorusme.ogg"));
 /*     */       }
-/*  74 */       meetingSound.stop();
-/*  75 */       meetingSound.play(SoundsManager.soundsVolume * SoundsManager.masterVolume);
-/*  76 */     } catch (Exception exception) {
+/*  90 */       meetingSound.stop();
+/*  91 */       meetingSound.play(SoundsManager.soundsVolume * SoundsManager.masterVolume);
+/*  92 */     } catch (Exception exception) {
 /*     */       try {
-/*  78 */         Game.soundsManager.playSound(SoundsManager.EVENT_INFO);
-/*  79 */       } catch (Exception exception1) {}
+/*  94 */         Game.soundsManager.playSound(SoundsManager.EVENT_INFO);
+/*  95 */       } catch (Exception exception1) {}
 /*     */     } 
 /*     */   }
 /*     */ 
 /*     */   
 /*     */   public static void showIncomingMeeting(int paramInt1, int paramInt2) {
 /*     */     try {
-/*  86 */       playMeetingSound();
-/*  87 */       String str1 = getMeetingMessage(paramInt2);
-/*  88 */       ArrayList<MenuElement_HoverElement> arrayList = new ArrayList();
-/*  89 */       ArrayList<MenuElement_HoverElement_Type> arrayList1 = new ArrayList();
-/*  90 */       String str2 = str1;
-/*  91 */       String str3 = null;
-/*  92 */       if (str1.length() > MEETING_LINE_WRAP) {
-/*  93 */         int i = str1.lastIndexOf(' ', MEETING_LINE_WRAP);
-/*  94 */         if (i < 18) {
-/*  95 */           i = MEETING_LINE_WRAP;
+/* 102 */       playMeetingSound();
+/* 103 */       String str1 = getMeetingMessage(paramInt2);
+/* 104 */       ArrayList<MenuElement_HoverElement> arrayList = new ArrayList();
+/* 105 */       ArrayList<LargeMeetingFlag> arrayList1 = new ArrayList();
+/* 106 */       String str2 = str1;
+/* 107 */       String str3 = null;
+/* 108 */       if (str1.length() > 72) {
+/* 109 */         int i = str1.lastIndexOf(' ', 72);
+/* 110 */         if (i < 18) {
+/* 111 */           i = 72;
 /*     */         }
-/*  97 */         str2 = str1.substring(0, i).trim();
-/*  98 */         str3 = str1.substring(i).trim();
+/* 113 */         str2 = str1.substring(0, i).trim();
+/* 114 */         str3 = str1.substring(i).trim();
 /*     */       } 
-/* 100 */       LargeMeetingFlag flagElement = new LargeMeetingFlag(paramInt1, 0, CFG.PADDING * 4);
-/*     */       arrayList1.add(flagElement);
-/* 101 */       arrayList1.add(new MeetingTextBlock(str2, str3, flagElement.getHeight()));
-/* 102 */       arrayList.add(new MenuElement_HoverElement(arrayList1));
-/* 109 */       Game.menuManager.addToast(new Toast(arrayList, 7777, 6500));
-/* 110 */     } catch (Exception exception) {
-/* 111 */       CFG.exceptionStack(exception);
+/* 116 */       LargeMeetingFlag largeMeetingFlag = new LargeMeetingFlag(paramInt1, 0, CFG.PADDING * 4);
+/* 117 */       arrayList1.add(largeMeetingFlag);
+/* 118 */       arrayList1.add(new MeetingTextBlock(str2, str3, largeMeetingFlag.getHeight()));
+/* 119 */       arrayList.add(new MenuElement_HoverElement(arrayList1));
+/* 120 */       Game.menuManager.addToast(new Toast(arrayList, 7777, 6500));
+/* 121 */     } catch (Exception exception) {
+/* 122 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
@@ -129,35 +129,35 @@
 /*     */     private final int width;
 /*     */     private final int height;
 /*     */     
-/*     */     public MeetingTextBlock(String line1, String line2, int minHeight) {
-/*     */       this.line1 = line1;
-/*     */       this.line2 = line2;
-/*     */       Renderer.glyphLayout.setText(Renderer.fontMain.get(CFG.FONT_REGULAR), line1);
-/*     */       int w1 = (int)Renderer.glyphLayout.width;
-/*     */       int w2 = 0;
-/*     */       if (line2 != null && line2.length() > 0) {
-/*     */         Renderer.glyphLayout.setText(Renderer.fontMain.get(CFG.FONT_REGULAR), line2);
-/*     */         w2 = (int)Renderer.glyphLayout.width;
+/*     */     public MeetingTextBlock(String param1String1, String param1String2, int param1Int) {
+/* 133 */       this.line1 = param1String1;
+/* 134 */       this.line2 = param1String2;
+/* 135 */       Renderer.glyphLayout.setText(Renderer.fontMain.get(CFG.FONT_REGULAR), param1String1);
+/* 136 */       int i = (int)Renderer.glyphLayout.width;
+/* 137 */       int j = 0;
+/* 138 */       if (param1String2 != null && param1String2.length() > 0) {
+/* 139 */         Renderer.glyphLayout.setText(Renderer.fontMain.get(CFG.FONT_REGULAR), param1String2);
+/* 140 */         j = (int)Renderer.glyphLayout.width;
 /*     */       } 
-/*     */       this.width = Math.max(w1, w2);
-/*     */       this.height = Math.max(minHeight, (line2 != null && line2.length() > 0) ? (CFG.TEXT_HEIGHT * 2 + CFG.PADDING) : CFG.TEXT_HEIGHT);
+/* 142 */       this.width = Math.max(i, j);
+/* 143 */       this.height = Math.max(param1Int, (param1String2 != null && param1String2.length() > 0) ? (CFG.TEXT_HEIGHT * 2 + CFG.PADDING) : CFG.TEXT_HEIGHT);
 /*     */     }
 /*     */     
-/*     */     public void draw(SpriteBatch oSB, int nPosX, int nPosY, float nAlpha, int iMaxWidth) {
-/*     */       int textLinesHeight = (this.line2 != null && this.line2.length() > 0) ? (CFG.TEXT_HEIGHT * 2 + CFG.PADDING) : CFG.TEXT_HEIGHT;
-/*     */       int y = nPosY + this.height / 2 - textLinesHeight / 2;
-/*     */       Renderer.drawText(oSB, CFG.FONT_REGULAR, this.line1, nPosX, y, new Color(Colors.HOVER_LEFT.r, Colors.HOVER_LEFT.g, Colors.HOVER_LEFT.b, nAlpha));
-/*     */       if (this.line2 != null && this.line2.length() > 0) {
-/*     */         Renderer.drawText(oSB, CFG.FONT_REGULAR, this.line2, nPosX, y + CFG.TEXT_HEIGHT + CFG.PADDING, new Color(Colors.HOVER_LEFT.r, Colors.HOVER_LEFT.g, Colors.HOVER_LEFT.b, nAlpha));
-/*     */       } 
+/*     */     public void draw(SpriteBatch param1SpriteBatch, int param1Int1, int param1Int2, float param1Float, int param1Int3) {
+/* 147 */       int i = (this.line2 != null && this.line2.length() > 0) ? (CFG.TEXT_HEIGHT * 2 + CFG.PADDING) : CFG.TEXT_HEIGHT;
+/* 148 */       int j = param1Int2 + this.height / 2 - i / 2;
+/* 149 */       Renderer.drawText(param1SpriteBatch, CFG.FONT_REGULAR, this.line1, param1Int1, j, new Color(Colors.HOVER_LEFT.r, Colors.HOVER_LEFT.g, Colors.HOVER_LEFT.b, param1Float));
+/* 150 */       if (this.line2 != null && this.line2.length() > 0) {
+/* 151 */         Renderer.drawText(param1SpriteBatch, CFG.FONT_REGULAR, this.line2, param1Int1, j + CFG.TEXT_HEIGHT + CFG.PADDING, new Color(Colors.HOVER_LEFT.r, Colors.HOVER_LEFT.g, Colors.HOVER_LEFT.b, param1Float));
+/*     */       }
 /*     */     }
 /*     */     
 /*     */     public int getWidth() {
-/*     */       return this.width;
+/* 156 */       return this.width;
 /*     */     }
 /*     */     
 /*     */     public int getHeight() {
-/*     */       return this.height;
+/* 160 */       return this.height;
 /*     */     }
 /*     */   }
 /*     */   
@@ -168,38 +168,38 @@
 /*     */     private final int width;
 /*     */     private final int height;
 /*     */     
-/*     */     public LargeMeetingFlag(int civID, int offsetLeft, int offsetRight) {
-/*     */       this.civID = civID;
-/*     */       this.offsetLeft = offsetLeft;
-/*     */       this.offsetRight = offsetRight;
-/*     */       this.width = Math.max(CFG.CIV_FLAG_WIDTH * 4, CFG.TEXT_HEIGHT * 7);
-/*     */       this.height = Math.max(CFG.CIV_FLAG_HEIGHT * 3, CFG.TEXT_HEIGHT * 3);
+/*     */     public LargeMeetingFlag(int param1Int1, int param1Int2, int param1Int3) {
+/* 172 */       this.civID = param1Int1;
+/* 173 */       this.offsetLeft = param1Int2;
+/* 174 */       this.offsetRight = param1Int3;
+/* 175 */       this.width = Math.max(CFG.CIV_FLAG_WIDTH * 4, CFG.TEXT_HEIGHT * 7);
+/* 176 */       this.height = Math.max(CFG.CIV_FLAG_HEIGHT * 3, CFG.TEXT_HEIGHT * 3);
 /*     */     }
 /*     */     
-/*     */     public void draw(SpriteBatch oSB, int nPosX, int nPosY, float nAlpha, int iMaxWidth) {
-/*     */       int flagW = this.width;
-/*     */       int flagH = this.height;
-/*     */       int drawX = nPosX + this.offsetLeft;
-/*     */       int drawY = nPosY - CFG.PADDING / 2;
-/*     */       oSB.setColor(new Color(1.0F, 1.0F, 1.0F, nAlpha));
+/*     */     public void draw(SpriteBatch param1SpriteBatch, int param1Int1, int param1Int2, float param1Float, int param1Int3) {
+/* 180 */       int i = this.width;
+/* 181 */       int j = this.height;
+/* 182 */       int k = param1Int1 + this.offsetLeft;
+/* 183 */       int m = param1Int2 - CFG.PADDING / 2;
+/* 184 */       param1SpriteBatch.setColor(new Color(1.0F, 1.0F, 1.0F, param1Float));
 /*     */       try {
-/*     */         if (this.civID >= 0) {
-/*     */           Game.getCiv(this.civID).getFlag().draw(oSB, drawX, drawY, flagW, flagH);
+/* 186 */         if (this.civID >= 0) {
+/* 187 */           Game.getCiv(this.civID).getFlag().draw(param1SpriteBatch, k, m, i, j);
 /*     */         } else {
-/*     */           ImageManager.getImage(Images.randomCivilizationFlag).draw(oSB, drawX, drawY, flagW, flagH);
+/* 189 */           ImageManager.getImage(Images.randomCivilizationFlag).draw(param1SpriteBatch, k, m, i, j);
 /*     */         } 
-/*     */       } catch (Exception ex) {
-/*     */         ImageManager.getImage(Images.randomCivilizationFlag).draw(oSB, drawX, drawY, flagW, flagH);
+/* 191 */       } catch (Exception exception) {
+/* 192 */         ImageManager.getImage(Images.randomCivilizationFlag).draw(param1SpriteBatch, k, m, i, j);
 /*     */       } 
-/*     */       ImageManager.getImage(Images.flag_rect).draw(oSB, drawX, drawY, flagW, flagH);
+/* 194 */       ImageManager.getImage(Images.flag_rect).draw(param1SpriteBatch, k, m, i, j);
 /*     */     }
 /*     */     
 /*     */     public int getWidth() {
-/*     */       return this.offsetLeft + this.width + this.offsetRight;
+/* 198 */       return this.offsetLeft + this.width + this.offsetRight;
 /*     */     }
 /*     */     
 /*     */     public int getHeight() {
-/*     */       return this.height;
+/* 202 */       return this.height;
 /*     */     }
 /*     */   }
 /*     */   
@@ -208,25 +208,25 @@
 /*     */     private final int height;
 /*     */     
 /*     */     public Spacer(int param1Int1, int param1Int2) {
-/* 120 */       this.width = param1Int1;
-/* 121 */       this.height = param1Int2;
+/* 211 */       this.width = param1Int1;
+/* 212 */       this.height = param1Int2;
 /*     */     }
 /*     */ 
 /*     */     
 /*     */     public void draw(SpriteBatch param1SpriteBatch, int param1Int1, int param1Int2, float param1Float, int param1Int3) {}
 /*     */     
 /*     */     public int getWidth() {
-/* 128 */       return this.width;
+/* 219 */       return this.width;
 /*     */     }
 /*     */     
 /*     */     public int getHeight() {
-/* 132 */       return this.height;
+/* 223 */       return this.height;
 /*     */     }
 /*     */   }
 /*     */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\league\LeagueAssets.class
- * Java compiler version: 23 (67.0)
+/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\league\LeagueAssets.class
+ * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

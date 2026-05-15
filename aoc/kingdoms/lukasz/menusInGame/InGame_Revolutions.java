@@ -3,6 +3,7 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.CFG;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Renderer.Renderer;
+/*     */ import aoc.kingdoms.lukasz.map.map.HappinessMapView;
 /*     */ import aoc.kingdoms.lukasz.menu.Colors;
 /*     */ import aoc.kingdoms.lukasz.menu.Menu;
 /*     */ import aoc.kingdoms.lukasz.menu.menuTitle.MenuTitle;
@@ -22,7 +23,6 @@
 /*     */ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 /*     */ import java.util.ArrayList;
 /*     */ import java.util.List;
-/*     */ 
 /*     */ 
 /*     */ public class InGame_Revolutions
 /*     */   extends Menu
@@ -45,17 +45,17 @@
 /*  45 */     int buttonX = Images.boxTitleBORDERWIDTH;
 /*     */ 
 /*     */     
-/*  48 */     List<Integer> revolution = Game.revolutionManager.getRevolutionaryProvinces_Sorted(Game.player.iCivID);
+/*  48 */     List<Integer> revolution = Game.getCiv(Game.player.iCivID).getProvinces();
 /*     */     
 /*  50 */     if (revolution.size() > 0) {
-/*  51 */       buttonY = 0;
+/*  51 */       buttonY = 0; menuElements.add(new InGame_Revolutions$7(this, "Tüm eyaletlere festival yap", Images.boxTitleBORDERWIDTH, buttonY, menuWidth + CFG.BUTTON_WIDTH - Images.boxTitleBORDERWIDTH * 2, CFG.BUTTON_HEIGHT3, CFG.FONT_BOLD_SMALL)); buttonY += CFG.BUTTON_HEIGHT3 + CFG.PADDING;
 /*     */       
 /*  53 */       int nx0 = menuWidth - paddingLeft * 2 - CFG.PADDING * 2 - CFG.BUTTON_WIDTH * 2 + paddingLeft - Images.boxTitleBORDERWIDTH + CFG.PADDING / 2;
 /*  54 */       int nx1 = CFG.BUTTON_WIDTH + CFG.PADDING;
 /*     */       
 /*  56 */       menuElements.add(new Text_TitleBlueSort(false, false, Game.lang.get("Province"), -1, Images.boxTitleBORDERWIDTH, buttonY, nx0, CFG.TEXT_HEIGHT + CFG.PADDING * 6, CFG.FONT_BOLD_SMALL));
 /*  57 */       menuElements.add(new Text_TitleBlueSort(false, false, Game.lang.get("Population"), -1, nx0, buttonY, nx1, CFG.TEXT_HEIGHT + CFG.PADDING * 6, CFG.FONT_BOLD_SMALL));
-/*  58 */       menuElements.add(new Text_TitleBlueSort(true, false, Game.lang.get("Unrest"), -1, nx0 + nx1, buttonY, menuWidth - nx0 + nx1 - Images.boxTitleBORDERWIDTH, CFG.TEXT_HEIGHT + CFG.PADDING * 6, CFG.FONT_BOLD_SMALL));
+/*  58 */       menuElements.add(new Text_TitleBlueSort(true, false, "Altın", -1, menuWidth - paddingLeft, buttonY, CFG.BUTTON_WIDTH, CFG.TEXT_HEIGHT + CFG.PADDING * 6, CFG.FONT_BOLD_SMALL)); menuElements.add(new Text_TitleBlueSort(true, false, Game.lang.get("Mutluluk"), -1, nx0 + nx1, buttonY, menuWidth - nx0 + nx1 - Images.boxTitleBORDERWIDTH, CFG.TEXT_HEIGHT + CFG.PADDING * 6, CFG.FONT_BOLD_SMALL));
 /*     */       
 /*  60 */       buttonY += ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight() + CFG.PADDING;
 /*     */       
@@ -112,14 +112,14 @@
 /*     */               }
 /*     */             });
 /*     */         
-/* 115 */         menuElements.add(new ButtonStatsRect_Active("" + CFG.getPrecision2(Game.getProvince(((Integer)revolution.get(i)).intValue()).getRevulutionaryRisk(), 100) + "%", menuWidth - paddingLeft - CFG.BUTTON_WIDTH, buttonY, CFG.BUTTON_WIDTH, CFG.BUTTON_HEIGHT3, CFG.FONT_BOLD_SMALL) {
+/* 115 */         menuElements.add(new ButtonStatsRect_Active("" + CFG.getPrecision2(100.0F - Game.getProvince(((Integer)revolution.get(i)).intValue()).getRevulutionaryRisk(), 100) + "%", menuWidth - paddingLeft - CFG.BUTTON_WIDTH, buttonY, CFG.BUTTON_WIDTH, CFG.BUTTON_HEIGHT3, CFG.FONT_BOLD_SMALL) {
 /*     */               int id;
-/* 117 */               float lastValue = 0.0F;
+/* 117 */               float lastValue = -1.0F;
 /*     */ 
 /*     */               
 /*     */               public String getTextToDraw() {
-/* 121 */                 if (Game.getProvince(this.id).getRevulutionaryRisk() != this.lastValue) {
-/* 122 */                   this.lastValue = Game.getProvince(this.id).getRevulutionaryRisk();
+/* 121 */                 if (100.0F - Game.getProvince(this.id).getRevulutionaryRisk() != this.lastValue) {
+/* 122 */                   this.lastValue = 100.0F - Game.getProvince(this.id).getRevulutionaryRisk();
 /* 123 */                   setText("" + CFG.getPrecision2(this.lastValue, 100) + "%");
 /*     */                 } 
 /*     */                 
@@ -138,7 +138,7 @@
 /*     */ 
 /*     */               
 /*     */               protected Color getColor(boolean isActive) {
-/* 141 */                 return Colors.getColorNegative(isActive, getIsHovered());
+/* 141 */                 return Colors.getColorPositive(isActive, getIsHovered());
 /*     */               }
 /*     */ 
 /*     */               
@@ -153,7 +153,7 @@
 /* 153 */                 Game.mapCoords.centerToProvinceID(this.id);
 /*     */               }
 /*     */             });
-/* 156 */         ((MenuElement)menuElements.get(menuElements.size() - 1)).setCurrent(((Integer)revolution.get(i)).intValue());
+/* 156 */         ((MenuElement)menuElements.get(menuElements.size() - 1)).setCurrent(((Integer)revolution.get(i)).intValue()); menuElements.add(new InGame_Revolutions$6(this, "", menuWidth - paddingLeft, buttonY, CFG.BUTTON_WIDTH, CFG.BUTTON_HEIGHT3, CFG.FONT_BOLD_SMALL)); ((MenuElement)menuElements.get(menuElements.size() - 1)).setCurrent(((Integer)revolution.get(i)).intValue());
 /*     */         
 /* 158 */         buttonY += ((MenuElement)menuElements.get(menuElements.size() - 1)).getHeight() + CFG.PADDING;
 /*     */       } 
@@ -172,13 +172,13 @@
 /*     */     
 /* 173 */     menuElements.add(new Empty(0, 0, menuWidth, Math.max(buttonY, tMenuHeight)));
 /*     */     
-/* 175 */     initMenu((MenuTitle)new MenuTitleIMG(Game.lang.get("RevolutionaryMovements"), true, false, Images.title500)
+/* 175 */     initMenu((MenuTitle)new MenuTitleIMG(Game.lang.get("Mutluluk"), true, false, Images.title500)
 /*     */         {
 /*     */           public long getTime() {
-/* 178 */             return InGame_Revolutions.lTime;
-/*     */           }
+/* 178 */             return InGame_Revolutions.lTime; }
 /*     */         }menuX, menuY, menuWidth, tMenuHeight, menuElements, false, true);
-/*     */     
+/*     */     HappinessMapView.enable();
+/*     */     setWidth(getWidth() + CFG.BUTTON_WIDTH);
 /* 182 */     this.drawScrollPositionAlways = false;
 /*     */   }
 /*     */ 
@@ -205,7 +205,7 @@
 /*     */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\menusInGame\InGame_Revolutions.class
+/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\menusInGame\InGame_Revolutions.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

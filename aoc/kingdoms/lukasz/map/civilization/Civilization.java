@@ -56,7 +56,6 @@
 /*      */ import aoc.kingdoms.lukasz.map.army.ArmyPosition;
 /*      */ import aoc.kingdoms.lukasz.map.army.ArmyRecruit;
 /*      */ import aoc.kingdoms.lukasz.map.army.ArmyRegiment;
-/*      */ import aoc.kingdoms.lukasz.map.navy.NavalArmyManager;
 /*      */ import aoc.kingdoms.lukasz.map.civilization.data.Civilization_ArmiesWithoutGenerals;
 /*      */ import aoc.kingdoms.lukasz.map.civilization.data.Civilization_ConvertReligion;
 /*      */ import aoc.kingdoms.lukasz.map.civilization.data.Civilization_Cores;
@@ -1083,17 +1082,11 @@
 /* 1082 */       if (fromProvinceID == toProvinceID) {
 /* 1083 */         return false;
 /*      */       }
-/* 1085 */       if (NavalArmyManager.isNavalArmyDivision(fromProvinceID, key) && !NavalArmyManager.isCoastalOrSeaProvince(toProvinceID)) {
-/* 1086 */         if (!fromMulti && getCivID() == Game.player.iCivID) {
-/* 1087 */           Game.menuManager.addToast_Error(Game.lang.get("ChooseAProvince") + ": " + Game.lang.get("PortCity"), Images.provinces);
-/*      */         }
-/* 1089 */         return false;
-/*      */       }
 /*      */       
-/* 1092 */       int armyID = Game.getProvince(fromProvinceID).getArmyKeyID(key);
+/* 1086 */       int armyID = Game.getProvince(fromProvinceID).getArmyKeyID(key);
 /*      */       
 /* 1088 */       if (armyID >= 0) {
-/* 1089 */         MoveUnits nMoveUnits = null; if ((Game.getProvince(fromProvinceID).getArmy(armyID)).inBattle && 
+/* 1089 */         MoveUnits nMoveUnits; if ((Game.getProvince(fromProvinceID).getArmy(armyID)).inBattle && 
 /* 1090 */           Game.battleManager.isArmyInBattle(fromProvinceID, key)) {
 /* 1091 */           return false;
 /*      */         }
@@ -1115,7 +1108,6 @@
 /*      */             }
 /*      */           
 /*      */           }
-/* 1111 */           nMoveUnits = moveUnits_Player;
 /*      */         
 /*      */         } else {
 /*      */           
@@ -1228,7 +1220,7 @@
 /* 1220 */     int fromArmyID = Game.getProvince(moveUnits.getFromProvinceID()).getArmyKeyID(moveUnits.key);
 /*      */     
 /* 1222 */     if (fromArmyID < 0) {
-/* 1223 */       CFG.LOG("### Civ.addMove -> ARMY NOT FOUND ### ###, fromArmyID: " + fromArmyID + ", Civ: " + ((moveUnitsCommand.civID >= 0) ? Game.getCiv(moveUnitsCommand.civID).getCivName() : String.valueOf(moveUnitsCommand.civID)) + ", key: " + moveUnitsCommand.key);
+/* 1223 */       CFG.LOG("### Civ.addMove -> ARMY NOT FOUND ### ###, fromArmyID: " + fromArmyID + ", Civ: " + ((moveUnitsCommand.civID >= 0) ? Game.getCiv(moveUnitsCommand.civID).getCivName() : (String)Integer.valueOf(moveUnitsCommand.civID)) + ", key: " + moveUnitsCommand.key);
 /* 1224 */       CFG.LOG("moveUnits.key: " + moveUnits.key + ", From: " + Game.getProvince(moveUnits.getFromProvinceID()).getProvinceName() + ", To: " + Game.getProvince(moveUnits.getToProvinceID()).getProvinceName() + ", ToLast: " + Game.getProvince(moveUnits.getToProvinceLastID()).getProvinceName());
 /*      */       
 /* 1226 */       Game.ArmyPos armyPos = Game.findArmy_FullCheck(moveUnitsCommand.civID, moveUnits.key);
@@ -1478,34 +1470,27 @@
 /*      */   
 /*      */   public final boolean recruitArmy(ArmyRecruit nArmyRecruit, boolean fromMulti) {
 /*      */     try {
-/* 1473 */       if (NavalArmyManager.isMappedNavalUnitType(nArmyRecruit.unitID) && !NavalArmyManager.isCoastalOrSeaProvince(nArmyRecruit.provinceID)) {
-/* 1474 */         if (!fromMulti && getCivID() == Game.player.iCivID) {
-/* 1475 */           Game.menuManager.addToast_Error(Game.lang.get("ChooseAProvince") + ": " + Game.lang.get("PortCity"), Images.provinces);
+/* 1473 */       if (!fromMulti) {
+/* 1474 */         if (this.fGold < ArmyManager.getRecruitmentCost(getCivID(), nArmyRecruit.provinceID, nArmyRecruit.unitID, nArmyRecruit.armyID)) {
+/* 1475 */           return false;
 /*      */         }
-/* 1477 */         return false;
-/*      */       }
-/*      */       
-/* 1480 */       if (!fromMulti) {
-/* 1481 */         if (this.fGold < ArmyManager.getRecruitmentCost(getCivID(), nArmyRecruit.provinceID, nArmyRecruit.unitID, nArmyRecruit.armyID)) {
-/* 1482 */           return false;
-/*      */         }
-/* 1484 */         if (this.fManpower < ((Game_Ages.Data_Ages)Game.gameAges.lAges.get(Game_Calendar.CURRENT_AGEID)).REGIMENT_SIZE) {
-/* 1485 */           return false;
+/* 1477 */         if (this.fManpower < ((Game_Ages.Data_Ages)Game.gameAges.lAges.get(Game_Calendar.CURRENT_AGEID)).REGIMENT_SIZE) {
+/* 1478 */           return false;
 /*      */         }
 /*      */         
-/* 1488 */         if (SteamMultiManager.isHost()) {
-/* 1489 */           M_ArmyRecruit.armyRecruitList.add(nArmyRecruit);
+/* 1481 */         if (SteamMultiManager.isHost()) {
+/* 1482 */           M_ArmyRecruit.armyRecruitList.add(nArmyRecruit);
 /*      */         } else {
 /*      */           
-/* 1492 */           M_ArmyRecruit.requestCommand(nArmyRecruit);
-/* 1493 */           return true;
+/* 1485 */           M_ArmyRecruit.requestCommand(nArmyRecruit);
+/* 1486 */           return true;
 /*      */         } 
 /*      */       } 
 /*      */       
-/* 1497 */       int nID = -1;
+/* 1490 */       int nID = -1;
 /*      */       
-/* 1499 */       nArmyRecruit.cost = ArmyManager.getRecruitmentCost(getCivID(), nArmyRecruit.provinceID, nArmyRecruit.unitID, nArmyRecruit.armyID);
-/* 1500 */       nArmyRecruit.timeLeft = ArmyManager.getRecruitmentTime(getCivID(), nArmyRecruit.provinceID, nArmyRecruit.unitID, nArmyRecruit.armyID);
+/* 1492 */       nArmyRecruit.cost = ArmyManager.getRecruitmentCost(getCivID(), nArmyRecruit.provinceID, nArmyRecruit.unitID, nArmyRecruit.armyID);
+/* 1493 */       nArmyRecruit.timeLeft = ArmyManager.getRecruitmentTime(getCivID(), nArmyRecruit.provinceID, nArmyRecruit.unitID, nArmyRecruit.armyID);
 /*      */       
 /* 1495 */       this.fGold -= nArmyRecruit.cost;
 /* 1496 */       setManpower(this.fManpower - ((Game_Ages.Data_Ages)Game.gameAges.lAges.get(Game_Calendar.CURRENT_AGEID)).REGIMENT_SIZE);
@@ -5060,7 +5045,7 @@
 /*      */ }
 
 
-/* Location:              C:\Program Files (x86)\Steam\steamapps\common\Age of History 3\multi_sync_meeting_resources_clientfix.jar!\aoc\kingdoms\lukasz\map\civilization\Civilization.class
+/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\map\civilization\Civilization.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */
