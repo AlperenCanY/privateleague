@@ -148,22 +148,38 @@
 /*      */   
 /*      */   public static void processIncomingP2PPacket(int paramInt1, int paramInt2) {
 /*  150 */     int[] arrayOfInt = new int[1];
-/*  151 */     boolean bool = SteamMultiManager.steamNetworking.isP2PPacketAvailable(paramInt2, arrayOfInt);
+/*  151 */     boolean bool = VDSClient.isEnabled() ? VDSClient.hasIncomingPacket(paramInt2, arrayOfInt) : SteamMultiManager.steamNetworking.isP2PPacketAvailable(paramInt2, arrayOfInt);
 /*      */     
 /*  153 */     if (!bool || arrayOfInt[0] <= 0) {
 /*      */       return;
 /*      */     }
 /*      */ 
 /*      */     
-/*  158 */     ByteBuffer byteBuffer = ByteBuffer.allocateDirect(paramInt1);
+/*  158 */     ByteBuffer byteBuffer = ByteBuffer.allocateDirect(Math.max(paramInt1, arrayOfInt[0]));
 /*      */ 
 /*      */     
-/*  161 */     SteamID steamID = new SteamID();
+/*  161 */     SteamID steamID = VDSClient.isEnabled() ? VDSClient.getHostSteamID() : new SteamID();
 /*      */     
 /*      */     try {
 /*      */       while (true) {
 /*      */         M_MoveUnitsReceiver m_MoveUnitsReceiver;
-/*  166 */         int i = SteamMultiManager.steamNetworking.readP2PPacket(steamID, byteBuffer, paramInt2);
+/*  166 */         int i;
+/*      */         if (VDSClient.isEnabled()) {
+/*      */           VDSClient.IncomingPacket incomingPacket = VDSClient.pollIncomingPacket(paramInt2);
+/*      */           if (incomingPacket == null) {
+/*      */             return;
+/*      */           }
+/*      */           steamID = incomingPacket.sender;
+/*      */           if (incomingPacket.data.length > byteBuffer.capacity()) {
+/*      */             byteBuffer = ByteBuffer.allocateDirect(incomingPacket.data.length);
+/*      */           }
+/*      */           byteBuffer.clear();
+/*      */           byteBuffer.put(incomingPacket.data);
+/*      */           i = incomingPacket.data.length;
+/*      */           byteBuffer.flip();
+/*      */         } else {
+/*  166 */           i = SteamMultiManager.steamNetworking.readP2PPacket(steamID, byteBuffer, paramInt2);
+/*      */         }
 /*      */         
 /*  168 */         if (i <= 0) {
 /*      */           return;
@@ -172,7 +188,7 @@
 /*      */ 
 /*      */ 
 /*      */         
-/*  175 */         byteBuffer.limit(i);
+/*  175 */         if (!VDSClient.isEnabled()) byteBuffer.limit(i);
 /*      */ 
 /*      */ 
 /*      */ 

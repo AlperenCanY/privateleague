@@ -19,6 +19,10 @@
 /* 19 */       M_MoveUnits movementData = new M_MoveUnits();
 /*    */       
 /* 21 */       ByteBuffer buffer = movementData.serializeArmyMovementData(civID, moveUnits);
+/*    */       if (aoc.kingdoms.lukasz.jakowski.Steam.Multi.VDSClient.isEnabled()) {
+/*    */         SteamMultiManager.sendDataToPlayers_MoveUnits(buffer);
+/*    */         return;
+/*    */       }
 /*    */       
 /* 23 */       int numPlayers = SteamMultiManager.steamMatchmaking.getNumLobbyMembers(SteamMultiManager.lobbyData.lobbyID);
 /*    */       

@@ -78,7 +78,7 @@
 /*     */   private static boolean isSafeSaveKey(String paramString) {
 /*  79 */     if (paramString == null || paramString.length() == 0 || paramString.length() > 128) return false; 
 /*  80 */     if (paramString.equals(".") || paramString.equals("..") || paramString.indexOf("..") >= 0) return false; 
-/*  81 */     for (byte b = 0; b < paramString.length(); b++) {
+/*  81 */     for (int b = 0; b < paramString.length(); b++) {
 /*  82 */       char c = paramString.charAt(b);
 /*  83 */       if (Character.isISOControl(c) || c == '/' || c == '\\' || c == ':' || c == '*' || c == '?' || c == '"' || c == '<' || c == '>' || c == '|')
 /*     */       {
@@ -91,7 +91,7 @@
 /*     */   private static boolean isSafePlainFileName(String paramString) {
 /*  92 */     if (paramString == null || paramString.length() == 0 || paramString.length() > 96) return false; 
 /*  93 */     if (paramString.equals(".") || paramString.equals("..") || paramString.indexOf("..") >= 0) return false; 
-/*  94 */     for (byte b = 0; b < paramString.length(); b++) {
+/*  94 */     for (int b = 0; b < paramString.length(); b++) {
 /*  95 */       char c = paramString.charAt(b);
 /*  96 */       if ((c < 'A' || c > 'Z') && (c < 'a' || c > 'z') && (c < '0' || c > '9') && c != '_' && c != '.') {
 /*  97 */         return false;
@@ -123,6 +123,9 @@
 /*     */   
 /*     */   private static boolean isSnapshotSenderTrusted(SteamID paramSteamID) {
 /*     */     try {
+/*     */       if (VDSClient.isEnabled()) {
+/*     */         return (paramSteamID != null && paramSteamID.equals(VDSClient.getHostSteamID()));
+/*     */       }
 /* 126 */       if (paramSteamID == null || SteamMultiManager.steamMatchmaking == null || SteamMultiManager.lobbyData == null || SteamMultiManager.lobbyData.lobbyID == null)
 /*     */       {
 /* 128 */         return false;
@@ -150,7 +153,7 @@
 /* 150 */       String str2 = fileHandle.exists() ? fileHandle.readString() : "";
 /* 151 */       String str3 = paramString + ";";
 /* 152 */       if (str2.indexOf(str3) < 0) {
-/* 153 */         fileHandle.writeString(str2 + str2, false);
+/* 153 */         fileHandle.writeString(str2 + str3, false);
 /*     */       }
 /* 155 */     } catch (Exception exception) {
 /* 156 */       CFG.exceptionStack(exception);
@@ -161,7 +164,7 @@
 /* 161 */     if (paramArrayOfbyte == null || paramArrayOfbyte.length == 0 || paramArrayOfbyte.length > 67108864) return false; 
 /* 162 */     int i = -1;
 /* 163 */     int j = -1;
-/* 164 */     for (byte b = 0; b < paramArrayOfbyte.length; b++) {
+/* 164 */     for (int b = 0; b < paramArrayOfbyte.length; b++) {
 /* 165 */       int k = paramArrayOfbyte[b] & 0xFF;
 /* 166 */       if (k == 0) return false; 
 /* 167 */       if (k < 32 && k != 10 && k != 13 && k != 9) return false; 
@@ -178,7 +181,7 @@
 /*     */   public static void requestSnapshot(String paramString) {
 /*     */     try {
 /* 180 */       final String requestedSaveKey = normalize(paramString);
-/* 181 */       if (!isSafeSaveKey(str))
+/* 181 */       if (!isSafeSaveKey(requestedSaveKey))
 /* 182 */         return;  if (consentPromptOpen) {
 /* 183 */         System.out.println("[LR Hotjoin Consent] Hotjoin consent prompt already open, ignoring duplicate request.");
 /*     */         return;
@@ -260,8 +263,11 @@
 /* 260 */       if (!SteamMultiManager.isHost())
 /* 261 */         return;  String str = normalize(M_Helper.readStringFromBuffer(paramByteBuffer));
 /* 262 */       if (!isSafeSaveKey(str))
-/* 263 */         return;  if (SteamMultiManager.lobbyData == null || SteamMultiManager.lobbyData.saveKey == null || 
-/* 264 */         !str.equals(SteamMultiManager.lobbyData.saveKey)) {
+/* 263 */         return;  String str2 = VDSClient.isEnabled() ? normalize(VDSClient.getCurrentLobbySaveKey()) : ((SteamMultiManager.lobbyData == null || SteamMultiManager.lobbyData.saveKey == null) ? "" : SteamMultiManager.lobbyData.saveKey);
+/* 264 */       if (str2.length() == 0 && SteamMultiManager.lobbyData != null && SteamMultiManager.lobbyData.saveKey != null) {
+/*      */         str2 = SteamMultiManager.lobbyData.saveKey;
+/*      */       }
+/*      */       if (!str.equals(str2)) {
 /*     */         return;
 /*     */       }
 /* 267 */       sendSnapshotToPlayer(paramSteamID, str);
@@ -271,6 +277,10 @@
 /*     */   }
 /*     */   
 /*     */   private static void sendSnapshotBegin(SteamID paramSteamID, String paramString, int paramInt) {
+/*     */     if (VDSClient.isEnabled()) {
+/*     */       VDSClient.sendHotjoinBegin(paramSteamID, paramString, paramInt);
+/*     */       return;
+/*     */     }
 /* 274 */     ByteBuffer byteBuffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE);
 /* 275 */     byteBuffer.putInt(M_MessageType.HOTJOIN_SNAPSHOT_BEGIN.ordinal());
 /* 276 */     M_Helper.writeStringToBuffer(byteBuffer, paramString);
@@ -280,6 +290,10 @@
 /*     */   }
 /*     */   
 /*     */   private static void sendSnapshotComplete(SteamID paramSteamID, String paramString) {
+/*     */     if (VDSClient.isEnabled()) {
+/*     */       VDSClient.sendHotjoinComplete(paramSteamID, paramString);
+/*     */       return;
+/*     */     }
 /* 283 */     ByteBuffer byteBuffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE);
 /* 284 */     byteBuffer.putInt(M_MessageType.HOTJOIN_SNAPSHOT_COMPLETE.ordinal());
 /* 285 */     M_Helper.writeStringToBuffer(byteBuffer, paramString);
@@ -288,6 +302,10 @@
 /*     */   }
 /*     */   
 /*     */   private static void sendSnapshotFileChunk(SteamID paramSteamID, String paramString1, String paramString2, int paramInt1, int paramInt2, byte[] paramArrayOfbyte, int paramInt3, int paramInt4) {
+/*     */     if (VDSClient.isEnabled()) {
+/*     */       VDSClient.sendHotjoinFileChunk(paramSteamID, paramString1, paramString2, paramInt1, paramInt2, paramArrayOfbyte, paramInt3, paramInt4);
+/*     */       return;
+/*     */     }
 /* 291 */     int i = 4 + M_Helper.calculateStringSize(paramString1) + M_Helper.calculateStringSize(paramString2) + 12 + 4 + paramInt4;
 /* 292 */     ByteBuffer byteBuffer = ByteBuffer.allocateDirect(Math.max(i, 64));
 /* 293 */     byteBuffer.putInt(M_MessageType.HOTJOIN_SNAPSHOT_FILE_CHUNK.ordinal());
@@ -305,9 +323,11 @@
 /*     */     try {
 /* 306 */       if (!isSafeSaveKey(paramString))
 /* 307 */         return;  FileHandle fileHandle = FileManager.loadFile(getSaveFolderPath(paramString));
-/* 308 */       if (!fileHandle.exists() || !fileHandle.isDirectory())
-/* 309 */         return;  FileHandle[] arrayOfFileHandle = fileHandle.list();
-/* 310 */       byte b = 0;
+/* 308 */       if (!fileHandle.exists() || !fileHandle.isDirectory()) {
+/*      */         if (Game.menuManager != null) Game.menuManager.addToast_Error("Hotjoin save klasoru bulunamadi", Images.x);
+/* 309 */         return;
+/*      */       }  FileHandle[] arrayOfFileHandle = fileHandle.list();
+/* 310 */       int b = 0;
 /* 311 */       for (FileHandle fileHandle1 : arrayOfFileHandle) {
 /* 312 */         if (fileHandle1 != null && !fileHandle1.isDirectory() && isAllowedSaveFileName(fileHandle1.name()) && looksLikeJson(fileHandle1.readBytes())) b++; 
 /*     */       } 
@@ -319,7 +339,7 @@
 /* 319 */           if (looksLikeJson(arrayOfByte)) {
 /* 320 */             int i = Math.max(1, (arrayOfByte.length + 180000 - 1) / 180000);
 /* 321 */             if (i <= 1024)
-/* 322 */               for (byte b1 = 0; b1 < i; b1++)
+/* 322 */               for (int b1 = 0; b1 < i; b1++)
 /* 323 */               { int j = b1 * 180000;
 /* 324 */                 int k = Math.min(180000, arrayOfByte.length - j);
 /* 325 */                 sendSnapshotFileChunk(paramSteamID, paramString, fileHandle1.name(), b1, i, arrayOfByte, j, k); }  
