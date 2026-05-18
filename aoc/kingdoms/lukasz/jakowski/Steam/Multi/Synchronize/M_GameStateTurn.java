@@ -69,6 +69,10 @@
 /*  69 */       byteBuffer.putInt(Game_Calendar.TURN_ID);
 /*     */       
 /*  71 */       byteBuffer.flip();
+/*     */       if (aoc.kingdoms.lukasz.jakowski.Steam.Multi.VDSClient.isEnabled()) {
+/*     */         SteamMultiManager.sendDataToHost(byteBuffer);
+/*     */         return;
+/*     */       }
 /*     */       
 /*  73 */       int i = SteamMultiManager.steamMatchmaking.getNumLobbyMembers(SteamMultiManager.lobbyData.lobbyID);
 /*     */       

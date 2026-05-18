@@ -1,0 +1,3 @@
+[2026-05-18 22:26:04] League VDS listening on 0.0.0.0:27999
+[2026-05-18 22:26:06] client connected c2d4c6f2d5daf3ec7 from /127.0.0.1:51856
+[2026-05-18 22:26:06] client c2d4c6f2d5daf3ec7 closed: Kurulan bir baðlantý, ana makinenizdeki yazýlým tarafýndan iptal edildi

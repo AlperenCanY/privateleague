@@ -1,0 +1,21 @@
+League crash report
+Time: 2026-05-18 23:03:02
+Context: Uncaught exception on thread: main
+Java: 26.0.1
+OS: Windows 10 10.0 amd64
+Working directory: E:\masaüstüm\30.07.2025 masaüstü\League mod\privateleague
+
+com.badlogic.gdx.utils.GdxRuntimeException: File not found: game\shader\default_vertex.glsl (Internal)
+	at com.badlogic.gdx.files.FileHandle.read(FileHandle.java:142)
+	at com.badlogic.gdx.files.FileHandle.length(FileHandle.java:638)
+	at com.badlogic.gdx.files.FileHandle.estimateLength(FileHandle.java:239)
+	at com.badlogic.gdx.files.FileHandle.readString(FileHandle.java:204)
+	at com.badlogic.gdx.files.FileHandle.readString(FileHandle.java:197)
+	at aoc.kingdoms.lukasz.jakowski.Renderer.Renderer.loadShaders(Renderer.java:119)
+	at aoc.kingdoms.lukasz.jakowski.Renderer.Renderer.<init>(Renderer.java:115)
+	at aoc.kingdoms.lukasz.jakowski.AA_Game.create(AA_Game.java:62)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.initializeListener(Lwjgl3Window.java:433)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:381)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:143)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:116)
+	at aoc.kingdoms.lukasz.jakowski.desktop.DesktopLauncher.main(DesktopLauncher.java:119)

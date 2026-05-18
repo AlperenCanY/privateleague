@@ -34,7 +34,40 @@
 /*  34 */   public static String KICK_FROM_LOBBY = "KICK_VG14FOVC27AXPNQ12";
 /*  35 */   public static String HOTJOIN_RETURN_TO_LOBBY = "HOTJOIN_QV9P2L1N8M4R7T";
 /*     */   
+/*     */   private static void syncStartGameState() {
+/*     */     M_SyncTechnologiesInitGame.serializeData();
+/*     */     M_SyncProvincesCivs.serializeData();
+/*     */     M_SyncProvinces.serializeProvinces();
+/*     */     M_SyncProvincesCores.serializeData();
+/*     */     M_SyncProvincesPopulation.serializeData();
+/*     */     M_SyncBuildings.serializeData();
+/*     */     M_SyncArmies.serializeArmies();
+/*     */     M_GameState.serializeGameState();
+/*     */     M_SyncCivilizationsData.serializeCivilizations_All();
+/*     */     M_GV_Advisors.serializeData();
+/*     */     M_GV_Generals.serializeData();
+/*     */     M_SyncGeneralsNotAssigned.serializeData();
+/*     */     M_Ruler.serializeRulers();
+/*     */     M_Advisor.serializeAdvisors_Synchronize();
+/*     */     M_SyncRelations.serializeData_All();
+/*     */     M_SyncTruces.serializeData_All();
+/*     */     M_SyncRivals.serializeData_All();
+/*     */     M_SyncAlliance.serializeData_All();
+/*     */     M_SyncNonAggression.serializeData_All();
+/*     */     M_SyncDefensivePacts.serializeData_All();
+/*     */     M_SyncGuarantee.serializeData_All();
+/*     */     M_SyncMilitaryAccess.serializeData_All();
+/*     */   }
+/*     */   
 /*     */   public static void startGame(SteamID paramSteamID) {
+/*     */     if (VDSClient.isEnabled()) {
+/*     */       M_StartGame.startGameAll();
+/*     */       SteamMultiManager.lobbyData.gameStarted = true;
+/*     */       SteamMultiManager.lobbyData.password = aoc.kingdoms.lukasz.jakowski.CFG.extraRandomTag();
+/*     */       VDSClient.updateLobbyState(SteamMultiManager.lobbyData.saveKey, SteamMultiManager.lobbyData.password, true, SteamMultiManager.lobbyData.coopEnabled, SteamMultiManager.lobbyData.FOG_OF_WAR, SteamMultiManager.lobbyData.difficulty);
+/*     */       VDSClient.sendStartGame();
+/*     */       return;
+/*     */     }
 /*  38 */     SteamMultiManager.sendLobbyMessage(paramSteamID, "The game is about to start!");
 /*  39 */     SteamMultiManager.sendLobbyMessage3(paramSteamID, START_GAME);
 /*     */   }
@@ -100,6 +133,22 @@
 /* 100 */               M_SyncMilitaryAccess.serializeData_All();
 /*     */             }
 /*     */           });
+/*     */       (new Thread(new Runnable()
+/*     */           {
+/*     */             public void run() {
+/*     */               try {
+/*     */                 Thread.sleep(2500L);
+/*     */                 Game.gameThreadUpdate.addSimpleTask(new Game.SimpleTask("Multi_StartGame_Sync_Delayed")
+/*     */                     {
+/*     */                       public void update() {
+/*     */                         if (SteamMultiManager.isHost()) {
+/*     */                           M_StartGame.syncStartGameState();
+/*     */                         }
+/*     */                       }
+/*     */                     });
+/*     */               } catch (Exception exception) {}
+/*     */             }
+/*     */           }, "League-StartGame-DelayedSync")).start();
 /*     */     }
 /*     */   }
 /*     */ }

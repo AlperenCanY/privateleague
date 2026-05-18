@@ -72,6 +72,10 @@
 /*     */   }
 /*     */   
 /*     */   public static void syncHostShadowTurn(int paramInt) {
+/*     */     if (VDSClient.isEnabled()) {
+/*     */       updatePlayerTurn(VDSClient.getHostSteamID(), paramInt);
+/*     */       return;
+/*     */     }
 /*  75 */     if (SteamMultiManager.lobbyData == null || SteamMultiManager.lobbyData.lobbyID == null || SteamMultiManager.steamMatchmaking == null) {
 /*     */       return;
 /*     */     }
@@ -165,6 +169,10 @@
 /* 165 */       M_Helper.writeStringToBuffer(byteBuffer, SteamMultiManager.playerID.toString());
 /*     */       
 /* 167 */       byteBuffer.flip();
+/*     */       if (VDSClient.isEnabled()) {
+/*     */         SteamMultiManager.sendDataToHost(byteBuffer);
+/*     */         return;
+/*     */       }
 /*     */       
 /* 169 */       int i = SteamMultiManager.steamMatchmaking.getNumLobbyMembers(SteamMultiManager.lobbyData.lobbyID);
 /*     */       
@@ -184,7 +192,7 @@
 /*     */   
 /*     */   public static void readCivToHost(ByteBuffer paramByteBuffer) {
 /*     */     try {
-/* 187 */       if (SteamMultiManager.lobbyData.gameStarted) {
+/* 187 */       if (SteamMultiManager.lobbyData.gameStarted && !VDSClient.isEnabled()) {
 /*     */         return;
 /*     */       }
 /* 190 */     } catch (Exception exception) {
@@ -194,6 +202,9 @@
 /*     */     try {
 /* 195 */       int i = paramByteBuffer.getInt();
 /* 196 */       String str = M_Helper.readStringFromBuffer(paramByteBuffer);
+/*     */       if (VDSClient.isEnabled() && SteamMultiManager.lobbyData.gameStarted && i <= 0) {
+/*     */         return;
+/*     */       }
 /*     */ 
 /*     */ 
 /*     */       
@@ -238,6 +249,24 @@
 /*     */         } 
 /*     */       } 
 /*     */       
+/*     */       if (VDSClient.isEnabled()) {
+/*     */         SteamID steamID = VDSClient.steamIDFromString(str);
+/*     */         if (steamID != null && VDSClient.isLobbyMember(steamID)) {
+/*     */           for (byte b1 = 0; b1 < players.size(); b1++) {
+/*     */             if (((PlayerCiv)players.get(b1)).playerID.equals(steamID)) {
+/*     */               ((PlayerCiv)players.get(b1)).civID = i;
+/*     */               ((PlayerCiv)players.get(b1)).inTurnID = getTurnSeed();
+/*     */               updateCivToAll();
+/*     */               if (SteamMultiManager.lobbyData.gameStarted) VDSClient.sendStartGame();
+/*     */               return;
+/*     */             }
+/*     */           }
+/*     */           players.add(new PlayerCiv(i, steamID));
+/*     */           updateCivToAll();
+/*     */           if (SteamMultiManager.lobbyData.gameStarted) VDSClient.sendStartGame();
+/*     */           return;
+/*     */         }
+/*     */       }
 /* 241 */       int j = SteamMultiManager.steamMatchmaking.getNumLobbyMembers(SteamMultiManager.lobbyData.lobbyID);
 /*     */       
 /* 243 */       for (byte b = 0; b < j; b++) {
@@ -262,12 +291,12 @@
 /* 262 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */     
-/* 265 */     Game.menuManager.rebuildMultiLobby();
+/* 265 */     rebuildMultiLobbySafe();
 /*     */     
-/* 267 */     Game.addSimpleTask(new Game.SimpleTask("rebuildNewGameCiv_MultiLobby")
+/* 267 */     if (Game.menuManager != null && Game.menuManager.getInMultiLobby()) Game.addSimpleTask(new Game.SimpleTask("rebuildNewGameCiv_MultiLobby")
 /*     */         {
 /*     */           public void update() {
-/* 270 */             Game.menuManager.rebuildNewGameCiv_MultiLobby();
+/* 270 */             if (Game.menuManager != null) Game.menuManager.rebuildNewGameCiv_MultiLobby();
 /*     */           }
 /*     */         });
 /*     */   }
@@ -284,6 +313,9 @@
 /*     */       } 
 /*     */       
 /* 286 */       byteBuffer.flip();
+/*     */       if (VDSClient.isEnabled()) {
+/*     */         SteamMultiManager.sendDataToPlayers(byteBuffer);
+/*     */       } else {
 /*     */       
 /* 288 */       i = SteamMultiManager.steamMatchmaking.getNumLobbyMembers(SteamMultiManager.lobbyData.lobbyID);
 /*     */       
@@ -295,13 +327,13 @@
 /* 295 */           SteamMultiManager.steamNetworking.sendP2PPacket(steamID, byteBuffer, SteamNetworking.P2PSend.Reliable, M_ReadPacket.channelMain);
 /*     */         }
 /*     */       } 
+/*     */       }
 /* 298 */     } catch (Exception exception) {
 /* 299 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */     
-/* 302 */     Game.menuManager.rebuildMultiLobby();
-/*     */     
-/* 304 */     if (Game.menuManager.getInMultiLobby()) {
+/* 302 */     if (Game.menuManager != null && Game.menuManager.getInMultiLobby()) {
+/* 303 */       Game.menuManager.rebuildMultiLobby();
 /* 305 */       Game.addSimpleTask(new Game.SimpleTask("rebuildNewGameCiv_MultiLobby")
 /*     */           {
 /*     */             public void update() {
@@ -319,6 +351,33 @@
 /*     */ 
 /*     */ 
 /*     */         
+/*     */         if (VDSClient.isEnabled()) {
+/*     */           SteamID steamID = VDSClient.steamIDFromString(str);
+/*     */           if (steamID != null && VDSClient.isLobbyMember(steamID)) {
+/*     */             boolean bool = false;
+/*     */             for (byte b1 = 0; b1 < players.size(); b1++) {
+/*     */               if (((PlayerCiv)players.get(b1)).playerID.equals(steamID)) {
+/*     */                 ((PlayerCiv)players.get(b1)).civID = i;
+/*     */                 if (((PlayerCiv)players.get(b1)).inTurnID <= 0) {
+/*     */                   ((PlayerCiv)players.get(b1)).inTurnID = getTurnSeed();
+/*     */                 }
+/*     */                 if (steamID.equals(SteamMultiManager.playerID)) {
+/*     */                   updatePlayerCivID(i);
+/*     */                 }
+/*     */                 bool = true;
+/*     */                 break;
+/*     */               }
+/*     */             }
+/*     */             if (!bool) {
+/*     */               players.add(new PlayerCiv(i, steamID));
+/*     */               if (steamID.equals(SteamMultiManager.playerID)) {
+/*     */                 updatePlayerCivID(i);
+/*     */               }
+/*     */             }
+/*     */           }
+/*     */           rebuildMultiLobbySafe();
+/*     */           continue;
+/*     */         }
 /* 322 */         int j = SteamMultiManager.steamMatchmaking.getNumLobbyMembers(SteamMultiManager.lobbyData.lobbyID);
 /*     */         
 /* 324 */         for (byte b = 0; b < j; b++) {
@@ -351,18 +410,18 @@
 /*     */           } 
 /*     */         } 
 /*     */         
-/* 354 */         Game.menuManager.rebuildMultiLobby();
+/* 354 */         rebuildMultiLobbySafe();
 /*     */       } 
 /* 356 */     } catch (Exception exception) {
 /* 357 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */     
-/* 360 */     Game.menuManager.rebuildMultiLobby();
+/* 360 */     rebuildMultiLobbySafe();
 /*     */     
-/* 362 */     Game.addSimpleTask(new Game.SimpleTask("rebuildNewGameCiv_MultiLobby")
+/* 362 */     if (Game.menuManager != null && Game.menuManager.getInMultiLobby()) Game.addSimpleTask(new Game.SimpleTask("rebuildNewGameCiv_MultiLobby")
 /*     */         {
 /*     */           public void update() {
-/* 365 */             Game.menuManager.rebuildNewGameCiv_MultiLobby();
+/* 365 */             if (Game.menuManager != null) Game.menuManager.rebuildNewGameCiv_MultiLobby();
 /*     */           }
 /*     */         });
 /*     */   }
@@ -376,14 +435,20 @@
 /* 376 */       Game.mapCoords.centerToProvinceID(Game.getCiv(Game.player.iCivID).getCapitalProvinceID());
 /*     */     }
 /*     */     
-/* 379 */     Game.menuManager.rebuildMultiLobby();
+/* 379 */     rebuildMultiLobbySafe();
 /*     */     
-/* 381 */     Game.addSimpleTask(new Game.SimpleTask("rebuildNewGameCiv_MultiLobby")
+/* 381 */     if (Game.menuManager != null && Game.menuManager.getInMultiLobby()) Game.addSimpleTask(new Game.SimpleTask("rebuildNewGameCiv_MultiLobby")
 /*     */         {
 /*     */           public void update() {
-/* 384 */             Game.menuManager.rebuildNewGameCiv_MultiLobby();
+/* 384 */             if (Game.menuManager != null) Game.menuManager.rebuildNewGameCiv_MultiLobby();
 /*     */           }
 /*     */         });
+/*     */   }
+/*     */   
+/*     */   private static void rebuildMultiLobbySafe() {
+/*     */     if (Game.menuManager != null && Game.menuManager.getInMultiLobby()) {
+/*     */       Game.menuManager.rebuildMultiLobby();
+/*     */     }
 /*     */   }
 /*     */ }
 

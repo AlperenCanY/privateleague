@@ -143,12 +143,31 @@
 /*     */ 
 /*     */   
 /*     */   public static final void updateSteam_runCallbacks() {
+/*     */     if (aoc.kingdoms.lukasz.jakowski.Steam.Multi.VDSClient.isEnabled()) {
+/*     */       aoc.kingdoms.lukasz.jakowski.Steam.Multi.VDSClient.flushGameThreadTasks();
+/*     */       aoc.kingdoms.lukasz.jakowski.Steam.Multi.VDSClient.promptPlayerNameOnMainMenu();
+/*     */       return;
+/*     */     }
 /* 146 */     if (SteamAPI.isSteamRunning()) {
 /* 147 */       SteamAPI.runCallbacks();
 /*     */     }
 /*     */   }
 /*     */   
 /*     */   public static final void init() {
+/*     */     if (aoc.kingdoms.lukasz.jakowski.Steam.Multi.VDSClient.isEnabled()) {
+/*     */       initSteam = false;
+/*     */       try {
+/*     */         SteamAPI.loadLibraries();
+/*     */       } catch (Throwable throwable) {
+/*     */         throwable.printStackTrace();
+/*     */       }
+/*     */       try {
+/*     */         SteamMultiManager.init();
+/*     */       } catch (Throwable throwable) {
+/*     */         throwable.printStackTrace();
+/*     */       }
+/*     */       return;
+/*     */     }
 /* 152 */     if (!initSteam || !CFG.isDesktop()) {
 /*     */       return;
 /*     */     }
