@@ -228,6 +228,11 @@
 /*     */         
 /* 218 */         for (byte b1 = 0; b1 < players.size(); b1++) {
 /* 219 */           if (((PlayerCiv)players.get(b1)).civID == i) {
+/*     */             try {
+/*     */               if (((PlayerCiv)players.get(b1)).playerID != null && str.equals(((PlayerCiv)players.get(b1)).playerID.toString())) {
+/*     */                 continue;
+/*     */               }
+/*     */             } catch (Exception ignored) {}
 /* 220 */             ArrayList<Integer> arrayList = new ArrayList();
 /*     */             
 /* 222 */             for (int b2 = 1; b2 < Game.getCivsSize(); b2++) {

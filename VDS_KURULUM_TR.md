@@ -4,15 +4,16 @@ Bu kurulumda VDS sadece araci sunucu olur. Oyuncular birbirine dogrudan dosya go
 
 ## Port
 
-Biz portu sectik: `27890/TCP`.
+Biz oyun portunu sectik: `27890/TCP`.
+HWID auth API icin ikinci port: `27891/TCP`.
 
-Baska port vermene gerek yok. Sadece bu portu ac. Butun portlari acma, firewall kapatma.
+Baska port vermene gerek yok. Sadece bu iki portu ac. Butun portlari acma, firewall kapatma.
 
 ## VDS'ye Atilacak Dosya
 
-VDS tarafinda calisacak Java 26 server jar:
+VDS tarafinda calisacak Java 23 server jar:
 
-`league-vds-server_java26_v3_20260519.jar`
+`league-vds-server_java23_v8_20260520.jar`
 
 VDS'de onerilen klasor:
 
@@ -22,7 +23,7 @@ VDS'de onerilen klasor:
 
 Oyuncularin Age of History 3 klasorune koyup calistiracagi uyumlu VDS client jar:
 
-`test83_vds_host_hotjoin_relay_fix_20260519.jar`
+`test105_market_async_start_paused_java23_20260520.jar`
 
 Bu client `146.103.24.224:27890` adresine baglanacak sekilde ayarlandi. Steam init/callback tarafi VDS modunda devre disi; lobby, chat, oyun paketleri ve hotjoin save aktarimi VDS uzerinden gider.
 
@@ -34,7 +35,7 @@ VDS'de Komut Istemi veya PowerShell ac:
 java -version
 ```
 
-Java 26 gorunuyorsa tamam. Gorunmuyorsa Java 26 kur.
+Java 23 gorunuyorsa tamam. Gorunmuyorsa Java 23 kur.
 
 ## 2. Klasor Ac
 
@@ -42,7 +43,7 @@ Java 26 gorunuyorsa tamam. Gorunmuyorsa Java 26 kur.
 mkdir C:\LeagueVDS
 ```
 
-`league-vds-server_java26_v3_20260519.jar` dosyasini bu klasore koy.
+`league-vds-server_java23_v8_20260520.jar` dosyasini bu klasore koy.
 
 ## 3. Firewall Portunu Ac
 
@@ -50,15 +51,16 @@ PowerShell'i yonetici olarak ac ve sunu calistir:
 
 ```powershell
 New-NetFirewallRule -DisplayName "League VDS 27890" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 27890
+New-NetFirewallRule -DisplayName "League VDS Auth 27891" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 27891
 ```
 
-Bu sadece `27890` TCP portunu acar.
+Bu sadece `27890` ve `27891` TCP portlarini acar.
 
 ## 4. Serveri Calistir
 
 ```powershell
 cd C:\LeagueVDS
-java -jar league-vds-server_java26_v3_20260519.jar --host 0.0.0.0 --port 27890
+java -jar league-vds-server_java23_v8_20260520.jar --host 0.0.0.0 --port 27890 --auth-port 27891
 ```
 
 Ekranda buna benzer yazi gelmeli:
@@ -97,4 +99,4 @@ Test-NetConnection 146.103.24.224 -Port 27890
 
 ## Not
 
-VDS server ve client protokolu birlikte guncellendi. Server tarafinda `league-vds-server_java26_v3_20260519.jar`, oyun tarafinda `test83_vds_host_hotjoin_relay_fix_20260519.jar` kullan.
+VDS server ve client protokolu birlikte guncellendi. Server tarafinda `league-vds-server_java23_v8_20260520.jar`, oyun tarafinda `test105_market_async_start_paused_java23_20260520.jar` kullan.

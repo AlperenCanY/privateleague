@@ -215,6 +215,7 @@
 /*     */           
 /* 216 */           peaceTreaty.enforceDemands(bool, true);
 /*     */         } 
+/*     */         closePeaceMenuIfWarEnded(peaceTreaty.iCivID, peaceTreaty.iCivID2);
 /*     */       } else {
 /*     */         
 /* 220 */         CFG.LOG("PeaceTreaty: WAR KEY IS NULL, WAR NOT FOUND !!! " + Game.getCiv(peaceTreaty.iCivID).getCivName() + " vs " + Game.getCiv(peaceTreaty.iCivID2).getCivName());
@@ -223,6 +224,40 @@
 /* 223 */     } catch (Exception exception) {
 /* 224 */       CFG.exceptionStack(exception);
 /*     */     } 
+/*     */   }
+/*     */   
+/*     */   private static void closePeaceMenuIfWarEnded(int paramInt1, int paramInt2) {
+/*     */     try {
+/*     */       if (WarManager.getWarKey(paramInt1, paramInt2) != null) {
+/*     */         return;
+/*     */       }
+/*     */       cleanupPeaceWarUi();
+/*     */       Game.addSimpleTask(new Game.SimpleTask("Multi_PeaceWarCleanup") {
+/*     */         public void update() {
+/*     */           M_PeaceTreaty.cleanupPeaceWarUi();
+/*     */         }
+/*     */       });
+/*     */     } catch (Exception exception) {
+/*     */       CFG.exceptionStack(exception);
+/*     */     }
+/*     */   }
+/*     */   
+/*     */   private static void cleanupPeaceWarUi() {
+/*     */     try {
+/*     */       if (Game.menuManager == null) {
+/*     */         return;
+/*     */       }
+/*     */       if (Game.menuManager.getVisibleInGame_Peace()) {
+/*     */         Game.menuManager.setVisibleInGame_Peace(false);
+/*     */       }
+/*     */       if (Game.menuManager.getVisibleInGame_War()) {
+/*     */         Game.menuManager.setVisibleInGame_War(false);
+/*     */       }
+/*     */       Game.menuManager.rebuildInGame_Wars();
+/*     */       Game.menuManager.rebuildInGame_Messages();
+/*     */     } catch (Exception exception) {
+/*     */       CFG.exceptionStack(exception);
+/*     */     }
 /*     */   }
 /*     */ }
 

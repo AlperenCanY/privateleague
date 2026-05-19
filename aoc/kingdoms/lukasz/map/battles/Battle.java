@@ -38,7 +38,7 @@
 /*     */   
 /*  39 */   public int iMaxBattleWidth = 0;
 /*     */   
-/*  41 */   public Random battleRNG = new Random();
+/*  41 */   public transient Random battleRNG = new Random();
 /*     */ 
 /*     */ 
 /*     */ 

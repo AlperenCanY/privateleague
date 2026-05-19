@@ -819,6 +819,17 @@
 /*  761 */       if (LeagueResourceMarketManager.handleHiddenCommand(paramString)) {
 /*  762 */         return true;
 /*      */       }
+/*      */       if (paramString.startsWith("[AOH3_MULTI_COOP];")) {
+/*      */         String str = paramString.substring("[AOH3_MULTI_COOP];".length()).trim();
+/*      */         if (lobbyData != null) {
+/*      */           lobbyData.coopEnabled = str.equals("1") || str.equalsIgnoreCase("true");
+/*      */         }
+/*      */         if (Game.menuManager != null && Game.menuManager.getInMultiLobby()) {
+/*      */           Game.menuManager.rebuildMultiLobby();
+/*      */           Game.menuManager.rebuildNewGameCiv_MultiLobby();
+/*      */         }
+/*      */         return true;
+/*      */       }
 /*  764 */     } catch (Exception exception) {
 /*  765 */       CFG.exceptionStack(exception);
 /*      */     } 
@@ -1436,6 +1447,7 @@
 /* 1151 */       lobbyData.coopEnabled = paramBoolean;
 /*      */       if (VDSClient.isEnabled() && isHost()) {
 /*      */         VDSClient.updateLobbyState(lobbyData.saveKey, lobbyData.password, lobbyData.gameStarted, paramBoolean, lobbyData.FOG_OF_WAR, lobbyData.difficulty);
+/*      */         VDSClient.sendLobbyText("[AOH3_MULTI_COOP];" + (paramBoolean ? "1" : "0"));
 /*      */         return;
 /*      */       }
 /* 1152 */       if (isHost() && steamMatchmaking != null && lobbyData != null && lobbyData.lobbyID != null) {
@@ -1455,7 +1467,10 @@
 /*      */   
 /*      */   public static void kickPlayer(SteamID paramSteamID) {
 /*      */     if (VDSClient.isEnabled()) {
+/*      */       VDSClient.kickPlayer(paramSteamID);
 /*      */       M_PlayersKick.serializeCommand(paramSteamID);
+/*      */       M_Players.removePlayer(paramSteamID);
+/*      */       lobbyData.lobbyPlayers = VDSClient.getLobbyMemberSteamIDs().size();
 /*      */       if (Game.menuManager.getInMultiLobby()) {
 /*      */         Game.menuManager.rebuildMultiLobby();
 /*      */       }
