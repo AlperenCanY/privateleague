@@ -59,6 +59,14 @@
 /*     */     M_SyncMilitaryAccess.serializeData_All();
 /*     */   }
 /*     */   
+/*     */   private static void forceStartPaused() {
+/*     */     try {
+/*     */       if (Game.gameThread != null) {
+/*     */         Game.gameThread.play = false;
+/*     */       }
+/*     */     } catch (Exception exception) {}
+/*     */   }
+/*     */   
 /*     */   public static void startGame(SteamID paramSteamID) {
 /*     */     if (VDSClient.isEnabled()) {
 /*     */       M_StartGame.startGameAll();
@@ -92,6 +100,13 @@
 /*  58 */     Game.difficultyID = SteamMultiManager.lobbyData.difficulty;
 /*     */     
 /*  60 */     NewGame.play();
+/*     */     forceStartPaused();
+/*     */     Game.addSimpleTask(new Game.SimpleTask("Multi_StartPaused")
+/*     */         {
+/*     */           public void update() {
+/*     */             M_StartGame.forceStartPaused();
+/*     */           }
+/*     */         });
 /*     */     
 /*  62 */     if (SteamMultiManager.isHost())
 /*     */     {
@@ -99,6 +114,7 @@
 /*  65 */       Game.gameThreadUpdate.addSimpleTask(new Game.SimpleTask("Multi_StartGame_Sync")
 /*     */           {
 /*     */             public void update() {
+/*     */               M_StartGame.forceStartPaused();
 /*  68 */               M_SyncTechnologiesInitGame.serializeData();
 /*     */               
 /*  70 */               M_SyncProvincesCivs.serializeData();
@@ -143,6 +159,7 @@
 /*     */                     {
 /*     */                       public void update() {
 /*     */                         if (SteamMultiManager.isHost()) {
+/*     */                           M_StartGame.forceStartPaused();
 /*     */                           M_StartGame.syncStartGameState();
 /*     */                         }
 /*     */                       }

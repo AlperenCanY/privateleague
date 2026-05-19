@@ -57,6 +57,7 @@
 /*    */           
 /* 58 */           InGame_War.whitePeace(warKey, true, fromCivID);
 /*    */         } 
+/*    */         closePeaceMenuIfWarEnded(iCivID, iCivID2);
 /*    */       } else {
 /*    */         
 /* 62 */         CFG.LOG("M_WhitePeace: WAR KEY IS NULL, WAR NOT FOUND !!! " + Game.getCiv(iCivID).getCivName() + " vs " + Game.getCiv(iCivID2).getCivName());
@@ -65,6 +66,40 @@
 /* 65 */     } catch (Exception ex) {
 /* 66 */       CFG.exceptionStack(ex);
 /*    */     } 
+/*    */   }
+/*    */   
+/*    */   private static void closePeaceMenuIfWarEnded(int iCivID, int iCivID2) {
+/*    */     try {
+/*    */       if (WarManager.getWarKey(iCivID, iCivID2) != null) {
+/*    */         return;
+/*    */       }
+/*    */       cleanupPeaceWarUi();
+/*    */       Game.addSimpleTask(new Game.SimpleTask("Multi_WhitePeaceWarCleanup") {
+/*    */         public void update() {
+/*    */           M_WhitePeace.cleanupPeaceWarUi();
+/*    */         }
+/*    */       });
+/*    */     } catch (Exception ex) {
+/*    */       CFG.exceptionStack(ex);
+/*    */     }
+/*    */   }
+/*    */   
+/*    */   private static void cleanupPeaceWarUi() {
+/*    */     try {
+/*    */       if (Game.menuManager == null) {
+/*    */         return;
+/*    */       }
+/*    */       if (Game.menuManager.getVisibleInGame_Peace()) {
+/*    */         Game.menuManager.setVisibleInGame_Peace(false);
+/*    */       }
+/*    */       if (Game.menuManager.getVisibleInGame_War()) {
+/*    */         Game.menuManager.setVisibleInGame_War(false);
+/*    */       }
+/*    */       Game.menuManager.rebuildInGame_Wars();
+/*    */       Game.menuManager.rebuildInGame_Messages();
+/*    */     } catch (Exception ex) {
+/*    */       CFG.exceptionStack(ex);
+/*    */     }
 /*    */   }
 /*    */ }
 

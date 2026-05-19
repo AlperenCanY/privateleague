@@ -5,17 +5,28 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
 /*     */ import aoc.kingdoms.lukasz.league.oil.LeagueOilManager;
 /*     */ import aoc.kingdoms.lukasz.map.civilization.Civilization;
+/*     */ import com.codedisaster.steamworks.SteamID;
 /*     */ import java.util.ArrayList;
 /*     */ import java.util.Iterator;
 /*     */ import java.util.LinkedHashMap;
 /*     */ import java.util.List;
 /*     */ import java.util.Map;
+/*     */ import java.util.concurrent.ExecutorService;
+/*     */ import java.util.concurrent.Executors;
+/*     */ import java.util.concurrent.ThreadFactory;
 /*     */ 
 /*     */ public final class LeagueResourceMarketManager
 /*     */ {
 /*     */   public static final String HIDDEN_PREFIX = "[AOH3_RESOURCE_MARKET];";
 /*  17 */   private static final Map<Integer, Offer> offers = new LinkedHashMap<>();
 /*  18 */   private static final List<Contract> contracts = new ArrayList<>();
+/*     */   private static final ExecutorService MARKET_SEND_EXECUTOR = Executors.newSingleThreadExecutor(new ThreadFactory() {
+/*     */     public Thread newThread(Runnable runnable) {
+/*     */       Thread thread = new Thread(runnable, "League-ResourceMarket-Sender");
+/*     */       thread.setDaemon(true);
+/*     */       return thread;
+/*     */     }
+/*     */   });
 /*     */ 
 /*     */   
 /*     */   public static final class Offer
@@ -160,6 +171,7 @@
 /*     */   }
 /*     */   
 /*     */   public static boolean canPublishOffer(int paramInt1, int paramInt2, int paramInt3, int paramInt4) {
+/*     */     try {
 /* 163 */     if (paramInt1 < 0 || paramInt1 >= Game.getCivsSize()) {
 /* 164 */       return false;
 /*     */     }
@@ -170,6 +182,10 @@
 /* 170 */     int i = getMarketOilCapacity(paramInt1);
 /* 171 */     int j = getCommittedOilFromContracts(paramInt1);
 /* 172 */     return (i >= j + paramInt2 * paramInt3);
+/*     */     } catch (Exception exception) {
+/*     */       CFG.exceptionStack(exception);
+/*     */       return false;
+/*     */     }
 /*     */   }
 /*     */   
 /*     */   public static boolean canBuyOffer(int paramInt1, int paramInt2) {
@@ -190,23 +206,33 @@
 /*     */   }
 /*     */   
 /*     */   public static boolean publishOfferLocal(int paramInt1, int paramInt2, int paramInt3, int paramInt4) {
+/*     */     try {
 /* 193 */     if (paramInt2 <= 0 || paramInt3 <= 0 || paramInt4 <= 0) {
-/* 194 */       withdrawOfferLocal(paramInt1);
-/* 195 */       return true;
-/*     */     } 
-/* 197 */     if (!canPublishOffer(paramInt1, paramInt2, paramInt3, paramInt4)) {
 /* 198 */       return false;
+/*     */     }
+/* 197 */     if (!canPublishOffer(paramInt1, paramInt2, paramInt3, paramInt4)) {
+/*     */       return false;
 /*     */     }
 /*     */     
 /* 201 */     applyOffer(paramInt1, paramInt2, paramInt3, paramInt4);
 /* 202 */     sendHiddenCommand("OFFER;" + paramInt1 + ";" + paramInt2 + ";" + paramInt3 + ";" + paramInt4);
 /* 203 */     return true;
+/*     */     } catch (Exception exception) {
+/*     */       CFG.exceptionStack(exception);
+/*     */       return false;
+/*     */     }
 /*     */   }
 /*     */   
 /*     */   public static boolean withdrawOfferLocal(int paramInt) {
+/*     */     try {
 /* 207 */     offers.remove(Integer.valueOf(paramInt));
+/*     */     removeContractsForSeller(paramInt);
 /* 208 */     sendHiddenCommand("CLEAR;" + paramInt);
 /* 209 */     return true;
+/*     */     } catch (Exception exception) {
+/*     */       CFG.exceptionStack(exception);
+/*     */       return false;
+/*     */     }
 /*     */   }
 /*     */   
 /*     */   public static boolean buyOfferLocal(int paramInt1, int paramInt2) {
@@ -266,6 +292,7 @@
 /* 266 */         int i = Integer.parseInt(arrayOfString[1].trim());
 /* 267 */         if (i != Game.player.iCivID) {
 /* 268 */           offers.remove(Integer.valueOf(i));
+/*     */           removeContractsForSeller(i);
 /*     */         }
 /* 270 */         return true;
 /*     */       } 
@@ -333,10 +360,25 @@
 /* 333 */     return false;
 /*     */   }
 /*     */   
+/*     */   private static boolean removeContractsForSeller(int paramInt) {
+/*     */     boolean removed = false;
+/*     */     Iterator<Contract> iterator = contracts.iterator();
+/*     */     while (iterator.hasNext()) {
+/*     */       Contract contract = iterator.next();
+/*     */       if (contract.sellerCivID == paramInt) {
+/*     */         adjustMonthlyIncome(contract.sellerCivID, -contract.goldPerMonth);
+/*     */         adjustMonthlyIncome(contract.buyerCivID, contract.goldPerMonth);
+/*     */         iterator.remove();
+/*     */         removed = true;
+/*     */       }
+/*     */     }
+/*     */     return removed;
+/*     */   }
+/*     */   
 /*     */   private static void adjustMonthlyIncome(int paramInt1, int paramInt2) {
 /*     */     try {
 /* 338 */       Civilization civilization = Game.getCiv(paramInt1);
-/* 339 */       if (civilization != null) {
+/* 339 */       if (civilization != null && civilization.civBonuses != null) {
 /* 340 */         civilization.civBonuses.MonthlyIncome += paramInt2;
 /*     */       }
 /* 342 */     } catch (Exception exception) {
@@ -346,12 +388,22 @@
 /*     */   
 /*     */   private static void sendHiddenCommand(String paramString) {
 /*     */     try {
-/* 349 */       if (SteamMultiManager.lobbyData != null && SteamMultiManager.lobbyData.lobbyID != null) {
-/* 350 */         SteamMultiManager.sendLobbyMessage3(SteamMultiManager.lobbyData.lobbyID, "[AOH3_RESOURCE_MARKET];" + paramString);
+/*     */       if (paramString == null || paramString.length() == 0 || SteamMultiManager.lobbyData == null || SteamMultiManager.lobbyData.lobbyID == null) {
+/*     */         return;
 /*     */       }
-/*     */     }
-/* 353 */     catch (Exception exception) {
-/* 354 */       CFG.exceptionStack(exception);
+/*     */       final SteamID lobbyID = SteamMultiManager.lobbyData.lobbyID;
+/*     */       final String message = "[AOH3_RESOURCE_MARKET];" + paramString;
+/*     */       MARKET_SEND_EXECUTOR.execute(new Runnable() {
+/*     */         public void run() {
+/*     */           try {
+/*     */             SteamMultiManager.sendLobbyMessage3(lobbyID, message);
+/*     */           } catch (Exception exception) {
+/*     */             CFG.exceptionStack(exception);
+/*     */           }
+/*     */         }
+/*     */       });
+/*     */     } catch (Exception exception) {
+/*     */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ }

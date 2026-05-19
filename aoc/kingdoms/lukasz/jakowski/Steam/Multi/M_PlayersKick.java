@@ -32,7 +32,17 @@
 /* 32 */       String message = M_Helper.readStringFromBuffer(buffer);
 /*    */       
 /* 34 */       if (M_StartGame.KICK_FROM_LOBBY.equals(message)) {
-/* 35 */         SteamMultiManager.steamMatchmaking.leaveLobby(SteamMultiManager.lobbyData.lobbyID);
+/* 35 */         if (VDSClient.isEnabled()) {
+/*    */           VDSClient.leaveLobby();
+/*    */         } else {
+/*    */           SteamMultiManager.steamMatchmaking.leaveLobby(SteamMultiManager.lobbyData.lobbyID);
+/*    */         }
+/*    */         if (SteamMultiManager.lobbyData != null) {
+/*    */           SteamMultiManager.lobbyData.gameStarted = false;
+/*    */         }
+/*    */         try {
+/*    */           Game.gameThread.play = false;
+/*    */         } catch (Exception ignored) {}
 /* 36 */         Game.menuManager.setViewID(View.MULTIPLAYER);
 /*    */       } 
 /* 38 */     } catch (Exception ex) {

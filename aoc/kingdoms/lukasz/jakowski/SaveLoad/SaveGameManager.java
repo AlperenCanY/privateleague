@@ -2293,7 +2293,12 @@
 /* 2293 */     Json json = SaveManager.getJson();
 /*      */     
 /* 2295 */     FileHandle file = FileManager.getSaveType("saves/" + Game.map.getFile_ActiveMap_Path() + saveKey + "/" + "Battles.json");
-/* 2296 */     file.writeString(json.toJson(Game.battleManager.lBattle), false);
+/*      */     try {
+/* 2296 */       file.writeString(json.toJson(Game.battleManager.lBattle), false);
+/*      */     } catch (Exception exception) {
+/*      */       CFG.exceptionStack(exception);
+/*      */       file.writeString("[]", false);
+/*      */     }
 /*      */   }
 /*      */ 
 /*      */ 

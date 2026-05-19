@@ -1,0 +1,9 @@
+{
+  "banned": [
+    {
+      "hwid": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "name": "ExamplePlayer",
+      "reason": "Example ban entry"
+    }
+  ]
+}

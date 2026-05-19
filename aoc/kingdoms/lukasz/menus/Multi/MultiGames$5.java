@@ -47,7 +47,9 @@ class MultiGames$5 extends Button_PreviewSmall_Multi {
       VDSClient.requestLobbyList();
       return;
     }
-    if (LoadSaveFlow.needsScenarioReload(scenarioIndex, lobby.lobbyScenarioID)) {
+    boolean needsScenarioReload = LoadSaveFlow.needsScenarioReload(scenarioIndex, lobby.lobbyScenarioID);
+    applyLobbyScenario(scenarioIndex, lobby.lobbyScenarioID);
+    if (needsScenarioReload) {
       Game.reloadScenario = true;
       Menu_LoadScenario.editorMode = false;
       Menu_LoadScenario.goToMenu = View.MULTIPLAYER_LOBBY;
@@ -68,5 +70,14 @@ class MultiGames$5 extends Button_PreviewSmall_Multi {
       }
     }
     return -1;
+  }
+
+  private static void applyLobbyScenario(int scenarioIndex, String scenarioTag) {
+    Game.scenarioID = scenarioIndex;
+    if (scenarioTag != null && scenarioTag.length() > 0) {
+      Game.mapScenarios.sActiveScenarioTag = scenarioTag;
+    } else if (scenarioIndex >= 0 && scenarioIndex < Game.mapScenarios.lScenarios_TagsList.size()) {
+      Game.mapScenarios.sActiveScenarioTag = (String)Game.mapScenarios.lScenarios_TagsList.get(scenarioIndex);
+    }
   }
 }

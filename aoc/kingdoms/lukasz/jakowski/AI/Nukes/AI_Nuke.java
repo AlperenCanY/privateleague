@@ -3,6 +3,8 @@
 /*    */ import aoc.kingdoms.lukasz.jakowski.CFG;
 /*    */ import aoc.kingdoms.lukasz.jakowski.Game;
 /*    */ import aoc.kingdoms.lukasz.jakowski.GameValues;
+/*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Capital.M_DropAtomicBomb;
+/*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
 /*    */ import aoc.kingdoms.lukasz.map.civilization.Civilization;
 /*    */ import java.util.ArrayList;
 /*    */ import java.util.List;
@@ -48,7 +50,11 @@
 /*    */             }
 /*    */           } 
 /*    */           
-/* 51 */           Game.dropAtomicBomb(civID, ((Integer)possibleProvinces.get(bestID)).intValue());
+/* 51 */           if (SteamMultiManager.lobbyData != null && SteamMultiManager.lobbyData.lobbyID != null && SteamMultiManager.isHost()) {
+/*    */             M_DropAtomicBomb.requestCommand(civID, ((Integer)possibleProvinces.get(bestID)).intValue());
+/*    */           } else {
+/*    */             Game.dropAtomicBomb(civID, ((Integer)possibleProvinces.get(bestID)).intValue());
+/*    */           }
 /* 52 */           possibleProvinces.remove(bestID);
 /*    */         } 
 /*    */         
