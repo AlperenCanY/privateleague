@@ -45,9 +45,9 @@
 /*  45 */       byteBuffer.putInt(M_MessageType.SYNC_BUILDINGS.ordinal());
 /*  46 */       byteBuffer.putInt(1);
 /*     */       
-/*  48 */       for (byte b = 0; b < Game.getProvincesSize(); b++) {
+/*  48 */       for (int b = 0; b < Game.getProvincesSize(); b++) {
 /*  49 */         Province province = Game.getProvince(b);
-/*  50 */         for (byte b1 = 0; b1 < province.iBuildingsSize; b1++) {
+/*  50 */         for (int b1 = 0; b1 < province.iBuildingsSize; b1++) {
 /*  51 */           ProvinceConstructedBuilding provinceConstructedBuilding = province.getBuildings(b1);
 /*  52 */           if (isValidBuilding(b, provinceConstructedBuilding.getBuilding(), provinceConstructedBuilding.getBuildingID())) {
 /*     */ 
@@ -76,9 +76,9 @@
 /*  76 */       byteBuffer.putInt(M_MessageType.SYNC_BUILDINGS.ordinal());
 /*  77 */       byteBuffer.putInt(2);
 /*     */       
-/*  79 */       for (byte b = 0; b < Game.getProvincesSize(); b++) {
+/*  79 */       for (int b = 0; b < Game.getProvincesSize(); b++) {
 /*  80 */         Province province = Game.getProvince(b);
-/*  81 */         for (byte b1 = 0; b1 < province.iBuildingsConstructionSize; b1++) {
+/*  81 */         for (int b1 = 0; b1 < province.iBuildingsConstructionSize; b1++) {
 /*  82 */           ProvinceConstructionBuilding provinceConstructionBuilding = province.getBuildingsConstruction(b1);
 /*  83 */           if (isValidBuilding(b, provinceConstructionBuilding.getBuilding(), provinceConstructionBuilding.getBuildingID())) {
 /*     */ 
@@ -136,7 +136,7 @@
 /* 136 */       if (Game.gameThreadTurns != null) {
 /* 137 */         Game.gameThreadTurns.provincesBuildingsUnderConstruction.clear();
 /*     */       }
-/* 139 */       for (byte b = 0; b < Game.getProvincesSize(); b++) {
+/* 139 */       for (int b = 0; b < Game.getProvincesSize(); b++) {
 /* 140 */         Province province = Game.getProvince(b);
 /* 141 */         province.buildings.clear();
 /* 142 */         province.iBuildingsSize = 0;
@@ -195,7 +195,7 @@
 /*     */     try {
 /* 196 */       BonusesManager.initAndBuildProvinceBonuses();
 /* 197 */       Game.initProvinceData();
-/* 198 */       for (byte b = 0; b < Game.getProvincesSize(); b++) {
+/* 198 */       for (int b = 0; b < Game.getProvincesSize(); b++) {
 /* 199 */         Game.getProvince(b).updateBuildingLimit();
 /* 200 */         Game.getProvince(b).updateInfrastructureMax();
 /* 201 */         Game.getProvince(b).updateProvinceIncome();

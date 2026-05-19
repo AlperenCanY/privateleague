@@ -74,6 +74,8 @@ public class VDSClient {
   private static volatile boolean playerNamePrompted = false;
   private static volatile boolean playerNamePromptScheduled = false;
   private static volatile long mainMenuReadyAt = 0L;
+  private static volatile boolean pendingStartGameSignal = false;
+  private static volatile long pendingStartGameUntil = 0L;
   private static final ConcurrentLinkedQueue<IncomingPacket> incomingPackets = new ConcurrentLinkedQueue<IncomingPacket>();
   private static final Map<String, SteamID> steamByClientId = new ConcurrentHashMap<String, SteamID>();
   private static final Map<String, String> clientIdBySteamString = new ConcurrentHashMap<String, String>();
@@ -219,6 +221,7 @@ public class VDSClient {
     while ((runnable = mainThreadTasks.poll()) != null) {
       runTask(runnable);
     }
+    flushPendingStartGameSignal();
   }
 
   private static void runTask(Runnable runnable) {
@@ -779,11 +782,7 @@ public class VDSClient {
       });
     } else if (type == TYPE_START_GAME_SIGNAL) {
       readString(input);
-      postToGameThread(new Runnable() {
-        public void run() {
-          handleStartGameSignal();
-        }
-      });
+      scheduleStartGameFromNetwork();
     } else if (type == TYPE_HOST_CHANGED) {
       final LobbyInfo lobby = readLobbyInfo(input);
       String hostId = readString(input);
@@ -819,17 +818,17 @@ public class VDSClient {
     } else if (type == TYPE_HOTJOIN_FORWARD_BEGIN) {
       String saveKey = readString(input);
       int files = input.readInt();
-      incomingPackets.add(new IncomingPacket(getHostSteamID(), buildHotjoinBegin(saveKey, files)));
+      readHotjoinBeginDirect(saveKey, files);
     } else if (type == TYPE_HOTJOIN_FORWARD_CHUNK) {
       String saveKey = readString(input);
       String fileName = readString(input);
       int chunkIndex = input.readInt();
       int chunkCount = input.readInt();
       byte[] chunk = readBytes(input);
-      incomingPackets.add(new IncomingPacket(getHostSteamID(), buildHotjoinChunk(saveKey, fileName, chunkIndex, chunkCount, chunk)));
+      readHotjoinChunkDirect(saveKey, fileName, chunkIndex, chunkCount, chunk);
     } else if (type == TYPE_HOTJOIN_FORWARD_COMPLETE) {
       String saveKey = readString(input);
-      incomingPackets.add(new IncomingPacket(getHostSteamID(), buildHotjoinComplete(saveKey)));
+      readHotjoinCompleteDirect(saveKey);
     } else if (type == TYPE_ERROR) {
       final String message = readString(input);
       postToGameThread(new Runnable() {
@@ -868,22 +867,67 @@ public class VDSClient {
     }
   }
 
-  private static void handleStartGameSignal() {
+  public static void scheduleStartGameFromNetwork() {
+    pendingStartGameSignal = true;
+    pendingStartGameUntil = System.currentTimeMillis() + 20000L;
+    postToGameThread(new Runnable() {
+      public void run() {
+        if (handleStartGameSignal()) {
+          pendingStartGameSignal = false;
+        }
+      }
+    });
+  }
+
+  private static void flushPendingStartGameSignal() {
+    if (!pendingStartGameSignal) {
+      return;
+    }
+    if (System.currentTimeMillis() > pendingStartGameUntil) {
+      pendingStartGameSignal = false;
+      return;
+    }
+    if (handleStartGameSignal()) {
+      pendingStartGameSignal = false;
+    }
+  }
+
+  private static boolean handleStartGameSignal() {
     try {
       if (SteamMultiManager.lobbyData == null) {
-        return;
+        return false;
       }
-      if (Game.menuManager != null && (Game.menuManager.getInMultiLobby() || isHost())) {
+      if (Game.menuManager == null) {
+        return false;
+      }
+      boolean inMultiLobby = Game.menuManager.getInMultiLobby();
+      boolean inGame = Game.menuManager.getInGame();
+      boolean inLegacies = Game.menuManager.getInGameLegacies();
+      int currentView = Game.menuManager.getViewID();
+      boolean loadingSave = currentView == Game.menuManager.getViewID(View.LOAD_SAVED_GAME) || currentView == Game.menuManager.getViewID(View.LOAD_SAVE_GAME);
+      if (!isHost() && M_HotJoinSnapshot.isReceivingSnapshot()) {
+        return false;
+      }
+      if (isHost() && (inGame || inLegacies)) {
+        return true;
+      }
+      boolean shouldStart = inMultiLobby || (!inGame && !inLegacies && !loadingSave);
+      if (!shouldStart && !isHost() && SteamMultiManager.lobbyData.gameStarted) {
+        shouldStart = true;
+      }
+      if (shouldStart) {
         M_StartGame.startGameAll();
         SteamMultiManager.lobbyData.gameStarted = true;
         if (isHost()) {
           SteamMultiManager.lobbyData.password = CFG.extraRandomTag();
           updateLobbyState(SteamMultiManager.lobbyData.saveKey, SteamMultiManager.lobbyData.password, true, SteamMultiManager.lobbyData.coopEnabled, SteamMultiManager.lobbyData.FOG_OF_WAR, SteamMultiManager.lobbyData.difficulty);
         }
+        return true;
       }
     } catch (Exception exception) {
       CFG.exceptionStack(exception);
     }
+    return false;
   }
 
   private static boolean shouldRebroadcastRelay(byte[] data) {
@@ -898,7 +942,7 @@ public class VDSClient {
         return false;
       }
       String name = values[ordinal].name();
-      return !name.endsWith("_REQUEST");
+      return !name.endsWith("_REQUEST") && !name.endsWith("_TO_HOST");
     } catch (Throwable throwable) {
       CFG.exceptionStack(throwable);
       return false;
@@ -933,15 +977,8 @@ public class VDSClient {
         return;
       }
       if (text.indexOf(M_StartGame.START_GAME) >= 0) {
-        boolean shouldStartFromLobby = !isHost() && Game.menuManager.getInMultiLobby();
-        if (SteamMultiManager.lobbyData != null && (!SteamMultiManager.lobbyData.gameStarted || shouldStartFromLobby)) {
-          M_StartGame.startGameAll();
-          SteamMultiManager.lobbyData.gameStarted = true;
-          if (isHost()) {
-            SteamMultiManager.lobbyData.password = CFG.extraRandomTag();
-            updateLobbyState(SteamMultiManager.lobbyData.saveKey, SteamMultiManager.lobbyData.password, true, SteamMultiManager.lobbyData.coopEnabled, SteamMultiManager.lobbyData.FOG_OF_WAR, SteamMultiManager.lobbyData.difficulty);
-          }
-        }
+        scheduleStartGameFromNetwork();
+        handleStartGameSignal();
         return;
       }
       if (SteamMultiManager.handleHiddenLobbyCommand(text)) {
@@ -1022,6 +1059,27 @@ public class VDSClient {
     buffer.putInt(M_MessageType.HOTJOIN_SNAPSHOT_COMPLETE.ordinal());
     M_Helper.writeStringToBuffer(buffer, saveKey);
     return copyBuffer((ByteBuffer)buffer.flip());
+  }
+
+  private static ByteBuffer hotjoinBody(byte[] packet) {
+    ByteBuffer buffer = ByteBuffer.wrap(packet);
+    buffer.getInt();
+    return buffer;
+  }
+
+  private static void readHotjoinBeginDirect(String saveKey, int files) {
+    M_HotJoinSnapshot.readBegin(getHostSteamID(), hotjoinBody(buildHotjoinBegin(saveKey, files)));
+  }
+
+  private static void readHotjoinChunkDirect(String saveKey, String fileName, int chunkIndex, int chunkCount, byte[] chunk) {
+    M_HotJoinSnapshot.readFileChunk(getHostSteamID(), hotjoinBody(buildHotjoinChunk(saveKey, fileName, chunkIndex, chunkCount, chunk)));
+  }
+
+  private static void readHotjoinCompleteDirect(String saveKey) {
+    M_HotJoinSnapshot.readComplete(getHostSteamID(), hotjoinBody(buildHotjoinComplete(saveKey)));
+    if (SteamMultiManager.lobbyData != null && SteamMultiManager.lobbyData.gameStarted) {
+      scheduleStartGameFromNetwork();
+    }
   }
 
   private static byte[] copyBuffer(ByteBuffer source) {

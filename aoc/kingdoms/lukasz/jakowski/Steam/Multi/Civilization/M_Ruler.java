@@ -133,9 +133,9 @@
 /*     */     
 /* 134 */     byteBuffer.putInt(M_MessageType.RULERS_LARGE.ordinal());
 /*     */     
-/* 136 */     byte b1 = 0;
+/* 136 */     int b1 = 0;
 /*     */     
-/* 138 */     for (byte b2 = 0; b2 < Game.getCivsSize(); b2++) {
+/* 138 */     for (int b2 = 0; b2 < Game.getCivsSize(); b2++) {
 /* 139 */       ByteBuffer byteBuffer1 = serializeRuler(b2, (Game.getCiv(b2)).ruler);
 /*     */       
 /* 141 */       if (byteBuffer1 != null) {

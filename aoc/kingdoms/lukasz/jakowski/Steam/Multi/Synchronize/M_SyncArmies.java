@@ -20,10 +20,10 @@
 /*     */     
 /*  21 */     byteBuffer.putInt(M_MessageType.SYNC_ARMIES.ordinal());
 /*     */     
-/*  23 */     byte b1 = 0;
+/*  23 */     int b1 = 0;
 /*     */     
-/*  25 */     for (byte b2 = 0; b2 < Game.getProvincesSize(); b2++) {
-/*  26 */       for (byte b = 0; b < Game.getProvince(b2).getArmySize(); b++) {
+/*  25 */     for (int b2 = 0; b2 < Game.getProvincesSize(); b2++) {
+/*  26 */       for (int b = 0; b < Game.getProvince(b2).getArmySize(); b++) {
 /*  27 */         ArmyDivision armyDivision = Game.getProvince(b2).getArmy(b);
 /*     */ 
 /*     */         
@@ -133,7 +133,7 @@
 /* 133 */       armyDivision.fMorale = f;
 /*     */ 
 /*     */       
-/* 136 */       int k = paramByteBuffer.getInt(); byte b1;
+/* 136 */       int k = paramByteBuffer.getInt(); int b1;
 /* 137 */       for (b1 = 0; b1 < k; b1++) {
 /* 138 */         String str1 = M_Helper.readStringFromBuffer(paramByteBuffer);
 /* 139 */         int m = paramByteBuffer.getInt();

@@ -66,6 +66,7 @@
 /*     */       SteamMultiManager.lobbyData.password = aoc.kingdoms.lukasz.jakowski.CFG.extraRandomTag();
 /*     */       VDSClient.updateLobbyState(SteamMultiManager.lobbyData.saveKey, SteamMultiManager.lobbyData.password, true, SteamMultiManager.lobbyData.coopEnabled, SteamMultiManager.lobbyData.FOG_OF_WAR, SteamMultiManager.lobbyData.difficulty);
 /*     */       VDSClient.sendStartGame();
+/*     */       SteamMultiManager.sendLobbyMessage3(paramSteamID, START_GAME);
 /*     */       return;
 /*     */     }
 /*  38 */     SteamMultiManager.sendLobbyMessage(paramSteamID, "The game is about to start!");
@@ -78,7 +79,7 @@
 /*     */   
 /*     */   public static void startGameAll() {
 /*  47 */     if (!SteamMultiManager.isHost()) {
-/*  48 */       byte b; for (b = 0; b < Game.getProvincesSize(); b++) {
+/*  48 */       int b; for (b = 0; b < Game.getProvincesSize(); b++) {
 /*  49 */         Game.getProvince(b).clearArmies();
 /*     */       }
 /*     */       

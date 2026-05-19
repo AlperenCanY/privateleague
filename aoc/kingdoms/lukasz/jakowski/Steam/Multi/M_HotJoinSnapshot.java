@@ -75,6 +75,10 @@
 /*  75 */     receivedFileNames.clear();
 /*     */   }
 /*     */   
+/*     */   public static boolean isReceivingSnapshot() {
+/*     */     return incomingSaveKey.length() > 0 || expectedFiles > 0 || !incomingFiles.isEmpty() || consentPromptOpen;
+/*     */   }
+/*     */   
 /*     */   private static boolean isSafeSaveKey(String paramString) {
 /*  79 */     if (paramString == null || paramString.length() == 0 || paramString.length() > 128) return false; 
 /*  80 */     if (paramString.equals(".") || paramString.equals("..") || paramString.indexOf("..") >= 0) return false; 
@@ -264,10 +268,8 @@
 /* 261 */         return;  String str = normalize(M_Helper.readStringFromBuffer(paramByteBuffer));
 /* 262 */       if (!isSafeSaveKey(str))
 /* 263 */         return;  String str2 = VDSClient.isEnabled() ? normalize(VDSClient.getCurrentLobbySaveKey()) : ((SteamMultiManager.lobbyData == null || SteamMultiManager.lobbyData.saveKey == null) ? "" : SteamMultiManager.lobbyData.saveKey);
-/* 264 */       if (str2.length() == 0 && SteamMultiManager.lobbyData != null && SteamMultiManager.lobbyData.saveKey != null) {
-/*      */         str2 = SteamMultiManager.lobbyData.saveKey;
-/*      */       }
-/*      */       if (!str.equals(str2)) {
+/* 264 */       String str3 = (SteamMultiManager.lobbyData == null || SteamMultiManager.lobbyData.saveKey == null) ? "" : normalize(SteamMultiManager.lobbyData.saveKey);
+/*      */       if (!str.equals(str2) && !str.equals(str3)) {
 /*     */         return;
 /*     */       }
 /* 267 */       sendSnapshotToPlayer(paramSteamID, str);
@@ -439,11 +441,29 @@
 /*     */       }
 /* 420 */       ensureSaveListed(str);
 /* 421 */       clearIncomingSnapshotState();
-/* 422 */       LoadSaveFlow.beginMultiplayerJoin(str);
-/* 423 */       SteamMultiManager.markHotJoinSnapshotReady(str);
-/* 424 */       Game.menuManager.setViewIDWithoutAnimation(View.LOAD_SAVED_GAME);
+/*     */       final String saveKey = str;
+/*     */       if (VDSClient.isEnabled()) {
+/*     */         VDSClient.postToGameThread(new Runnable()
+/*     */             {
+/*     */               public void run() {
+/*     */                 M_HotJoinSnapshot.finishSnapshotLoad(saveKey);
+/*     */               }
+/*     */             });
+/*     */       } else {
+/*     */         finishSnapshotLoad(saveKey);
+/*     */       }
 /* 425 */     } catch (Exception exception) {
 /* 426 */       CFG.exceptionStack(exception);
+/*     */     } 
+/*     */   }
+/*     */   
+/*     */   private static void finishSnapshotLoad(String paramString) {
+/*     */     try {
+/*     */       LoadSaveFlow.beginMultiplayerJoin(paramString);
+/*     */       SteamMultiManager.markHotJoinSnapshotReady(paramString);
+/*     */       Game.menuManager.setViewIDWithoutAnimation(View.LOAD_SAVED_GAME);
+/*     */     } catch (Exception exception) {
+/*     */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ }
