@@ -202,7 +202,7 @@
 /*     */     try {
 /* 195 */       int i = paramByteBuffer.getInt();
 /* 196 */       String str = M_Helper.readStringFromBuffer(paramByteBuffer);
-/*     */       if (VDSClient.isEnabled() && SteamMultiManager.lobbyData.gameStarted && i <= 0) {
+/*     */       if (VDSClient.isEnabled() && i <= 0) {
 /*     */         return;
 /*     */       }
 /*     */ 
@@ -211,7 +211,7 @@
 /* 200 */       if (i <= 0) {
 /* 201 */         ArrayList<Integer> arrayList = new ArrayList();
 /*     */         
-/* 203 */         for (byte b1 = 1; b1 < Game.getCivsSize(); b1++) {
+/* 203 */         for (int b1 = 1; b1 < Game.getCivsSize(); b1++) {
 /* 204 */           if (Game.getCiv(b1).getNumOfProvinces() > 0 && (SteamMultiManager.isCoopEnabled() || !isPlayer(b1))) {
 /* 205 */             arrayList.add(Integer.valueOf(b1));
 /*     */           }
@@ -230,7 +230,7 @@
 /* 219 */           if (((PlayerCiv)players.get(b1)).civID == i) {
 /* 220 */             ArrayList<Integer> arrayList = new ArrayList();
 /*     */             
-/* 222 */             for (byte b2 = 1; b2 < Game.getCivsSize(); b2++) {
+/* 222 */             for (int b2 = 1; b2 < Game.getCivsSize(); b2++) {
 /* 223 */               if (Game.getCiv(b2).getNumOfProvinces() > 0 && !isPlayer(b2)) {
 /* 224 */                 arrayList.add(Integer.valueOf(b2));
 /*     */               }

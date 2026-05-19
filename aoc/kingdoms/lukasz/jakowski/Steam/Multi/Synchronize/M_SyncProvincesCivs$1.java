@@ -16,7 +16,7 @@
 /* 16 */     super(paramString);
 /*    */   } public void update() {
 /* 18 */     Game.mapCities.updateCities();
-/* 19 */     for (byte b = 1; b < Game.getCivsSize(); b++) {
+/* 19 */     for (int b = 1; b < Game.getCivsSize(); b++) {
 /* 20 */       Game.mapCities.updateNameToNewTrueOwner_Civ(b, false);
 /*    */     }
 /* 22 */     ProvinceDraw.updateDrawProvinces();
