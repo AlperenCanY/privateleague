@@ -887,7 +887,7 @@
 /*  807 */       boolean bool = M_Players.removePlayer(paramSteamID);
 /*  808 */       updateIsHost();
 /*  809 */       if (bool && isHost()) {
-/*  810 */         Game.gameThread.play = true;
+/*  810 */         Game.gameThread.play = false;
 /*  811 */         M_Players.updateCivToAll();
 /*  812 */         M_GameState.updateGameState();
 /*      */       } 
@@ -1357,7 +1357,7 @@
 /*      */         M_Players.updateHostCiv();
 /*      */         try {
 /*      */           if (Game.menuManager != null && Game.menuManager.getInGame()) {
-/*      */             Game.gameThread.play = true;
+/*      */             Game.gameThread.play = false;
 /*      */           }
 /*      */         } catch (Exception ignored) {}
 /*      */       } else if (Game.player.iCivID > 0) {
@@ -1507,7 +1507,23 @@
 /*      */   }
 /*      */   
 /*      */   public static void kickPlayerID(int paramInt) {
-/* 1199 */     kickPlayer(((M_Players.PlayerCiv)M_Players.players.get(paramInt)).playerID);
+/*      */     try {
+/*      */       if (lobbyData != null && lobbyData.lobbyID != null && steamMatchmaking != null) {
+/*      */         int i = VDSClient.isEnabled() ? VDSClient.getLobbyMemberSteamIDs().size() : steamMatchmaking.getNumLobbyMembers(lobbyData.lobbyID);
+/*      */         if (paramInt >= 0 && paramInt < i) {
+/*      */           SteamID steamID = steamMatchmaking.getLobbyMemberByIndex(lobbyData.lobbyID, paramInt);
+/*      */           if (steamID != null) {
+/*      */             kickPlayer(steamID);
+/*      */             return;
+/*      */           } 
+/*      */         } 
+/*      */       } 
+/*      */     } catch (Exception exception) {
+/*      */       CFG.exceptionStack(exception);
+/*      */     } 
+/* 1199 */     if (paramInt >= 0 && paramInt < M_Players.players.size()) {
+/*      */       kickPlayer(((M_Players.PlayerCiv)M_Players.players.get(paramInt)).playerID);
+/*      */     }
 /*      */   }
 /*      */ }
 

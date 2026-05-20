@@ -4,6 +4,7 @@
 /*    */ import aoc.kingdoms.lukasz.jakowski.Game;
 /*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_MessageType;
 /*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
+/*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.VDSClient;
 /*    */ import java.nio.ByteBuffer;
 /*    */ 
 /*    */ 
@@ -31,6 +32,9 @@
 /* 31 */       int civID = buffer.getInt();
 /* 32 */       float gold = buffer.getFloat();
 /*    */       
+/*    */       if (VDSClient.isEnabled() && civID == Game.player.iCivID) {
+/*    */         return;
+/*    */       }
 /* 34 */       (Game.getCiv(civID)).fGold += gold;
 /* 35 */     } catch (Exception ex) {
 /* 36 */       CFG.exceptionStack(ex);

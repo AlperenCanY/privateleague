@@ -5,28 +5,17 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
 /*     */ import aoc.kingdoms.lukasz.league.oil.LeagueOilManager;
 /*     */ import aoc.kingdoms.lukasz.map.civilization.Civilization;
-/*     */ import com.codedisaster.steamworks.SteamID;
 /*     */ import java.util.ArrayList;
 /*     */ import java.util.Iterator;
 /*     */ import java.util.LinkedHashMap;
 /*     */ import java.util.List;
 /*     */ import java.util.Map;
-/*     */ import java.util.concurrent.ExecutorService;
-/*     */ import java.util.concurrent.Executors;
-/*     */ import java.util.concurrent.ThreadFactory;
 /*     */ 
 /*     */ public final class LeagueResourceMarketManager
 /*     */ {
 /*     */   public static final String HIDDEN_PREFIX = "[AOH3_RESOURCE_MARKET];";
 /*  17 */   private static final Map<Integer, Offer> offers = new LinkedHashMap<>();
 /*  18 */   private static final List<Contract> contracts = new ArrayList<>();
-/*     */   private static final ExecutorService MARKET_SEND_EXECUTOR = Executors.newSingleThreadExecutor(new ThreadFactory() {
-/*     */     public Thread newThread(Runnable runnable) {
-/*     */       Thread thread = new Thread(runnable, "League-ResourceMarket-Sender");
-/*     */       thread.setDaemon(true);
-/*     */       return thread;
-/*     */     }
-/*     */   });
 /*     */ 
 /*     */   
 /*     */   public static final class Offer
@@ -77,7 +66,7 @@
 /*     */   
 /*     */   public static List<Contract> getContractsForBuyer(int paramInt) {
 /*  68 */     ArrayList<Contract> arrayList = new ArrayList();
-/*  69 */     for (byte b = 0; b < contracts.size(); b++) {
+/*  69 */     for (int b = 0; b < contracts.size(); b++) {
 /*  70 */       Contract contract = contracts.get(b);
 /*  71 */       if (contract.buyerCivID == paramInt) {
 /*  72 */         arrayList.add(contract);
@@ -88,7 +77,7 @@
 /*     */   
 /*     */   public static List<Contract> getContractsForSeller(int paramInt) {
 /*  79 */     ArrayList<Contract> arrayList = new ArrayList();
-/*  80 */     for (byte b = 0; b < contracts.size(); b++) {
+/*  80 */     for (int b = 0; b < contracts.size(); b++) {
 /*  81 */       Contract contract = contracts.get(b);
 /*  82 */       if (contract.sellerCivID == paramInt) {
 /*  83 */         arrayList.add(contract);
@@ -98,7 +87,7 @@
 /*     */   }
 /*     */   
 /*     */   public static Contract getContract(int paramInt1, int paramInt2) {
-/*  90 */     for (byte b = 0; b < contracts.size(); b++) {
+/*  90 */     for (int b = 0; b < contracts.size(); b++) {
 /*  91 */       Contract contract = contracts.get(b);
 /*  92 */       if (contract.buyerCivID == paramInt1 && contract.sellerCivID == paramInt2) {
 /*  93 */         return contract;
@@ -109,7 +98,7 @@
 /*     */   
 /*     */   public static int getMonthlyOilDelta(int paramInt) {
 /* 100 */     int i = 0;
-/* 101 */     for (byte b = 0; b < contracts.size(); b++) {
+/* 101 */     for (int b = 0; b < contracts.size(); b++) {
 /* 102 */       Contract contract = contracts.get(b);
 /* 103 */       if (contract.sellerCivID == paramInt) {
 /* 104 */         i -= contract.oilPerMonth;
@@ -131,7 +120,7 @@
 /*     */   
 /*     */   public static int getCommittedOilFromContracts(int paramInt) {
 /* 122 */     int i = 0;
-/* 123 */     for (byte b = 0; b < contracts.size(); b++) {
+/* 123 */     for (int b = 0; b < contracts.size(); b++) {
 /* 124 */       Contract contract = contracts.get(b);
 /* 125 */       if (contract.sellerCivID == paramInt) {
 /* 126 */         i += contract.oilPerMonth;
@@ -143,7 +132,7 @@
 /*     */   private static int getMarketOilCapacity(int paramInt) {
 /* 133 */     int i = Math.max(0, LeagueOilManager.getMonthlyOilFromBuildings(paramInt));
 /*     */     try {
-/* 135 */       for (byte b = 0; b < Game.getCivsSize(); b++) {
+/* 135 */       for (int b = 0; b < Game.getCivsSize(); b++) {
 /* 136 */         if (b != paramInt) {
 /*     */ 
 /*     */           
@@ -208,7 +197,8 @@
 /*     */   public static boolean publishOfferLocal(int paramInt1, int paramInt2, int paramInt3, int paramInt4) {
 /*     */     try {
 /* 193 */     if (paramInt2 <= 0 || paramInt3 <= 0 || paramInt4 <= 0) {
-/* 198 */       return false;
+/*     */       withdrawOfferLocal(paramInt1);
+/*     */       return true;
 /*     */     }
 /* 197 */     if (!canPublishOffer(paramInt1, paramInt2, paramInt3, paramInt4)) {
 /*     */       return false;
@@ -388,22 +378,12 @@
 /*     */   
 /*     */   private static void sendHiddenCommand(String paramString) {
 /*     */     try {
-/*     */       if (paramString == null || paramString.length() == 0 || SteamMultiManager.lobbyData == null || SteamMultiManager.lobbyData.lobbyID == null) {
-/*     */         return;
+/* 349 */       if (SteamMultiManager.lobbyData != null && SteamMultiManager.lobbyData.lobbyID != null) {
+/* 350 */         SteamMultiManager.sendLobbyMessage3(SteamMultiManager.lobbyData.lobbyID, "[AOH3_RESOURCE_MARKET];" + paramString);
 /*     */       }
-/*     */       final SteamID lobbyID = SteamMultiManager.lobbyData.lobbyID;
-/*     */       final String message = "[AOH3_RESOURCE_MARKET];" + paramString;
-/*     */       MARKET_SEND_EXECUTOR.execute(new Runnable() {
-/*     */         public void run() {
-/*     */           try {
-/*     */             SteamMultiManager.sendLobbyMessage3(lobbyID, message);
-/*     */           } catch (Exception exception) {
-/*     */             CFG.exceptionStack(exception);
-/*     */           }
-/*     */         }
-/*     */       });
-/*     */     } catch (Exception exception) {
-/*     */       CFG.exceptionStack(exception);
+/*     */     }
+/* 353 */     catch (Exception exception) {
+/* 354 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ }

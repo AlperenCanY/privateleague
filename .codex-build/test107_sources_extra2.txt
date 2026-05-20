@@ -1,0 +1,9 @@
+aoc\kingdoms\lukasz\map\AdvantagesManager.java
+aoc\kingdoms\lukasz\map\IdeologiesManager.java
+aoc\kingdoms\lukasz\map\LawsManager.java
+aoc\kingdoms\lukasz\map\SiegeManager.java
+aoc\kingdoms\lukasz\map\battles\Battle.java
+aoc\kingdoms\lukasz\map\battles\BattleManager.java
+aoc\kingdoms\lukasz\map\advisors\AdvisorManager.java
+aoc\kingdoms\lukasz\map\rebels\HappinessAI.java
+aoc\kingdoms\lukasz\map\diplomacy\Diplomacy.java
