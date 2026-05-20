@@ -23,9 +23,9 @@ VDS'de onerilen klasor:
 
 Oyuncularin Age of History 3 klasorune koyup calistiracagi uyumlu VDS client jar:
 
-`test105_market_async_start_paused_java23_20260520.jar`
+`test108_restore_steam_multimanager_java23_20260520.jar`
 
-Bu client `146.103.24.224:27890` adresine baglanacak sekilde ayarlandi. Steam init/callback tarafi VDS modunda devre disi; lobby, chat, oyun paketleri ve hotjoin save aktarimi VDS uzerinden gider.
+Bu client `146.103.24.224:27890` adresine baglanacak sekilde ayarlandi. SteamMultiManager adi korunarak VDS modunda calisir; lobby, chat, oyun paketleri ve hotjoin save aktarimi VDS uzerinden gider.
 
 ## 1. Java Kur
 
@@ -99,4 +99,4 @@ Test-NetConnection 146.103.24.224 -Port 27890
 
 ## Not
 
-VDS server ve client protokolu birlikte guncellendi. Server tarafinda `league-vds-server_java23_v8_20260520.jar`, oyun tarafinda `test105_market_async_start_paused_java23_20260520.jar` kullan.
+VDS server ve client protokolu birlikte guncellendi. Server tarafinda `league-vds-server_java23_v8_20260520.jar`, oyun tarafinda `test108_restore_steam_multimanager_java23_20260520.jar` kullan.
