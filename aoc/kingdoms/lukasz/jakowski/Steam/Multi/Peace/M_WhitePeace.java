@@ -49,6 +49,7 @@
 /* 49 */       int iCivID2 = buffer.getInt();
 /*    */       
 /* 51 */       String warKey = WarManager.getWarKey(iCivID, iCivID2);
+/*    */       M_PeaceTreaty.WarSides warSides = M_PeaceTreaty.captureWarSides(warKey);
 /*    */       
 /* 53 */       if (warKey != null) {
 /* 54 */         if (isRequest) {
@@ -57,6 +58,7 @@
 /*    */           
 /* 58 */           InGame_War.whitePeace(warKey, true, fromCivID);
 /*    */         } 
+/*    */         M_PeaceTreaty.cleanupEndedWarState(warKey, warSides);
 /*    */         closePeaceMenuIfWarEnded(iCivID, iCivID2);
 /*    */       } else {
 /*    */         
