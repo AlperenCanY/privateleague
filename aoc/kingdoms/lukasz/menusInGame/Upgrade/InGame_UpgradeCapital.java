@@ -156,7 +156,7 @@
 /*     */           public long getTime() {
 /* 157 */             return InGame_UpgradeCapital.lTime;
 /*     */           }
-/*     */         }CFG.GAME_WIDTH / 2 - menuWidth / 2, CFG.GAME_HEIGHT / 4, menuWidth, tMenuHeight, menuElements, false, true);
+/*     */         }, CFG.GAME_WIDTH / 2 - menuWidth / 2, CFG.GAME_HEIGHT / 4, menuWidth, tMenuHeight, menuElements, false, true);
 /*     */     
 /* 161 */     this.drawScrollPositionAlways = false;
 /*     */   }
@@ -185,7 +185,10 @@
 /*     */   }
 /*     */   
 /*     */   public static void confirm() {
-/* 188 */     InGame_Court_Government.upgradeCapital();
+/* 188 */     int upgradeCount = aoc.kingdoms.lukasz.jakowski.AA_KeyManager.CTRL_HOLD ? Math.max(1, Game.getCapital_MaxLvl(Game.player.iCivID) - Game.getCiv(Game.player.iCivID).getCapitalLevel()) : 1;
+/*     */     for (int i = 0; i < upgradeCount; i++) {
+/*     */       InGame_Court_Government.upgradeCapital();
+/*     */     }
 /*     */     
 /* 190 */     Game.menuManager.setVisibleInGame_PopUp(false);
 /*     */     

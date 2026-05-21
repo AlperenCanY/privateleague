@@ -74,6 +74,31 @@
 /*     */   
 /*     */   public static boolean keyDown(int keycode) {
 /*  76 */     if (Keyboard.keyboardMode) {
+/*     */       if (CFG.isDesktop()) {
+/*     */         if (keycode == 129 || keycode == 130) {
+/*     */           CTRL_HOLD = true;
+/*     */           return true;
+/*     */         }
+/*     */         if (CTRL_HOLD) {
+/*     */           if (keycode == 29) {
+/*     */             Keyboard.selectAll();
+/*     */             return true;
+/*     */           }
+/*     */           if (keycode == 31) {
+/*     */             Keyboard.copySelection();
+/*     */             return true;
+/*     */           }
+/*     */           if (keycode == 50) {
+/*     */             Keyboard.pasteClipboard();
+/*     */             Game.hoverManager.resetHoverActive_Menu();
+/*     */             return true;
+/*     */           }
+/*     */           return true;
+/*     */         }
+/*     */         if (keycode != 59 && keycode != 60 && keycode != 57 && keycode != 58 && keycode != 66 && keycode != 160 && keycode != 111 && keycode != 67 && keycode != 112) {
+/*     */           Keyboard.clearSelectedTextForTyping();
+/*     */         }
+/*     */       }
 /*  77 */       return true;
 /*     */     }
 /*     */     

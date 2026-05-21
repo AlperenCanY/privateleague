@@ -180,7 +180,7 @@
 /*     */           public long getTime() {
 /* 181 */             return InGame_UpgradeSupremeCourt.lTime;
 /*     */           }
-/*     */         }CFG.GAME_WIDTH / 2 - menuWidth / 2, CFG.GAME_HEIGHT / 4, menuWidth, tMenuHeight, menuElements, false, true);
+/*     */         }, CFG.GAME_WIDTH / 2 - menuWidth / 2, CFG.GAME_HEIGHT / 4, menuWidth, tMenuHeight, menuElements, false, true);
 /*     */     
 /* 185 */     this.drawScrollPositionAlways = false;
 /*     */   }
@@ -209,7 +209,10 @@
 /*     */   }
 /*     */   
 /*     */   public static void confirm() {
-/* 212 */     InGame_Court_IncreaseTaxEfficiency.upgradeSupremeCourt();
+/* 212 */     int upgradeCount = aoc.kingdoms.lukasz.jakowski.AA_KeyManager.CTRL_HOLD ? Math.max(1, Game.getSupremeCourt_MaxLvl(Game.player.iCivID) - Game.getCiv(Game.player.iCivID).getSupremeCourtLevel()) : 1;
+/*     */     for (int i = 0; i < upgradeCount; i++) {
+/*     */       InGame_Court_IncreaseTaxEfficiency.upgradeSupremeCourt();
+/*     */     }
 /*     */     
 /* 214 */     if (Game.menuManager.getVisibleInGame_Court() && InGame_CourtOptions.iActiveID == InGame_CourtOptions.iGovernmentID) {
 /* 215 */       Game.menuManager.rebuildInGame_Government_SavePos();
