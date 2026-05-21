@@ -144,7 +144,7 @@
 /*     */           public long getTime() {
 /* 145 */             return InGame_UpgradeMilitaryAcademyForGenerals.lTime;
 /*     */           }
-/*     */         }CFG.GAME_WIDTH / 2 - menuWidth / 2, CFG.GAME_HEIGHT / 4, menuWidth, tMenuHeight, menuElements, false, true);
+/*     */         }, CFG.GAME_WIDTH / 2 - menuWidth / 2, CFG.GAME_HEIGHT / 4, menuWidth, tMenuHeight, menuElements, false, true);
 /*     */     
 /* 149 */     this.drawScrollPositionAlways = false;
 /*     */   }
@@ -173,7 +173,10 @@
 /*     */   }
 /*     */   
 /*     */   public static final void confirm() {
-/* 176 */     InGame_Generals.upgradeMilitaryAcademyForGenerals();
+/* 176 */     int upgradeCount = aoc.kingdoms.lukasz.jakowski.AA_KeyManager.CTRL_HOLD ? Math.max(1, Game.getMilitaryAcademyForGenerals_MaxLvl(Game.player.iCivID) - Game.getCiv(Game.player.iCivID).getMilitaryAcademyForGeneralsLevel()) : 1;
+/*     */     for (int i = 0; i < upgradeCount; i++) {
+/*     */       InGame_Generals.upgradeMilitaryAcademyForGenerals();
+/*     */     }
 /*     */     
 /* 178 */     Game.menuManager.setVisibleInGame_PopUp(false);
 /*     */     

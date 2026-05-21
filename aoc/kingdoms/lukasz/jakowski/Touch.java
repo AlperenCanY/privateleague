@@ -1,9 +1,11 @@
 /*     */ package aoc.kingdoms.lukasz.jakowski;
+/*     */ import aoc.kingdoms.lukasz.jakowski.Renderer.Renderer;
 /*     */ import aoc.kingdoms.lukasz.map.SiegeManager;
 /*     */ import aoc.kingdoms.lukasz.map.map.Ship.Ship2;
 /*     */ import aoc.kingdoms.lukasz.map.map.Ship.ShipManager;
 /*     */ import aoc.kingdoms.lukasz.map.province.ProvinceDrawArmy;
 /*     */ import aoc.kingdoms.lukasz.map.province.ProvinceHover;
+/*     */ import aoc.kingdoms.lukasz.menusInGame.Diplomacy.InGame_SellProvince;
 /*     */ import aoc.kingdoms.lukasz.textures.Image;
 /*     */ import aoc.kingdoms.lukasz.textures.ImageManager;
 /*     */ import aoc.kingdoms.lukasz.textures.Images;
@@ -14,6 +16,7 @@
 /*     */   
 /*  15 */   public static int mousePosX = 0;
 /*  16 */   public static int mousePosY = 0; public static boolean selectArmiesMode = false;
+/*     */   private static boolean sellProvinceMiddleSelectMode = false;
 /*     */   public static final int CAPITAL_FLAG_L = 4;
 /*     */   public static final int CAPITAL_FLAG_M = 1;
 /*     */   
@@ -35,6 +38,18 @@
 /*     */ 
 /*     */   
 /*     */   protected final void actionDown(int nPosX, int nPosY, int nPointer, int button) {
+/*     */     if (nPointer == 0 && button == 2 && isSellProvinceMiddleSelectAllowed()) {
+/*     */       if (!Game.menuManager.actionDown(nPosX, nPosY)) {
+/*     */         sellProvinceMiddleSelectMode = true;
+/*     */         Game.mapTouchManager.iSelectBoxX = nPosX;
+/*     */         Game.mapTouchManager.iSelectBoxY = nPosY;
+/*     */         Game.mapTouchManager.iSelectBoxWidth = 1;
+/*     */         Game.mapTouchManager.iSelectBoxHeight = 1;
+/*     */         Game.mapTouchManager.selectMode = true;
+/*     */         actionMove_Hover(nPosX, nPosY);
+/*     */       }
+/*     */       return;
+/*     */     }
 /*  38 */     if (nPointer == 0 && 
 /*  39 */       !Game.menuManager.actionDown(nPosX, nPosY)) {
 /*  40 */       if (selectArmiesMode) {
@@ -60,6 +75,22 @@
 /*     */   }
 /*     */   
 /*     */   protected final void actionMove(int nPosX, int nPosY, int nPointer) {
+/*     */     if (nPointer == 0 && (sellProvinceMiddleSelectMode || buttonTouch == 2) && isSellProvinceMiddleSelectAllowed()) {
+/*     */       if (!sellProvinceMiddleSelectMode) {
+/*     */         sellProvinceMiddleSelectMode = true;
+/*     */         Game.mapTouchManager.iSelectBoxX = nPosX;
+/*     */         Game.mapTouchManager.iSelectBoxY = nPosY;
+/*     */         Game.mapTouchManager.iSelectBoxWidth = 1;
+/*     */         Game.mapTouchManager.iSelectBoxHeight = 1;
+/*     */         Game.mapTouchManager.selectMode = true;
+/*     */       }
+/*     */       if (!Game.menuManager.actionMove(nPosX, nPosY)) {
+/*     */         Game.mapTouchManager.iSelectBoxWidth = nPosX - Game.mapTouchManager.iSelectBoxX;
+/*     */         Game.mapTouchManager.iSelectBoxHeight = nPosY - Game.mapTouchManager.iSelectBoxY;
+/*     */         actionMove_Hover(nPosX, nPosY);
+/*     */       }
+/*     */       return;
+/*     */     }
 /*  63 */     if (nPointer == 0 && 
 /*  64 */       !Game.menuManager.actionMove(nPosX, nPosY)) {
 /*  65 */       Game.mapTouchManager.actionMove(nPosX, nPosY, nPointer);
@@ -68,6 +99,17 @@
 /*     */ 
 /*     */   
 /*     */   protected final void actionUp(int nPosX, int nPosY, int nPointer, int button) {
+/*     */     if (nPointer == 0 && sellProvinceMiddleSelectMode) {
+/*     */       actionMove_Hover(nPosX, nPosY);
+/*     */       sellProvincesInMiddleSelectBox();
+/*     */       sellProvinceMiddleSelectMode = false;
+/*     */       Game.mapTouchManager.selectMode = false;
+/*     */       resetAllModes();
+/*     */       if (!CFG.isDesktop()) {
+/*     */         Game.hoverManager.resetHoverActive_Menu();
+/*     */       }
+/*     */       return;
+/*     */     }
 /*  71 */     if (nPointer == 0) {
 /*  72 */       if (!Game.menuManager.actionUp(nPosX, nPosY, nPointer, button)) {
 /*  73 */         Game.mapTouchManager.actionUp(nPosX, nPosY, nPointer, button);
@@ -163,6 +205,83 @@
 /*     */       
 /* 164 */       Game.hoverManager.updateHoveredMenuElement_Hover(nPosX, nPosY);
 /*     */     } 
+/*     */   }
+/*     */   
+/*     */   private static final boolean isSellProvinceMiddleSelectAllowed() {
+/*     */     return (Game.menuManager.getInGame() && Game.mapModes.iActiveMapModeID == Game.mapModes.MODE_SELL_PROVINCES);
+/*     */   }
+/*     */   
+/*     */   private static final void sellProvincesInMiddleSelectBox() {
+/*     */     try {
+/*     */       int minX = Math.min(Game.mapTouchManager.iSelectBoxX, Game.mapTouchManager.iSelectBoxX + Game.mapTouchManager.iSelectBoxWidth);
+/*     */       int maxX = Math.max(Game.mapTouchManager.iSelectBoxX, Game.mapTouchManager.iSelectBoxX + Game.mapTouchManager.iSelectBoxWidth);
+/*     */       int minY = Math.min(Game.mapTouchManager.iSelectBoxY, Game.mapTouchManager.iSelectBoxY + Game.mapTouchManager.iSelectBoxHeight);
+/*     */       int maxY = Math.max(Game.mapTouchManager.iSelectBoxY, Game.mapTouchManager.iSelectBoxY + Game.mapTouchManager.iSelectBoxHeight);
+/*     */       int sold = 0;
+/*     */       for (int i = 0; i < Game.NUM_OF_PROVINCES_IN_VIEW; i++) {
+/*     */         if (sellProvinceIfInsideBox(Game.getProvinceInViewID(i), minX, maxX, minY, maxY)) {
+/*     */           sold++;
+/*     */         }
+/*     */       }
+/*     */       for (int i = 0; i < Game.NUM_OF_EXTRA_PROVINCES_IN_VIEW; i++) {
+/*     */         if (sellProvinceIfInsideBox(Game.getExtraProvinceInViewID(i), minX, maxX, minY, maxY)) {
+/*     */           sold++;
+/*     */         }
+/*     */       }
+/*     */       sold += sellProvincesByHoverScan(minX, maxX, minY, maxY);
+/*     */       if (sold == 0 && Game.iHoveredProvinceID >= 0) {
+/*     */         sellProvinceFromMiddleSelect(Game.iHoveredProvinceID);
+/*     */       }
+/*     */       ProvinceHover.provinceHoverBuild.build();
+/*     */     } catch (Exception ex) {
+/*     */       CFG.exceptionStack(ex);
+/*     */     }
+/*     */   }
+/*     */   
+/*     */   private static final int sellProvincesByHoverScan(int minX, int maxX, int minY, int maxY) {
+/*     */     int sold = 0;
+/*     */     try {
+/*     */       int step = Math.max(18, CFG.PADDING * 4);
+/*     */       for (int x = minX; x <= maxX; x += step) {
+/*     */         for (int y = minY; y <= maxY; y += step) {
+/*     */           Game.updateHoveredProvince_HoverInMapMode(x, y);
+/*     */           if (Game.iHoveredProvinceID >= 0 && sellProvinceFromMiddleSelect(Game.iHoveredProvinceID)) {
+/*     */             sold++;
+/*     */           }
+/*     */         }
+/*     */       }
+/*     */       Game.updateHoveredProvince_HoverInMapMode(maxX, maxY);
+/*     */       if (Game.iHoveredProvinceID >= 0 && sellProvinceFromMiddleSelect(Game.iHoveredProvinceID)) {
+/*     */         sold++;
+/*     */       }
+/*     */     } catch (Exception ex) {
+/*     */       CFG.exceptionStack(ex);
+/*     */     }
+/*     */     return sold;
+/*     */   }
+/*     */   
+/*     */   private static final boolean sellProvinceIfInsideBox(int provinceID, int minX, int maxX, int minY, int maxY) {
+/*     */     try {
+/*     */       if (provinceID < 0 || Game.getProvince(provinceID).getCitiesSize() <= 0) {
+/*     */         return false;
+/*     */       }
+/*     */       int x = Game.getProvince(provinceID).getCity(0).getDrawPosX(provinceID, Game.mapScale.getCurrentScale());
+/*     */       int y = Game.getProvince(provinceID).getCity(0).getDrawPosY(provinceID, Game.mapScale.getCurrentScale());
+/*     */       return (x >= minX && x <= maxX && y >= minY && y <= maxY && sellProvinceFromMiddleSelect(provinceID));
+/*     */     } catch (Exception ex) {
+/*     */       return false;
+/*     */     }
+/*     */   }
+/*     */   
+/*     */   private static final boolean sellProvinceFromMiddleSelect(int provinceID) {
+/*     */     try {
+/*     */       if (provinceID >= 0 && Game.getProvince(provinceID).getCivID() == Game.player.iCivID && InGame_SellProvince.getSellProvince(provinceID)) {
+/*     */         return true;
+/*     */       }
+/*     */     } catch (Exception ex) {
+/*     */       CFG.exceptionStack(ex);
+/*     */     }
+/*     */     return false;
 /*     */   }
 /*     */   
 /*     */   public final boolean updateHoveredShip(int nPosX, int nPosY) {
