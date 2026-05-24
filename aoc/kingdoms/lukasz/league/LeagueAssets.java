@@ -25,7 +25,8 @@
 /*  25 */   private static int meetingButtonImage = -1;
 /*  26 */   private static int callNotificationImage = -1;
 /*  27 */   private static int oilBarImage = -1;
-/*  28 */   private static Sound meetingSound = null;
+/*  28 */   private static int gifLeaderImage = -1;
+/*  29 */   private static Sound meetingSound = null;
 /*     */   
 /*     */   private static final int MEETING_LINE_WRAP = 72;
 /*  31 */   private static final String[] MEETING_MESSAGES = new String[] { "Ülkeniz ile diplomatik bir görüşme gerçekleştirmek istiyoruz.", "İki devlet arasındaki ilişkileri geliştirmek adına toplantı talep ediyoruz.", "Önemli konuları görüşmek için temsilcilerinizle bir araya gelmek istiyoruz.", "Karşılıklı çıkarlarımız doğrultusunda diplomatik görüşme öneriyoruz.", "Yakın zamanda resmi bir toplantı düzenlemek istiyoruz.", "Bölgesel gelişmeler hakkında görüş alışverişi yapmak istiyoruz.", "Ülkelerimiz arasındaki iş birliğini artırmak amacıyla görüşme talep ediyoruz.", "Diplomatik ilişkiler konusunda müzakere yapmak istiyoruz.", "Barışçıl çözümler adına sizinle görüşmek istiyoruz.", "Hükümetiniz ile resmi temas kurmak adına toplantı talebinde bulunuyoruz." };
@@ -82,6 +83,17 @@
 /*  82 */     return oilBarImage;
 /*     */   }
 /*     */   
+/*     */   public static int getGifLeaderImage() {
+/*     */     if (gifLeaderImage < 0) {
+/*     */       try {
+/*     */         gifLeaderImage = ImageManager.addImage("ui/league/giflogo.png");
+/*     */       } catch (Exception exception) {
+/*     */         gifLeaderImage = Images.infoCrown;
+/*     */       }
+/*     */     }
+/*     */     return gifLeaderImage;
+/*     */   }
+/*     */   
 /*     */   public static void playMeetingSound() {
 /*     */     try {
 /*  87 */       if (meetingSound == null) {
@@ -102,7 +114,7 @@
 /* 102 */       playMeetingSound();
 /* 103 */       String str1 = getMeetingMessage(paramInt2);
 /* 104 */       ArrayList<MenuElement_HoverElement> arrayList = new ArrayList();
-/* 105 */       ArrayList<LargeMeetingFlag> arrayList1 = new ArrayList();
+/* 105 */       ArrayList<MenuElement_HoverElement_Type> arrayList1 = new ArrayList();
 /* 106 */       String str2 = str1;
 /* 107 */       String str3 = null;
 /* 108 */       if (str1.length() > 72) {

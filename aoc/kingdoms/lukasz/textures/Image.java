@@ -74,7 +74,7 @@
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public final void draw(SpriteBatch oSB, int nPosX, int nPosY, int nWidth, int nHeight) {
+/*     */   public void draw(SpriteBatch oSB, int nPosX, int nPosY, int nWidth, int nHeight) {
 /*  78 */     oSB.draw(this.texture, nPosX, -(nPosY + nHeight), nWidth, nHeight);
 /*     */   }
 /*     */ 
@@ -217,7 +217,7 @@
 /* 217 */     return this.iHeight;
 /*     */   }
 /*     */   
-/*     */   public final void dispose() {
+/*     */   public void dispose() {
 /* 221 */     if (this.texture != null) {
 /* 222 */       this.texture.dispose();
 /*     */     }
