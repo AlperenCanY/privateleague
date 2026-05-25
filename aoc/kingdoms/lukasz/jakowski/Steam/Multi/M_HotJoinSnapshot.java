@@ -9,8 +9,12 @@
 /*     */ import com.badlogic.gdx.files.FileHandle;
 /*     */ import com.codedisaster.steamworks.SteamID;
 /*     */ import java.io.ByteArrayOutputStream;
+/*     */ import java.io.File;
+/*     */ import java.io.IOException;
 /*     */ import java.nio.ByteBuffer;
 /*     */ import java.nio.charset.StandardCharsets;
+/*     */ import java.nio.file.Path;
+/*     */ import java.text.Normalizer;
 /*     */ import java.util.HashMap;
 /*     */ import java.util.HashSet;
 /*     */ import java.util.Map;
@@ -48,6 +52,7 @@
 /*     */ 
 /*     */   
 /*  50 */   private static String incomingSaveKey = "";
+/*     */   private static String acceptedIncomingSaveKey = "";
 /*  51 */   private static int expectedFiles = 0;
 /*  52 */   private static int receivedFiles = 0;
 /*  53 */   private static long receivedBytes = 0L;
@@ -68,6 +73,7 @@
 /*     */   
 /*     */   private static void clearIncomingSnapshotState() {
 /*  70 */     incomingSaveKey = "";
+/*     */     acceptedIncomingSaveKey = "";
 /*  71 */     expectedFiles = 0;
 /*  72 */     receivedFiles = 0;
 /*  73 */     receivedBytes = 0L;
@@ -76,32 +82,43 @@
 /*     */   }
 /*     */   
 /*     */   public static boolean isReceivingSnapshot() {
-/*     */     return incomingSaveKey.length() > 0 || expectedFiles > 0 || !incomingFiles.isEmpty() || consentPromptOpen;
+/*     */     return incomingSaveKey.length() > 0 || acceptedIncomingSaveKey.length() > 0 || expectedFiles > 0 || !incomingFiles.isEmpty() || consentPromptOpen;
 /*     */   }
 /*     */   
 /*     */   private static boolean isSafeSaveKey(String paramString) {
 /*  79 */     if (paramString == null || paramString.length() == 0 || paramString.length() > 128) return false; 
-/*  80 */     if (paramString.equals(".") || paramString.equals("..") || paramString.indexOf("..") >= 0) return false; 
-/*  81 */     for (int b = 0; b < paramString.length(); b++) {
-/*  82 */       char c = paramString.charAt(b);
-/*  83 */       if (Character.isISOControl(c) || c == '/' || c == '\\' || c == ':' || c == '*' || c == '?' || c == '"' || c == '<' || c == '>' || c == '|')
-/*     */       {
-/*  85 */         return false;
-/*     */       }
+/*     */     String str = normalizeSecurityString(paramString);
+/*     */     if (!str.equals(paramString)) return false; 
+/*  80 */     if (str.equals(".") || str.equals("..") || str.indexOf("..") >= 0) return false; 
+/*  81 */     for (int b = 0; b < str.length(); b++) {
+/*  82 */       char c = str.charAt(b);
+/*  83 */       if (!isSafeAsciiNameChar(c)) return false;
 /*     */     } 
 /*  88 */     return true;
 /*     */   }
 /*     */   
 /*     */   private static boolean isSafePlainFileName(String paramString) {
 /*  92 */     if (paramString == null || paramString.length() == 0 || paramString.length() > 96) return false; 
-/*  93 */     if (paramString.equals(".") || paramString.equals("..") || paramString.indexOf("..") >= 0) return false; 
-/*  94 */     for (int b = 0; b < paramString.length(); b++) {
-/*  95 */       char c = paramString.charAt(b);
-/*  96 */       if ((c < 'A' || c > 'Z') && (c < 'a' || c > 'z') && (c < '0' || c > '9') && c != '_' && c != '.') {
-/*  97 */         return false;
-/*     */       }
+/*     */     String str = normalizeSecurityString(paramString);
+/*     */     if (!str.equals(paramString)) return false; 
+/*  93 */     if (str.equals(".") || str.equals("..") || str.indexOf("..") >= 0) return false; 
+/*  94 */     for (int b = 0; b < str.length(); b++) {
+/*  95 */       char c = str.charAt(b);
+/*  96 */       if (!isSafeAsciiFileChar(c)) return false;
 /*     */     } 
-/* 100 */     return paramString.endsWith(".json");
+/* 100 */     return str.endsWith(".json");
+/*     */   }
+/*     */   
+/*     */   private static String normalizeSecurityString(String paramString) {
+/*     */     return Normalizer.normalize(normalize(paramString), Normalizer.Form.NFKC);
+/*     */   }
+/*     */   
+/*     */   private static boolean isSafeAsciiNameChar(char paramChar) {
+/*     */     return ((paramChar >= 'A' && paramChar <= 'Z') || (paramChar >= 'a' && paramChar <= 'z') || (paramChar >= '0' && paramChar <= '9') || paramChar == '_' || paramChar == '-');
+/*     */   }
+/*     */   
+/*     */   private static boolean isSafeAsciiFileChar(char paramChar) {
+/*     */     return (isSafeAsciiNameChar(paramChar) || paramChar == '.');
 /*     */   }
 /*     */   
 /*     */   private static boolean isIndexedSaveFile(String paramString1, String paramString2) {
@@ -150,8 +167,49 @@
 /* 143 */     return FileManager.getSaveType(getSaveFolderPath(paramString));
 /*     */   }
 /*     */   
+/*     */   private static boolean isSafeResolvedSavePath(String paramString) {
+/*     */     try {
+/*     */       if (!isSafeSaveKey(paramString)) return false; 
+/*     */       FileHandle root = FileManager.getSaveType("saves/" + Game.map.getFile_ActiveMap_Path());
+/*     */       FileHandle target = getSaveFolder(paramString);
+/*     */       Path rootPath = canonicalPath(root);
+/*     */       Path targetPath = canonicalPath(target);
+/*     */       return containsSavesSegment(targetPath) && targetPath.startsWith(rootPath);
+/*     */     } catch (Exception exception) {
+/*     */       CFG.exceptionStack(exception);
+/*     */       return false;
+/*     */     } 
+/*     */   }
+/*     */   
+/*     */   private static boolean isSafeResolvedSaveFilePath(String paramString1, String paramString2) {
+/*     */     try {
+/*     */       if (!isSafeSaveKey(paramString1) || !isAllowedSaveFileName(paramString2)) return false; 
+/*     */       FileHandle root = FileManager.getSaveType("saves/" + Game.map.getFile_ActiveMap_Path());
+/*     */       FileHandle target = getSaveFolder(paramString1).child(paramString2);
+/*     */       Path rootPath = canonicalPath(root);
+/*     */       Path targetPath = canonicalPath(target);
+/*     */       return containsSavesSegment(targetPath) && targetPath.startsWith(rootPath);
+/*     */     } catch (Exception exception) {
+/*     */       CFG.exceptionStack(exception);
+/*     */       return false;
+/*     */     } 
+/*     */   }
+/*     */   
+/*     */   private static Path canonicalPath(FileHandle paramFileHandle) throws IOException {
+/*     */     File file = paramFileHandle.file();
+/*     */     return file.getCanonicalFile().toPath().normalize().toAbsolutePath();
+/*     */   }
+/*     */   
+/*     */   private static boolean containsSavesSegment(Path paramPath) {
+/*     */     for (int i = 0; i < paramPath.getNameCount(); i++) {
+/*     */       if ("saves".equals(paramPath.getName(i).toString())) return true; 
+/*     */     } 
+/*     */     return false;
+/*     */   }
+/*     */   
 /*     */   private static void ensureSaveListed(String paramString) {
 /*     */     try {
+/*     */       if (!isSafeResolvedSavePath(paramString)) return; 
 /* 148 */       String str1 = "saves/" + Game.map.getFile_ActiveMap_Path() + "AoH.txt";
 /* 149 */       FileHandle fileHandle = FileManager.getSaveType(str1);
 /* 150 */       String str2 = fileHandle.exists() ? fileHandle.readString() : "";
@@ -219,7 +277,9 @@
 /*     */     try {
 /* 213 */       paramString = normalize(paramString);
 /* 214 */       if (!isSafeSaveKey(paramString))
-/* 215 */         return;  ByteBuffer byteBuffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE);
+/* 215 */         return;  clearIncomingSnapshotState();
+/*     */       acceptedIncomingSaveKey = paramString;
+/*     */       ByteBuffer byteBuffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE);
 /* 216 */       byteBuffer.putInt(M_MessageType.HOTJOIN_SNAPSHOT_REQUEST.ordinal());
 /* 217 */       M_Helper.writeStringToBuffer(byteBuffer, paramString);
 /* 218 */       byteBuffer.flip();
@@ -323,7 +383,7 @@
 /*     */   
 /*     */   private static void sendSnapshotToPlayer(SteamID paramSteamID, String paramString) {
 /*     */     try {
-/* 306 */       if (!isSafeSaveKey(paramString))
+/* 306 */       if (!isSafeResolvedSavePath(paramString))
 /* 307 */         return;  FileHandle fileHandle = FileManager.loadFile(getSaveFolderPath(paramString));
 /* 308 */       if (!fileHandle.exists() || !fileHandle.isDirectory()) {
 /*      */         if (Game.menuManager != null) Game.menuManager.addToast_Error("Hotjoin save klasoru bulunamadi", Images.x);
@@ -358,7 +418,8 @@
 /* 336 */       if (!isSnapshotSenderTrusted(paramSteamID))
 /* 337 */         return;  String str = normalize(M_Helper.readStringFromBuffer(paramByteBuffer));
 /* 338 */       int i = paramByteBuffer.getInt();
-/* 339 */       if (!isSafeSaveKey(str) || i <= 0 || i > 512) {
+/* 339 */       if (!isSafeSaveKey(str) || !str.equals(acceptedIncomingSaveKey)) return; 
+/*     */       if (i <= 0 || i > 512) {
 /* 340 */         clearIncomingSnapshotState();
 /*     */         return;
 /*     */       } 
@@ -369,6 +430,10 @@
 /* 347 */       incomingFiles.clear();
 /* 348 */       receivedFileNames.clear();
 /* 349 */       FileHandle fileHandle = getSaveFolder(incomingSaveKey);
+/*     */       if (!isSafeResolvedSavePath(incomingSaveKey)) {
+/*     */         clearIncomingSnapshotState();
+/*     */         return;
+/*     */       }
 /*     */       try {
 /* 351 */         if (fileHandle.exists()) fileHandle.deleteDirectory(); 
 /* 352 */       } catch (Exception exception) {}
@@ -418,6 +483,10 @@
 /* 396 */           incomingFiles.remove(str2);
 /*     */           return;
 /*     */         } 
+/*     */         if (!isSafeResolvedSaveFilePath(str1, str2)) {
+/*     */           incomingFiles.remove(str2);
+/*     */           return;
+/*     */         }
 /* 399 */         FileHandle fileHandle = getSaveFolder(str1).child(str2);
 /* 400 */         fileHandle.parent().mkdirs();
 /* 401 */         fileHandle.writeBytes(arrayOfByte1, false);
