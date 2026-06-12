@@ -2293,12 +2293,7 @@
 /* 2293 */     Json json = SaveManager.getJson();
 /*      */     
 /* 2295 */     FileHandle file = FileManager.getSaveType("saves/" + Game.map.getFile_ActiveMap_Path() + saveKey + "/" + "Battles.json");
-/*      */     try {
-/* 2296 */       file.writeString(json.toJson(Game.battleManager.lBattle), false);
-/*      */     } catch (Exception exception) {
-/*      */       CFG.exceptionStack(exception);
-/*      */       file.writeString("[]", false);
-/*      */     }
+/* 2296 */     file.writeString(json.toJson(Game.battleManager.lBattle), false);
 /*      */   }
 /*      */ 
 /*      */ 
@@ -2659,7 +2654,7 @@
 /*      */ }
 
 
-/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\jakowski\SaveLoad\SaveGameManager.class
+/* Location:              C:\Users\User\Desktop\privateleague\test74_multiplayer_ready_meeting_gold_20260612.jar!\aoc\kingdoms\lukasz\jakowski\SaveLoad\SaveGameManager.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

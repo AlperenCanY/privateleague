@@ -9,163 +9,220 @@
 /*     */ import aoc.kingdoms.lukasz.map.army.ArmyManager;
 /*     */ import aoc.kingdoms.lukasz.map.army.ArmyRecruit;
 /*     */ import java.nio.ByteBuffer;
+/*     */ import java.nio.charset.StandardCharsets;
 /*     */ import java.util.ArrayList;
 /*     */ import java.util.Collections;
 /*     */ import java.util.List;
 /*     */ 
-/*     */ 
 /*     */ public class M_ArmyRecruit
 /*     */ {
+/*     */   private static final int MAX_STRING_BYTES = 4096;
+/*     */   private static boolean lastStringReadFailed = false;
+/*     */   
 /*     */   private static boolean isValidRecruitRequest(int paramInt1, int paramInt2, int paramInt3) {
-/*  20 */     if (paramInt1 < 0 || paramInt1 >= Game.iProvincesSize) {
-/*  21 */       return false;
+/*     */     try {
+/*  24 */       if (paramInt1 < 0 || paramInt1 >= Game.getProvincesSize()) {
+/*  25 */         return false;
+/*     */       }
+/*  27 */       int i = Game.getProvince(paramInt1).getCivID();
+/*  28 */       if (i <= 0 || i >= Game.getCivsSize()) {
+/*  29 */         return false;
+/*     */       }
+/*  31 */       if (paramInt2 < 0 || paramInt2 >= ArmyManager.lArmy.size()) {
+/*  32 */         return false;
+/*     */       }
+/*  34 */       ArrayList arrayList = ArmyManager.lArmy.get(paramInt2);
+/*  35 */       return (arrayList != null && paramInt3 >= 0 && paramInt3 < arrayList.size());
+/*  36 */     } catch (Exception exception) {
+/*  37 */       CFG.exceptionStack(exception);
+/*  38 */       return false;
+/*     */     } 
+/*     */   }
+/*     */   
+/*     */   private static boolean canWriteString(String paramString) {
+/*  43 */     return (M_Helper.calculateStringSize(paramString) <= 4096);
+/*     */   }
+/*     */   
+/*     */   private static String readSafeString(ByteBuffer paramByteBuffer) {
+/*  47 */     lastStringReadFailed = false;
+/*  48 */     if (paramByteBuffer.remaining() < 4) {
+/*  49 */       lastStringReadFailed = true;
+/*  50 */       paramByteBuffer.position(paramByteBuffer.limit());
+/*  51 */       return null;
+/*     */     } 
+/*  53 */     int i = paramByteBuffer.getInt();
+/*  54 */     if (i < 0) {
+/*  55 */       return null;
 /*     */     }
-/*  23 */     if (Game.getProvince(paramInt1).getCivID() < 0) {
-/*  24 */       return false;
+/*  57 */     if (i == 0) {
+/*  58 */       return "";
 /*     */     }
-/*  26 */     if (paramInt2 < 0 || paramInt2 >= ArmyManager.lArmy.size()) {
-/*  27 */       return false;
-/*     */     }
-/*  29 */     ArrayList arrayList = ArmyManager.lArmy.get(paramInt2);
-/*  30 */     return (paramInt3 >= 0 && paramInt3 < arrayList.size());
+/*  60 */     if (i > 4096 || i > paramByteBuffer.remaining()) {
+/*  61 */       lastStringReadFailed = true;
+/*  62 */       paramByteBuffer.position(paramByteBuffer.limit());
+/*  63 */       return null;
+/*     */     } 
+/*  65 */     byte[] arrayOfByte = new byte[i];
+/*  66 */     paramByteBuffer.get(arrayOfByte);
+/*  67 */     return new String(arrayOfByte, StandardCharsets.UTF_8);
 /*     */   }
 /*     */   
 /*     */   public static void requestCommand(ArmyRecruit paramArmyRecruit) {
 /*     */     try {
-/*  35 */       ByteBuffer byteBuffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE);
+/*  72 */       if (paramArmyRecruit == null || !isValidRecruitRequest(paramArmyRecruit.provinceID, paramArmyRecruit.unitID, paramArmyRecruit.armyID) || !canWriteString(paramArmyRecruit.toArmyKey)) {
+/*     */         return;
+/*     */       }
+/*  75 */       ByteBuffer byteBuffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE);
 /*     */       
-/*  37 */       byteBuffer.putInt(M_MessageType.RECRUIT_ARMY_REQUEST.ordinal());
+/*  77 */       byteBuffer.putInt(M_MessageType.RECRUIT_ARMY_REQUEST.ordinal());
 /*     */       
-/*  39 */       byteBuffer.putInt(paramArmyRecruit.provinceID);
-/*  40 */       byteBuffer.putInt(paramArmyRecruit.unitID);
-/*  41 */       byteBuffer.putInt(paramArmyRecruit.armyID);
+/*  79 */       byteBuffer.putInt(paramArmyRecruit.provinceID);
+/*  80 */       byteBuffer.putInt(paramArmyRecruit.unitID);
+/*  81 */       byteBuffer.putInt(paramArmyRecruit.armyID);
 /*     */       
-/*  43 */       M_Helper.writeStringToBuffer(byteBuffer, paramArmyRecruit.toArmyKey);
+/*  83 */       M_Helper.writeStringToBuffer(byteBuffer, paramArmyRecruit.toArmyKey);
 /*     */       
-/*  45 */       byteBuffer.flip();
+/*  85 */       byteBuffer.flip();
 /*     */       
-/*  47 */       SteamMultiManager.sendDataToHost_Command(byteBuffer);
-/*  48 */     } catch (Exception exception) {
-/*  49 */       CFG.exceptionStack(exception);
+/*  87 */       SteamMultiManager.sendDataToHost_Command(byteBuffer);
+/*  88 */     } catch (Exception exception) {
+/*  89 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
 /*     */   public static void readRequestHost(ByteBuffer paramByteBuffer) {
 /*     */     try {
-/*  55 */       int i = paramByteBuffer.getInt();
-/*  56 */       int j = paramByteBuffer.getInt();
-/*  57 */       int k = paramByteBuffer.getInt();
-/*     */       
-/*  59 */       String str = M_Helper.readStringFromBuffer(paramByteBuffer);
-/*     */       
-/*  61 */       if (!isValidRecruitRequest(i, j, k)) {
+/*  95 */       if (paramByteBuffer.remaining() < 12) {
 /*     */         return;
 /*     */       }
-/*  64 */       Game.getCiv(Game.getProvince(i).getCivID()).recruitArmy(new ArmyRecruit(i, j, k, str), false);
-/*  65 */     } catch (Exception exception) {
-/*  66 */       CFG.exceptionStack(exception);
+/*  98 */       int i = paramByteBuffer.getInt();
+/*  99 */       int j = paramByteBuffer.getInt();
+/* 100 */       int k = paramByteBuffer.getInt();
+/*     */       
+/* 102 */       String str = readSafeString(paramByteBuffer);
+/* 103 */       if (lastStringReadFailed) {
+/*     */         return;
+/*     */       }
+/*     */       
+/* 107 */       if (!isValidRecruitRequest(i, j, k)) {
+/*     */         return;
+/*     */       }
+/* 110 */       Game.getCiv(Game.getProvince(i).getCivID()).recruitArmy(new ArmyRecruit(i, j, k, str), false);
+/* 111 */     } catch (Exception exception) {
+/* 112 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */   
-/*  72 */   public static List<ArmyRecruit> armyRecruitList = Collections.synchronizedList(new ArrayList<>());
+/* 118 */   public static List<ArmyRecruit> armyRecruitList = Collections.synchronizedList(new ArrayList<>());
 /*     */   
 /*     */   public static void serializeCommands_All() {
 /*     */     try {
-/*  76 */       if (!armyRecruitList.isEmpty()) {
-/*  77 */         ByteBuffer byteBuffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE_LARGE);
+/* 122 */       if (!armyRecruitList.isEmpty()) {
+/* 123 */         ByteBuffer byteBuffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE_LARGE);
 /*     */ 
 /*     */         
-/*  80 */         byteBuffer.putInt(M_MessageType.RECRUIT_ARMY_COMMANDS.ordinal());
+/* 126 */         byteBuffer.putInt(M_MessageType.RECRUIT_ARMY_COMMANDS.ordinal());
 /*     */         
-/*  82 */         byte b1 = 0; byte b2;
+/* 128 */         byte b1 = 0; byte b2;
 /*     */         int i;
-/*  84 */         for (b2 = 0, i = armyRecruitList.size(); b2 < i; b2++) {
+/* 130 */         for (b2 = 0, i = armyRecruitList.size(); b2 < i && !armyRecruitList.isEmpty(); b2++) {
 /*     */           
-/*  86 */           ByteBuffer byteBuffer1 = serializeArmyRecruit(armyRecruitList.get(0));
+/* 132 */           ByteBuffer byteBuffer1 = serializeArmyRecruit(armyRecruitList.get(0));
 /*     */           
-/*  88 */           if (byteBuffer1 != null) {
+/* 134 */           if (byteBuffer1 == null) {
+/* 135 */             armyRecruitList.remove(0);
 /*     */ 
-/*     */ 
+/*     */           
+/*     */           }
+/*     */           else {
 /*     */ 
 /*     */             
-/*  93 */             if (byteBuffer.position() + byteBuffer1.limit() >= byteBuffer.capacity()) {
+/* 142 */             if (byteBuffer.position() + byteBuffer1.limit() >= byteBuffer.capacity()) {
 /*     */               
-/*  95 */               byteBuffer.flip();
-/*  96 */               SteamMultiManager.sendDataToPlayers_Large(byteBuffer);
+/* 144 */               byteBuffer.flip();
+/* 145 */               SteamMultiManager.sendDataToPlayers_Large(byteBuffer);
 /*     */ 
 /*     */               
-/*  99 */               b1 = 0;
-/* 100 */               byteBuffer.clear();
-/* 101 */               byteBuffer.putInt(M_MessageType.RECRUIT_ARMY_COMMANDS.ordinal());
+/* 148 */               b1 = 0;
+/* 149 */               byteBuffer.clear();
+/* 150 */               byteBuffer.putInt(M_MessageType.RECRUIT_ARMY_COMMANDS.ordinal());
 /*     */             } 
 /*     */             
-/* 104 */             byteBuffer.put(byteBuffer1);
-/* 105 */             b1++;
+/* 153 */             byteBuffer.put(byteBuffer1);
+/* 154 */             b1++;
 /*     */             
-/* 107 */             armyRecruitList.remove(0);
+/* 156 */             armyRecruitList.remove(0);
 /*     */           } 
 /*     */         } 
-/*     */         
-/* 111 */         if (b1 > 0 && byteBuffer.position() > 0) {
-/* 112 */           byteBuffer.flip();
-/* 113 */           SteamMultiManager.sendDataToPlayers_Large(byteBuffer);
+/* 159 */         if (b1 > 0 && byteBuffer.position() > 0) {
+/* 160 */           byteBuffer.flip();
+/* 161 */           SteamMultiManager.sendDataToPlayers_Large(byteBuffer);
 /*     */         } 
 /*     */       } 
-/* 116 */     } catch (Exception exception) {
-/* 117 */       CFG.exceptionStack(exception);
+/* 164 */     } catch (Exception exception) {
+/* 165 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
 /*     */   
 /*     */   public static ByteBuffer serializeArmyRecruit(ArmyRecruit paramArmyRecruit) {
 /*     */     try {
-/* 124 */       ByteBuffer byteBuffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE_MEDIUM);
+/* 172 */       if (paramArmyRecruit == null || !isValidRecruitRequest(paramArmyRecruit.provinceID, paramArmyRecruit.unitID, paramArmyRecruit.armyID) || !canWriteString(paramArmyRecruit.toArmyKey) || !canWriteString(paramArmyRecruit.armyKey)) {
+/* 173 */         return null;
+/*     */       }
+/* 175 */       ByteBuffer byteBuffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE_MEDIUM);
 /*     */       
-/* 126 */       byteBuffer.putInt(paramArmyRecruit.provinceID);
-/* 127 */       byteBuffer.putInt(paramArmyRecruit.unitID);
-/* 128 */       byteBuffer.putInt(paramArmyRecruit.armyID);
+/* 177 */       byteBuffer.putInt(paramArmyRecruit.provinceID);
+/* 178 */       byteBuffer.putInt(paramArmyRecruit.unitID);
+/* 179 */       byteBuffer.putInt(paramArmyRecruit.armyID);
 /*     */       
-/* 130 */       M_Helper.writeStringToBuffer(byteBuffer, paramArmyRecruit.toArmyKey);
-/* 131 */       M_Helper.writeStringToBuffer(byteBuffer, paramArmyRecruit.armyKey);
+/* 181 */       M_Helper.writeStringToBuffer(byteBuffer, paramArmyRecruit.toArmyKey);
+/* 182 */       M_Helper.writeStringToBuffer(byteBuffer, paramArmyRecruit.armyKey);
 /*     */       
-/* 133 */       byteBuffer.limit(byteBuffer.position());
-/* 134 */       byteBuffer.position(0);
+/* 184 */       byteBuffer.limit(byteBuffer.position());
+/* 185 */       byteBuffer.position(0);
 /*     */       
-/* 136 */       return byteBuffer;
-/* 137 */     } catch (Exception exception) {
-/* 138 */       CFG.exceptionStack(exception);
-/* 139 */       return null;
+/* 187 */       return byteBuffer;
+/* 188 */     } catch (Exception exception) {
+/* 189 */       CFG.exceptionStack(exception);
+/* 190 */       return null;
 /*     */     } 
 /*     */   }
 /*     */   
 /*     */   public static void readCommands(ByteBuffer paramByteBuffer) {
 /*     */     try {
-/* 145 */       while (paramByteBuffer.hasRemaining()) {
-/* 146 */         int i = paramByteBuffer.getInt();
-/* 147 */         int j = paramByteBuffer.getInt();
-/* 148 */         int k = paramByteBuffer.getInt();
+/* 196 */       while (paramByteBuffer.remaining() >= 12) {
+/* 197 */         int i = paramByteBuffer.getInt();
+/* 198 */         int j = paramByteBuffer.getInt();
+/* 199 */         int k = paramByteBuffer.getInt();
 /*     */         
-/* 150 */         String str1 = M_Helper.readStringFromBuffer(paramByteBuffer);
-/* 151 */         String str2 = M_Helper.readStringFromBuffer(paramByteBuffer);
+/* 201 */         String str1 = readSafeString(paramByteBuffer);
+/* 202 */         if (lastStringReadFailed) {
+/*     */           return;
+/*     */         }
+/* 205 */         String str2 = readSafeString(paramByteBuffer);
+/* 206 */         if (lastStringReadFailed || str2 == null) {
+/*     */           return;
+/*     */         }
 /*     */         
-/* 153 */         if (!isValidRecruitRequest(i, j, k)) {
+/* 210 */         if (!isValidRecruitRequest(i, j, k)) {
 /*     */           continue;
 /*     */         }
-/* 156 */         ArmyRecruit armyRecruit = new ArmyRecruit(i, j, k, str1);
-/* 157 */         armyRecruit.armyKey = str2;
+/* 213 */         ArmyRecruit armyRecruit = new ArmyRecruit(i, j, k, str1);
+/* 214 */         armyRecruit.armyKey = str2;
 /*     */         
-/* 159 */         Game.getCiv(Game.getProvince(i).getCivID()).recruitArmy(armyRecruit, true);
+/* 216 */         Game.getCiv(Game.getProvince(i).getCivID()).recruitArmy(armyRecruit, true);
 /*     */       } 
-/* 161 */     } catch (Exception exception) {
-/* 162 */       CFG.exceptionStack(exception);
+/* 218 */     } catch (Exception exception) {
+/* 219 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ }
 
 
-/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\ArmyRecruit\M_ArmyRecruit.class
+/* Location:              C:\Users\User\Desktop\privateleague\test74_multiplayer_ready_meeting_gold_20260612.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\ArmyRecruit\M_ArmyRecruit.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

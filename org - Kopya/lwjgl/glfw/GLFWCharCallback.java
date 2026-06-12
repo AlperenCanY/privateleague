@@ -1,0 +1,90 @@
+/*    */ package org.lwjgl.glfw;
+/*    */ 
+/*    */ import javax.annotation.Nullable;
+/*    */ import org.lwjgl.system.Callback;
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */ public abstract class GLFWCharCallback
+/*    */   extends Callback
+/*    */   implements GLFWCharCallbackI
+/*    */ {
+/*    */   public static GLFWCharCallback create(long functionPointer) {
+/* 37 */     GLFWCharCallbackI instance = (GLFWCharCallbackI)Callback.get(functionPointer);
+/* 38 */     return (instance instanceof GLFWCharCallback) ? (GLFWCharCallback)instance : new Container(functionPointer, instance);
+/*    */   }
+/*    */ 
+/*    */ 
+/*    */ 
+/*    */   
+/*    */   @Nullable
+/*    */   public static GLFWCharCallback createSafe(long functionPointer) {
+/* 46 */     return (functionPointer == 0L) ? null : create(functionPointer);
+/*    */   }
+/*    */ 
+/*    */   
+/*    */   public static GLFWCharCallback create(GLFWCharCallbackI instance) {
+/* 51 */     return (instance instanceof GLFWCharCallback) ? (GLFWCharCallback)instance : new Container(instance
+/*    */         
+/* 53 */         .address(), instance);
+/*    */   }
+/*    */   
+/*    */   protected GLFWCharCallback() {
+/* 57 */     super("(pi)v");
+/*    */   }
+/*    */   
+/*    */   GLFWCharCallback(long functionPointer) {
+/* 61 */     super(functionPointer);
+/*    */   }
+/*    */ 
+/*    */   
+/*    */   public GLFWCharCallback set(long window) {
+/* 66 */     GLFW.glfwSetCharCallback(window, this);
+/* 67 */     return this;
+/*    */   }
+/*    */   
+/*    */   private static final class Container
+/*    */     extends GLFWCharCallback {
+/*    */     private final GLFWCharCallbackI delegate;
+/*    */     
+/*    */     Container(long functionPointer, GLFWCharCallbackI delegate) {
+/* 75 */       super(functionPointer);
+/* 76 */       this.delegate = delegate;
+/*    */     }
+/*    */ 
+/*    */     
+/*    */     public void invoke(long window, int codepoint) {
+/* 81 */       this.delegate.invoke(window, codepoint);
+/*    */     }
+/*    */   }
+/*    */ }
+
+
+/* Location:              C:\Users\User\Desktop\privateleague\test74_multiplayer_ready_meeting_gold_20260612.jar!\org\lwjgl\glfw\GLFWCharCallback.class
+ * Java compiler version: 8 (52.0)
+ * JD-Core Version:       1.1.3
+ */

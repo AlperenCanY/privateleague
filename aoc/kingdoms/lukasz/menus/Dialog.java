@@ -6,7 +6,6 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.SaveLoad.SaveGameManager;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Advisor.M_AdvisorFire;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
-/*     */ import aoc.kingdoms.lukasz.league.LeagueGifLeaders;
 /*     */ import aoc.kingdoms.lukasz.map.LegacyManager;
 /*     */ import aoc.kingdoms.lukasz.map.advisors.AdvisorManager;
 /*     */ import aoc.kingdoms.lukasz.menu.Colors;
@@ -97,9 +96,6 @@
 /*     */         
 /*     */         case GO_TO_LINK:
 /*  98 */           Game.menuManager.dialogMenu.getTitle().setText(Game.lang.get("Open") + " " + GO_TO_LINK.substring(0, Math.min(GO_TO_LINK.length(), 30)) + "?");
-/*     */           break;
-/*     */         case LEAGUE_GIF_LEADERS:
-/*     */           Game.menuManager.dialogMenu.getTitle().setText(LeagueGifLeaders.getDialogTitle());
 /*     */           break;
 /*     */       } 
 /* 101 */     } catch (IndexOutOfBoundsException ex) {
@@ -277,9 +273,6 @@
 /*     */         case UNLOCK_LEGACY:
 /* 274 */           InGame_Legacies.unlockLegacy();
 /*     */           return;
-/*     */         case LEAGUE_GIF_LEADERS:
-/*     */           LeagueGifLeaders.confirmPendingToggle();
-/*     */           return;
 /*     */       } 
 /*     */ 
 /*     */     
@@ -327,8 +320,7 @@
 /* 320 */     CORE_ALL_PROVINCES,
 /* 321 */     CONVERT_RELIGION_ALL_PROVINCES,
 /*     */     
-/* 323 */     GO_TO_LINK,
-/*     */     LEAGUE_GIF_LEADERS;
+/* 323 */     GO_TO_LINK;
 /*     */   }
 /*     */   
 /* 326 */   public static String GO_TO_LINK = "";
@@ -452,16 +444,16 @@
 /*     */   private final void updateChangePosY() {
 /* 445 */     switch (this.animationStepID) { case 0: case 1:
 /*     */       case 12:
-/* 447 */         this.animationChangePosY = (int)(this.animationChangePosY - (CFG.GAME_HEIGHT / 2 + getTitle().getHeight()) * 2.5F / 100.0F * (this.closeMenu ? -1 : 1)); break;
+/* 447 */         this.animationChangePosY = (int)(this.animationChangePosY - (CFG.GAME_HEIGHT / 2 + getTitle().getHeight()) * 2.5F / 100.0F * (this.closeMenu ? -1 : true)); break;
 /*     */       case 2: case 3: case 10:
 /*     */       case 11:
-/* 450 */         this.animationChangePosY = (int)(this.animationChangePosY - (CFG.GAME_HEIGHT / 2 + getTitle().getHeight()) * 5.0F / 100.0F * (this.closeMenu ? -1 : 1)); break;
+/* 450 */         this.animationChangePosY = (int)(this.animationChangePosY - (CFG.GAME_HEIGHT / 2 + getTitle().getHeight()) * 5.0F / 100.0F * (this.closeMenu ? -1 : true)); break;
 /*     */       case 4: case 5: case 8:
 /*     */       case 9:
-/* 453 */         this.animationChangePosY = (int)(this.animationChangePosY - (CFG.GAME_HEIGHT / 2 + getTitle().getHeight()) * 10.0F / 100.0F * (this.closeMenu ? -1 : 1)); break;
+/* 453 */         this.animationChangePosY = (int)(this.animationChangePosY - (CFG.GAME_HEIGHT / 2 + getTitle().getHeight()) * 10.0F / 100.0F * (this.closeMenu ? -1 : true)); break;
 /*     */       case 6:
 /*     */       case 7:
-/* 456 */         this.animationChangePosY = (int)(this.animationChangePosY - (CFG.GAME_HEIGHT / 2 + getTitle().getHeight()) * 15.0F / 100.0F * (this.closeMenu ? -1 : 1));
+/* 456 */         this.animationChangePosY = (int)(this.animationChangePosY - (CFG.GAME_HEIGHT / 2 + getTitle().getHeight()) * 15.0F / 100.0F * (this.closeMenu ? -1 : true));
 /*     */         break;
 /*     */       case 13:
 /* 459 */         this.animationChangePosY = 0;
@@ -514,7 +506,7 @@
 /*     */ }
 
 
-/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\menus\Dialog.class
+/* Location:              C:\Users\User\Desktop\privateleague\test74_multiplayer_ready_meeting_gold_20260612.jar!\aoc\kingdoms\lukasz\menus\Dialog.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

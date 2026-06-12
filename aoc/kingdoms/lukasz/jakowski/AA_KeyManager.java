@@ -74,31 +74,6 @@
 /*     */   
 /*     */   public static boolean keyDown(int keycode) {
 /*  76 */     if (Keyboard.keyboardMode) {
-/*     */       if (CFG.isDesktop()) {
-/*     */         if (keycode == 129 || keycode == 130) {
-/*     */           CTRL_HOLD = true;
-/*     */           return true;
-/*     */         }
-/*     */         if (CTRL_HOLD) {
-/*     */           if (keycode == 29) {
-/*     */             Keyboard.selectAll();
-/*     */             return true;
-/*     */           }
-/*     */           if (keycode == 31) {
-/*     */             Keyboard.copySelection();
-/*     */             return true;
-/*     */           }
-/*     */           if (keycode == 50) {
-/*     */             Keyboard.pasteClipboard();
-/*     */             Game.hoverManager.resetHoverActive_Menu();
-/*     */             return true;
-/*     */           }
-/*     */           return true;
-/*     */         }
-/*     */         if (keycode != 59 && keycode != 60 && keycode != 57 && keycode != 58 && keycode != 66 && keycode != 160 && keycode != 111 && keycode != 67 && keycode != 112) {
-/*     */           Keyboard.clearSelectedTextForTyping();
-/*     */         }
-/*     */       }
 /*  77 */       return true;
 /*     */     }
 /*     */     
@@ -1016,7 +991,7 @@
 /*     */ }
 
 
-/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\jakowski\AA_KeyManager.class
+/* Location:              C:\Users\User\Desktop\privateleague\test74_multiplayer_ready_meeting_gold_20260612.jar!\aoc\kingdoms\lukasz\jakowski\AA_KeyManager.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

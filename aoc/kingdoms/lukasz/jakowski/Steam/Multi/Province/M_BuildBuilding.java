@@ -5,6 +5,7 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_MessageType;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_ReadPacket;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
+/*     */ import aoc.kingdoms.lukasz.map.BuildingsManager;
 /*     */ import java.nio.ByteBuffer;
 /*     */ import java.util.ArrayList;
 /*     */ import java.util.Collections;
@@ -18,99 +19,134 @@
 /*     */     public int building;
 /*     */     public int buildingID;
 /*     */     
-/*     */     public BuildBuildingData(int provinceID, int building, int buildingID) {
-/*  22 */       this.provinceID = provinceID;
-/*  23 */       this.building = building;
-/*  24 */       this.buildingID = buildingID;
+/*     */     public BuildBuildingData(int param1Int1, int param1Int2, int param1Int3) {
+/*  23 */       this.provinceID = param1Int1;
+/*  24 */       this.building = param1Int2;
+/*  25 */       this.buildingID = param1Int3;
 /*     */     }
 /*     */   }
 /*     */   
-/*     */   public static void requestCommand(int provinceID, int building, int buildingID) {
+/*     */   public static void requestCommand(int paramInt1, int paramInt2, int paramInt3) {
 /*     */     try {
-/*  30 */       ByteBuffer buffer = ByteBuffer.allocateDirect(16);
+/*  31 */       ByteBuffer byteBuffer = ByteBuffer.allocateDirect(16);
 /*     */       
-/*  32 */       buffer.putInt(M_MessageType.PROVINCE_BUILD_BUILDING_REQUEST.ordinal());
+/*  33 */       byteBuffer.putInt(M_MessageType.PROVINCE_BUILD_BUILDING_REQUEST.ordinal());
 /*     */       
-/*  34 */       buffer.putInt(provinceID);
-/*  35 */       buffer.putInt(building);
-/*  36 */       buffer.putInt(buildingID);
+/*  35 */       byteBuffer.putInt(paramInt1);
+/*  36 */       byteBuffer.putInt(paramInt2);
+/*  37 */       byteBuffer.putInt(paramInt3);
 /*     */       
-/*  38 */       buffer.flip();
+/*  39 */       byteBuffer.flip();
 /*     */       
-/*  40 */       SteamMultiManager.sendDataToHost_Command(buffer);
-/*  41 */     } catch (Exception ex) {
-/*  42 */       CFG.exceptionStack(ex);
+/*  41 */       SteamMultiManager.sendDataToHost_Command(byteBuffer);
+/*  42 */     } catch (Exception exception) {
+/*  43 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public static void readRequestHost(ByteBuffer buffer) {
+/*     */   public static void readRequestHost(ByteBuffer paramByteBuffer) {
 /*     */     try {
-/*  48 */       int provinceID = buffer.getInt();
-/*  49 */       int building = buffer.getInt();
-/*  50 */       int buildingID = buffer.getInt();
+/*  49 */       if (paramByteBuffer.remaining() < 12) {
+/*     */         return;
+/*     */       }
+/*  52 */       int i = paramByteBuffer.getInt();
+/*  53 */       int j = paramByteBuffer.getInt();
+/*  54 */       int k = paramByteBuffer.getInt();
 /*     */       
-/*  52 */       Game.getProvince(provinceID).addBuildingConstruction(building, buildingID, false);
-/*  53 */     } catch (Exception ex) {
-/*  54 */       CFG.exceptionStack(ex);
+/*  56 */       if (!isValidBuildCommand(i, j, k)) {
+/*     */         return;
+/*     */       }
+/*  59 */       Game.getProvince(i).addBuildingConstruction(j, k, false);
+/*  60 */     } catch (Exception exception) {
+/*  61 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */   
-/*  60 */   public static List<BuildBuildingData> provinceBuild = Collections.synchronizedList(new ArrayList<>());
+/*  67 */   public static List<BuildBuildingData> provinceBuild = Collections.synchronizedList(new ArrayList<>());
 /*     */   
 /*     */   public static void serializeCommand_All() {
 /*     */     try {
-/*  64 */       if (!provinceBuild.isEmpty()) {
-/*  65 */         ByteBuffer buffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE_COMMANDS_LARGE);
+/*  71 */       if (!provinceBuild.isEmpty()) {
+/*  72 */         ByteBuffer byteBuffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE_COMMANDS_LARGE);
 /*     */         
-/*  67 */         buffer.putInt(M_MessageType.PROVINCE_BUILD_BUILDING_COMMANDS.ordinal());
+/*  74 */         byteBuffer.putInt(M_MessageType.PROVINCE_BUILD_BUILDING_COMMANDS.ordinal());
 /*     */         
-/*  69 */         int entrySize = 12;
-/*  70 */         for (int i = provinceBuild.size() - 1; i >= 0; i--) {
-/*  71 */           if (buffer.remaining() < entrySize) {
-/*  72 */             buffer.flip();
+/*  76 */         byte b = 12;
+/*  77 */         for (int i = provinceBuild.size() - 1; i >= 0; i--) {
+/*  78 */           if (byteBuffer.remaining() < b) {
+/*  79 */             byteBuffer.flip();
 /*     */             
-/*  74 */             SteamMultiManager.sendDataToPlayers_CommandsLarge(buffer);
+/*  81 */             SteamMultiManager.sendDataToPlayers_CommandsLarge(byteBuffer);
 /*     */             
-/*  76 */             buffer.clear();
-/*  77 */             buffer.putInt(M_MessageType.PROVINCE_BUILD_BUILDING_COMMANDS.ordinal());
+/*  83 */             byteBuffer.clear();
+/*  84 */             byteBuffer.putInt(M_MessageType.PROVINCE_BUILD_BUILDING_COMMANDS.ordinal());
 /*     */           } 
-/*  79 */           buffer.putInt(((BuildBuildingData)provinceBuild.get(i)).provinceID);
-/*  80 */           buffer.putInt(((BuildBuildingData)provinceBuild.get(i)).building);
-/*  81 */           buffer.putInt(((BuildBuildingData)provinceBuild.get(i)).buildingID);
+/*  86 */           byteBuffer.putInt(((BuildBuildingData)provinceBuild.get(i)).provinceID);
+/*  87 */           byteBuffer.putInt(((BuildBuildingData)provinceBuild.get(i)).building);
+/*  88 */           byteBuffer.putInt(((BuildBuildingData)provinceBuild.get(i)).buildingID);
 /*     */           
-/*  83 */           provinceBuild.remove(i);
+/*  90 */           provinceBuild.remove(i);
 /*     */         } 
 /*     */ 
 /*     */         
-/*  87 */         if (buffer.position() > 4) {
-/*  88 */           buffer.flip();
-/*  89 */           SteamMultiManager.sendDataToPlayers_CommandsLarge(buffer);
+/*  94 */         if (byteBuffer.position() > 4) {
+/*  95 */           byteBuffer.flip();
+/*  96 */           SteamMultiManager.sendDataToPlayers_CommandsLarge(byteBuffer);
 /*     */         } 
 /*     */       } 
-/*  92 */     } catch (Exception ex) {
-/*  93 */       CFG.exceptionStack(ex);
+/*  99 */     } catch (Exception exception) {
+/* 100 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public static void readCommand(ByteBuffer buffer) {
+/*     */   public static void readCommand(ByteBuffer paramByteBuffer) {
 /*     */     try {
-/*  99 */       while (buffer.remaining() >= 12) {
-/* 100 */         int provinceID = buffer.getInt();
-/* 101 */         int building = buffer.getInt();
-/* 102 */         int buildingID = buffer.getInt();
+/* 106 */       while (paramByteBuffer.remaining() >= 12) {
+/* 107 */         int i = paramByteBuffer.getInt();
+/* 108 */         int j = paramByteBuffer.getInt();
+/* 109 */         int k = paramByteBuffer.getInt();
 /*     */         
-/* 104 */         Game.getProvince(provinceID).addBuildingConstruction(building, buildingID, true);
+/* 111 */         if (!isValidBuildCommand(i, j, k)) {
+/*     */           continue;
+/*     */         }
+/*     */         try {
+/* 115 */           Game.getProvince(i).addBuildingConstruction(j, k, true);
+/* 116 */         } catch (Exception exception) {
+/* 117 */           CFG.exceptionStack(exception);
+/*     */         } 
 /*     */       } 
-/* 106 */     } catch (Exception ex) {
-/* 107 */       CFG.exceptionStack(ex);
+/* 120 */     } catch (Exception exception) {
+/* 121 */       CFG.exceptionStack(exception);
+/*     */     } 
+/*     */   }
+/*     */   
+/*     */   private static boolean isValidBuildCommand(int paramInt1, int paramInt2, int paramInt3) {
+/*     */     try {
+/* 127 */       if (paramInt1 < 0 || paramInt1 >= Game.getProvincesSize()) {
+/* 128 */         return false;
+/*     */       }
+/* 130 */       if (paramInt2 < 0 || paramInt2 >= BuildingsManager.buildings.size()) {
+/* 131 */         return false;
+/*     */       }
+/* 133 */       BuildingsManager.Buildings buildings = BuildingsManager.buildings.get(paramInt2);
+/* 134 */       if (buildings == null || buildings.Name == null || paramInt3 < 0 || paramInt3 >= buildings.Name.length) {
+/* 135 */         return false;
+/*     */       }
+/* 137 */       if (buildings.ImageID != null && paramInt3 >= buildings.ImageID.length) {
+/* 138 */         return false;
+/*     */       }
+/* 140 */       return true;
+/* 141 */     } catch (Exception exception) {
+/* 142 */       CFG.exceptionStack(exception);
+/* 143 */       return false;
 /*     */     } 
 /*     */   }
 /*     */ }
 
 
-/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\Province\M_BuildBuilding.class
+/* Location:              C:\Users\User\Desktop\privateleague\test74_multiplayer_ready_meeting_gold_20260612.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\Province\M_BuildBuilding.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

@@ -19,10 +19,6 @@
 /* 19 */       M_MoveUnits movementData = new M_MoveUnits();
 /*    */       
 /* 21 */       ByteBuffer buffer = movementData.serializeArmyMovementData(civID, moveUnits);
-/*    */       if (aoc.kingdoms.lukasz.jakowski.Steam.Multi.VDSClient.isEnabled()) {
-/*    */         SteamMultiManager.sendDataToPlayers_MoveUnits(buffer);
-/*    */         return;
-/*    */       }
 /*    */       
 /* 23 */       int numPlayers = SteamMultiManager.steamMatchmaking.getNumLobbyMembers(SteamMultiManager.lobbyData.lobbyID);
 /*    */       
@@ -44,7 +40,7 @@
 /*    */ }
 
 
-/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\MoveUnits\OLD\M_MoveUnitsSender.class
+/* Location:              C:\Users\User\Desktop\privateleague\test74_multiplayer_ready_meeting_gold_20260612.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\MoveUnits\OLD\M_MoveUnitsSender.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

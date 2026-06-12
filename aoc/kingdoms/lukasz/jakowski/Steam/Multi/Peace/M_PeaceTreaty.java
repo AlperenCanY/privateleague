@@ -8,21 +8,12 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
 /*     */ import aoc.kingdoms.lukasz.map.PeaceTreaty;
 /*     */ import aoc.kingdoms.lukasz.map.PeaceTreaty_DemandData;
-/*     */ import aoc.kingdoms.lukasz.map.war.War;
-/*     */ import aoc.kingdoms.lukasz.map.war.WarCivilization;
 /*     */ import aoc.kingdoms.lukasz.map.war.WarManager;
 /*     */ import java.nio.ByteBuffer;
-/*     */ import java.util.ArrayList;
-/*     */ import java.util.List;
 /*     */ 
 /*     */ 
 /*     */ public class M_PeaceTreaty
 /*     */ {
-/*     */   static class WarSides {
-/*     */     final List<Integer> aggressors = new ArrayList<>();
-/*     */     final List<Integer> defenders = new ArrayList<>();
-/*     */   }
-
 /*     */   public static void serializeCommand(PeaceTreaty paramPeaceTreaty, boolean paramBoolean1, boolean paramBoolean2) {
 /*     */     try {
 /*  19 */       ByteBuffer byteBuffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE_LARGE);
@@ -162,7 +153,6 @@
 /*     */       
 /* 154 */       peaceTreaty.demandReturnProvinces = M_Helper.readBoolean(paramByteBuffer);
 /* 155 */       peaceTreaty.warKey = WarManager.getWarKey(peaceTreaty.iCivID, peaceTreaty.iCivID2);
-/*     */       WarSides warSides = captureWarSides(peaceTreaty.warKey);
 /* 156 */       if (paramByteBuffer.remaining() > 0) {
 /* 157 */         peaceTreaty.currentDemandTargetCivID = paramByteBuffer.getInt();
 /* 158 */         peaceTreaty.currentDemandRecipientCivID = paramByteBuffer.getInt();
@@ -225,8 +215,6 @@
 /*     */           
 /* 216 */           peaceTreaty.enforceDemands(bool, true);
 /*     */         } 
-/*     */         cleanupEndedWarState(peaceTreaty.warKey, warSides);
-/*     */         closePeaceMenuIfWarEnded(peaceTreaty.iCivID, peaceTreaty.iCivID2);
 /*     */       } else {
 /*     */         
 /* 220 */         CFG.LOG("PeaceTreaty: WAR KEY IS NULL, WAR NOT FOUND !!! " + Game.getCiv(peaceTreaty.iCivID).getCivName() + " vs " + Game.getCiv(peaceTreaty.iCivID2).getCivName());
@@ -236,97 +224,10 @@
 /* 224 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
-/*     */   
-/*     */   static WarSides captureWarSides(String warKey) {
-/*     */     WarSides out = new WarSides();
-/*     */     try {
-/*     */       if (warKey == null || !WarManager.lWars.containsKey(warKey)) {
-/*     */         return out;
-/*     */       }
-/*     */       War war = (War)WarManager.lWars.get(warKey);
-/*     */       for (int i = 0; i < war.lAggressors.size(); i++) {
-/*     */         out.aggressors.add(Integer.valueOf(((WarCivilization)war.lAggressors.get(i)).iCivID));
-/*     */       }
-/*     */       for (int i = 0; i < war.lDefenders.size(); i++) {
-/*     */         out.defenders.add(Integer.valueOf(((WarCivilization)war.lDefenders.get(i)).iCivID));
-/*     */       }
-/*     */     } catch (Exception exception) {
-/*     */       CFG.exceptionStack(exception);
-/*     */     }
-/*     */     return out;
-/*     */   }
-/*     */   
-/*     */   static void cleanupEndedWarState(String warKey, WarSides warSides) {
-/*     */     try {
-/*     */       if (warKey == null || warSides == null || WarManager.lWars.containsKey(warKey)) {
-/*     */         return;
-/*     */       }
-/*     */       WarManager.iWarsSize = WarManager.lWars.size();
-/*     */       cleanupWarKeyList(warKey, warSides.aggressors);
-/*     */       cleanupWarKeyList(warKey, warSides.defenders);
-/*     */       for (int i = 0; i < warSides.aggressors.size(); i++) {
-/*     */         int aggressor = ((Integer)warSides.aggressors.get(i)).intValue();
-/*     */         for (int j = 0; j < warSides.defenders.size(); j++) {
-/*     */           int defender = ((Integer)warSides.defenders.get(j)).intValue();
-/*     */           if (WarManager.getWarKey(aggressor, defender) == null) {
-/*     */             Game.getCiv(aggressor).diplomacy.removeAtWar(defender);
-/*     */             Game.getCiv(defender).diplomacy.removeAtWar(aggressor);
-/*     */           }
-/*     */         }
-/*     */       }
-/*     */     } catch (Exception exception) {
-/*     */       CFG.exceptionStack(exception);
-/*     */     }
-/*     */   }
-/*     */   
-/*     */   private static void cleanupWarKeyList(String warKey, List<Integer> civs) {
-/*     */     for (int i = 0; i < civs.size(); i++) {
-/*     */       int civID = ((Integer)civs.get(i)).intValue();
-/*     */       try {
-/*     */         Game.getCiv(civID).diplomacy.removeWar(warKey, civID);
-/*     */       } catch (Exception exception) {
-/*     */         CFG.exceptionStack(exception);
-/*     */       }
-/*     */     }
-/*     */   }
-/*     */   
-/*     */   private static void closePeaceMenuIfWarEnded(int paramInt1, int paramInt2) {
-/*     */     try {
-/*     */       if (WarManager.getWarKey(paramInt1, paramInt2) != null) {
-/*     */         return;
-/*     */       }
-/*     */       cleanupPeaceWarUi();
-/*     */       Game.addSimpleTask(new Game.SimpleTask("Multi_PeaceWarCleanup") {
-/*     */         public void update() {
-/*     */           M_PeaceTreaty.cleanupPeaceWarUi();
-/*     */         }
-/*     */       });
-/*     */     } catch (Exception exception) {
-/*     */       CFG.exceptionStack(exception);
-/*     */     }
-/*     */   }
-/*     */   
-/*     */   private static void cleanupPeaceWarUi() {
-/*     */     try {
-/*     */       if (Game.menuManager == null) {
-/*     */         return;
-/*     */       }
-/*     */       if (Game.menuManager.getVisibleInGame_Peace()) {
-/*     */         Game.menuManager.setVisibleInGame_Peace(false);
-/*     */       }
-/*     */       if (Game.menuManager.getVisibleInGame_War()) {
-/*     */         Game.menuManager.setVisibleInGame_War(false);
-/*     */       }
-/*     */       Game.menuManager.rebuildInGame_Wars();
-/*     */       Game.menuManager.rebuildInGame_Messages();
-/*     */     } catch (Exception exception) {
-/*     */       CFG.exceptionStack(exception);
-/*     */     }
-/*     */   }
 /*     */ }
 
 
-/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\Peace\M_PeaceTreaty.class
+/* Location:              C:\Users\User\Desktop\privateleague\test74_multiplayer_ready_meeting_gold_20260612.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\Peace\M_PeaceTreaty.class
  * Java compiler version: 23 (67.0)
  * JD-Core Version:       1.1.3
  */

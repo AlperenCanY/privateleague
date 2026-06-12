@@ -5,6 +5,7 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_MessageType;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_ReadPacket;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
+/*     */ import aoc.kingdoms.lukasz.map.technology.TechnologyTree;
 /*     */ import java.nio.ByteBuffer;
 /*     */ import java.util.ArrayList;
 /*     */ import java.util.Collections;
@@ -14,61 +15,88 @@
 /*     */ 
 /*     */ public class M_Research
 /*     */ {
-/*     */   public static void requestCommand(int civID, int techID) {
+/*     */   private static boolean isValidResearchCommand(int paramInt1, int paramInt2) {
 /*     */     try {
-/*  19 */       ByteBuffer buffer = ByteBuffer.allocateDirect(12);
-/*     */       
-/*  21 */       buffer.putInt(M_MessageType.RESEARCH_CHOOSE_TECHNOLOGY_REQUEST.ordinal());
-/*     */       
-/*  23 */       buffer.putInt(civID);
-/*  24 */       buffer.putInt(techID);
-/*     */       
-/*  26 */       buffer.flip();
-/*     */       
-/*  28 */       SteamMultiManager.sendDataToHost_Command(buffer);
-/*  29 */     } catch (Exception ex) {
-/*  30 */       CFG.exceptionStack(ex);
+/*  20 */       return (paramInt1 > 0 && paramInt1 < Game.getCivsSize() && paramInt2 >= 0 && paramInt2 < TechnologyTree.iTechnologySize);
+/*  21 */     } catch (Exception exception) {
+/*  22 */       CFG.exceptionStack(exception);
+/*  23 */       return false;
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public static void readRequestHost(ByteBuffer buffer) {
+/*     */   public static void requestCommand(int paramInt1, int paramInt2) {
 /*     */     try {
-/*  36 */       int civID = buffer.getInt();
-/*  37 */       int techID = buffer.getInt();
+/*  29 */       if (!isValidResearchCommand(paramInt1, paramInt2)) {
+/*     */         return;
+/*     */       }
+/*  32 */       ByteBuffer byteBuffer = ByteBuffer.allocateDirect(12);
 /*     */       
-/*  39 */       Game.getCiv(civID).setActiveTechResearch(techID, true);
-/*  40 */     } catch (Exception ex) {
-/*  41 */       CFG.exceptionStack(ex);
+/*  34 */       byteBuffer.putInt(M_MessageType.RESEARCH_CHOOSE_TECHNOLOGY_REQUEST.ordinal());
+/*     */       
+/*  36 */       byteBuffer.putInt(paramInt1);
+/*  37 */       byteBuffer.putInt(paramInt2);
+/*     */       
+/*  39 */       byteBuffer.flip();
+/*     */       
+/*  41 */       SteamMultiManager.sendDataToHost_Command(byteBuffer);
+/*  42 */     } catch (Exception exception) {
+/*  43 */       CFG.exceptionStack(exception);
+/*     */     } 
+/*     */   }
+/*     */   
+/*     */   public static void readRequestHost(ByteBuffer paramByteBuffer) {
+/*     */     try {
+/*  49 */       if (paramByteBuffer.remaining() < 8) {
+/*     */         return;
+/*     */       }
+/*  52 */       int i = paramByteBuffer.getInt();
+/*  53 */       int j = paramByteBuffer.getInt();
+/*     */       
+/*  55 */       if (!isValidResearchCommand(i, j)) {
+/*     */         return;
+/*     */       }
+/*  58 */       Game.getCiv(i).setActiveTechResearch(j, true);
+/*  59 */     } catch (Exception exception) {
+/*  60 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public static void sendCommand(int civID, int techID) {
+/*     */   public static void sendCommand(int paramInt1, int paramInt2) {
 /*     */     try {
-/*  49 */       ByteBuffer buffer = ByteBuffer.allocateDirect(12);
+/*  68 */       if (!isValidResearchCommand(paramInt1, paramInt2)) {
+/*     */         return;
+/*     */       }
+/*  71 */       ByteBuffer byteBuffer = ByteBuffer.allocateDirect(12);
 /*     */       
-/*  51 */       buffer.putInt(M_MessageType.RESEARCH_CHOOSE_TECHNOLOGY_COMMAND.ordinal());
+/*  73 */       byteBuffer.putInt(M_MessageType.RESEARCH_CHOOSE_TECHNOLOGY_COMMAND.ordinal());
 /*     */       
-/*  53 */       buffer.putInt(civID);
-/*  54 */       buffer.putInt(techID);
+/*  75 */       byteBuffer.putInt(paramInt1);
+/*  76 */       byteBuffer.putInt(paramInt2);
 /*     */       
-/*  56 */       buffer.flip();
+/*  78 */       byteBuffer.flip();
 /*     */       
-/*  58 */       SteamMultiManager.sendDataToPlayers_Command(buffer);
-/*  59 */     } catch (Exception ex) {
-/*  60 */       CFG.exceptionStack(ex);
+/*  80 */       SteamMultiManager.sendDataToPlayers_Command(byteBuffer);
+/*  81 */     } catch (Exception exception) {
+/*  82 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public static void readCommand(ByteBuffer buffer) {
+/*     */   public static void readCommand(ByteBuffer paramByteBuffer) {
 /*     */     try {
-/*  66 */       int civID = buffer.getInt();
-/*  67 */       int techID = buffer.getInt();
+/*  88 */       if (paramByteBuffer.remaining() < 8) {
+/*     */         return;
+/*     */       }
+/*  91 */       int i = paramByteBuffer.getInt();
+/*  92 */       int j = paramByteBuffer.getInt();
 /*     */       
-/*  69 */       Game.getCiv(civID).setActiveTechResearch(techID, true);
-/*  70 */     } catch (Exception ex) {
-/*  71 */       CFG.exceptionStack(ex);
+/*  94 */       if (!isValidResearchCommand(i, j)) {
+/*     */         return;
+/*     */       }
+/*  97 */       Game.getCiv(i).setActiveTechResearch(j, true);
+/*  98 */     } catch (Exception exception) {
+/*  99 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ 
@@ -78,64 +106,67 @@
 /*     */     public int civID;
 /*     */     public int id;
 /*     */     
-/*     */     public TechData(int civID, int id) {
-/*  82 */       this.civID = civID;
-/*  83 */       this.id = id;
+/*     */     public TechData(int param1Int1, int param1Int2) {
+/* 110 */       this.civID = param1Int1;
+/* 111 */       this.id = param1Int2;
 /*     */     }
 /*     */   }
 /*     */   
-/*  87 */   public static List<TechData> unlockData = Collections.synchronizedList(new ArrayList<>());
+/* 115 */   public static List<TechData> unlockData = Collections.synchronizedList(new ArrayList<>());
 /*     */   
 /*     */   public static void serializeCommand_All() {
 /*     */     try {
-/*  91 */       if (!unlockData.isEmpty()) {
-/*  92 */         ByteBuffer buffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE_COMMANDS_LARGE);
+/* 119 */       if (!unlockData.isEmpty()) {
+/* 120 */         ByteBuffer byteBuffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE_COMMANDS_LARGE);
 /*     */         
-/*  94 */         buffer.putInt(M_MessageType.TECHNOLOGY_UNLOCK_COMMAND.ordinal());
+/* 122 */         byteBuffer.putInt(M_MessageType.TECHNOLOGY_UNLOCK_COMMAND.ordinal());
 /*     */         
-/*  96 */         int entrySize = 8;
-/*  97 */         for (int i = 0, iSize = unlockData.size(); i < iSize; i++) {
-/*  98 */           if (buffer.remaining() < entrySize) {
-/*  99 */             buffer.flip();
+/* 124 */         byte b1 = 8; byte b2; int i;
+/* 125 */         for (b2 = 0, i = unlockData.size(); b2 < i; b2++) {
+/* 126 */           if (byteBuffer.remaining() < b1) {
+/* 127 */             byteBuffer.flip();
 /*     */             
-/* 101 */             SteamMultiManager.sendDataToPlayers_CommandsLarge(buffer);
+/* 129 */             SteamMultiManager.sendDataToPlayers_CommandsLarge(byteBuffer);
 /*     */             
-/* 103 */             buffer.clear();
-/* 104 */             buffer.putInt(M_MessageType.TECHNOLOGY_UNLOCK_COMMAND.ordinal());
+/* 131 */             byteBuffer.clear();
+/* 132 */             byteBuffer.putInt(M_MessageType.TECHNOLOGY_UNLOCK_COMMAND.ordinal());
 /*     */           } 
-/* 106 */           buffer.putInt(((TechData)unlockData.get(0)).civID);
-/* 107 */           buffer.putInt(((TechData)unlockData.get(0)).id);
+/* 134 */           byteBuffer.putInt(((TechData)unlockData.get(0)).civID);
+/* 135 */           byteBuffer.putInt(((TechData)unlockData.get(0)).id);
 /*     */           
-/* 109 */           unlockData.remove(0);
+/* 137 */           unlockData.remove(0);
 /*     */         } 
 /*     */ 
 /*     */         
-/* 113 */         if (buffer.position() > 4) {
-/* 114 */           buffer.flip();
-/* 115 */           SteamMultiManager.sendDataToPlayers_CommandsLarge(buffer);
+/* 141 */         if (byteBuffer.position() > 4) {
+/* 142 */           byteBuffer.flip();
+/* 143 */           SteamMultiManager.sendDataToPlayers_CommandsLarge(byteBuffer);
 /*     */         } 
 /*     */       } 
-/* 118 */     } catch (Exception ex) {
-/* 119 */       CFG.exceptionStack(ex);
+/* 146 */     } catch (Exception exception) {
+/* 147 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */   
-/*     */   public static void readCommandAll(ByteBuffer buffer) {
+/*     */   public static void readCommandAll(ByteBuffer paramByteBuffer) {
 /*     */     try {
-/* 125 */       while (buffer.remaining() >= 8) {
-/* 126 */         int civID = buffer.getInt();
-/* 127 */         int id = buffer.getInt();
+/* 153 */       while (paramByteBuffer.remaining() >= 8) {
+/* 154 */         int i = paramByteBuffer.getInt();
+/* 155 */         int j = paramByteBuffer.getInt();
 /*     */         
-/* 129 */         Game.getCiv(civID).addTechnology(id, false, true);
+/* 157 */         if (!isValidResearchCommand(i, j)) {
+/*     */           continue;
+/*     */         }
+/* 160 */         Game.getCiv(i).addTechnology(j, false, true);
 /*     */       } 
-/* 131 */     } catch (Exception ex) {
-/* 132 */       CFG.exceptionStack(ex);
+/* 162 */     } catch (Exception exception) {
+/* 163 */       CFG.exceptionStack(exception);
 /*     */     } 
 /*     */   }
 /*     */ }
 
 
-/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\Civilization\M_Research.class
+/* Location:              C:\Users\User\Desktop\privateleague\test74_multiplayer_ready_meeting_gold_20260612.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\Civilization\M_Research.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */
