@@ -5,7 +5,6 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game_Calendar;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Renderer.Renderer;
 /*     */ import aoc.kingdoms.lukasz.jakowski.SoundsManager;
-/*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_LiberateVassal;
 /*     */ import aoc.kingdoms.lukasz.map.RulersManager;
 /*     */ import aoc.kingdoms.lukasz.map.diplomacy.DiplomacyManager;
 /*     */ import aoc.kingdoms.lukasz.map.province.ProvinceDraw;
@@ -236,7 +235,7 @@
 /*     */           public long getTime() {
 /* 236 */             return InGame_LiberateCivilization.lTime;
 /*     */           }
-/* 238 */         }, CFG.GAME_WIDTH / 2 - menuWidth / 2, Math.min((int)(CFG.GAME_HEIGHT * 0.2F), CFG.GAME_HEIGHT / 2 - (menuHeight + titleHeight) / 2), menuWidth, menuHeight, menuElements, false, true);
+/* 238 */         }CFG.GAME_WIDTH / 2 - menuWidth / 2, Math.min((int)(CFG.GAME_HEIGHT * 0.2F), CFG.GAME_HEIGHT / 2 - (menuHeight + titleHeight) / 2), menuWidth, menuHeight, menuElements, false, true);
 /*     */   }
 /*     */ 
 /*     */   
@@ -265,12 +264,26 @@
 /*     */   }
 /*     */   
 /*     */   public static final void confirm() {
-/* 267 */     M_LiberateVassal.applyLiberateVassal(Game.player.iCivID, iCivID, false);
+/* 267 */     if (Game.getCiv(iCivID).getPuppetOfCivID() != Game.player.iCivID) {
+/*     */       return;
+/*     */     }
+/*     */     
+/* 271 */     DiplomacyManager.removeVassal(iCivID);
+/*     */     
+/* 273 */     InGame_Info.iCivID = iCivID;
+/* 274 */     InGame_Info.iCivID2 = iCivID;
+/*     */     
+/* 276 */     Game.menuManager.rebuildInGame_Info(Game.lang.get("Liberation"), Game.getCiv(iCivID).getCivName());
+/* 277 */     InGame_Info.imgID = Images.infoDiplomacy;
+/*     */     
+/* 279 */     ProvinceDraw.addDiplomacyLines(Game.getCiv(Game.player.iCivID).getCapitalProvinceID(), Game.getCiv(iCivID).getCapitalProvinceID(), DiplomacyManager.COLOR_PEACE);
+/*     */     
+/* 281 */     Game.menuManager.setVisibleInGame_PopUp(false);
 /*     */   }
 /*     */ }
 
 
-/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\menusInGame\Diplomacy\InGame_LiberateCivilization.class
+/* Location:              C:\Users\User\Desktop\privateleague\test74_multiplayer_ready_meeting_gold_20260612.jar!\aoc\kingdoms\lukasz\menusInGame\Diplomacy\InGame_LiberateCivilization.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

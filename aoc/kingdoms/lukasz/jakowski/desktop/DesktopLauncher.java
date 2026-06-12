@@ -47,8 +47,9 @@
 /*     */     
 /*  48 */     lwjgl3ApplicationConfiguration.setTitle("Age of History 3");
 /*     */     
-/*     */     // VDS client can be run from copied mod folders where icon assets are not present.
-/*     */     // Leaving the window icon unset avoids a startup crash before the game window opens.
+/*  50 */     lwjgl3ApplicationConfiguration.setWindowIcon(Files.FileType.Internal, new String[] { "gfx/icon/icon_16x16.png" });
+/*  51 */     lwjgl3ApplicationConfiguration.setWindowIcon(Files.FileType.Internal, new String[] { "gfx/icon/icon_32x32.png" });
+/*  52 */     lwjgl3ApplicationConfiguration.setWindowIcon(Files.FileType.Internal, new String[] { "gfx/icon/icon_128x128.png" });
 /*     */     
 /*  54 */     lwjgl3ApplicationConfiguration.setResizable(false);
 /*     */     
@@ -129,9 +130,6 @@
 /*     */     }
 /* 131 */     crashLogWriting = true;
 /* 132 */     PrintWriter printWriter = null;
-/*     */     try {
-/*     */       paramThrowable.printStackTrace();
-/*     */     } catch (Throwable throwable) {}
 /*     */     
 /* 134 */     try { printWriter = new PrintWriter(new FileWriter("league_crash.txt", false));
 /* 135 */       printWriter.println("League crash report");
@@ -153,7 +151,7 @@
 /*     */ }
 
 
-/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\jakowski\desktop\DesktopLauncher.class
+/* Location:              C:\Users\User\Desktop\privateleague\test74_multiplayer_ready_meeting_gold_20260612.jar!\aoc\kingdoms\lukasz\jakowski\desktop\DesktopLauncher.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

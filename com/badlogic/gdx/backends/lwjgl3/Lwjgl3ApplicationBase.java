@@ -10,7 +10,7 @@ public interface Lwjgl3ApplicationBase extends Application {
 }
 
 
-/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\com\badlogic\gdx\backends\lwjgl3\Lwjgl3ApplicationBase.class
+/* Location:              C:\Users\User\Desktop\privateleague\test74_multiplayer_ready_meeting_gold_20260612.jar!\com\badlogic\gdx\backends\lwjgl3\Lwjgl3ApplicationBase.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

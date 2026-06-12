@@ -10,71 +10,98 @@
 /*    */ 
 /*    */ public class M_ChangeGovernment
 /*    */ {
-/*    */   public static void requestCommand(int civID, int toID, boolean free) {
+/*    */   private static boolean isValidGovernmentCommand(int paramInt1, int paramInt2) {
 /*    */     try {
-/* 15 */       ByteBuffer buffer = ByteBuffer.allocateDirect(16);
-/*    */       
-/* 17 */       buffer.putInt(M_MessageType.CHANGE_GOVERNMENT_REQUEST.ordinal());
-/*    */       
-/* 19 */       buffer.putInt(civID);
-/* 20 */       buffer.putInt(toID);
-/* 21 */       M_Helper.putBoolean(buffer, free);
-/*    */       
-/* 23 */       buffer.flip();
-/*    */       
-/* 25 */       SteamMultiManager.sendDataToHost_Command(buffer);
-/* 26 */     } catch (Exception ex) {
-/* 27 */       CFG.exceptionStack(ex);
+/* 15 */       return (paramInt1 > 0 && paramInt1 < Game.getCivsSize() && paramInt2 >= 0 && paramInt2 < Game.ideologiesManager.getIdeologiesSize());
+/* 16 */     } catch (Exception exception) {
+/* 17 */       CFG.exceptionStack(exception);
+/* 18 */       return false;
 /*    */     } 
 /*    */   }
 /*    */   
-/*    */   public static void readRequestHost(ByteBuffer buffer) {
+/*    */   public static void requestCommand(int paramInt1, int paramInt2, boolean paramBoolean) {
 /*    */     try {
-/* 33 */       int civID = buffer.getInt();
-/* 34 */       int toID = buffer.getInt();
-/* 35 */       boolean free = M_Helper.readBoolean(buffer);
+/* 24 */       if (!isValidGovernmentCommand(paramInt1, paramInt2)) {
+/*    */         return;
+/*    */       }
+/* 27 */       ByteBuffer byteBuffer = ByteBuffer.allocateDirect(16);
 /*    */       
-/* 37 */       Game.ideologiesManager.changeGovernmentType(civID, toID, free, false);
-/* 38 */     } catch (Exception ex) {
-/* 39 */       CFG.exceptionStack(ex);
+/* 29 */       byteBuffer.putInt(M_MessageType.CHANGE_GOVERNMENT_REQUEST.ordinal());
+/*    */       
+/* 31 */       byteBuffer.putInt(paramInt1);
+/* 32 */       byteBuffer.putInt(paramInt2);
+/* 33 */       M_Helper.putBoolean(byteBuffer, paramBoolean);
+/*    */       
+/* 35 */       byteBuffer.flip();
+/*    */       
+/* 37 */       SteamMultiManager.sendDataToHost_Command(byteBuffer);
+/* 38 */     } catch (Exception exception) {
+/* 39 */       CFG.exceptionStack(exception);
+/*    */     } 
+/*    */   }
+/*    */   
+/*    */   public static void readRequestHost(ByteBuffer paramByteBuffer) {
+/*    */     try {
+/* 45 */       if (paramByteBuffer.remaining() < 9) {
+/*    */         return;
+/*    */       }
+/* 48 */       int i = paramByteBuffer.getInt();
+/* 49 */       int j = paramByteBuffer.getInt();
+/* 50 */       boolean bool = M_Helper.readBoolean(paramByteBuffer);
+/*    */       
+/* 52 */       if (!isValidGovernmentCommand(i, j)) {
+/*    */         return;
+/*    */       }
+/* 55 */       Game.ideologiesManager.changeGovernmentType(i, j, bool, false);
+/* 56 */     } catch (Exception exception) {
+/* 57 */       CFG.exceptionStack(exception);
 /*    */     } 
 /*    */   }
 /*    */ 
 /*    */ 
 /*    */   
-/*    */   public static void serializeCommand(int civID, int toID, boolean free) {
+/*    */   public static void serializeCommand(int paramInt1, int paramInt2, boolean paramBoolean) {
 /*    */     try {
-/* 47 */       ByteBuffer buffer = ByteBuffer.allocateDirect(16);
+/* 65 */       if (!isValidGovernmentCommand(paramInt1, paramInt2)) {
+/*    */         return;
+/*    */       }
+/* 68 */       ByteBuffer byteBuffer = ByteBuffer.allocateDirect(16);
 /*    */       
-/* 49 */       buffer.putInt(M_MessageType.CHANGE_GOVERNMENT_COMMAND.ordinal());
+/* 70 */       byteBuffer.putInt(M_MessageType.CHANGE_GOVERNMENT_COMMAND.ordinal());
 /*    */       
-/* 51 */       buffer.putInt(civID);
-/* 52 */       buffer.putInt(toID);
-/* 53 */       M_Helper.putBoolean(buffer, free);
+/* 72 */       byteBuffer.putInt(paramInt1);
+/* 73 */       byteBuffer.putInt(paramInt2);
+/* 74 */       M_Helper.putBoolean(byteBuffer, paramBoolean);
 /*    */       
-/* 55 */       buffer.flip();
+/* 76 */       byteBuffer.flip();
 /*    */       
-/* 57 */       SteamMultiManager.sendDataToPlayers_Command(buffer);
-/* 58 */     } catch (Exception ex) {
-/* 59 */       CFG.exceptionStack(ex);
+/* 78 */       SteamMultiManager.sendDataToPlayers_Command(byteBuffer);
+/* 79 */     } catch (Exception exception) {
+/* 80 */       CFG.exceptionStack(exception);
 /*    */     } 
 /*    */   }
 /*    */   
-/*    */   public static void readCommand(ByteBuffer buffer) {
+/*    */   public static void readCommand(ByteBuffer paramByteBuffer) {
 /*    */     try {
-/* 65 */       int civID = buffer.getInt();
-/* 66 */       int toID = buffer.getInt();
-/* 67 */       boolean free = M_Helper.readBoolean(buffer);
+/* 86 */       if (paramByteBuffer.remaining() < 9) {
+/*    */         return;
+/*    */       }
+/* 89 */       int i = paramByteBuffer.getInt();
+/* 90 */       int j = paramByteBuffer.getInt();
+/* 91 */       boolean bool = M_Helper.readBoolean(paramByteBuffer);
 /*    */       
-/* 69 */       Game.ideologiesManager.changeGovernmentType(civID, toID, free, true);
-/* 70 */     } catch (Exception ex) {
-/* 71 */       CFG.exceptionStack(ex);
+/* 93 */       if (!isValidGovernmentCommand(i, j)) {
+/*    */         return;
+/*    */       }
+/* 96 */       Game.ideologiesManager.changeGovernmentType(i, j, bool, true);
+/* 97 */     } catch (Exception exception) {
+/* 98 */       CFG.exceptionStack(exception);
 /*    */     } 
 /*    */   }
 /*    */ }
 
 
-/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\Civilization\M_ChangeGovernment.class
+/* Location:              C:\Users\User\Desktop\privateleague\test74_multiplayer_ready_meeting_gold_20260612.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\Civilization\M_ChangeGovernment.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

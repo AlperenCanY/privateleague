@@ -49,7 +49,6 @@
 /* 49 */       int iCivID2 = buffer.getInt();
 /*    */       
 /* 51 */       String warKey = WarManager.getWarKey(iCivID, iCivID2);
-/*    */       M_PeaceTreaty.WarSides warSides = M_PeaceTreaty.captureWarSides(warKey);
 /*    */       
 /* 53 */       if (warKey != null) {
 /* 54 */         if (isRequest) {
@@ -58,8 +57,6 @@
 /*    */           
 /* 58 */           InGame_War.whitePeace(warKey, true, fromCivID);
 /*    */         } 
-/*    */         M_PeaceTreaty.cleanupEndedWarState(warKey, warSides);
-/*    */         closePeaceMenuIfWarEnded(iCivID, iCivID2);
 /*    */       } else {
 /*    */         
 /* 62 */         CFG.LOG("M_WhitePeace: WAR KEY IS NULL, WAR NOT FOUND !!! " + Game.getCiv(iCivID).getCivName() + " vs " + Game.getCiv(iCivID2).getCivName());
@@ -69,44 +66,10 @@
 /* 66 */       CFG.exceptionStack(ex);
 /*    */     } 
 /*    */   }
-/*    */   
-/*    */   private static void closePeaceMenuIfWarEnded(int iCivID, int iCivID2) {
-/*    */     try {
-/*    */       if (WarManager.getWarKey(iCivID, iCivID2) != null) {
-/*    */         return;
-/*    */       }
-/*    */       cleanupPeaceWarUi();
-/*    */       Game.addSimpleTask(new Game.SimpleTask("Multi_WhitePeaceWarCleanup") {
-/*    */         public void update() {
-/*    */           M_WhitePeace.cleanupPeaceWarUi();
-/*    */         }
-/*    */       });
-/*    */     } catch (Exception ex) {
-/*    */       CFG.exceptionStack(ex);
-/*    */     }
-/*    */   }
-/*    */   
-/*    */   private static void cleanupPeaceWarUi() {
-/*    */     try {
-/*    */       if (Game.menuManager == null) {
-/*    */         return;
-/*    */       }
-/*    */       if (Game.menuManager.getVisibleInGame_Peace()) {
-/*    */         Game.menuManager.setVisibleInGame_Peace(false);
-/*    */       }
-/*    */       if (Game.menuManager.getVisibleInGame_War()) {
-/*    */         Game.menuManager.setVisibleInGame_War(false);
-/*    */       }
-/*    */       Game.menuManager.rebuildInGame_Wars();
-/*    */       Game.menuManager.rebuildInGame_Messages();
-/*    */     } catch (Exception ex) {
-/*    */       CFG.exceptionStack(ex);
-/*    */     }
-/*    */   }
 /*    */ }
 
 
-/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\Peace\M_WhitePeace.class
+/* Location:              C:\Users\User\Desktop\privateleague\test74_multiplayer_ready_meeting_gold_20260612.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\Peace\M_WhitePeace.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

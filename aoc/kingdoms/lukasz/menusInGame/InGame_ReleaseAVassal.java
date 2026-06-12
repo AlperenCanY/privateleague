@@ -5,7 +5,6 @@
 /*     */ import aoc.kingdoms.lukasz.jakowski.GameValues;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Game_Ages;
 /*     */ import aoc.kingdoms.lukasz.jakowski.Renderer.Renderer;
-/*     */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Diplomacy.M_ReleaseVassal;
 /*     */ import aoc.kingdoms.lukasz.map.civilization.CivilizationRanking;
 /*     */ import aoc.kingdoms.lukasz.map.province.ProvinceDrawArmy;
 /*     */ import aoc.kingdoms.lukasz.menu.Colors;
@@ -251,9 +250,6 @@
 /* 250 */     menuElements.add(new ButtonGame_Image(Game.lang.get(Game_Ages.getReleaseAVassal()), CFG.FONT_REGULAR, -1, paddingLeft, buttonY, menuWidth - paddingLeft * 2, CFG.BUTTON_HEIGHT2, true, Images.vassal)
 /*     */         {
 /*     */           public void actionElement() {
-/*     */             if (M_ReleaseVassal.applyReleaseVassal(InGame_ReleaseAVassal.releaseVassalData, false)) {
-/*     */               return;
-/*     */             }
 /* 253 */             if (InGame_ReleaseAVassal.releaseVassalData.lProvinces.size() > 0) {
 /* 254 */               if (Game.getCiv(InGame_ReleaseAVassal.releaseVassalData.iCivID).getNumOfProvinces() > 0) {
 /* 255 */                 Game.menuManager.addToast_Error(Game.getCiv(InGame_ReleaseAVassal.releaseVassalData.iCivID).getCivName() + ": " + Game.lang.get("Provinces") + ": " + Game.getCiv(InGame_ReleaseAVassal.releaseVassalData.iCivID).getNumOfProvinces(), Images.provinces);
@@ -504,7 +500,7 @@
 /*     */           public long getTime() {
 /* 501 */             return InGame_ReleaseAVassal.lTime;
 /*     */           }
-/*     */         }, menuX, menuY, menuWidth, menuHeight, menuElements, true, true);
+/*     */         }menuX, menuY, menuWidth, menuHeight, menuElements, true, true);
 /*     */   }
 /*     */ 
 /*     */   
@@ -538,7 +534,7 @@
 /*     */ }
 
 
-/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\menusInGame\InGame_ReleaseAVassal.class
+/* Location:              C:\Users\User\Desktop\privateleague\test74_multiplayer_ready_meeting_gold_20260612.jar!\aoc\kingdoms\lukasz\menusInGame\InGame_ReleaseAVassal.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

@@ -32,17 +32,7 @@
 /* 32 */       String message = M_Helper.readStringFromBuffer(buffer);
 /*    */       
 /* 34 */       if (M_StartGame.KICK_FROM_LOBBY.equals(message)) {
-/* 35 */         if (VDSClient.isEnabled()) {
-/*    */           VDSClient.leaveLobby();
-/*    */         } else {
-/*    */           SteamMultiManager.steamMatchmaking.leaveLobby(SteamMultiManager.lobbyData.lobbyID);
-/*    */         }
-/*    */         if (SteamMultiManager.lobbyData != null) {
-/*    */           SteamMultiManager.lobbyData.gameStarted = false;
-/*    */         }
-/*    */         try {
-/*    */           Game.gameThread.play = false;
-/*    */         } catch (Exception ignored) {}
+/* 35 */         SteamMultiManager.steamMatchmaking.leaveLobby(SteamMultiManager.lobbyData.lobbyID);
 /* 36 */         Game.menuManager.setViewID(View.MULTIPLAYER);
 /*    */       } 
 /* 38 */     } catch (Exception ex) {
@@ -52,7 +42,7 @@
 /*    */ }
 
 
-/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\M_PlayersKick.class
+/* Location:              C:\Users\User\Desktop\privateleague\test74_multiplayer_ready_meeting_gold_20260612.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\M_PlayersKick.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

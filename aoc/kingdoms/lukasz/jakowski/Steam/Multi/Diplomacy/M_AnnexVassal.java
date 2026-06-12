@@ -24,14 +24,6 @@
 /*     */   public static void readRequestHost(ByteBuffer paramByteBuffer) {
 /*     */     try {
 /*  26 */       int i = paramByteBuffer.getInt();
-/*     */       if (i == M_LiberateVassal.OP_CODE) {
-/*     */         M_LiberateVassal.readRequestHostTail(paramByteBuffer);
-/*     */         return;
-/*     */       }
-/*     */       if (i == M_ReleaseVassal.OP_CODE) {
-/*     */         M_ReleaseVassal.readRequestHostTail(paramByteBuffer);
-/*     */         return;
-/*     */       }
 /*  27 */       int j = paramByteBuffer.getInt();
 /*  28 */       applyAnnexVassal(i, j, false);
 /*  29 */     } catch (Exception exception) {
@@ -55,14 +47,6 @@
 /*     */   public static void readCommand(ByteBuffer paramByteBuffer) {
 /*     */     try {
 /*  49 */       int i = paramByteBuffer.getInt();
-/*     */       if (i == M_LiberateVassal.OP_CODE) {
-/*     */         M_LiberateVassal.readCommandTail(paramByteBuffer);
-/*     */         return;
-/*     */       }
-/*     */       if (i == M_ReleaseVassal.OP_CODE) {
-/*     */         M_ReleaseVassal.readCommandTail(paramByteBuffer);
-/*     */         return;
-/*     */       }
 /*  50 */       int j = paramByteBuffer.getInt();
 /*  51 */       applyAnnexVassalCommand(i, j);
 /*  52 */     } catch (Exception exception) {
@@ -133,7 +117,7 @@
 /*     */ }
 
 
-/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\Diplomacy\M_AnnexVassal.class
+/* Location:              C:\Users\User\Desktop\privateleague\test74_multiplayer_ready_meeting_gold_20260612.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\Diplomacy\M_AnnexVassal.class
  * Java compiler version: 26 (70.0)
  * JD-Core Version:       1.1.3
  */
