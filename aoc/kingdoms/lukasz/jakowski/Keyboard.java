@@ -36,8 +36,6 @@
 /*      */ {
 /*      */   public static boolean keyboardMode = false;
 /*   38 */   public static String keyboardMessage = "";
-/*      */   private static boolean keyboardSelectAll = false;
-/*      */   private static String clipboardFallback = "";
 /*      */ 
 /*      */ 
 /*      */   
@@ -56,73 +54,6 @@
 /*      */   public static Keyboard_Action keyboardAction;
 /*      */   public static String getKeyboardVerticalLine() {
 /*   56 */     return keyboardVerticalLine ? "|" : "";
-/*      */   }
-/*      */   
-/*      */   public static void selectAll() {
-/*      */     if (keyboardMode && keyboardMessage != null && keyboardMessage.length() > 0) {
-/*      */       keyboardSelectAll = true;
-/*      */     }
-/*      */   }
-/*      */   
-/*      */   public static void clearSelectedTextForTyping() {
-/*      */     if (keyboardSelectAll) {
-/*      */       keyboardMessage = "";
-/*      */       keyboardSelectAll = false;
-/*      */     }
-/*      */   }
-/*      */   
-/*      */   public static void clearSelection() {
-/*      */     keyboardSelectAll = false;
-/*      */   }
-/*      */   
-/*      */   public static void copySelection() {
-/*      */     if (!keyboardMode) {
-/*      */       return;
-/*      */     }
-/*      */     String text = (keyboardMessage == null) ? "" : keyboardMessage;
-/*      */     clipboardFallback = text;
-/*      */     try {
-/*      */       Gdx.app.getClipboard().setContents(text);
-/*      */     } catch (Exception ex) {
-/*      */       CFG.exceptionStack(ex);
-/*      */     }
-/*      */   }
-/*      */   
-/*      */   public static void pasteClipboard() {
-/*      */     if (!keyboardMode || keyboardAction == null) {
-/*      */       return;
-/*      */     }
-/*      */     String text = clipboardFallback;
-/*      */     try {
-/*      */       String clipboardText = Gdx.app.getClipboard().getContents();
-/*      */       if (clipboardText != null) {
-/*      */         text = clipboardText;
-/*      */       }
-/*      */     } catch (Exception ex) {
-/*      */       CFG.exceptionStack(ex);
-/*      */     }
-/*      */     text = sanitizeClipboardText(text);
-/*      */     if (text.length() <= 0) {
-/*      */       return;
-/*      */     }
-/*      */     clearSelectedTextForTyping();
-/*      */     keyboardAction.actionType(text);
-/*      */   }
-/*      */   
-/*      */   private static String sanitizeClipboardText(String text) {
-/*      */     if (text == null) {
-/*      */       return "";
-/*      */     }
-/*      */     StringBuilder out = new StringBuilder(text.length());
-/*      */     for (int i = 0; i < text.length(); i++) {
-/*      */       char c = text.charAt(i);
-/*      */       if (c == '\r' || c == '\n' || c == '\t') {
-/*      */         out.append(' ');
-/*      */       } else if (!Character.isISOControl(c)) {
-/*      */         out.append(c);
-/*      */       }
-/*      */     }
-/*      */     return out.toString();
 /*      */   }
 /*      */ 
 /*      */ 
@@ -221,7 +152,6 @@
 /*      */   public final void showKeyboard(KeyboardActionType actionType, String nMessage) {
 /*  153 */     keyboardMode = true;
 /*  154 */     keyboardMessage = nMessage;
-/*      */     keyboardSelectAll = false;
 /*      */     
 /*  156 */     verticalLineTime = CFG.currentTimeMillis;
 /*  157 */     keyboardVerticalLine = true;
@@ -2401,7 +2331,6 @@
 /*      */       
 /* 2332 */       keyboardMode = false;
 /* 2333 */       keyboardMessage = "";
-/*      */       keyboardSelectAll = false;
 /* 2334 */       keyboardVerticalLine = false;
 /*      */       
 /* 2336 */       keyboardActionType = KeyboardActionType.NONE;
@@ -2438,7 +2367,7 @@
 /*      */ }
 
 
-/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\jakowski\Keyboard.class
+/* Location:              C:\Users\User\Desktop\privateleague\test74_multiplayer_ready_meeting_gold_20260612.jar!\aoc\kingdoms\lukasz\jakowski\Keyboard.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

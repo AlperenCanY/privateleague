@@ -3,8 +3,6 @@
 /*    */ import aoc.kingdoms.lukasz.jakowski.CFG;
 /*    */ import aoc.kingdoms.lukasz.jakowski.Game;
 /*    */ import aoc.kingdoms.lukasz.jakowski.GameValues;
-/*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.Civilization.Capital.M_DropAtomicBomb;
-/*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
 /*    */ import aoc.kingdoms.lukasz.map.civilization.Civilization;
 /*    */ import java.util.ArrayList;
 /*    */ import java.util.List;
@@ -50,11 +48,7 @@
 /*    */             }
 /*    */           } 
 /*    */           
-/* 51 */           if (SteamMultiManager.lobbyData != null && SteamMultiManager.lobbyData.lobbyID != null && SteamMultiManager.isHost()) {
-/*    */             M_DropAtomicBomb.requestCommand(civID, ((Integer)possibleProvinces.get(bestID)).intValue());
-/*    */           } else {
-/*    */             Game.dropAtomicBomb(civID, ((Integer)possibleProvinces.get(bestID)).intValue());
-/*    */           }
+/* 51 */           Game.dropAtomicBomb(civID, ((Integer)possibleProvinces.get(bestID)).intValue());
 /* 52 */           possibleProvinces.remove(bestID);
 /*    */         } 
 /*    */         
@@ -66,7 +60,7 @@
 /*    */ }
 
 
-/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\jakowski\AI\Nukes\AI_Nuke.class
+/* Location:              C:\Users\User\Desktop\privateleague\test74_multiplayer_ready_meeting_gold_20260612.jar!\aoc\kingdoms\lukasz\jakowski\AI\Nukes\AI_Nuke.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

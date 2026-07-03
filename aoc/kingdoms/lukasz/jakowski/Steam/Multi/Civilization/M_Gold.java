@@ -4,7 +4,6 @@
 /*    */ import aoc.kingdoms.lukasz.jakowski.Game;
 /*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.M_MessageType;
 /*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.SteamMultiManager;
-/*    */ import aoc.kingdoms.lukasz.jakowski.Steam.Multi.VDSClient;
 /*    */ import java.nio.ByteBuffer;
 /*    */ 
 /*    */ 
@@ -32,9 +31,6 @@
 /* 31 */       int civID = buffer.getInt();
 /* 32 */       float gold = buffer.getFloat();
 /*    */       
-/*    */       if (VDSClient.isEnabled() && civID == Game.player.iCivID) {
-/*    */         return;
-/*    */       }
 /* 34 */       (Game.getCiv(civID)).fGold += gold;
 /* 35 */     } catch (Exception ex) {
 /* 36 */       CFG.exceptionStack(ex);
@@ -43,7 +39,7 @@
 /*    */ }
 
 
-/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\Civilization\M_Gold.class
+/* Location:              C:\Users\User\Desktop\privateleague\test74_multiplayer_ready_meeting_gold_20260612.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\Civilization\M_Gold.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

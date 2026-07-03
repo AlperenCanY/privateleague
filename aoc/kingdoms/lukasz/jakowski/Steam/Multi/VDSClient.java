@@ -38,7 +38,7 @@ import javax.swing.JOptionPane;
 
 public class VDSClient {
   public static final boolean ENABLED = true;
-  public static final String SERVER_HOST = "146.103.24.224";
+  public static final String SERVER_HOST = "31.59.131.156";
   public static final int SERVER_PORT = 27890;
   public static final int SERVER_AUTH_PORT = 27891;
   private static final String AUTH_PATH = "/auth/hwid";

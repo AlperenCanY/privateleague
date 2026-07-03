@@ -133,9 +133,9 @@
 /*     */     
 /* 134 */     byteBuffer.putInt(M_MessageType.RULERS_LARGE.ordinal());
 /*     */     
-/* 136 */     int b1 = 0;
+/* 136 */     byte b1 = 0;
 /*     */     
-/* 138 */     for (int b2 = 0; b2 < Game.getCivsSize(); b2++) {
+/* 138 */     for (byte b2 = 0; b2 < Game.getCivsSize(); b2++) {
 /* 139 */       ByteBuffer byteBuffer1 = serializeRuler(b2, (Game.getCiv(b2)).ruler);
 /*     */       
 /* 141 */       if (byteBuffer1 != null) {
@@ -204,7 +204,7 @@
 /*     */ }
 
 
-/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\Civilization\M_Ruler.class
+/* Location:              C:\Users\User\Desktop\privateleague\test74_multiplayer_ready_meeting_gold_20260612.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\Civilization\M_Ruler.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

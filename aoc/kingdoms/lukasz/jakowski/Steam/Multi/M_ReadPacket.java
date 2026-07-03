@@ -148,38 +148,22 @@
 /*      */   
 /*      */   public static void processIncomingP2PPacket(int paramInt1, int paramInt2) {
 /*  150 */     int[] arrayOfInt = new int[1];
-/*  151 */     boolean bool = VDSClient.isEnabled() ? VDSClient.hasIncomingPacket(paramInt2, arrayOfInt) : SteamMultiManager.steamNetworking.isP2PPacketAvailable(paramInt2, arrayOfInt);
+/*  151 */     boolean bool = SteamMultiManager.steamNetworking.isP2PPacketAvailable(paramInt2, arrayOfInt);
 /*      */     
 /*  153 */     if (!bool || arrayOfInt[0] <= 0) {
 /*      */       return;
 /*      */     }
 /*      */ 
 /*      */     
-/*  158 */     ByteBuffer byteBuffer = ByteBuffer.allocateDirect(Math.max(paramInt1, arrayOfInt[0]));
+/*  158 */     ByteBuffer byteBuffer = ByteBuffer.allocateDirect(paramInt1);
 /*      */ 
 /*      */     
-/*  161 */     SteamID steamID = VDSClient.isEnabled() ? VDSClient.getHostSteamID() : new SteamID();
+/*  161 */     SteamID steamID = new SteamID();
 /*      */     
 /*      */     try {
 /*      */       while (true) {
 /*      */         M_MoveUnitsReceiver m_MoveUnitsReceiver;
-/*  166 */         int i;
-/*      */         if (VDSClient.isEnabled()) {
-/*      */           VDSClient.IncomingPacket incomingPacket = VDSClient.pollIncomingPacket(paramInt2);
-/*      */           if (incomingPacket == null) {
-/*      */             return;
-/*      */           }
-/*      */           steamID = incomingPacket.sender;
-/*      */           if (incomingPacket.data.length > byteBuffer.capacity()) {
-/*      */             byteBuffer = ByteBuffer.allocateDirect(incomingPacket.data.length);
-/*      */           }
-/*      */           byteBuffer.clear();
-/*      */           byteBuffer.put(incomingPacket.data);
-/*      */           i = incomingPacket.data.length;
-/*      */           byteBuffer.flip();
-/*      */         } else {
-/*  166 */           i = SteamMultiManager.steamNetworking.readP2PPacket(steamID, byteBuffer, paramInt2);
-/*      */         }
+/*  166 */         int i = SteamMultiManager.steamNetworking.readP2PPacket(steamID, byteBuffer, paramInt2);
 /*      */         
 /*  168 */         if (i <= 0) {
 /*      */           return;
@@ -188,7 +172,7 @@
 /*      */ 
 /*      */ 
 /*      */         
-/*  175 */         if (!VDSClient.isEnabled()) byteBuffer.limit(i);
+/*  175 */         byteBuffer.limit(i);
 /*      */ 
 /*      */ 
 /*      */ 
@@ -1099,7 +1083,7 @@
 /*      */ }
 
 
-/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\M_ReadPacket.class
+/* Location:              C:\Users\User\Desktop\privateleague\test74_multiplayer_ready_meeting_gold_20260612.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\M_ReadPacket.class
  * Java compiler version: 26 (70.0)
  * JD-Core Version:       1.1.3
  */

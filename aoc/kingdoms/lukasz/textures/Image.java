@@ -74,7 +74,7 @@
 /*     */ 
 /*     */ 
 /*     */   
-/*     */   public void draw(SpriteBatch oSB, int nPosX, int nPosY, int nWidth, int nHeight) {
+/*     */   public final void draw(SpriteBatch oSB, int nPosX, int nPosY, int nWidth, int nHeight) {
 /*  78 */     oSB.draw(this.texture, nPosX, -(nPosY + nHeight), nWidth, nHeight);
 /*     */   }
 /*     */ 
@@ -217,7 +217,7 @@
 /* 217 */     return this.iHeight;
 /*     */   }
 /*     */   
-/*     */   public void dispose() {
+/*     */   public final void dispose() {
 /* 221 */     if (this.texture != null) {
 /* 222 */       this.texture.dispose();
 /*     */     }
@@ -226,7 +226,7 @@
 /*     */ }
 
 
-/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\textures\Image.class
+/* Location:              C:\Users\User\Desktop\privateleague\test74_multiplayer_ready_meeting_gold_20260612.jar!\aoc\kingdoms\lukasz\textures\Image.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

@@ -46,7 +46,7 @@
 /*    */ }
 
 
-/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\com\badlogic\gdx\assets\loaders\AssetLoader.class
+/* Location:              C:\Users\User\Desktop\privateleague\test74_multiplayer_ready_meeting_gold_20260612.jar!\com\badlogic\gdx\assets\loaders\AssetLoader.class
  * Java compiler version: 7 (51.0)
  * JD-Core Version:       1.1.3
  */

@@ -16,7 +16,7 @@
 /*    */         {
 /*    */           public void update() {
 /* 18 */             Game.mapCities.updateCities();
-/* 19 */             for (int b = 1; b < Game.getCivsSize(); b++) {
+/* 19 */             for (byte b = 1; b < Game.getCivsSize(); b++) {
 /* 20 */               Game.mapCities.updateNameToNewTrueOwner_Civ(b, false);
 /*    */             }
 /* 22 */             ProvinceDraw.updateDrawProvinces();
@@ -32,7 +32,7 @@
 /* 32 */       ByteBuffer byteBuffer = ByteBuffer.allocateDirect(M_ReadPacket.BUFFER_SIZE_LARGE);
 /* 33 */       byteBuffer.putInt(M_MessageType.SYNC_PROVINCES_CIVS.ordinal());
 /*    */       
-/* 35 */       for (int b = 0; b < Game.getProvincesSize(); b++) {
+/* 35 */       for (byte b = 0; b < Game.getProvincesSize(); b++) {
 /* 36 */         byteBuffer.putInt(Game.getProvince(b).getCivID());
 /*    */       }
 /*    */       
@@ -45,7 +45,7 @@
 /*    */   
 /*    */   public static void readData(ByteBuffer paramByteBuffer) {
 /*    */     try {
-/* 48 */       int b = 0;
+/* 48 */       byte b = 0;
 /*    */       
 /* 50 */       while (paramByteBuffer.remaining() >= 4) {
 /* 51 */         int i = paramByteBuffer.getInt();
@@ -64,7 +64,7 @@
 /*    */ }
 
 
-/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\Synchronize\M_SyncProvincesCivs.class
+/* Location:              C:\Users\User\Desktop\privateleague\test74_multiplayer_ready_meeting_gold_20260612.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\Synchronize\M_SyncProvincesCivs.class
  * Java compiler version: 26 (70.0)
  * JD-Core Version:       1.1.3
  */

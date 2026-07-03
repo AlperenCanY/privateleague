@@ -25,8 +25,7 @@
 /*  25 */   private static int meetingButtonImage = -1;
 /*  26 */   private static int callNotificationImage = -1;
 /*  27 */   private static int oilBarImage = -1;
-/*  28 */   private static int gifLeaderImage = -1;
-/*  29 */   private static Sound meetingSound = null;
+/*  28 */   private static Sound meetingSound = null;
 /*     */   
 /*     */   private static final int MEETING_LINE_WRAP = 72;
 /*  31 */   private static final String[] MEETING_MESSAGES = new String[] { "Ülkeniz ile diplomatik bir görüşme gerçekleştirmek istiyoruz.", "İki devlet arasındaki ilişkileri geliştirmek adına toplantı talep ediyoruz.", "Önemli konuları görüşmek için temsilcilerinizle bir araya gelmek istiyoruz.", "Karşılıklı çıkarlarımız doğrultusunda diplomatik görüşme öneriyoruz.", "Yakın zamanda resmi bir toplantı düzenlemek istiyoruz.", "Bölgesel gelişmeler hakkında görüş alışverişi yapmak istiyoruz.", "Ülkelerimiz arasındaki iş birliğini artırmak amacıyla görüşme talep ediyoruz.", "Diplomatik ilişkiler konusunda müzakere yapmak istiyoruz.", "Barışçıl çözümler adına sizinle görüşmek istiyoruz.", "Hükümetiniz ile resmi temas kurmak adına toplantı talebinde bulunuyoruz." };
@@ -83,17 +82,6 @@
 /*  82 */     return oilBarImage;
 /*     */   }
 /*     */   
-/*     */   public static int getGifLeaderImage() {
-/*     */     if (gifLeaderImage < 0) {
-/*     */       try {
-/*     */         gifLeaderImage = ImageManager.addImage("ui/league/giflogo.png");
-/*     */       } catch (Exception exception) {
-/*     */         gifLeaderImage = Images.infoCrown;
-/*     */       }
-/*     */     }
-/*     */     return gifLeaderImage;
-/*     */   }
-/*     */   
 /*     */   public static void playMeetingSound() {
 /*     */     try {
 /*  87 */       if (meetingSound == null) {
@@ -110,29 +98,50 @@
 /*     */ 
 /*     */   
 /*     */   public static void showIncomingMeeting(int paramInt1, int paramInt2) {
+/* 101 */     showIncomingMeeting(paramInt1, paramInt2, null);
+/*     */   }
+/*     */   
+/*     */   public static void showIncomingMeeting(int paramInt1, int paramInt2, String paramString) {
 /*     */     try {
-/* 102 */       playMeetingSound();
-/* 103 */       String str1 = getMeetingMessage(paramInt2);
-/* 104 */       ArrayList<MenuElement_HoverElement> arrayList = new ArrayList();
-/* 105 */       ArrayList<MenuElement_HoverElement_Type> arrayList1 = new ArrayList();
-/* 106 */       String str2 = str1;
-/* 107 */       String str3 = null;
-/* 108 */       if (str1.length() > 72) {
-/* 109 */         int i = str1.lastIndexOf(' ', 72);
-/* 110 */         if (i < 18) {
-/* 111 */           i = 72;
+/* 106 */       playMeetingSound();
+/* 107 */       String str1 = normalizeMeetingMessage(paramString);
+/* 108 */       if (str1 == null || str1.length() == 0) {
+/* 109 */         str1 = getMeetingMessage(paramInt2);
+/*     */       }
+/* 111 */       ArrayList<MenuElement_HoverElement> arrayList = new ArrayList();
+/* 112 */       ArrayList<LargeMeetingFlag> arrayList1 = new ArrayList();
+/* 113 */       String str2 = str1;
+/* 114 */       String str3 = null;
+/* 115 */       if (str1.length() > 72) {
+/* 116 */         int i = str1.lastIndexOf(' ', 72);
+/* 117 */         if (i < 18) {
+/* 118 */           i = 72;
 /*     */         }
-/* 113 */         str2 = str1.substring(0, i).trim();
-/* 114 */         str3 = str1.substring(i).trim();
+/* 120 */         str2 = str1.substring(0, i).trim();
+/* 121 */         str3 = str1.substring(i).trim();
 /*     */       } 
-/* 116 */       LargeMeetingFlag largeMeetingFlag = new LargeMeetingFlag(paramInt1, 0, CFG.PADDING * 4);
-/* 117 */       arrayList1.add(largeMeetingFlag);
-/* 118 */       arrayList1.add(new MeetingTextBlock(str2, str3, largeMeetingFlag.getHeight()));
-/* 119 */       arrayList.add(new MenuElement_HoverElement(arrayList1));
-/* 120 */       Game.menuManager.addToast(new Toast(arrayList, 7777, 6500));
-/* 121 */     } catch (Exception exception) {
-/* 122 */       CFG.exceptionStack(exception);
+/* 123 */       LargeMeetingFlag largeMeetingFlag = new LargeMeetingFlag(paramInt1, 0, CFG.PADDING * 4);
+/* 124 */       arrayList1.add(largeMeetingFlag);
+/* 125 */       arrayList1.add(new MeetingTextBlock(str2, str3, largeMeetingFlag.getHeight()));
+/* 126 */       arrayList.add(new MenuElement_HoverElement(arrayList1));
+/* 127 */       Game.menuManager.addToast(new Toast(arrayList, 7777, 6500));
+/* 128 */     } catch (Exception exception) {
+/* 129 */       CFG.exceptionStack(exception);
 /*     */     } 
+/*     */   }
+/*     */   
+/*     */   private static String normalizeMeetingMessage(String paramString) {
+/* 134 */     if (paramString == null) {
+/* 135 */       return null;
+/*     */     }
+/* 137 */     String str = paramString.replace('\r', ' ').replace('\n', ' ').trim();
+/* 138 */     while (str.indexOf("  ") >= 0) {
+/* 139 */       str = str.replace("  ", " ");
+/*     */     }
+/* 141 */     if (str.length() > 160) {
+/* 142 */       str = str.substring(0, 160).trim();
+/*     */     }
+/* 144 */     return str;
 /*     */   }
 /*     */   
 /*     */   public static class MeetingTextBlock implements MenuElement_HoverElement_Type {
@@ -142,34 +151,34 @@
 /*     */     private final int height;
 /*     */     
 /*     */     public MeetingTextBlock(String param1String1, String param1String2, int param1Int) {
-/* 133 */       this.line1 = param1String1;
-/* 134 */       this.line2 = param1String2;
-/* 135 */       Renderer.glyphLayout.setText(Renderer.fontMain.get(CFG.FONT_REGULAR), param1String1);
-/* 136 */       int i = (int)Renderer.glyphLayout.width;
-/* 137 */       int j = 0;
-/* 138 */       if (param1String2 != null && param1String2.length() > 0) {
-/* 139 */         Renderer.glyphLayout.setText(Renderer.fontMain.get(CFG.FONT_REGULAR), param1String2);
-/* 140 */         j = (int)Renderer.glyphLayout.width;
+/* 154 */       this.line1 = param1String1;
+/* 155 */       this.line2 = param1String2;
+/* 156 */       Renderer.glyphLayout.setText(Renderer.fontMain.get(CFG.FONT_REGULAR), param1String1);
+/* 157 */       int i = (int)Renderer.glyphLayout.width;
+/* 158 */       int j = 0;
+/* 159 */       if (param1String2 != null && param1String2.length() > 0) {
+/* 160 */         Renderer.glyphLayout.setText(Renderer.fontMain.get(CFG.FONT_REGULAR), param1String2);
+/* 161 */         j = (int)Renderer.glyphLayout.width;
 /*     */       } 
-/* 142 */       this.width = Math.max(i, j);
-/* 143 */       this.height = Math.max(param1Int, (param1String2 != null && param1String2.length() > 0) ? (CFG.TEXT_HEIGHT * 2 + CFG.PADDING) : CFG.TEXT_HEIGHT);
+/* 163 */       this.width = Math.max(i, j);
+/* 164 */       this.height = Math.max(param1Int, (param1String2 != null && param1String2.length() > 0) ? (CFG.TEXT_HEIGHT * 2 + CFG.PADDING) : CFG.TEXT_HEIGHT);
 /*     */     }
 /*     */     
 /*     */     public void draw(SpriteBatch param1SpriteBatch, int param1Int1, int param1Int2, float param1Float, int param1Int3) {
-/* 147 */       int i = (this.line2 != null && this.line2.length() > 0) ? (CFG.TEXT_HEIGHT * 2 + CFG.PADDING) : CFG.TEXT_HEIGHT;
-/* 148 */       int j = param1Int2 + this.height / 2 - i / 2;
-/* 149 */       Renderer.drawText(param1SpriteBatch, CFG.FONT_REGULAR, this.line1, param1Int1, j, new Color(Colors.HOVER_LEFT.r, Colors.HOVER_LEFT.g, Colors.HOVER_LEFT.b, param1Float));
-/* 150 */       if (this.line2 != null && this.line2.length() > 0) {
-/* 151 */         Renderer.drawText(param1SpriteBatch, CFG.FONT_REGULAR, this.line2, param1Int1, j + CFG.TEXT_HEIGHT + CFG.PADDING, new Color(Colors.HOVER_LEFT.r, Colors.HOVER_LEFT.g, Colors.HOVER_LEFT.b, param1Float));
+/* 168 */       int i = (this.line2 != null && this.line2.length() > 0) ? (CFG.TEXT_HEIGHT * 2 + CFG.PADDING) : CFG.TEXT_HEIGHT;
+/* 169 */       int j = param1Int2 + this.height / 2 - i / 2;
+/* 170 */       Renderer.drawText(param1SpriteBatch, CFG.FONT_REGULAR, this.line1, param1Int1, j, new Color(Colors.HOVER_LEFT.r, Colors.HOVER_LEFT.g, Colors.HOVER_LEFT.b, param1Float));
+/* 171 */       if (this.line2 != null && this.line2.length() > 0) {
+/* 172 */         Renderer.drawText(param1SpriteBatch, CFG.FONT_REGULAR, this.line2, param1Int1, j + CFG.TEXT_HEIGHT + CFG.PADDING, new Color(Colors.HOVER_LEFT.r, Colors.HOVER_LEFT.g, Colors.HOVER_LEFT.b, param1Float));
 /*     */       }
 /*     */     }
 /*     */     
 /*     */     public int getWidth() {
-/* 156 */       return this.width;
+/* 177 */       return this.width;
 /*     */     }
 /*     */     
 /*     */     public int getHeight() {
-/* 160 */       return this.height;
+/* 181 */       return this.height;
 /*     */     }
 /*     */   }
 /*     */   
@@ -181,37 +190,37 @@
 /*     */     private final int height;
 /*     */     
 /*     */     public LargeMeetingFlag(int param1Int1, int param1Int2, int param1Int3) {
-/* 172 */       this.civID = param1Int1;
-/* 173 */       this.offsetLeft = param1Int2;
-/* 174 */       this.offsetRight = param1Int3;
-/* 175 */       this.width = Math.max(CFG.CIV_FLAG_WIDTH * 4, CFG.TEXT_HEIGHT * 7);
-/* 176 */       this.height = Math.max(CFG.CIV_FLAG_HEIGHT * 3, CFG.TEXT_HEIGHT * 3);
+/* 193 */       this.civID = param1Int1;
+/* 194 */       this.offsetLeft = param1Int2;
+/* 195 */       this.offsetRight = param1Int3;
+/* 196 */       this.width = Math.max(CFG.CIV_FLAG_WIDTH * 4, CFG.TEXT_HEIGHT * 7);
+/* 197 */       this.height = Math.max(CFG.CIV_FLAG_HEIGHT * 3, CFG.TEXT_HEIGHT * 3);
 /*     */     }
 /*     */     
 /*     */     public void draw(SpriteBatch param1SpriteBatch, int param1Int1, int param1Int2, float param1Float, int param1Int3) {
-/* 180 */       int i = this.width;
-/* 181 */       int j = this.height;
-/* 182 */       int k = param1Int1 + this.offsetLeft;
-/* 183 */       int m = param1Int2 - CFG.PADDING / 2;
-/* 184 */       param1SpriteBatch.setColor(new Color(1.0F, 1.0F, 1.0F, param1Float));
+/* 201 */       int i = this.width;
+/* 202 */       int j = this.height;
+/* 203 */       int k = param1Int1 + this.offsetLeft;
+/* 204 */       int m = param1Int2 - CFG.PADDING / 2;
+/* 205 */       param1SpriteBatch.setColor(new Color(1.0F, 1.0F, 1.0F, param1Float));
 /*     */       try {
-/* 186 */         if (this.civID >= 0) {
-/* 187 */           Game.getCiv(this.civID).getFlag().draw(param1SpriteBatch, k, m, i, j);
+/* 207 */         if (this.civID >= 0) {
+/* 208 */           Game.getCiv(this.civID).getFlag().draw(param1SpriteBatch, k, m, i, j);
 /*     */         } else {
-/* 189 */           ImageManager.getImage(Images.randomCivilizationFlag).draw(param1SpriteBatch, k, m, i, j);
+/* 210 */           ImageManager.getImage(Images.randomCivilizationFlag).draw(param1SpriteBatch, k, m, i, j);
 /*     */         } 
-/* 191 */       } catch (Exception exception) {
-/* 192 */         ImageManager.getImage(Images.randomCivilizationFlag).draw(param1SpriteBatch, k, m, i, j);
+/* 212 */       } catch (Exception exception) {
+/* 213 */         ImageManager.getImage(Images.randomCivilizationFlag).draw(param1SpriteBatch, k, m, i, j);
 /*     */       } 
-/* 194 */       ImageManager.getImage(Images.flag_rect).draw(param1SpriteBatch, k, m, i, j);
+/* 215 */       ImageManager.getImage(Images.flag_rect).draw(param1SpriteBatch, k, m, i, j);
 /*     */     }
 /*     */     
 /*     */     public int getWidth() {
-/* 198 */       return this.offsetLeft + this.width + this.offsetRight;
+/* 219 */       return this.offsetLeft + this.width + this.offsetRight;
 /*     */     }
 /*     */     
 /*     */     public int getHeight() {
-/* 202 */       return this.height;
+/* 223 */       return this.height;
 /*     */     }
 /*     */   }
 /*     */   
@@ -220,25 +229,25 @@
 /*     */     private final int height;
 /*     */     
 /*     */     public Spacer(int param1Int1, int param1Int2) {
-/* 211 */       this.width = param1Int1;
-/* 212 */       this.height = param1Int2;
+/* 232 */       this.width = param1Int1;
+/* 233 */       this.height = param1Int2;
 /*     */     }
 /*     */ 
 /*     */     
 /*     */     public void draw(SpriteBatch param1SpriteBatch, int param1Int1, int param1Int2, float param1Float, int param1Int3) {}
 /*     */     
 /*     */     public int getWidth() {
-/* 219 */       return this.width;
+/* 240 */       return this.width;
 /*     */     }
 /*     */     
 /*     */     public int getHeight() {
-/* 223 */       return this.height;
+/* 244 */       return this.height;
 /*     */     }
 /*     */   }
 /*     */ }
 
 
-/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\league\LeagueAssets.class
+/* Location:              C:\Users\User\Desktop\privateleague\test74_multiplayer_ready_meeting_gold_20260612.jar!\aoc\kingdoms\lukasz\league\LeagueAssets.class
  * Java compiler version: 8 (52.0)
  * JD-Core Version:       1.1.3
  */

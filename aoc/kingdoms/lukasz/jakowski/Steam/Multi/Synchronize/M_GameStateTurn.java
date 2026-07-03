@@ -69,10 +69,6 @@
 /*  69 */       byteBuffer.putInt(Game_Calendar.TURN_ID);
 /*     */       
 /*  71 */       byteBuffer.flip();
-/*     */       if (aoc.kingdoms.lukasz.jakowski.Steam.Multi.VDSClient.isEnabled()) {
-/*     */         SteamMultiManager.sendDataToHost(byteBuffer);
-/*     */         return;
-/*     */       }
 /*     */       
 /*  73 */       int i = SteamMultiManager.steamMatchmaking.getNumLobbyMembers(SteamMultiManager.lobbyData.lobbyID);
 /*     */       
@@ -110,7 +106,7 @@
 /*     */ }
 
 
-/* Location:              C:\Users\PC\Downloads\multi-hotjoin-client-consent-async2.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\Synchronize\M_GameStateTurn.class
+/* Location:              C:\Users\User\Desktop\privateleague\test74_multiplayer_ready_meeting_gold_20260612.jar!\aoc\kingdoms\lukasz\jakowski\Steam\Multi\Synchronize\M_GameStateTurn.class
  * Java compiler version: 23 (67.0)
  * JD-Core Version:       1.1.3
  */

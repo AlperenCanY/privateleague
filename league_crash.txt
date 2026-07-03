@@ -1,5 +1,5 @@
 League crash report
-Time: 2026-05-21 21:47:56
+Time: 2026-07-03 02:30:59
 Context: Uncaught exception on thread: main
 Java: 23.0.2
 OS: Windows 10 10.0 amd64

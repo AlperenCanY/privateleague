@@ -25,7 +25,7 @@ Oyuncularin Age of History 3 klasorune koyup calistiracagi uyumlu VDS client jar
 
 `test108_restore_steam_multimanager_java23_20260520.jar`
 
-Bu client `146.103.24.224:27890` adresine baglanacak sekilde ayarlandi. SteamMultiManager adi korunarak VDS modunda calisir; lobby, chat, oyun paketleri ve hotjoin save aktarimi VDS uzerinden gider.
+Bu client `31.59.131.156:27890` adresine baglanacak sekilde ayarlandi. SteamMultiManager adi korunarak VDS modunda calisir; lobby, chat, oyun paketleri ve hotjoin save aktarimi VDS uzerinden gider.
 
 ## 1. Java Kur
 
@@ -82,7 +82,7 @@ netstat -ano | findstr :27890
 Kendi bilgisayarinda:
 
 ```powershell
-Test-NetConnection 146.103.24.224 -Port 27890
+Test-NetConnection 31.59.131.156 -Port 27890
 ```
 
 `TcpTestSucceeded : True` gorursen port disaridan erisiliyor demektir.
